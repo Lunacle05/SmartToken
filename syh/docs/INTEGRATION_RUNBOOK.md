@@ -10,6 +10,11 @@
 4. 用 `python -m uvicorn syh.app.mock_api:app --host 127.0.0.1 --port 8000` 供前端本机联调。
 5. 用 `python -m syh.verify_http` 自动测试本地 HTTP、重启防重、无效/零预算请求与持久化账本。
    使用随机本地端口和临时数据库，测试完成后自行关闭服务；只有 Mock 模型调用。
+6. 用 `python -m syh.benchmark` 检查不同候选池规模的求解效果；所有输入为固定种子合成数据。
+
+完整验收可统一运行 `python -m syh.acceptance`，查看 syh/logs/acceptance/acceptance.json。
+该命令依次执行测试、HTTP、性能核对，失败立即停止并返回非零；具体错误见同目录 *.console.txt。
+更换输出目录：`python -m syh.acceptance --output-dir syh/logs/my-check`。不需要队友模块或 API 密钥。
 
 测试包含独立成本穷举、2–4 步 DAG、Direct、6 份不同交付、失败/缺失 Usage、并发重复请求、重启结果复用、规划费用及账本核对。
 这些测试证明本地代码的行为，不作为真实模型质量或节省率结论。

@@ -32,6 +32,11 @@
 - 日志、回执与最终账本交叉核对已实现；提供可重复运行的本地 HTTP 验收命令 `python -m syh.verify_http`。
 - 最新 Python 3.11.14 / 3.14.3 各 73 项测试；合计 150 组独立穷举（原 60 + 新增 90），覆盖 2–4 步约束与费用。
 - 最新记录见 verification-stage4-py311 / py314 和 live-http-stage4-py311 / py314；原始 fixtures 未修改。
+- 第五批优化：默认上下文口径使用可分离精确求解，另计上下文时使用拓扑分支定界及同价剪枝；任务/候选顺序不会影响同价选择。
+- 选择解释沿用 selection_reason，增加具体费用、预算和另一方案比较；没有增加冻结 JSON 字段。
+- 新增 12 个随机 DAG × 3 策略的性质验证，以及 7 组独立性能/解析核对；新增数学模型与精确性说明 SOLVER_DESIGN.md。
+- 当前 Python 3.11.14 / 3.14.3 各 83 项测试通过，保留 150 组独立成本核对；统一验收入口 `python -m syh.acceptance` 已实跑通过。
+- 最新证据：acceptance-stage5-py311/（测试、HTTP、性能和汇总）、verification-stage5-py314；后续工作边界见 SYH_NEXT_STEPS.md。
 
 ## 2026-10-25：接口冻结评审
 

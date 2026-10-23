@@ -1,8 +1,8 @@
-from itertools import product
+from math import prod
 from copy import deepcopy
 from decimal import Decimal
-from syh.src.contracts import validate_inputs, require
-from syh.src.optimizer.costs import CostPolicy, estimate_workflow, validate_policy, overhead_feasible
+from syh.src.contracts import validate_inputs, require, topological
+from syh.src.optimizer.costs import CostPolicy, estimate_workflow, validate_policy, overhead_feasible, usd
 
 
 def required_capabilities(subtask, model):
@@ -33,24 +33,35 @@ def conservative_feasible(subtask, model, constraints):
 
 
 def assign_models(task_plan, candidates, predictions, constraints, costs,
-                  *, request, policy=None, is_feasible=conservative_feasible):
-    """Exact enumeration for V1 2..4 tasks. costs is YJR's models.json list."""
+                  *, request, policy=None, is_feasible=conservative_feasible, diagnostics=None):
+    """Exact separable minimization or branch-and-bound for V1 2..4 tasks.
+
+    diagnostics is an optional local measurement sink, never an upstream field.
+    """
     policy = policy or CostPolicy()
     validate_inputs(request, task_plan, candidates, predictions, costs)
     require(constraints == request['constraints'], 'constraints mismatch')
     validate_policy(policy, costs)
+    if diagnostics is not None:
+        require(isinstance(diagnostics, dict), 'diagnostics must be a dict')
+        diagnostics.clear()
     models = {m['model_id']: m for m in costs}
     preds = {(p['subtask_id'], p['model_id']): p for p in predictions['predictions']}
     allocations = []
     for plan_type, tasks in [('direct', [task_plan['direct_task']]), ('split', task_plan['subtasks'])]:
-        reasons, best = [], None
+        tasks = sorted(tasks, key=lambda t: t['subtask_id'])
+        reasons, best = set(), None
+        stats = dict(algorithm='not_searched', cartesian_combinations=0, visited_nodes=0,
+                     complete_allocations=0, pruned_budget=0, pruned_bound=0, pruned_context=0, pruned_tie=0)
+        if diagnostics is not None:
+            diagnostics[plan_type] = stats
         if plan_type == 'split' and (not constraints['allow_split'] or not 2 <= len(tasks) <= constraints['max_subtasks']):
             allocations.append(dict(plan_type=plan_type, best=None, reasons=['SPLIT_DISABLED_OR_INVALID_SIZE']))
             continue
         if not overhead_feasible(policy.planner, models) or (plan_type == 'split' and not overhead_feasible(policy.merge, models)):
             allocations.append(dict(plan_type=plan_type, best=None, reasons=['OVERHEAD_MODEL_UNAVAILABLE_OR_CONTEXT_TOO_SMALL']))
             continue
-        pools = []
+        pools, base_costs = {}, {}
         for task in tasks:
             sid, pool = task['subtask_id'], []
             for mid in candidates['eligible_models'][sid]:
@@ -65,22 +76,80 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
                 if ok:
                     pool.append(mid)
                 else:
-                    reasons.append(f'{sid}/{mid}: {why}')
-            pools.append(pool)
-        for selected in product(*pools):
-            assignment = dict(zip((t['subtask_id'] for t in tasks), selected))
-            if not policy.input_includes_context:
-                if any(preds[t['subtask_id'], assignment[t['subtask_id']]]['input_tokens_est'] +
-                       sum(preds[r[:-7], assignment[r[:-7]]]['output_tokens_est'] for r in t['input_refs'] if r.endswith('.output')) +
-                       max(preds[t['subtask_id'], assignment[t['subtask_id']]]['output_tokens_est'], request['generation']['max_output_tokens']) > models[assignment[t['subtask_id']]]['context_window_tokens'] for t in tasks):
-                    reasons.append('CONTEXT_TOO_SMALL_WITH_TRANSFER')
-                    continue
+                    reasons.add(f'{sid}/{mid}: {why}')
+            for mid in pool:
+                p = preds[sid, mid]
+                base_costs[sid, mid] = usd(p['input_tokens_est'], p['output_tokens_est'], models[mid])
+            pools[sid] = sorted(pool, key=lambda mid: (base_costs[sid, mid], mid))
+        stats['cartesian_combinations'] = prod(len(pools[t['subtask_id']]) for t in tasks)
+        budget = Decimal(str(constraints['budget_usd']))
+
+        def consider(assignment):
+            nonlocal best
+            stats['complete_allocations'] += 1
             task_costs, overhead, total = estimate_workflow(tasks, assignment, preds, models, policy, plan_type == 'split')
-            if total > Decimal(str(constraints['budget_usd'])):
-                reasons.append('BUDGET_EXCEEDED')
-                continue
-            key = total, tuple(selected)
+            if total > budget:
+                stats['pruned_budget'] += 1
+                reasons.add('BUDGET_EXCEEDED')
+                return
+            key = total, tuple(assignment[t['subtask_id']] for t in tasks)
             if best is None or key < best['key']:
-                best = dict(key=key, assignment=assignment, task_costs=task_costs, overhead=overhead, total=total)
-        allocations.append(dict(plan_type=plan_type, best=best, reasons=sorted(set(reasons)) or ([] if best else ['NO_ELIGIBLE_MODEL'])))
+                best = dict(key=key, assignment={t['subtask_id']: assignment[t['subtask_id']] for t in tasks},
+                            task_costs=task_costs, overhead=overhead, total=total)
+
+        if stats['cartesian_combinations']:
+            if policy.input_includes_context:
+                # Fixed overhead and a common positive retry multiplier leave
+                # no cross-task term: individual minima are globally optimal.
+                stats['algorithm'] = 'separable_exact'
+                stats['visited_nodes'] = sum(len(pool) for pool in pools.values())
+                consider({sid: pool[0] for sid, pool in pools.items()})
+            else:
+                stats['algorithm'] = 'branch_and_bound_exact'
+                ordered = topological(tasks)
+                suffix = [Decimal(0)] * (len(ordered) + 1)
+                for i in range(len(ordered) - 1, -1, -1):
+                    sid = ordered[i]['subtask_id']
+                    suffix[i] = suffix[i+1] + base_costs[sid, pools[sid][0]]
+                planner = usd(policy.planner.input_tokens, policy.planner.output_tokens, models[policy.planner.model_id]) if policy.planner else Decimal(0)
+                merge = usd(policy.merge.input_tokens, policy.merge.output_tokens, models[policy.merge.model_id]) if plan_type == 'split' and policy.merge else Decimal(0)
+                repeats = 1 + policy.max_retries
+                assignment = {}
+                minimum_ids = {sid: min(pool) for sid, pool in pools.items()}
+
+                def search(index, partial):
+                    stats['visited_nodes'] += 1
+                    # Unassigned transfer costs are nonnegative; omitting them
+                    # gives an admissible lower bound. Planner is paid once.
+                    lower = planner + (partial + suffix[index] + merge) * repeats
+                    if lower > budget:
+                        stats['pruned_budget'] += 1
+                        reasons.add('BUDGET_EXCEEDED')
+                        return
+                    if best is not None and lower > best['total']:
+                        stats['pruned_bound'] += 1
+                        return
+                    if best is not None and lower == best['total']:
+                        optimistic_ids = tuple(assignment.get(t['subtask_id'], minimum_ids[t['subtask_id']]) for t in tasks)
+                        if optimistic_ids >= best['key'][1]:
+                            stats['pruned_tie'] += 1
+                            return
+                    if index == len(ordered):
+                        consider(assignment)
+                        return
+                    task = ordered[index]
+                    sid = task['subtask_id']
+                    extra = sum(preds[ref[:-7], assignment[ref[:-7]]]['output_tokens_est'] for ref in task['input_refs'] if ref.endswith('.output'))
+                    for mid in pools[sid]:
+                        p = preds[sid, mid]
+                        if p['input_tokens_est'] + extra + max(p['output_tokens_est'], request['generation']['max_output_tokens']) > models[mid]['context_window_tokens']:
+                            stats['pruned_context'] += 1
+                            reasons.add('CONTEXT_TOO_SMALL_WITH_TRANSFER')
+                            continue
+                        assignment[sid] = mid
+                        search(index + 1, partial + base_costs[sid, mid] + usd(extra, 0, models[mid]))
+                        del assignment[sid]
+
+                search(0, Decimal(0))
+        allocations.append(dict(plan_type=plan_type, best=best, reasons=sorted(reasons) or ([] if best else ['NO_ELIGIBLE_MODEL'])))
     return allocations
