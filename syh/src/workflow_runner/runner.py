@@ -6,13 +6,17 @@ from syh.src.optimizer.costs import usd, CostPolicy
 
 def execute_plan(request, decision, *, task_plan, models, adapter, build_messages,
                  count_input_tokens, policy=None, planner_receipts=(), audit=None,
-                 predictions=None, preflight_error=None):
+                 predictions=None, preflight_error=None, planner_started=None):
     """Sequential topological scheduling. All generation/prompt/counting is injected from LLC.
 
     audit receives every call, including planner and merge; overhead never appears
     again in execution_trace. Unknown/estimated usage stops spending immediately.
     """
     policy = policy or CostPolicy()
+    # Standalone callers historically supply receipts for an already-run planner.
+    # RunService explicitly distinguishes rejection before analyze from an attempt.
+    if planner_started is None:
+        planner_started = policy.planner is not None
     started = perf_counter()
     catalog = {m['model_id']: m for m in models}
     trace, overhead_rows, outputs = [], [], {}
@@ -40,7 +44,14 @@ def execute_plan(request, decision, *, task_plan, models, adapter, build_message
         nonlocal spent, overhead, actual_known
         validate_call(result, request['request_id'], sid, mid)
         known = result['usage_source'] == 'provider' and tokens(result['input_tokens']) and tokens(result['output_tokens'])
-        cost = usd(result['input_tokens'], result['output_tokens'], catalog[mid]) if known else None
+        cost = None
+        if known:
+            try:
+                cost = usd(result['input_tokens'], result['output_tokens'], catalog[mid])
+            except (ContractError, KeyError, TypeError, ValueError, ArithmeticError):
+                # The call happened even if its price or reported usage cannot
+                # be represented. Keep the receipt and stop with unknown cost.
+                known = False
         row = dict(subtask_id=sid, model_id=mid, actual_input_tokens=result['input_tokens'] if known else None,
                    actual_output_tokens=result['output_tokens'] if known else None,
                    actual_cost_usd=float(cost) if cost is not None else None,
@@ -122,21 +133,27 @@ def execute_plan(request, decision, *, task_plan, models, adapter, build_message
     try:
         require(decision['request_id'] == request['request_id'], 'decision identity mismatch')
         # Planner costs are sunk even if optimizer rejects the request.
-        if policy.planner and not planner_receipts:
+        if not isinstance(planner_receipts, (list, tuple)):
+            unknown_planner('Planner receipts must be a list')
+            raise ContractError('Invalid planner receipts; actual cost unknown', 'USAGE_UNAVAILABLE')
+        if len(planner_receipts) > 1:
+            unknown_planner('Multiple planner receipts cannot be attributed to one configured call')
+            raise ContractError('Ambiguous planner receipts; inspect LLC log', 'USAGE_UNAVAILABLE')
+        if planner_started and not planner_receipts:
             unknown_planner('Planner usage receipt missing')
             raise ContractError('Planner usage receipt missing; actual cost unknown', 'USAGE_UNAVAILABLE')
         for receipt in planner_receipts:
             try:
-                validate_call(receipt, request['request_id'], receipt['subtask_id'], receipt['model_id'])
+                validate_call(receipt, request['request_id'], 'PLANNER', receipt['model_id'])
                 require(receipt['model_id'] in catalog, 'Planner model missing from catalog')
             except (ContractError, KeyError, TypeError, AttributeError):
                 unknown_planner('Invalid planner receipt; cost unknown')
                 continue
             record(receipt, receipt['subtask_id'], receipt['model_id'], True)
         require(actual_known, 'Unknown planner usage', 'USAGE_UNAVAILABLE')
-        require(bool(planner_receipts) == bool(policy.planner), 'Planner configuration and usage receipts must agree')
-        require(len(planner_receipts) <= 1, 'V1 supports one explicit planner call')
-        if policy.planner:
+        require(bool(planner_receipts) == bool(planner_started), 'Planner execution and usage receipts must agree')
+        require(not planner_receipts or policy.planner is not None, 'Planner configuration and usage receipts must agree')
+        if planner_started:
             require(planner_receipts[0]['model_id'] == policy.planner.model_id, 'Planner model mismatch')
             require(planner_receipts[0]['status'] == 'succeeded', 'Planner call failed', 'MODEL_API_ERROR')
         require(spent <= budget, 'Planner already exceeded budget', 'BUDGET_EXCEEDED')

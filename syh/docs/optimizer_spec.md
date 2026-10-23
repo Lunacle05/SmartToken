@@ -14,7 +14,8 @@ SYH 不生成另一套任务拆分，不训练 ML/DL，也不构造额外的 2/3
 
 模型必须属于对应 eligible_models、存在于统一 Catalog、可调用、支持文本，且满足上下文窗口。
 V1 执行器仅支持文本输出；带 multimodal 的任务保守拒绝；agents 在本地临时约束中要求工具支持。
-正式语义由 YJR 的 `is_feasible(subtask, model, constraints) -> (bool, reason)` 注入替换。
+质量语义由 YJR 的 `is_feasible(subtask, model, constraints) -> (bool, reason)` 注入替换。
+可用性、当前执行器支持的模态/工具能力与窗口限制始终先检查；质量回调不能绕过这些执行条件。
 临时校验位于 SYH solver 中，不冒充 YJR 已交付的约束实现。
 未知质量默认拒绝；只有明确的 Mock 服务允许未知质量。
 数值阈值/来源通过内部 CostPolicy 注入；不混合不明尺度，不把 quality_priority 映射成虚构质量分。
@@ -28,6 +29,12 @@ V1 执行器仅支持文本输出；带 multimodal 的任务保守拒绝；agent
 重试储备按每步以及 merge 最多 max_retries 次完整重做保守计入；planner 已发生，不重复预留重试。
 planner/merge 未启用时是真正没有该调用，费用为零；启用时必须显式给出内部 ExtraCall 数值。
 planner 的真实 usage receipt 必须交给 Runner，否则拒绝执行。Merge 只针对 Split。
+Catalog 和内部 CostPolicy 在 analyze 前校验；非有限价格/质量门槛、错误字段类型均在调用前拒绝。
+收费 Planner 在 analyze 前检查可用性、窗口与配置 Token 的预算，并先记录 call_started。
+该检查使用 ExtraCall 的配置输入/输出量，不能替代 LLC 的精确消息计数或供应商端输出上限。
+LLC/LY 必须确认 Planner 的输入不会超过该预留，且输出上限被实际执行；否则需先关闭该可选调用。
+未发起 Planner 就被前置检查拒绝时费用为零；已发起但缺失/畸形/多份歧义回执时费用未知，不重复累计回执。
+不可执行的 Merge 仅淘汰 Split，Direct 仍可参与比较；不可执行的 Planner 影响所有方案。
 
 `input_includes_context=True` 表示 LLC 输入预测已包含依赖结果和消息封装，不再重复加费。
 False 时按 input_refs 中前驱预测输出加入下游输入成本和窗口检查。
@@ -75,6 +82,8 @@ RunService 默认提供进程内防重；Mock API 和 runtime_api 默认启用�
 仍运行或中断的记录返回 RUN_IN_PROGRESS / HTTP 409；不会自动重放可能计费的调用。
 每次外部调用前先持久化 call_started；结果返回后记录执行/费用。数据库无法持久化时停止后续操作。
 catalog_snapshot 保存本次价格，防止模型表后来变化导致历史账目无法核对。SQLite 为权威日志，JSONL 为附加导出。
+传给上游的请求、计划、候选与生成参数以及质量回调参数均为副本，防止回调修改本次预算或定价依据。
+查询工具还交叉核对 call_started、execution/overhead 与最终 RunResult；漏回执、重复回执、身份错配与结果分歧会报告失败。
 
 当前限制：无流式/并发 DAG 调度、无自动重选模型、无多机器分布式锁或自动断点续跑。
 目前面向本地联调；正式公开服务仍需身份验证与日志留存配置。真实模型调用尚未验收。

@@ -11,7 +11,8 @@ README 中早期的简化接口示例以 V1.7 的冻结 JSON V1.0 为准，例�
 
 ## 环境与运行
 
-计划目标 Python 3.11；现已在隔离的 Python 3.11.14 和 3.14.3 环境中分别通过全部 55 项测试。
+计划目标 Python 3.11；现已在隔离的 Python 3.11.14 和 3.14.3 环境中分别通过全部 73 项测试。
+费用与方案选择另用 150 组独立穷举核对，覆盖 2–4 步、质量门槛、上下文、额外调用与预算边界。
 另外通过真实本地 HTTP 服务测试：重复请求、服务重启后缓存、冲突请求 409，以及费用核对。
 
 从仓库根目录（同时能看到 syh、llc、ly 等文件夹的位置）执行：
@@ -21,6 +22,7 @@ python -m venv syh/.venv
 syh/.venv/Scripts/python.exe -m pip install -r syh/requirements.lock.txt
 syh/.venv/Scripts/python.exe -m unittest discover -s syh/tests -t . -v
 syh/.venv/Scripts/python.exe -m syh.verify
+syh/.venv/Scripts/python.exe -m syh.verify_http
 syh/.venv/Scripts/python.exe syh/fixtures/validate_handoff.py
 syh/.venv/Scripts/python.exe -m syh.demo
 syh/.venv/Scripts/python.exe -m uvicorn syh.app.mock_api:app --host 127.0.0.1 --port 8000
@@ -45,7 +47,8 @@ Mock API 默认将运行账本存入 `syh/logs/mock_runs.sqlite3`，相同 reque
 - `docs/optimizer_spec.md`：约束、完整成本和待评审语义。
 - `docs/STATUS.md`：阶段状态、证据和下一节点。
 - `src/run_store.py`：单机 SQLite 运行账本与重复请求防重，记录中断前已发起的调用。
-- `src/reconcile.py`、`runs.py`：依据运行时价格快照核对逐步费用和总额，查询持久化记录。
+- `src/reconcile.py`、`runs.py`：依据运行时价格快照核对逐步费用和总额，交叉检查调用、回执与最终账本。
+- `verify_http.py`：自动启动本机 Mock 服务，验证 HTTP、防重、重启和账本；结束后关闭服务并清理临时数据库。
 - `app/runtime_api.py`：通过本机配置加载上游集成工厂，并启用持久化防重。
 - `docs/INTEGRATION_RUNBOOK.md`：真实模块交付后的启动、异常排查与验收步骤。
 - `src/handoff.py`、`handoff.py`：按原交付清单读取 8 份文件，严格验收并导出优化/执行结果。

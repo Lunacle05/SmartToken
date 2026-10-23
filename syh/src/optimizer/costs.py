@@ -1,12 +1,15 @@
 """Internal settings only; no additions to frozen upstream JSON."""
 from dataclasses import dataclass, field
 from decimal import Decimal
+from syh.src.contracts import DIMENSIONS, number, require, tokens
 
 
 def usd(input_tokens, output_tokens, model):
     p = model['pricing']
-    return (Decimal(input_tokens) * Decimal(str(p['input_usd_per_1m'])) +
-            Decimal(output_tokens) * Decimal(str(p['output_usd_per_1m']))) / Decimal(1000000)
+    amount = (Decimal(input_tokens) * Decimal(str(p['input_usd_per_1m'])) +
+              Decimal(output_tokens) * Decimal(str(p['output_usd_per_1m']))) / Decimal(1000000)
+    require(number(float(amount)), 'Cost cannot be represented as finite USD')
+    return amount
 
 
 @dataclass(frozen=True)
@@ -27,6 +30,30 @@ class CostPolicy:
     # Demo only: production quality policy is provided by YJR.
     allow_unknown_quality: bool = False
     minimum_quality: dict = field(default_factory=dict)
+
+
+def validate_policy(policy, models):
+    """Internal configuration validation; does not extend upstream JSON."""
+    require(isinstance(policy, CostPolicy), 'invalid cost policy')
+    require(tokens(policy.max_retries), 'invalid retry policy')
+    require(type(policy.input_includes_context) is bool and type(policy.allow_unknown_quality) is bool, 'policy flags must be bool')
+    require(isinstance(policy.minimum_quality, dict) and set(policy.minimum_quality) <= DIMENSIONS and
+            all(number(x) for x in policy.minimum_quality.values()), 'invalid quality thresholds')
+    catalog = {m['model_id']: m for m in models}
+    for extra in (policy.planner, policy.merge):
+        if extra is not None:
+            require(isinstance(extra, ExtraCall), 'invalid overhead configuration')
+            require(isinstance(extra.model_id, str) and extra.model_id in catalog, 'invalid overhead model')
+            require(tokens(extra.input_tokens) and tokens(extra.output_tokens), 'invalid overhead tokens')
+            usd(extra.input_tokens, extra.output_tokens, catalog[extra.model_id])
+
+
+def overhead_feasible(extra, models):
+    if extra is None:
+        return True
+    model = models[extra.model_id]
+    return (model['callable'] and 'text' in model['input_modalities'] and
+            extra.input_tokens + extra.output_tokens <= model['context_window_tokens'])
 
 
 def estimate_workflow(tasks, assignment, predictions, models, policy, split=False):

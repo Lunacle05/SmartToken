@@ -8,6 +8,8 @@
 2. 运行 `python -m syh.handoff validate 交付目录`，检查原 8 份文件。
 3. 使用 `python -m syh.handoff run 交付目录 --mock --output-dir syh/logs/交付测试` 回放。
 4. 用 `python -m uvicorn syh.app.mock_api:app --host 127.0.0.1 --port 8000` 供前端本机联调。
+5. 用 `python -m syh.verify_http` 自动测试本地 HTTP、重启防重、无效/零预算请求与持久化账本。
+   使用随机本地端口和临时数据库，测试完成后自行关闭服务；只有 Mock 模型调用。
 
 测试包含独立成本穷举、2–4 步 DAG、Direct、6 份不同交付、失败/缺失 Usage、并发重复请求、重启结果复用、规划费用及账本核对。
 这些测试证明本地代码的行为，不作为真实模型质量或节省率结论。
@@ -19,6 +21,8 @@
 消息构建及 Token 计数函数传给 RunService。按实际交付模块路径 import，不猜测队友文件位置。
 CostPolicy 使用经 YJR 确认的质量门槛；真实运行不启用 Mock 的未知质量放行。
 可选规划调用通过 planner_receipts(request) 读取原始 Usage；未使用规划/汇总时相应 policy 项为 None。
+Planner 的 ExtraCall 配置还用于 analyze 前的预算和窗口预检；LLC/LY 必须保证配置的输入预留与实际输出上限。
+这些参数没有进入冻结 JSON，仍由内部集成工厂配置。无法保证时先使用无 Planner 的链路。
 
 例如集成文件为 syh/team_integration.py，导出 create_service，则启动：
 
@@ -56,6 +60,9 @@ call_started 已持久化但无对应调用结果时，模型可能已收费；�
 磁盘/数据库写入失败时可能返回 HTTP 500；已占用的 request_id 保留，客户端重试不会再次调用。
 
 reconcile 以本次价格快照重算每次输入/输出费用、overhead 和总额，容差为 1e-12 USD，覆盖 JSON 浮点序列化误差。
+CLI 同时核对调用开始、回执和最终结果是否一一对应。退出码 0 表示检查通过，1 表示未找到请求，2 表示账本不一致或运行未完成。
+`journal_consistent=true` 表示日志与结果一致；它不能证明供应商没有隐藏重试，也不能补回缺失用量。
+旧版没有 Planner call_started 的历史记录可能无法通过严格核对，应人工结合 LLC 日志确认，不回填假日志。
 accounting_consistent=true 只表示账目自洽；complete_actual_usage=false 表示仍有缺失/估算用量，总额应为 null。
 Mock 账目也可自洽，不能由这个字段推断是真实 API 数据。
 

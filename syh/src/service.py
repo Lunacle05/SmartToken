@@ -3,8 +3,9 @@ from copy import deepcopy
 from pathlib import Path
 from threading import Lock
 from time import perf_counter
-from syh.src.contracts import ContractError, validate_request
-from syh.src.optimizer.costs import CostPolicy
+from decimal import Decimal
+from syh.src.contracts import ContractError, require, validate_request, validate_models
+from syh.src.optimizer.costs import CostPolicy, validate_policy, overhead_feasible, usd
 from syh.src.optimizer.solver import assign_models, conservative_feasible
 from syh.src.optimizer.plan_selector import choose_execution_plan
 from syh.src.workflow_runner.runner import execute_plan
@@ -35,6 +36,7 @@ class RunService:
     def run(self, request):
         try:
             validate_request(request)
+            request = deepcopy(request)
             cached = self.run_store.claim(request)
             if cached is not None:
                 return cached
@@ -56,6 +58,18 @@ class RunService:
     def _execute(self, request, audit):
         plan, receipts = None, ()
         models, policy = deepcopy(self.models), deepcopy(self.policy)
+        planner_started = False
+        # Reject invalid configuration before analyze(), which can itself incur
+        # a planner bill. There are no receipts or charges on this path.
+        try:
+            validate_models(models)
+            validate_policy(policy, models)
+        except ContractError as exc:
+            error = dict(code=exc.code, message=str(exc), stage='configuration')
+            return execute_plan(request, dict(request_id=request['request_id'], status='infeasible'),
+                                task_plan=None, models=[], adapter=self.adapter,
+                                build_messages=self.build_messages, count_input_tokens=self.count_input_tokens,
+                                policy=CostPolicy(), audit=audit, preflight_error=error, planner_started=False)
         try:
             audit(dict(schema_version='1.0', request_id=request['request_id'], kind='catalog_snapshot', models=models))
             def upstream(fn, code, *args):
@@ -66,12 +80,20 @@ class RunService:
                 except Exception as exc:
                     raise ContractError(f'Upstream raised {type(exc).__name__}', code) from exc
             try:
-                plan = upstream(self.analyze, 'INVALID_DAG', request)
+                if policy.planner:
+                    catalog = {m['model_id']: m for m in models}
+                    require(overhead_feasible(policy.planner, catalog), 'Planner unavailable or exceeds model context', 'NO_FEASIBLE_PLAN')
+                    require(usd(policy.planner.input_tokens, policy.planner.output_tokens, catalog[policy.planner.model_id]) <=
+                            Decimal(str(request['constraints']['budget_usd'])), 'Insufficient budget for planner', 'BUDGET_EXCEEDED')
+                    audit(dict(schema_version='1.0', request_id=request['request_id'], kind='call_started',
+                               subtask_id='PLANNER', model_id=policy.planner.model_id, attempt=1))
+                    planner_started = True
+                plan = upstream(self.analyze, 'INVALID_DAG', deepcopy(request))
             finally:
-                if self.planner_receipts:
-                    receipts = self.planner_receipts(request)
-            candidates = upstream(self.filter_candidates, 'NO_ELIGIBLE_MODEL', plan)
-            predictions = upstream(self.predict_tokens, 'PREDICTOR_ERROR', plan, candidates, request['generation'])
+                if self.planner_receipts and (planner_started or policy.planner is None):
+                    receipts = self.planner_receipts(deepcopy(request))
+            candidates = upstream(self.filter_candidates, 'NO_ELIGIBLE_MODEL', deepcopy(plan))
+            predictions = upstream(self.predict_tokens, 'PREDICTOR_ERROR', deepcopy(plan), deepcopy(candidates), deepcopy(request['generation']))
             allocations = assign_models(plan, candidates, predictions, request['constraints'], models,
                                         request=request, policy=policy, is_feasible=self.is_feasible)
             decision = choose_execution_plan(request, allocations)
@@ -79,12 +101,14 @@ class RunService:
             audit(dict(kind='decision', **decision))
             result = execute_plan(request, decision, task_plan=plan, models=models, adapter=self.adapter,
                                   build_messages=self.build_messages, count_input_tokens=self.count_input_tokens,
-                                  policy=policy, planner_receipts=receipts, audit=audit, predictions=predictions)
+                                  policy=policy, planner_receipts=receipts, audit=audit, predictions=predictions,
+                                  planner_started=planner_started)
         except Exception as exc:
             error = dict(code=getattr(exc, 'code', 'INVALID_REQUEST'),
                          message=str(exc) if isinstance(exc, ContractError) else f'Pipeline raised {type(exc).__name__}', stage='pipeline')
             decision = dict(request_id=request['request_id'], status='infeasible')
             result = execute_plan(request, decision, task_plan=plan, models=models, adapter=self.adapter,
                                   build_messages=self.build_messages, count_input_tokens=self.count_input_tokens,
-                                  policy=policy, planner_receipts=receipts, audit=audit, preflight_error=error)
+                                  policy=policy, planner_receipts=receipts, audit=audit, preflight_error=error,
+                                  planner_started=planner_started)
         return result
