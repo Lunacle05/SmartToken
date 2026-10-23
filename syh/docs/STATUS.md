@@ -1,0 +1,48 @@
+# SYH 阶段记录
+
+记录日期：2026-10-23（Asia/Shanghai）；最终 DDL：2026-11-25。
+
+## 已完成：本地代码与 Mock 验证
+
+状态 **READY_FOR_REVIEW**，尚无团队下游签收，因此不标记 ACCEPTED。
+
+- 已读取 V1.7 分工计划及 SYH 上游交付清单；已解压原 Mock ZIP。
+- 原包 validate_handoff.py 通过；fixtures 原 JSON 与校验脚本保持不变。
+- 优化器接受原 TaskPlan / CandidateMatrix / PredictionMatrix / models.json，校验完整预测覆盖。
+- 唯一枚举求解器比较 Direct 与给定的 2–4 步 Split；含全部启用开销、约束和无解理由。
+- Runner 拓扑执行、传递上游上下文、调用前重数输入和预算预检、失败账本及显式重试可运行。
+- FastAPI POST /api/v1/run 及依赖注入骨架可运行；显式 Mock 模式与未配置真实入口有不同状态。
+- 单元/集成测试、5 条合成 Mock API 请求、60 组随机独立穷举核对已执行。
+- 运行记录见 verification.json / test-results.txt；可复现样例见 examples/。
+- 已整合用户提供的 SmartToken-main.zip：全部 SYH 代码位于仓库现有的小写 syh/；读取真实 README，确认 V1.7 与原依据一致。
+- 已将导入调整为 syh.src / syh.app，从仓库根目录运行，避免与队友模块命名冲突。
+- 畸形 Adapter 响应为 null 或数组时也保留未知用量的失败尝试，防止误记为零费用。
+
+## 2026-10-25：接口冻结评审
+
+SYH 本地骨架就绪。仍需团队核对后签收：
+
+1. LLC 确认 input_tokens_est 是否已包含依赖输出与消息封装；原 JSON 不加字段，以内部配置记录。
+2. LLC 对接消息构建/精确计数回调，以及 planner receipts / 按需 merge 的可追溯接口。
+3. YJR 提交真实 filter_candidates / is_feasible，确认质量来源、阈值尺度和未知质量策略。
+4. LY / LLC / WYP 读取生成的 Decision 与 RunResult Mock，确认错误、来源、overhead_trace 补充记录。
+5. 已通过终端克隆真实仓库并复验 31 项测试；SYH 代码通过 Git 提交/推送交付，仍需上下游读取样例签收。
+
+## 下一节点：2026-10-30 MVP
+
+SYH 可独立完成的本地枚举、API、Mock 流程已实现。
+5 条请求是合成 Mock 用例，不是 LY 的真实拆分，也不算实验数据。
+至少 1 次真实模型调用尚未完成：需 LLC Adapter 及本机安全配置，不在聊天收集密钥。
+接入真实上游后复测真实拆分与 Token 预测，不把 Mock 通过当作核心 ML/DL 验收。
+
+后续仍按 V1.7：11/04 完整成本/约束验收 → 11/10 优化联调稳定 → 11/17 至少 10 条真实端到端
+→ 11/21 支持至少 30 条 Prompt A/B/C → 11/23 文档/展示 → 11/24 冻结彩排 → 11/25 最终交付。
+
+## 当前未完成与限制
+
+- 已读取用户提供的真实仓库 ZIP 与 README；ZIP 未包含 AGENTS.md，也不含 Git 提交历史。
+- GitHub 终端认证与系统代理已验证可用；真实仓库位于本机 Documents/Codex/SmartToken，最新远程同步状态由 Git 记录确认。
+- Python 3.11 不在本机；实际使用 Python 3.14，团队目标版本需复验。
+- 真实 ML/DL、模型 API、质量评测、UI 和实验均未由本次 Mock 验证替代。
+- JSON 核心字段 V1.0 不变；补充诊断与开销日志的本地表示须由上下游评审。
+- 无自动模型回退、持久化幂等、并发执行；预算预测不构成供应商超额计费的硬保证。

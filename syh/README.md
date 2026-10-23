@@ -1,0 +1,59 @@
+# SmartToken · SYH 模块
+
+最终 DDL：**2026-11-25**。当前状态：**READY_FOR_REVIEW（本地 Mock）**。
+
+已实现优化器、Direct/Split 选择、Workflow Runner、依赖注入和 FastAPI 入口。
+规范和原始 Mock 来自本机 V1.7 文件及原交付 ZIP，不从旧对话占位引用推测字段。
+已通过终端克隆真实仓库，并将本地验证的代码整合到 `syh/` 目录。
+根目录 README_SmartToken.md 已核对；V1.7 规范与此前开发依据逐字节一致。
+README 中早期的简化接口示例以 V1.7 的冻结 JSON V1.0 为准，例如使用 subtask_id 而非 id。
+根目录规范及 llc/ly/yjr/wyp 的占位文件均保留原样。后续使用 Git 提交和推送同步，不再依赖手工上传 ZIP。
+
+## 环境与运行
+
+计划目标 Python 3.11；当前机器仅有 Python 3.14，已在 3.14 实测。
+代码语法兼容 3.11，仍需在团队的 3.11 环境复验。
+
+从仓库根目录（同时能看到 syh、llc、ly 等文件夹的位置）执行：
+
+```powershell
+python -m venv syh/.venv
+syh/.venv/Scripts/python.exe -m pip install -r syh/requirements.lock.txt
+syh/.venv/Scripts/python.exe -m unittest discover -s syh/tests -t . -v
+syh/.venv/Scripts/python.exe syh/fixtures/validate_handoff.py
+syh/.venv/Scripts/python.exe -m syh.demo
+syh/.venv/Scripts/python.exe -m uvicorn syh.app.mock_api:app --host 127.0.0.1 --port 8000
+```
+
+调用 POST `/api/v1/run`，请求内容见 `syh/fixtures/01_run_request.json`。交互文档位于本地 `/docs`。
+若只验证优化/执行核心，标准库即可：`python -m unittest syh.tests.test_solver syh.tests.test_runner -v`。
+`examples/` 所有 JSON 均为 Mock 执行证据，不是实测模型或实验成果。
+开发依赖及版本见 requirements.lock.txt；可用 requirements.txt 在其他 Python 环境重新解析。
+
+## 文件与接入
+
+- `src/contracts.py`：V1.0 结构、DAG、预测覆盖及 LLC 结果校验。
+- `src/optimizer/`：完整美元成本、约束和唯一枚举求解器、最终选择。
+- `src/workflow_runner/runner.py`：拓扑执行、上下文传递、预算预检、显式重试及账本。
+- `src/service.py`：LY → YJR → LLC → SYH 主链路和 JSONL。
+- `src/mocks.py`：显式测试替身，不是上游真实算法。
+- `app/api.py`：真实服务工厂；未注入真实上游时明确 503。
+- `app/mock_api.py`：明确启用 Mock 的开发入口。
+- `docs/optimizer_spec.md`：约束、完整成本和待评审语义。
+- `docs/STATUS.md`：阶段状态、证据和下一节点。
+
+真实接入时构造 RunService，传入 LY.analyze、YJR.filter_candidates / is_feasible、
+LLC.predict_tokens / adapter / build_messages / count_input_tokens、YJR models.json。
+LLC Merge 按规范签名提供；启用时补充内部 build_merge_messages 供调用前计数。
+这些内部消息/计数回调不改变 V1.0 JSON，具体导出方式待 LLC 对接。
+使用 `from syh.app.api import create_app` 导出团队应用，核心入口为 `syh.src.service.RunService`。
+所有导入均在 syh 命名空间下，不占用其他组员可能使用的顶层 src 或 app 包名。
+无供应商 SDK 或第二套真实 Adapter。
+API 密钥由 LLC 在本机环境变量或安全凭据系统配置，不粘贴聊天、不提交仓库。
+
+## 可复核数值
+
+原 Mock：Direct 预计 0.0041 USD；Split 预计 0.0019325 USD，默认选择 Split。
+这是使用原 Catalog 及全预测矩阵计算的结果，并非复制主规范里的示意费用。
+Mock Adapter 两次返回 110 输入 / 250 输出，均用模型 a，合计模拟费用 0.00111 USD。
+这些数值只证明算术和链路，不能证明真实节省或答案质量。

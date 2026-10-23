@@ -1,0 +1,128 @@
+from decimal import Decimal
+from time import perf_counter
+from syh.src.contracts import ContractError, require, topological, validate_call, tokens
+from syh.src.optimizer.costs import usd, CostPolicy
+
+
+def execute_plan(request, decision, *, task_plan, models, adapter, build_messages,
+                 count_input_tokens, policy=None, planner_receipts=(), audit=None):
+    """Sequential topological scheduling. All generation/prompt/counting is injected from LLC.
+
+    audit receives every call, including planner and merge; overhead never appears
+    again in execution_trace. Unknown/estimated usage stops spending immediately.
+    """
+    policy = policy or CostPolicy()
+    started = perf_counter()
+    catalog = {m['model_id']: m for m in models}
+    trace, overhead_rows, outputs = [], [], {}
+    spent, overhead = Decimal(0), Decimal(0)
+    actual_known = True
+    error = None
+    budget = Decimal(str(request['constraints']['budget_usd']))
+
+    def record(result, sid, mid, extra=False):
+        nonlocal spent, overhead, actual_known
+        validate_call(result, request['request_id'], sid, mid)
+        known = result['usage_source'] == 'provider' and tokens(result['input_tokens']) and tokens(result['output_tokens'])
+        cost = usd(result['input_tokens'], result['output_tokens'], catalog[mid]) if known else None
+        row = dict(subtask_id=sid, model_id=mid, actual_input_tokens=result['input_tokens'] if known else None,
+                   actual_output_tokens=result['output_tokens'] if known else None,
+                   actual_cost_usd=float(cost) if cost is not None else None,
+                   latency_ms=result['latency_ms'], status=result['status'], output=result['text'],
+                   usage_source=result['usage_source'])
+        if result['error']:
+            row['error'] = result['error']
+        if not known:
+            row['reported_input_tokens'] = result['input_tokens']
+            row['reported_output_tokens'] = result['output_tokens']
+            actual_known = False
+        (overhead_rows if extra else trace).append(row)
+        if cost is not None:
+            spent += cost
+            if extra:
+                overhead += cost
+        if audit:
+            audit(dict(schema_version='1.0', request_id=request['request_id'], kind='overhead' if extra else 'execution', **row))
+        return known
+
+    def guard(mid, messages):
+        require(catalog[mid]['callable'], 'Model became unavailable', 'MODEL_API_ERROR')
+        n = count_input_tokens(mid, messages)
+        require(tokens(n), 'LLC token counter must return a nonnegative integer')
+        cap = request['generation']['max_output_tokens']
+        require(n + cap <= catalog[mid]['context_window_tokens'], 'Runtime context too large', 'CONTEXT_TOO_SMALL')
+        require(spent + usd(n, cap, catalog[mid]) <= budget, 'Insufficient remaining budget for next call at output cap', 'BUDGET_EXCEEDED')
+
+    def call(sid, mid, messages, invoke, extra=False):
+        for attempt in range(policy.max_retries + 1):
+            guard(mid, messages)
+            try:
+                result = invoke()
+            except Exception as exc:
+                # Delivery may have occurred: no assumption of zero billing.
+                result = dict(schema_version='1.0', request_id=request['request_id'], subtask_id=sid,
+                              model_id=mid, text=None, input_tokens=None, output_tokens=None,
+                              usage_source='unavailable', latency_ms=0, status='failed',
+                              error=dict(code='MODEL_API_ERROR', message=f'Adapter raised {type(exc).__name__}; usage unknown'))
+            try:
+                known = record(result, sid, mid, extra)
+            except (ContractError, KeyError, TypeError, AttributeError):
+                # Malformed response cannot erase the attempted, potentially billed call.
+                result = dict(schema_version='1.0', request_id=request['request_id'], subtask_id=sid,
+                              model_id=mid, text=None, input_tokens=None, output_tokens=None,
+                              usage_source='unavailable', latency_ms=0, status='failed',
+                              error=dict(code='MODEL_API_ERROR', message='Invalid LLC response; usage unknown'))
+                record(result, sid, mid, extra)
+                known = False
+            require(known, 'Usage unavailable or estimated; stop further spending', 'USAGE_UNAVAILABLE')
+            require(spent <= budget, 'Provider usage exceeded remaining budget', 'BUDGET_EXCEEDED')
+            if result['status'] == 'succeeded':
+                return result['text']
+            if attempt == policy.max_retries:
+                raise ContractError(result['error']['message'], result['error']['code'])
+
+    try:
+        require(decision['request_id'] == request['request_id'], 'decision identity mismatch')
+        # Planner costs are sunk even if optimizer rejects the request.
+        require(bool(planner_receipts) == bool(policy.planner), 'Planner configuration and usage receipts must agree')
+        require(len(planner_receipts) <= 1, 'V1 supports one explicit planner call')
+        for receipt in planner_receipts:
+            require(receipt['model_id'] == policy.planner.model_id, 'Planner model mismatch')
+            require(record(receipt, receipt['subtask_id'], receipt['model_id'], True), 'Unknown planner usage', 'USAGE_UNAVAILABLE')
+        require(spent <= budget, 'Planner already exceeded budget', 'BUDGET_EXCEEDED')
+        require(decision['status'] == 'feasible', 'Optimizer rejected workflow', 'NO_FEASIBLE_PLAN')
+        tasks = [task_plan['direct_task']] if decision['selected_plan'] == 'direct' else topological(task_plan['subtasks'])
+        assignments = {a['subtask_id']: a['model_id'] for a in decision['assignments']}
+        require(len(assignments) == len(decision['assignments']) and set(assignments) == {t['subtask_id'] for t in tasks}, 'invalid decision assignments')
+        for task in tasks:
+            sid = task['subtask_id']
+            mid = assignments[sid]
+            context = {r: request['original_prompt'] if r == 'original_prompt' else outputs[r[:-7]] for r in task['input_refs']}
+            messages = build_messages(task, context)
+            outputs[sid] = call(sid, mid, messages, lambda: adapter.call_llm(
+                model_id=mid, messages=messages, generation=request['generation'],
+                request_id=request['request_id'], subtask_id=sid))
+        if decision['selected_plan'] == 'split' and policy.merge:
+            mid = policy.merge.model_id
+            # LLC owns the merge prompt and its counting representation too.
+            messages = adapter.build_merge_messages(outputs, request['original_prompt'])
+            answer = call('MERGE', mid, messages, lambda: adapter.merge_with_llm(
+                outputs=outputs, requirements=request['original_prompt'], model_id=mid,
+                request_id=request['request_id']), True)
+        else:
+            depended = {d for t in tasks for d in t['depends_on']}
+            answer = '\n\n'.join(outputs[t['subtask_id']] for t in tasks if t['subtask_id'] not in depended)
+    except Exception as exc:
+        error = dict(code=getattr(exc, 'code', 'MODEL_API_ERROR'),
+                     message=str(exc) if isinstance(exc, ContractError) else f'Workflow raised {type(exc).__name__}', stage='runner')
+        answer = None
+    result = dict(schema_version='1.0', request_id=request['request_id'], status='failed' if error else 'completed',
+                  selected_plan=decision.get('selected_plan'), final_answer=answer, execution_trace=trace,
+                  actual_overhead_cost_usd=float(overhead) if all(r['actual_cost_usd'] is not None for r in overhead_rows) else None,
+                  actual_total_cost_usd=float(spent) if actual_known else None,
+                  total_latency_ms=round((perf_counter() - started) * 1000), quality_check_passed=None)
+    if overhead_rows:
+        result['overhead_trace'] = overhead_rows
+    if error:
+        result['error'] = error
+    return result
