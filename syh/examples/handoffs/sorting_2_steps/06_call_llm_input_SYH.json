@@ -1,0 +1,15 @@
+{
+  "request_id": "mock-sorting_2_steps",
+  "subtask_id": "T1",
+  "model_id": "demo-model-a",
+  "messages": [
+    {
+      "role": "user",
+      "content": "实现插入排序，并根据代码解释时间复杂度。"
+    }
+  ],
+  "generation": {
+    "temperature": 0.2,
+    "max_output_tokens": 1024
+  }
+}

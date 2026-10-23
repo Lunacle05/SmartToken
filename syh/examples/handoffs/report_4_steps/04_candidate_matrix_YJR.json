@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "request_id": "mock-report_4_steps",
+  "eligible_models": {
+    "DIRECT": [
+      "demo-model-b"
+    ],
+    "T1": [
+      "demo-model-a",
+      "demo-model-b"
+    ],
+    "T2": [
+      "demo-model-a",
+      "demo-model-b"
+    ],
+    "T3": [
+      "demo-model-a",
+      "demo-model-b"
+    ],
+    "T4": [
+      "demo-model-a",
+      "demo-model-b"
+    ]
+  },
+  "rejected": []
+}

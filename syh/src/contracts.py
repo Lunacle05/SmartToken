@@ -25,6 +25,7 @@ def tokens(value):
 
 
 def envelope(obj, request_id):
+    require(isinstance(obj, dict), 'expected JSON object')
     require(obj.get('schema_version') == '1.0', 'schema_version must be 1.0')
     require(obj.get('request_id') == request_id, 'request_id mismatch')
 
@@ -35,6 +36,7 @@ def validate_request(request):
     envelope(request, request['request_id'])
     require(isinstance(request.get('original_prompt'), str) and bool(request['original_prompt'].strip()), 'empty prompt')
     c, g = request.get('constraints', {}), request.get('generation', {})
+    require(isinstance(c, dict) and isinstance(g, dict), 'constraints and generation must be objects')
     require(number(c.get('budget_usd')), 'invalid budget')
     require(c.get('quality_priority') in ('cost_first', 'balanced', 'quality_first'), 'invalid quality_priority')
     require(type(c.get('max_subtasks')) is int and 1 <= c['max_subtasks'] <= 4, 'max_subtasks must be 1..4')
@@ -56,7 +58,7 @@ def topological(tasks):
     return ordered
 
 
-def validate_inputs(request, plan, candidates, predictions, models):
+def _validate_inputs(request, plan, candidates, predictions, models):
     validate_request(request)
     for obj in (plan, candidates, predictions):
         envelope(obj, request['request_id'])
@@ -81,6 +83,7 @@ def validate_inputs(request, plan, candidates, predictions, models):
     for m in models:
         require(type(m['callable']) is bool and tokens(m['context_window_tokens']), 'invalid model')
         require(all(number(m['pricing'][k]) for k in ('input_usd_per_1m', 'output_usd_per_1m')), 'invalid prices')
+        require(isinstance(m['quality_scores'], dict) and all(v is None or number(v) for v in m['quality_scores'].values()), 'invalid quality scores')
     eligible = candidates['eligible_models']
     require(set(eligible) == set(ids) | {'DIRECT'}, 'candidate task coverage mismatch')
     for mids in eligible.values():
@@ -93,6 +96,15 @@ def validate_inputs(request, plan, candidates, predictions, models):
     require(all(tokens(p[k]) for p in rows for k in ('input_tokens_est', 'output_tokens_est')), 'invalid predicted tokens')
 
 
+def validate_inputs(request, plan, candidates, predictions, models):
+    try:
+        _validate_inputs(request, plan, candidates, predictions, models)
+    except ContractError:
+        raise
+    except (KeyError, TypeError, AttributeError, ValueError) as exc:
+        raise ContractError(f'Missing field or invalid JSON shape ({type(exc).__name__})') from exc
+
+
 def validate_call(result, request_id, subtask_id, model_id):
     envelope(result, request_id)
     require(result['subtask_id'] == subtask_id and result['model_id'] == model_id, 'LLC response identity mismatch')
@@ -103,6 +115,8 @@ def validate_call(result, request_id, subtask_id, model_id):
         require(result[k] is None or tokens(result[k]), 'invalid usage')
     if result['usage_source'] != 'unavailable':
         require(tokens(result['input_tokens']) and tokens(result['output_tokens']), 'missing usage')
+    else:
+        require(result['input_tokens'] is None and result['output_tokens'] is None, 'unavailable usage must use null tokens')
     if result['status'] == 'succeeded':
         require(isinstance(result['text'], str) and result['error'] is None, 'invalid successful call')
     else:

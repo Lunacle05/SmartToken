@@ -41,6 +41,26 @@ syh/.venv/Scripts/python.exe -m uvicorn syh.app.mock_api:app --host 127.0.0.1 --
 - `app/mock_api.py`：明确启用 Mock 的开发入口。
 - `docs/optimizer_spec.md`：约束、完整成本和待评审语义。
 - `docs/STATUS.md`：阶段状态、证据和下一节点。
+- `src/handoff.py`、`handoff.py`：按原交付清单读取 8 份文件，严格验收并导出优化/执行结果。
+- `examples/handoffs/`：5 个不同复杂任务与 1 个 Direct 的独立 Mock 交付包。
+
+## 上游暂未交代码时的联调
+
+从仓库根目录执行，以下命令只依赖 Python 标准库：
+
+```powershell
+python -m syh.handoff validate syh/fixtures
+python -m syh.handoff optimize syh/fixtures --mock
+python -m syh.handoff run syh/fixtures --mock --output-dir syh/logs/handoff-demo
+```
+
+把 `syh/fixtures` 替换成 LY/LLC/YJR 的交付文件夹，即可检查真实交付文件，核心 JSON 字段无需变更。
+`validate` 只验收，不调用模型。`optimize` 不加 `--mock` 时仍使用保守质量策略。
+`run --mock` 只回放该文件夹的成功/失败响应样例，不是真实 API 调用。
+真实执行需在 Python 中用 `Handoff.service(adapter=..., build_messages=..., count_input_tokens=...)`
+注入 LLC 组件；该文件回放入口只接受交付包内完全相同的 RunRequest，不能冒充自由输入的 ML/DL 推理服务。
+真实任意 Prompt 的系统入口仍使用 RunService 注入 LY.analyze 与 LLC.predict_tokens。
+上游具体交付项见 `docs/UPSTREAM_NEXT.md`。
 
 真实接入时构造 RunService，传入 LY.analyze、YJR.filter_candidates / is_feasible、
 LLC.predict_tokens / adapter / build_messages / count_input_tokens、YJR models.json。

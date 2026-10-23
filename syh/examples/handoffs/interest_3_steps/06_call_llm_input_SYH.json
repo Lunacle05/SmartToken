@@ -1,0 +1,15 @@
+{
+  "request_id": "mock-interest_3_steps",
+  "subtask_id": "T1",
+  "model_id": "demo-model-a",
+  "messages": [
+    {
+      "role": "user",
+      "content": "计算本金1000年利率5%的三年复利，解释公式并翻译为英文。"
+    }
+  ],
+  "generation": {
+    "temperature": 0.2,
+    "max_output_tokens": 1024
+  }
+}

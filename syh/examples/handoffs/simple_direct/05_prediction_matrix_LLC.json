@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "request_id": "mock-simple_direct",
+  "predictor_version": "synthetic-handoff-v1",
+  "predictions": [
+    {
+      "subtask_id": "DIRECT",
+      "model_id": "demo-model-b",
+      "input_tokens_est": 500,
+      "output_tokens_est": 900
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "request_id": "mock-report_4_steps",
+  "subtask_id": "T1",
+  "model_id": "demo-model-a",
+  "text": "[MOCK ONLY: report_4_steps] Synthetic response for scheduling/accounting; not a verified answer.",
+  "input_tokens": 110,
+  "output_tokens": 250,
+  "usage_source": "provider",
+  "latency_ms": 1300,
+  "status": "succeeded",
+  "error": null
+}

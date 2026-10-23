@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "request_id": "mock-parallel_3_steps",
+  "subtasks": [
+    {
+      "subtask_id": "T1",
+      "instruction": "计算10到20的增长率",
+      "dimensions": [
+        "math"
+      ],
+      "depends_on": [],
+      "input_refs": [
+        "original_prompt"
+      ],
+      "output_type": "text"
+    },
+    {
+      "subtask_id": "T2",
+      "instruction": "计算20到30的增长率",
+      "dimensions": [
+        "math"
+      ],
+      "depends_on": [],
+      "input_refs": [
+        "original_prompt"
+      ],
+      "output_type": "text"
+    },
+    {
+      "subtask_id": "T3",
+      "instruction": "比较两个增长率",
+      "dimensions": [
+        "reasoning"
+      ],
+      "depends_on": [
+        "T1",
+        "T2"
+      ],
+      "input_refs": [
+        "original_prompt",
+        "T1.output",
+        "T2.output"
+      ],
+      "output_type": "text"
+    }
+  ],
+  "direct_task": {
+    "subtask_id": "DIRECT",
+    "instruction": "分别计算10到20的增长率与20到30的增长率，然后比较结果。",
+    "dimensions": [
+      "math",
+      "reasoning"
+    ],
+    "depends_on": [],
+    "input_refs": [
+      "original_prompt"
+    ],
+    "output_type": "text"
+  }
+}
