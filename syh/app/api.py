@@ -17,7 +17,10 @@ def create_app(service=None):
         if service is None:
             return JSONResponse(status_code=503, content=dict(schema_version='1.0', request_id=request['request_id'], status='failed',
                 error=dict(code='UPSTREAM_NOT_CONFIGURED', message='Inject LY/YJR/LLC services or explicitly start app.mock_api', stage='api')))
-        return service.run(request)
+        result = service.run(request)
+        if result.get('error', {}).get('code') in ('REQUEST_ID_CONFLICT', 'RUN_IN_PROGRESS'):
+            return JSONResponse(status_code=409, content=result)
+        return result
 
     return app
 

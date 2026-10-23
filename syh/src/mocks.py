@@ -13,6 +13,7 @@ def load(prefix):
 
 
 class MockAdapter:
+    merge_max_output_tokens = 1024  # Internal limit contract; actual LLC must enforce it.
     def __init__(self, responses=()):
         self.responses, self.calls = list(responses), []
 

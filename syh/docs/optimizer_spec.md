@@ -40,7 +40,8 @@ False 时按 input_refs 中前驱预测输出加入下游输入成本和窗口�
 按 depends_on 拓扑顺序串行执行，先满足依赖再从 input_refs 传入原 Prompt / 上游输出。
 消息构建和 Token 计数回调由 LLC 注入；SYH 只组织上下文，不维护供应商 SDK 或真实 Prompt 模板。
 每次调用前重数当前消息输入，并以 generation.max_output_tokens 预留本次最高输出费用和上下文。
-这是本次调用的预检；上游预测误差可能使后续步骤停止，不保证整个流程必能在预算内完成。
+同时为尚未执行步骤预留预测输入加配置输出上限的费用，并为启用的 Merge 预留费用。
+上游预测误差可能使后续步骤停止，不保证整个流程必能在预算内完成；预测可行但执行预留不足时会明确拒绝。
 供应商若返回超过预留的计费用量，保留真实超支并立即停止，不截断或改写账本。
 
 只把 usage_source=provider 且用量齐全的结果计为实际美元；estimated/unavailable 的实际成本为 null。
@@ -48,6 +49,9 @@ False 时按 input_refs 中前驱预测输出加入下游输入成本和窗口�
 失败但已计费的调用同样入账；重试由 Runner 显式决定，不能在 Adapter 隐藏发生。
 重试沿用已选模型；暂不自动重选模型，后续回退必须重新满足约束/预算后接入。
 异常/畸形响应保留一条未知用量的失败尝试，绝不当作免费失败。
+启用 Merge 时，LLC Adapter 需声明并实际执行内部 merge_max_output_tokens 上限；不修改冻结的 merge_with_llm 签名。
+规划回执在 analyze 完成或抛异常后收集。即使预测/优化失败，已发生的 Planner 费用仍进入 RunResult。
+声明规划调用但缺回执时，总费用为 null 并停止执行。
 
 任务调用含重试写入 execution_trace；planner/merge 写入 overhead_trace 和 JSONL，
 其费用仅计入 actual_overhead_cost_usd。避免在两处加总。
@@ -66,5 +70,11 @@ Decision 及每次调用进入 JSONL；RunService 通过构造函数注入 LY/YJ
 syh.app.api 默认没有上游实现，返回 503，避免真实入口静默使用 Mock。
 syh.app.mock_api 明确启用 Mock，输出不能用于实验结论。
 
-当前限制：无流式/并发 DAG 调度、无重选模型、无持久化幂等键，重复 HTTP 请求可能重复执行。
-目前仅适合本地开发；上线前需提供幂等/鉴权和日志留存策略。真实调用尚未验收。
+RunService 默认提供进程内防重；Mock API 和 runtime_api 默认启用单机 SQLite 持久化防重。
+相同 request_id 和内容返回缓存结果（包括已失败结果），不同内容返回 REQUEST_ID_CONFLICT / HTTP 409。
+仍运行或中断的记录返回 RUN_IN_PROGRESS / HTTP 409；不会自动重放可能计费的调用。
+每次外部调用前先持久化 call_started；结果返回后记录执行/费用。数据库无法持久化时停止后续操作。
+catalog_snapshot 保存本次价格，防止模型表后来变化导致历史账目无法核对。SQLite 为权威日志，JSONL 为附加导出。
+
+当前限制：无流式/并发 DAG 调度、无自动重选模型、无多机器分布式锁或自动断点续跑。
+目前面向本地联调；正式公开服务仍需身份验证与日志留存配置。真实模型调用尚未验收。

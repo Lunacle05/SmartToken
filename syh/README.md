@@ -11,8 +11,8 @@ README 中早期的简化接口示例以 V1.7 的冻结 JSON V1.0 为准，例�
 
 ## 环境与运行
 
-计划目标 Python 3.11；当前机器仅有 Python 3.14，已在 3.14 实测。
-代码语法兼容 3.11，仍需在团队的 3.11 环境复验。
+计划目标 Python 3.11；现已在隔离的 Python 3.11.14 和 3.14.3 环境中分别通过全部 55 项测试。
+另外通过真实本地 HTTP 服务测试：重复请求、服务重启后缓存、冲突请求 409，以及费用核对。
 
 从仓库根目录（同时能看到 syh、llc、ly 等文件夹的位置）执行：
 
@@ -20,12 +20,15 @@ README 中早期的简化接口示例以 V1.7 的冻结 JSON V1.0 为准，例�
 python -m venv syh/.venv
 syh/.venv/Scripts/python.exe -m pip install -r syh/requirements.lock.txt
 syh/.venv/Scripts/python.exe -m unittest discover -s syh/tests -t . -v
+syh/.venv/Scripts/python.exe -m syh.verify
 syh/.venv/Scripts/python.exe syh/fixtures/validate_handoff.py
 syh/.venv/Scripts/python.exe -m syh.demo
 syh/.venv/Scripts/python.exe -m uvicorn syh.app.mock_api:app --host 127.0.0.1 --port 8000
 ```
 
 调用 POST `/api/v1/run`，请求内容见 `syh/fixtures/01_run_request.json`。交互文档位于本地 `/docs`。
+Mock API 默认将运行账本存入 `syh/logs/mock_runs.sqlite3`，相同 request_id 和请求内容会返回已有结果。
+不同请求（包括调整预算/参数）必须生成新的 request_id；相同 ID 改内容返回 HTTP 409。
 若只验证优化/执行核心，标准库即可：`python -m unittest syh.tests.test_solver syh.tests.test_runner -v`。
 `examples/` 所有 JSON 均为 Mock 执行证据，不是实测模型或实验成果。
 开发依赖及版本见 requirements.lock.txt；可用 requirements.txt 在其他 Python 环境重新解析。
@@ -41,6 +44,10 @@ syh/.venv/Scripts/python.exe -m uvicorn syh.app.mock_api:app --host 127.0.0.1 --
 - `app/mock_api.py`：明确启用 Mock 的开发入口。
 - `docs/optimizer_spec.md`：约束、完整成本和待评审语义。
 - `docs/STATUS.md`：阶段状态、证据和下一节点。
+- `src/run_store.py`：单机 SQLite 运行账本与重复请求防重，记录中断前已发起的调用。
+- `src/reconcile.py`、`runs.py`：依据运行时价格快照核对逐步费用和总额，查询持久化记录。
+- `app/runtime_api.py`：通过本机配置加载上游集成工厂，并启用持久化防重。
+- `docs/INTEGRATION_RUNBOOK.md`：真实模块交付后的启动、异常排查与验收步骤。
 - `src/handoff.py`、`handoff.py`：按原交付清单读取 8 份文件，严格验收并导出优化/执行结果。
 - `examples/handoffs/`：5 个不同复杂任务与 1 个 Direct 的独立 Mock 交付包。
 

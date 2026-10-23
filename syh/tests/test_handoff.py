@@ -47,7 +47,7 @@ class HandoffTests(unittest.TestCase):
             result = json.loads((Path(directory)/'RunResult.json').read_text(encoding='utf-8'))
             self.assertAlmostEqual(result['actual_total_cost_usd'], .00111)
             rows = [json.loads(s) for s in (Path(directory)/'calls.mock.jsonl').read_text(encoding='utf-8').splitlines()]
-            self.assertEqual([r['kind'] for r in rows], ['decision','execution','execution','result'])
+            self.assertEqual([r['kind'] for r in rows], ['catalog_snapshot','decision','call_started','execution','call_started','execution','result'])
         self.assertEqual(before, {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in FIXTURES.glob('*.json')})
 
     def test_supplied_failure_stops_with_unknown_cost(self):

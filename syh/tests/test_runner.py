@@ -116,7 +116,7 @@ class RunnerTests(unittest.TestCase):
             self.s.log_path = Path(tmp) / 'run.jsonl'
             result = self.s.run(self.r)
             rows = [json.loads(line) for line in self.s.log_path.read_text(encoding='utf-8').splitlines()]
-            self.assertEqual([r['kind'] for r in rows], ['decision','execution','execution','result'])
+            self.assertEqual([r['kind'] for r in rows], ['catalog_snapshot','decision','call_started','execution','call_started','execution','result'])
             self.assertEqual(rows[-1]['actual_total_cost_usd'], result['actual_total_cost_usd'])
 
     def test_three_and_four_steps(self):

@@ -43,6 +43,8 @@ LY 尚未交真实代码时，SYH 使用文件回放，不自行训练或替代 
 3. LLC 的消息构建函数和当前模型输入 Token 计数函数的调用说明，便于 Runner 传上下文及调用前预算检查。
 4. `predict_tokens(task_plan, candidates, settings)` 的可运行 Mock 函数或阶段预测器，覆盖含 DIRECT 的全部候选组合。
 5. 确认 input_tokens_est 含消息封装与依赖上下文。若使用 Planner/Merge，另交费用可追溯的 Usage receipt / 合并函数。
+   Merge 启用时，Adapter 另声明内部 merge_max_output_tokens，并确保实际调用遵守该上限；冻结 JSON 与 merge_with_llm 签名不变。
+   Planner 回执读取函数需在 analyze 抛异常时仍能返回已发生调用的 Usage，防止失败时丢账。
 
 API 密钥在本机环境变量或安全凭据系统配置，不发聊天、不提交仓库；SYH 不另接供应商 SDK。
 前四项足以开始最小真实链路，Planner/Merge 未启用时无需等待它们。
