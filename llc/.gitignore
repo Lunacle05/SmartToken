@@ -1,0 +1,10 @@
+# Runtime secrets and local downloads
+.env
+.env.*
+frontend/.env
+frontend/.env.*
+frontend/node_modules/
+models/
+*.gguf
+*.safetensors
+*.log
