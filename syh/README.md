@@ -7,7 +7,26 @@
 已通过终端克隆真实仓库，并将本地验证的代码整合到 `syh/` 目录。
 根目录 README_SmartToken.md 已核对；V1.7 规范与此前开发依据逐字节一致。
 README 中早期的简化接口示例以 V1.7 的冻结 JSON V1.0 为准，例如使用 subtask_id 而非 id。
-根目录规范及 llc/ly/yjr/wyp 的占位文件均保留原样。后续使用 Git 提交和推送同步，不再依赖手工上传 ZIP。
+SYH 代码集中在本目录，根目录规范及其他组员目录由各主责维护。使用 Git 提交和推送同步，不再依赖手工上传 ZIP。
+
+## 目录导航
+
+- [app](app/README.md)：HTTP 入口、Mock 启动和真实服务工厂。
+- [src](src/README.md)：核心数据流、接口校验、账本与模块职责。
+- [optimizer](src/optimizer/README.md)：完整费用、精确求解和方案选择。
+- [workflow_runner](src/workflow_runner/README.md)：依赖执行、预算、重试与 Usage。
+- [fixtures](fixtures/README.md)：原始上游 Mock 与验收方法。
+- [examples](examples/README.md)：合成输入包和历史回放结果。
+- [tests](tests/README.md)：测试范围与验证命令。
+- [docs](docs/README.md)：规范、数学说明、进度、联调手册与报告索引。
+
+源码、样例和历史报告的各级目录均提供 README.md；本机生成的日志、虚拟环境和缓存不属于交付目录。
+
+## 2026-10-30 接入状态
+
+LLC 已提交前端和 Qwen3 单模型 Node 服务；该服务尚未与本目录的冻结 V1.0 Runner 接通。
+当前 SYH 验证结果仍为 Mock。下一步需对齐单次调用、生成参数、输入计数、Usage 和 Catalog，
+再完成首次真实端到端调用。LLC 网页可调用模型不等于 SYH 全链路已经验收。
 
 ## 环境与运行
 

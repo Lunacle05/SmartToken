@@ -1,0 +1,13 @@
+# SYH 自动化测试
+
+从仓库根目录、安装依赖后执行 `python -m syh.verify`；结果默认保存到 syh/logs/verification.json 和 .txt。
+完整验收（包括本地 HTTP、性能核对）运行 `python -m syh.acceptance`。
+
+- `test_solver*`、`test_optimizer_oracle.py`：费用、约束、精确解、剪枝与输入顺序/预算/价格性质。
+- `test_runner.py`、`test_preflight.py`：依赖执行、预算、Planner、异常响应和用量。
+- `test_reliability.py`、`test_journal.py`：防重、SQLite 重启、并发冲突、日志和费用一致性。
+- `test_handoff.py`：上游文件格式与 6 份合成包。
+- `test_api.py`：FastAPI 请求与响应。
+
+测试使用 Mock 和临时存储，不主动调用真实模型。历史第五批在 Python 3.11/3.14 各通过 83 项测试；以后以实际运行报告为准。
+新增回归测试应对应真实边界或可复现故障，不修改原始 fixtures 来迁就实现。
