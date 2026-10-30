@@ -1,5 +1,5 @@
 import {randomUUID} from 'node:crypto';
-import {assertTaskPlans} from '../js/core/workflow-validation.js';
+import {assertTaskPlans} from '../../frontend/js/core/workflow-validation.js';
 import {EXECUTION_SYSTEM_PROMPT} from './prompts.js';
 
 const actualCount=value=>Number.isInteger(value)&&value>=0?value:null;

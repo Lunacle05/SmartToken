@@ -4,7 +4,7 @@
  * - POST /api/chat
  * - POST /api/reports/generate
  *
- * Start: npm start  OR  node server/index.js
+ * Start from frontend/: npm start  OR  node ../llm/server/index.js
  * Chat, report and execution use the configured local Ollama model.
  * ML planning and DL prediction can stay in browser demo mode independently.
  *
@@ -20,7 +20,7 @@ import {randomUUID,timingSafeEqual} from 'node:crypto';
 import {createLocalExecutor} from './local-executor.js';
 import {CHAT_SYSTEM_PROMPT,REPORT_SYSTEM_PROMPT} from './prompts.js';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'frontend');
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '127.0.0.1';
 const API_URL = process.env.LLM_API_URL || '';

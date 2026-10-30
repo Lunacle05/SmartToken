@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {createLocalExecutor} from '../server/local-executor.js';
+import {createLocalExecutor} from '../../llm/server/local-executor.js';
 
 const bundle=JSON.parse(await readFile(new URL('../samples/task_plans.json',import.meta.url),'utf8'));
 const prompts=[];

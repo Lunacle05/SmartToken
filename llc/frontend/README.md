@@ -7,7 +7,7 @@
 
 ## 1. 快速启动
 
-建议安装 Node.js 20 或更新版本，并按第 6 节启动 Ollama 与 Qwen3，然后在 `SmartSpace` 目录执行：
+建议安装 Node.js 20 或更新版本，并按第 6 节启动 Ollama 与 Qwen3，然后在本仓库的 `llc/frontend` 目录执行：
 
 ```bash
 npm start
@@ -36,7 +36,7 @@ npm test
 ## 2. 项目结构
 
 ```text
-SmartSpace/
+frontend/
 ├── index.html                  # 对话工作台
 ├── reports.html                # 报告中心（报告列表）
 ├── report.html                 # 报告详情与下载
@@ -85,8 +85,6 @@ SmartSpace/
 │       ├── markdown-export.js  # Markdown 文件生成
 │       ├── pdf-export.js       # 浏览器本地生成 PDF
 │       └── download.js        # Blob 下载
-├── server/
-│   └── index.js                # 可选 Node HTTP 服务 / API 接入示例
 ├── samples/
 │   ├── task_plans.json         # 同学协议原样示例
 │   ├── token_predictions.frontend_example.json # 提议的 DL 格式（样例）
@@ -97,6 +95,8 @@ SmartSpace/
     ├── FRONTEND_ML_DL_INTEGRATION.md # 本次对接设计
     └── API_CONTRACT.md         # 前后端接口字段约定
 ```
+
+Node API 与 Ollama 接入代码位于同级目录 `../llm/server/`；部署时 `frontend/` 和 `llm/` 必须一起保留。
 
 ## 3. 现在可以体验的功能
 
@@ -142,11 +142,11 @@ saving = (baselineTokens - optimizedTokens) / baselineTokens * 100%
 
 ## 6. 连接本地 Ollama + Qwen3 8B
 
-在 Linux 实例上安装 [Ollama](https://docs.ollama.com/linux)，把模型放在数据盘，并启动只监听本机的服务：
+在 Linux 实例上安装 [Ollama](https://docs.ollama.com/linux)，从 `llc/frontend/` 把模型放在同级的 `llm/` 目录，并启动只监听本机的服务：
 
 ```bash
-mkdir -p /root/autodl-tmp/ollama-models
-OLLAMA_MODELS=/root/autodl-tmp/ollama-models OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NO_CLOUD=1 ollama serve
+mkdir -p ../llm/models/ollama
+OLLAMA_MODELS="$(cd .. && pwd)/llm/models/ollama" OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NO_CLOUD=1 ollama serve
 ```
 
 在另一个终端拉取模型。也可以从[千问官方魔塔仓库](https://modelscope.cn/models/Qwen/Qwen3-8B-GGUF/summary)下载 `Qwen3-8B-Q4_K_M.gguf`，创建内容为 `FROM /模型文件绝对路径` 的 Modelfile，再运行 `ollama create qwen3:8b -f Modelfile` 导入。
@@ -180,7 +180,7 @@ npm start
 
 三个上限均允许 `1` 到 `8192` 的整数；服务启动时会检查数值。例：Linux 运行 `export LLM_TEMPERATURE=0.1 LLM_CHAT_MAX_TOKENS=1024`，PowerShell 运行 `$env:LLM_TEMPERATURE='0.1'; $env:LLM_CHAT_MAX_TOKENS='1024'`。这些参数由 Node 发送到 Ollama 的 `/v1/chat/completions`；上下文长度则在 Ollama 的 Modelfile 中用 `PARAMETER num_ctx 8192` 设置，修改后用 `ollama create` 重新生成模型标签。不要把输出上限误当成上下文长度。
 
-聊天、报告和执行的系统提示词集中在 [`server/prompts.js`](server/prompts.js)。修改文字后重启 Node 即可。报告提示词中的 JSON 字段名必须与 `server/index.js` 的报告解析逻辑保持一致；执行提示词只规定子任务的回答方式，具体任务文本仍来自已验证的 `task_plans.json`。本地 Qwen3 当前使用 `reasoning_effort: none` 来减少等待和推理 Token，位置在 `server/index.js` 的模型请求体中。调整这些选项后运行 `npm test` 并实际生成一份报告检查 JSON 完整性。
+聊天、报告和执行的系统提示词集中在 [`../llm/server/prompts.js`](../llm/server/prompts.js)。修改文字后重启 Node 即可。报告提示词中的 JSON 字段名必须与 `../llm/server/index.js` 的报告解析逻辑保持一致；执行提示词只规定子任务的回答方式，具体任务文本仍来自已验证的 `task_plans.json`。本地 Qwen3 当前使用 `reasoning_effort: none` 来减少等待和推理 Token，位置在 `../llm/server/index.js` 的模型请求体中。调整这些选项后运行 `npm test` 并实际生成一份报告检查 JSON 完整性。
 
 原有会话/报告前后端字段见 `docs/API_CONTRACT.md`，ML/DL 新接口请见 `docs/FRONTEND_ML_DL_INTEGRATION.md`。
 
@@ -201,8 +201,8 @@ ML/DL 服务的预留网关可以通过环境变量 `ML_PLAN_SERVICE_URL`、`DL_
 | 报告分析内容 / 后端接口 | `js/services/report-service.js` |
 | 导出的 Markdown 结构 | `js/services/markdown-export.js` |
 | 导出的 PDF 结构 | `js/services/pdf-export.js` |
-| 模型接口及参数 | `server/index.js` |
-| 聊天、报告、执行提示词 | `server/prompts.js` |
+| 模型接口及参数 | `../llm/server/index.js` |
+| 聊天、报告、执行提示词 | `../llm/server/prompts.js` |
 
 ## 8. 后续扩展建议
 

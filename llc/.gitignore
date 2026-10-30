@@ -8,3 +8,12 @@ models/
 *.gguf
 *.safetensors
 *.log
+__pycache__/
+.venv/
+ml/data/
+dl/data/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.joblib

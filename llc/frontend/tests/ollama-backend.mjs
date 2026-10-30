@@ -27,7 +27,7 @@ const portHolder=createServer();
 await listen(portHolder);
 const appPort=portHolder.address().port;
 await close(portHolder);
-const app=spawn(process.execPath,['server/index.js'],{
+const app=spawn(process.execPath,[path.resolve(root,'../llm/server/index.js')],{
   cwd:root,
   env:{...process.env,
     HOST:'127.0.0.1',PORT:String(appPort),

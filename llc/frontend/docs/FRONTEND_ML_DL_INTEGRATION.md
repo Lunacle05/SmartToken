@@ -38,7 +38,7 @@
 | `POST /api/reports/generate`（原有） | 聊天消息 + `analysisContext`（上下文，仅供服务端校验）→ `{report}` | `js/services/report-service.js` | 聊天页、任务分析页、报告详情 |
 | `GET /api/executions/:id/records.csv`（未来建议） | **仅后台管理员**获取经核验的真实日志 | 尚未实现 | 管理后台，不建议普通客户页 |
 
-上述 URL 已写入 `js/config.js`。项目内的 `server/index.js` 提供预留的服务端网关。**如果没有为对应服务配置 URL，网关会明确返回 HTTP 501**，不会假装有真实 ML/DL 服务。
+上述 URL 已写入 `js/config.js`。项目内的 `../../llm/server/index.js` 提供预留的服务端网关。**如果没有为对应服务配置 URL，网关会明确返回 HTTP 501**，不会假装有真实 ML/DL 服务。
 
 ## 三、建议的前后端数据结构
 
@@ -203,7 +203,7 @@
 | 报告联动 | `js/services/report-service.js` | 把分析快照作为报告上下文/附录 |
 | 报告展示 | `js/pages/report-detail-page.js` | 展示 ML/DL 分析附录 |
 | MD 导出 | `js/services/markdown-export.js` | 导出 ML/DL 分析附录 |
-| 服务端网关 | `server/index.js` | 转发到真正 ML/DL 服务，无密钥暴露 |
+| 服务端网关 | `../../llm/server/index.js` | 转发到真正 ML/DL 服务，无密钥暴露 |
 
 ## 五、无需后端先联调的方式
 
