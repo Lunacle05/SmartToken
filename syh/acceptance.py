@@ -16,7 +16,9 @@ def main(argv=None):
     root = Path(__file__).resolve().parent.parent
     checks = [('tests', 'syh.verify', ['--report-prefix', str(directory/'tests')], directory/'tests.json'),
               ('http', 'syh.verify_http', ['--output', str(directory/'http.json')], directory/'http.json'),
-              ('benchmark', 'syh.benchmark', ['--output', str(directory/'benchmark.json')], directory/'benchmark.json')]
+              ('benchmark', 'syh.benchmark', ['--output', str(directory/'benchmark.json')], directory/'benchmark.json'),
+              ('stress', 'syh.stress', ['--output', str(directory/'stress.json')], directory/'stress.json'),
+              ('walkthrough', 'syh.walkthrough', ['--output', str(directory/'walkthrough.json')], directory/'walkthrough.json')]
     results = []
     for name, module, options, report_path in checks:
         try:

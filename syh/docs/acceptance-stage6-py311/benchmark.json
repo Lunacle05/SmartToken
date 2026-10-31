@@ -1,0 +1,526 @@
+{
+  "synthetic_only": true,
+  "local_cpu_timing_only": true,
+  "real_llm_calls": 0,
+  "real_cost_or_quality_savings_claimed": false,
+  "seed": 20261023,
+  "python": "3.11.14",
+  "timing_note": "Single local runs include validation; timings vary by machine and load, and do not measure LLM latency or financial savings.",
+  "passed": true,
+  "cases": [
+    {
+      "model_count": 3,
+      "split_steps": 4,
+      "input_includes_context": true,
+      "zero_price_tie_case": false,
+      "solver_seconds": 0.0004951003938913345,
+      "diagnostics": {
+        "direct": {
+          "algorithm": "separable_exact",
+          "cartesian_combinations": 1,
+          "visited_nodes": 1,
+          "complete_allocations": 1,
+          "pruned_budget": 0,
+          "pruned_bound": 0,
+          "pruned_context": 0,
+          "pruned_tie": 0
+        },
+        "split": {
+          "algorithm": "separable_exact",
+          "cartesian_combinations": 81,
+          "visited_nodes": 12,
+          "complete_allocations": 1,
+          "pruned_budget": 0,
+          "pruned_bound": 0,
+          "pruned_context": 0,
+          "pruned_tie": 0
+        }
+      },
+      "reference": "independent_decimal_exhaustive",
+      "exhaustive_reference_run": true,
+      "reference_seconds": 0.0009803008288145065,
+      "reference_over_solver_time_ratio": 1.980004138372115,
+      "reference_allocations": {
+        "direct": 3,
+        "split": 81
+      },
+      "passed": true,
+      "decision": {
+        "schema_version": "1.0",
+        "request_id": "synthetic-3-True-False",
+        "plan_comparison": [
+          {
+            "plan_type": "direct",
+            "estimated_total_cost_usd": 0.0025202
+          },
+          {
+            "plan_type": "split",
+            "estimated_total_cost_usd": 0.0030262
+          }
+        ],
+        "status": "feasible",
+        "selected_plan": "direct",
+        "assignments": [
+          {
+            "subtask_id": "DIRECT",
+            "model_id": "synthetic-002",
+            "estimated_task_cost_usd": 0.0010186,
+            "selection_reason": "DIRECT/synthetic-002: base predicted task cost 0.0010186 USD; direct has minimum full predicted cost 0.0025202 USD within budget 0.1 USD; 0.0005060 USD below split; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          }
+        ],
+        "overhead_cost_est_usd": 0.0015016,
+        "estimated_total_cost_usd": 0.0025202
+      }
+    },
+    {
+      "model_count": 3,
+      "split_steps": 4,
+      "input_includes_context": false,
+      "zero_price_tie_case": false,
+      "solver_seconds": 0.00046350061893463135,
+      "diagnostics": {
+        "direct": {
+          "algorithm": "branch_and_bound_exact",
+          "cartesian_combinations": 1,
+          "visited_nodes": 2,
+          "complete_allocations": 1,
+          "pruned_budget": 0,
+          "pruned_bound": 0,
+          "pruned_context": 0,
+          "pruned_tie": 0
+        },
+        "split": {
+          "algorithm": "branch_and_bound_exact",
+          "cartesian_combinations": 81,
+          "visited_nodes": 13,
+          "complete_allocations": 1,
+          "pruned_budget": 0,
+          "pruned_bound": 8,
+          "pruned_context": 0,
+          "pruned_tie": 0
+        }
+      },
+      "reference": "independent_decimal_exhaustive",
+      "exhaustive_reference_run": true,
+      "reference_seconds": 0.001137799583375454,
+      "reference_over_solver_time_ratio": 2.4547962546214435,
+      "reference_allocations": {
+        "direct": 3,
+        "split": 81
+      },
+      "passed": true,
+      "decision": {
+        "schema_version": "1.0",
+        "request_id": "synthetic-3-False-False",
+        "plan_comparison": [
+          {
+            "plan_type": "direct",
+            "estimated_total_cost_usd": 0.0025202
+          },
+          {
+            "plan_type": "split",
+            "estimated_total_cost_usd": 0.0040138
+          }
+        ],
+        "status": "feasible",
+        "selected_plan": "direct",
+        "assignments": [
+          {
+            "subtask_id": "DIRECT",
+            "model_id": "synthetic-002",
+            "estimated_task_cost_usd": 0.0010186,
+            "selection_reason": "DIRECT/synthetic-002: base predicted task cost 0.0010186 USD; direct has minimum full predicted cost 0.0025202 USD within budget 0.1 USD; 0.0014936 USD below split; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          }
+        ],
+        "overhead_cost_est_usd": 0.0015016,
+        "estimated_total_cost_usd": 0.0025202
+      }
+    },
+    {
+      "model_count": 5,
+      "split_steps": 4,
+      "input_includes_context": true,
+      "zero_price_tie_case": false,
+      "solver_seconds": 0.0005160002037882805,
+      "diagnostics": {
+        "direct": {
+          "algorithm": "separable_exact",
+          "cartesian_combinations": 4,
+          "visited_nodes": 4,
+          "complete_allocations": 1,
+          "pruned_budget": 0,
+          "pruned_bound": 0,
+          "pruned_context": 0,
+          "pruned_tie": 0
+        },
+        "split": {
+          "algorithm": "separable_exact",
+          "cartesian_combinations": 625,
+          "visited_nodes": 20,
+          "complete_allocations": 1,
+          "pruned_budget": 0,
+          "pruned_bound": 0,
+          "pruned_context": 0,
+          "pruned_tie": 0
+        }
+      },
+      "reference": "independent_decimal_exhaustive",
+      "exhaustive_reference_run": true,
+      "reference_seconds": 0.00872149970382452,
+      "reference_over_solver_time_ratio": 16.902124533662064,
+      "reference_allocations": {
+        "direct": 5,
+        "split": 625
+      },
+      "passed": true,
+      "decision": {
+        "schema_version": "1.0",
+        "request_id": "synthetic-5-True-False",
+        "plan_comparison": [
+          {
+            "plan_type": "direct",
+            "estimated_total_cost_usd": 0.0091558
+          },
+          {
+            "plan_type": "split",
+            "estimated_total_cost_usd": 0.0071556
+          }
+        ],
+        "status": "feasible",
+        "selected_plan": "split",
+        "assignments": [
+          {
+            "subtask_id": "T1",
+            "model_id": "synthetic-002",
+            "estimated_task_cost_usd": 0.0003607,
+            "selection_reason": "T1/synthetic-002: base predicted task cost 0.0003607 USD; split has minimum full predicted cost 0.0071556 USD within budget 0.1 USD; 0.0020002 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          },
+          {
+            "subtask_id": "T2",
+            "model_id": "synthetic-001",
+            "estimated_task_cost_usd": 0.0008562,
+            "selection_reason": "T2/synthetic-001: base predicted task cost 0.0008562 USD; split has minimum full predicted cost 0.0071556 USD within budget 0.1 USD; 0.0020002 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          },
+          {
+            "subtask_id": "T3",
+            "model_id": "synthetic-003",
+            "estimated_task_cost_usd": 0.0008954,
+            "selection_reason": "T3/synthetic-003: base predicted task cost 0.0008954 USD; split has minimum full predicted cost 0.0071556 USD within budget 0.1 USD; 0.0020002 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          },
+          {
+            "subtask_id": "T4",
+            "model_id": "synthetic-004",
+            "estimated_task_cost_usd": 0.000522,
+            "selection_reason": "T4/synthetic-004: base predicted task cost 0.000522 USD; split has minimum full predicted cost 0.0071556 USD within budget 0.1 USD; 0.0020002 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          }
+        ],
+        "overhead_cost_est_usd": 0.0045213,
+        "estimated_total_cost_usd": 0.0071556
+      }
+    },
+    {
+      "model_count": 5,
+      "split_steps": 4,
+      "input_includes_context": false,
+      "zero_price_tie_case": false,
+      "solver_seconds": 0.0007736999541521072,
+      "diagnostics": {
+        "direct": {
+          "algorithm": "branch_and_bound_exact",
+          "cartesian_combinations": 4,
+          "visited_nodes": 5,
+          "complete_allocations": 1,
+          "pruned_budget": 0,
+          "pruned_bound": 3,
+          "pruned_context": 0,
+          "pruned_tie": 0
+        },
+        "split": {
+          "algorithm": "branch_and_bound_exact",
+          "cartesian_combinations": 625,
+          "visited_nodes": 31,
+          "complete_allocations": 2,
+          "pruned_budget": 0,
+          "pruned_bound": 23,
+          "pruned_context": 0,
+          "pruned_tie": 0
+        }
+      },
+      "reference": "independent_decimal_exhaustive",
+      "exhaustive_reference_run": true,
+      "reference_seconds": 0.008956399746239185,
+      "reference_over_solver_time_ratio": 11.576063431533282,
+      "reference_allocations": {
+        "direct": 5,
+        "split": 625
+      },
+      "passed": true,
+      "decision": {
+        "schema_version": "1.0",
+        "request_id": "synthetic-5-False-False",
+        "plan_comparison": [
+          {
+            "plan_type": "direct",
+            "estimated_total_cost_usd": 0.0091558
+          },
+          {
+            "plan_type": "split",
+            "estimated_total_cost_usd": 0.007981
+          }
+        ],
+        "status": "feasible",
+        "selected_plan": "split",
+        "assignments": [
+          {
+            "subtask_id": "T1",
+            "model_id": "synthetic-002",
+            "estimated_task_cost_usd": 0.0003607,
+            "selection_reason": "T1/synthetic-002: base predicted task cost 0.0003607 USD; split has minimum full predicted cost 0.0079810 USD within budget 0.1 USD; 0.0011748 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          },
+          {
+            "subtask_id": "T2",
+            "model_id": "synthetic-001",
+            "estimated_task_cost_usd": 0.0008562,
+            "selection_reason": "T2/synthetic-001: base predicted task cost 0.0008562 USD; split has minimum full predicted cost 0.0079810 USD within budget 0.1 USD; 0.0011748 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          },
+          {
+            "subtask_id": "T3",
+            "model_id": "synthetic-003",
+            "estimated_task_cost_usd": 0.0008954,
+            "selection_reason": "T3/synthetic-003: base predicted task cost 0.0008954 USD; split has minimum full predicted cost 0.0079810 USD within budget 0.1 USD; 0.0011748 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          },
+          {
+            "subtask_id": "T4",
+            "model_id": "synthetic-001",
+            "estimated_task_cost_usd": 0.0006735,
+            "selection_reason": "T4/synthetic-001: base predicted task cost 0.0006735 USD; split has minimum full predicted cost 0.0079810 USD within budget 0.1 USD; 0.0011748 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          }
+        ],
+        "overhead_cost_est_usd": 0.0051952,
+        "estimated_total_cost_usd": 0.007981
+      }
+    },
+    {
+      "model_count": 10,
+      "split_steps": 4,
+      "input_includes_context": true,
+      "zero_price_tie_case": false,
+      "solver_seconds": 0.001074099913239479,
+      "diagnostics": {
+        "direct": {
+          "algorithm": "separable_exact",
+          "cartesian_combinations": 8,
+          "visited_nodes": 8,
+          "complete_allocations": 1,
+          "pruned_budget": 0,
+          "pruned_bound": 0,
+          "pruned_context": 0,
+          "pruned_tie": 0
+        },
+        "split": {
+          "algorithm": "separable_exact",
+          "cartesian_combinations": 10000,
+          "visited_nodes": 40,
+          "complete_allocations": 1,
+          "pruned_budget": 0,
+          "pruned_bound": 0,
+          "pruned_context": 0,
+          "pruned_tie": 0
+        }
+      },
+      "reference": "independent_decimal_exhaustive",
+      "exhaustive_reference_run": true,
+      "reference_seconds": 0.1249609999358654,
+      "reference_over_solver_time_ratio": 116.34020112615386,
+      "reference_allocations": {
+        "direct": 10,
+        "split": 10000
+      },
+      "passed": true,
+      "decision": {
+        "schema_version": "1.0",
+        "request_id": "synthetic-10-True-False",
+        "plan_comparison": [
+          {
+            "plan_type": "direct",
+            "estimated_total_cost_usd": 0.009578
+          },
+          {
+            "plan_type": "split",
+            "estimated_total_cost_usd": 0.0042196
+          }
+        ],
+        "status": "feasible",
+        "selected_plan": "split",
+        "assignments": [
+          {
+            "subtask_id": "T1",
+            "model_id": "synthetic-005",
+            "estimated_task_cost_usd": 0.000329,
+            "selection_reason": "T1/synthetic-005: base predicted task cost 0.000329 USD; split has minimum full predicted cost 0.0042196 USD within budget 0.1 USD; 0.0053584 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          },
+          {
+            "subtask_id": "T2",
+            "model_id": "synthetic-008",
+            "estimated_task_cost_usd": 0.000409,
+            "selection_reason": "T2/synthetic-008: base predicted task cost 0.000409 USD; split has minimum full predicted cost 0.0042196 USD within budget 0.1 USD; 0.0053584 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          },
+          {
+            "subtask_id": "T3",
+            "model_id": "synthetic-005",
+            "estimated_task_cost_usd": 0.0003628,
+            "selection_reason": "T3/synthetic-005: base predicted task cost 0.0003628 USD; split has minimum full predicted cost 0.0042196 USD within budget 0.1 USD; 0.0053584 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          },
+          {
+            "subtask_id": "T4",
+            "model_id": "synthetic-005",
+            "estimated_task_cost_usd": 0.000382,
+            "selection_reason": "T4/synthetic-005: base predicted task cost 0.000382 USD; split has minimum full predicted cost 0.0042196 USD within budget 0.1 USD; 0.0053584 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          }
+        ],
+        "overhead_cost_est_usd": 0.0027368,
+        "estimated_total_cost_usd": 0.0042196
+      }
+    },
+    {
+      "model_count": 10,
+      "split_steps": 4,
+      "input_includes_context": false,
+      "zero_price_tie_case": false,
+      "solver_seconds": 0.001229800283908844,
+      "diagnostics": {
+        "direct": {
+          "algorithm": "branch_and_bound_exact",
+          "cartesian_combinations": 8,
+          "visited_nodes": 9,
+          "complete_allocations": 1,
+          "pruned_budget": 0,
+          "pruned_bound": 7,
+          "pruned_context": 0,
+          "pruned_tie": 0
+        },
+        "split": {
+          "algorithm": "branch_and_bound_exact",
+          "cartesian_combinations": 10000,
+          "visited_nodes": 41,
+          "complete_allocations": 1,
+          "pruned_budget": 0,
+          "pruned_bound": 36,
+          "pruned_context": 0,
+          "pruned_tie": 0
+        }
+      },
+      "reference": "independent_decimal_exhaustive",
+      "exhaustive_reference_run": true,
+      "reference_seconds": 0.15776829980313778,
+      "reference_over_solver_time_ratio": 128.28774059287173,
+      "reference_allocations": {
+        "direct": 10,
+        "split": 10000
+      },
+      "passed": true,
+      "decision": {
+        "schema_version": "1.0",
+        "request_id": "synthetic-10-False-False",
+        "plan_comparison": [
+          {
+            "plan_type": "direct",
+            "estimated_total_cost_usd": 0.009578
+          },
+          {
+            "plan_type": "split",
+            "estimated_total_cost_usd": 0.0047266
+          }
+        ],
+        "status": "feasible",
+        "selected_plan": "split",
+        "assignments": [
+          {
+            "subtask_id": "T1",
+            "model_id": "synthetic-005",
+            "estimated_task_cost_usd": 0.000329,
+            "selection_reason": "T1/synthetic-005: base predicted task cost 0.000329 USD; split has minimum full predicted cost 0.0047266 USD within budget 0.1 USD; 0.0048514 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          },
+          {
+            "subtask_id": "T2",
+            "model_id": "synthetic-008",
+            "estimated_task_cost_usd": 0.000409,
+            "selection_reason": "T2/synthetic-008: base predicted task cost 0.000409 USD; split has minimum full predicted cost 0.0047266 USD within budget 0.1 USD; 0.0048514 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          },
+          {
+            "subtask_id": "T3",
+            "model_id": "synthetic-005",
+            "estimated_task_cost_usd": 0.0003628,
+            "selection_reason": "T3/synthetic-005: base predicted task cost 0.0003628 USD; split has minimum full predicted cost 0.0047266 USD within budget 0.1 USD; 0.0048514 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          },
+          {
+            "subtask_id": "T4",
+            "model_id": "synthetic-005",
+            "estimated_task_cost_usd": 0.000382,
+            "selection_reason": "T4/synthetic-005: base predicted task cost 0.000382 USD; split has minimum full predicted cost 0.0047266 USD within budget 0.1 USD; 0.0048514 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          }
+        ],
+        "overhead_cost_est_usd": 0.0032438,
+        "estimated_total_cost_usd": 0.0047266
+      }
+    },
+    {
+      "model_count": 100,
+      "split_steps": 4,
+      "input_includes_context": false,
+      "zero_price_tie_case": true,
+      "solver_seconds": 0.012111100368201733,
+      "diagnostics": {
+        "direct": {
+          "algorithm": "branch_and_bound_exact",
+          "cartesian_combinations": 100,
+          "visited_nodes": 101,
+          "complete_allocations": 1,
+          "pruned_budget": 0,
+          "pruned_bound": 0,
+          "pruned_context": 0,
+          "pruned_tie": 99
+        },
+        "split": {
+          "algorithm": "branch_and_bound_exact",
+          "cartesian_combinations": 100000000,
+          "visited_nodes": 401,
+          "complete_allocations": 1,
+          "pruned_budget": 0,
+          "pruned_bound": 0,
+          "pruned_context": 0,
+          "pruned_tie": 396
+        }
+      },
+      "reference": "analytical_zero_price_tie",
+      "exhaustive_reference_run": false,
+      "passed": true,
+      "decision": {
+        "schema_version": "1.0",
+        "request_id": "synthetic-100-False-True",
+        "plan_comparison": [
+          {
+            "plan_type": "direct",
+            "estimated_total_cost_usd": 0.0
+          },
+          {
+            "plan_type": "split",
+            "estimated_total_cost_usd": 0.0
+          }
+        ],
+        "status": "feasible",
+        "selected_plan": "direct",
+        "assignments": [
+          {
+            "subtask_id": "DIRECT",
+            "model_id": "synthetic-000",
+            "estimated_task_cost_usd": 0.0,
+            "selection_reason": "DIRECT/synthetic-000: base predicted task cost 0 USD; direct has minimum full predicted cost 0 USD within budget 0.1 USD; equal cost, Direct wins the tie; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          }
+        ],
+        "overhead_cost_est_usd": 0.0,
+        "estimated_total_cost_usd": 0.0
+      }
+    }
+  ]
+}

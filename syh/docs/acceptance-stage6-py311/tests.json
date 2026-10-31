@@ -1,0 +1,13 @@
+{
+  "python": "3.11.14",
+  "mock_only": true,
+  "tests_run": 91,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "independent_oracle_cases": 150,
+  "complex_handoffs": 5,
+  "direct_handoffs": 1,
+  "budget_stress_scenarios": 135,
+  "passed": true
+}

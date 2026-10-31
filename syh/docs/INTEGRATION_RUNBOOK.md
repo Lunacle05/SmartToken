@@ -13,7 +13,7 @@
 6. 用 `python -m syh.benchmark` 检查不同候选池规模的求解效果；所有输入为固定种子合成数据。
 
 完整验收可统一运行 `python -m syh.acceptance`，查看 syh/logs/acceptance/acceptance.json。
-该命令依次执行测试、HTTP、性能核对，失败立即停止并返回非零；具体错误见同目录 *.console.txt。
+该命令依次执行测试、HTTP、性能核对、预算压力模拟和手算演示，失败立即停止并返回非零；具体错误见同目录 *.console.txt。
 更换输出目录：`python -m syh.acceptance --output-dir syh/logs/my-check`。不需要队友模块或 API 密钥。
 
 测试包含独立成本穷举、2–4 步 DAG、Direct、6 份不同交付、失败/缺失 Usage、并发重复请求、重启结果复用、规划费用及账本核对。
@@ -63,6 +63,9 @@ python -m syh.runs demo-001 --database syh/logs/mock_runs.sqlite3 --reconcile
 call_started 已持久化但无对应调用结果时，模型可能已收费；先向 LLC/供应商核查，不自动重新执行。
 本版不会自动清除中断 claim 或续跑。核对费用和已完成步骤后，才能制定下一次执行方案。
 磁盘/数据库写入失败时可能返回 HTTP 500；已占用的 request_id 保留，客户端重试不会再次调用。
+即使写入故障是短暂的，任一审计记录写入失败后也不会把本次请求登记为 finished。
+SQLite 已写入、但 JSONL 导出失败时也停止；已保存的 SQLite 回执可用于核查。
+若最终数据库提交已成功，仅响应/确认丢失，重试可以复用已保存结果。不要自动清除 running 记录来强制重跑。
 
 reconcile 以本次价格快照重算每次输入/输出费用、overhead 和总额，容差为 1e-12 USD，覆盖 JSON 浮点序列化误差。
 CLI 同时核对调用开始、回执和最终结果是否一一对应。退出码 0 表示检查通过，1 表示未找到请求，2 表示账本不一致或运行未完成。

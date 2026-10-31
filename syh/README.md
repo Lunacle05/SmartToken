@@ -71,7 +71,9 @@ Mock API 默认将运行账本存入 `syh/logs/mock_runs.sqlite3`，相同 reque
 - `src/reconcile.py`、`runs.py`：依据运行时价格快照核对逐步费用和总额，交叉检查调用、回执与最终账本。
 - `verify_http.py`：自动启动本机 Mock 服务，验证 HTTP、防重、重启和账本；结束后关闭服务并清理临时数据库。
 - `benchmark.py`：合成候选池性能验证，与独立全枚举核对最优费用和分配，不调用真实模型。
-- `acceptance.py`：统一运行测试、HTTP 和性能验收，报告默认写入 syh/logs/acceptance；任一失败返回非零。
+- `acceptance.py`：统一运行测试、HTTP、性能、预算压力和手算验收，报告默认写入 syh/logs/acceptance；任一失败返回非零。
+- `stress.py`：135 组独立预算压力模拟，覆盖预测偏差、已计费失败重试和未知用量。
+- `walkthrough.py`：四个手算场景与求解器核对；说明见 [算法演示](docs/ALGORITHM_WALKTHROUGH.md)。
 - `docs/SOLVER_DESIGN.md`：优化模型、精确性依据、剪枝规则、复杂度和局限。
 - `app/runtime_api.py`：通过本机配置加载上游集成工厂，并启用持久化防重。
 - `docs/INTEGRATION_RUNBOOK.md`：真实模块交付后的启动、异常排查与验收步骤。

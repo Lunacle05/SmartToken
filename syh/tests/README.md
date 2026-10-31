@@ -8,6 +8,10 @@
 - `test_reliability.py`、`test_journal.py`：防重、SQLite 重启、并发冲突、日志和费用一致性。
 - `test_handoff.py`：上游文件格式与 6 份合成包。
 - `test_api.py`：FastAPI 请求与响应。
+- `test_budget_stress.py`：135 组模拟用量偏差、预算与失败组合，独立核算调用顺序和账本。
+- `test_storage_faults.py`：瞬时写入失败、真实 SQLite 锁、导出失败与最终提交确认丢失。
+- `test_adversarial_solver.py`：有非零转移费用的大量同价方案，核对下界、精确性和搜索节点。
+- `test_walkthrough.py`：手算演示与独立全枚举核对。
 
 测试使用 Mock 和临时存储，不主动调用真实模型。历史第五批在 Python 3.11/3.14 各通过 83 项测试；以后以实际运行报告为准。
 新增回归测试应对应真实边界或可复现故障，不修改原始 fixtures 来迁就实现。

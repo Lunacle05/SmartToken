@@ -43,11 +43,24 @@ class RunService:
         except ContractError as exc:
             return dict(schema_version='1.0', request_id=request.get('request_id') if isinstance(request, dict) else None,
                         status='failed', error=dict(code=exc.code, message=str(exc), stage='request'))
+        audit_error = None
         def audit(row):
-            self.run_store.append(request['request_id'], row)
-            self.audit(row)
+            nonlocal audit_error
+            if audit_error is not None:
+                raise audit_error
+            try:
+                self.run_store.append(request['request_id'], row)
+                self.audit(row)
+            except Exception as exc:
+                # Runner catches ordinary pipeline errors to retain receipts.
+                # A journal failure must still escape run(): a later successful
+                # final write cannot repair a missing event or certify the run.
+                audit_error = exc
+                raise
         started = perf_counter()
         result = self._execute(request, audit)
+        if audit_error is not None:
+            raise audit_error
         result['total_latency_ms'] = round((perf_counter() - started) * 1000)
         audit(dict(kind='result', **result))
         # A failed persistence write leaves the claim active. Never repeat a call

@@ -8,9 +8,11 @@
 4. [UPSTREAM_NEXT](UPSTREAM_NEXT.md)：LY/LLC/YJR 需要交付的接口与数据。
 5. [INTEGRATION_RUNBOOK](INTEGRATION_RUNBOOK.md)：安装、接入、启动及故障排查。
 6. [SYH_NEXT_STEPS](SYH_NEXT_STEPS.md)：独立工作及真实联调的后续事项。
+7. [ALGORITHM_WALKTHROUGH](ALGORITHM_WALKTHROUGH.md)：四个手算案例、复现命令和算法讲解依据。
 
 `plan_v1.7.md`、`upstream_v1.7.md` 是开发依据；冻结 JSON 不随前端展示格式改变。
 `verification*`、`live-http*`、`test-results*` 与验收目录是对应阶段的历史执行证据，不能代表每次新提交都已经重新测试。
 
 [第五批统一验收](acceptance-stage5-py311/README.md) 覆盖测试、本地 HTTP 和合成性能验证。
+[第六批统一验收](acceptance-stage6-py311/README.md) 进一步覆盖预算压力、存储故障与手算案例。
 历史 GITHUB_UPLOAD.md 保留早期上传说明；现在使用 Git 同步。

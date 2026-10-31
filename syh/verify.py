@@ -7,6 +7,7 @@ from pathlib import Path
 import platform
 import unittest
 from syh.tests.test_optimizer_oracle import ORACLE_CASES
+from syh.stress import SCENARIOS
 
 
 def main(argv=None):
@@ -21,6 +22,7 @@ def main(argv=None):
     report = dict(python=platform.python_version(), mock_only=True,
                   tests_run=result.testsRun, failures=len(result.failures), errors=len(result.errors), skipped=len(result.skipped),
                   independent_oracle_cases=60 + ORACLE_CASES, complex_handoffs=5, direct_handoffs=1,
+                  budget_stress_scenarios=len(SCENARIOS),
                   passed=result.wasSuccessful())
     args.report_prefix.parent.mkdir(parents=True, exist_ok=True)
     args.report_prefix.with_suffix('.json').write_text(json.dumps(report, indent=2), encoding='utf-8')

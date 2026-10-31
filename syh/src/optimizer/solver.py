@@ -116,12 +116,26 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
                 repeats = 1 + policy.max_retries
                 assignment = {}
                 minimum_ids = {sid: min(pool) for sid, pool in pools.items()}
+                minimum_output = {sid: min(preds[sid, mid]['output_tokens_est'] for mid in pool)
+                                  for sid, pool in pools.items()}
+                minimum_input_price = {sid: min(usd(1, 0, models[mid]) for mid in pool)
+                                       for sid, pool in pools.items()}
 
                 def search(index, partial):
                     stats['visited_nodes'] += 1
-                    # Unassigned transfer costs are nonnegative; omitting them
-                    # gives an admissible lower bound. Planner is paid once.
-                    lower = planner + (partial + suffix[index] + merge) * repeats
+                    # For each future edge, use its known parent's output, or
+                    # the minimum remaining output, times the cheapest input
+                    # price at its target. Independent minima may not be jointly
+                    # attainable, but cannot exceed any feasible transfer cost.
+                    transfer_bound = Decimal(0)
+                    for future in ordered[index:]:
+                        sid = future['subtask_id']
+                        for ref in future['input_refs']:
+                            if ref.endswith('.output'):
+                                parent = ref[:-7]
+                                n = preds[parent, assignment[parent]]['output_tokens_est'] if parent in assignment else minimum_output[parent]
+                                transfer_bound += n * minimum_input_price[sid]
+                    lower = planner + (partial + suffix[index] + transfer_bound + merge) * repeats
                     if lower > budget:
                         stats['pruned_budget'] += 1
                         reasons.add('BUDGET_EXCEEDED')

@@ -1,6 +1,16 @@
 # SYH 阶段记录
 
-记录日期：2026-10-23（Asia/Shanghai）；最终 DDL：2026-11-25。
+更新日期：2026-10-31（Asia/Shanghai）；最终 DDL：2026-11-25。以下早期验证数字保留为历史记录。
+
+## 第六批：SYH 独立加固完成
+
+- Python 3.11.14 与 3.14.3 各 91 项测试通过；保留 150 组独立穷举核对。
+- 135 组预算压力模拟覆盖预测偏差、已计费重试和未知用量；独立整数微美元参考计算与执行结果一致。
+- 加强剩余上下文转移费用下界：特定 4 步 × 8 候选困难案例从 4,681 个搜索节点降至 33 个，最优费用和分配与穷举一致。
+- 修复日志写入失败后可能被误标为完成的问题；覆盖 SQLite 锁、日志导出失败、提交后确认丢失及重启防重。
+- 提供四个独立手算案例及复现命令，见 ALGORITHM_WALKTHROUGH.md。
+- 最新完整验收证据见 acceptance-stage6-py311/，另一个 Python 版本见 verification-stage6-py314.json。
+- 本批全部使用 Mock，没有真实模型调用；冻结 JSON 与原始 fixtures 未修改。状态仍为 READY_FOR_REVIEW。
 
 ## 已完成：本地代码与 Mock 验证
 
@@ -62,7 +72,7 @@ SYH 可独立完成的本地枚举、API、Mock 流程已实现。
 ## 当前未完成与限制
 
 - 已读取用户提供的真实仓库 ZIP 与 README；ZIP 未包含 AGENTS.md，也不含 Git 提交历史。
-- GitHub 终端认证与系统代理已验证可用；真实仓库位于本机 Documents/Codex/SmartToken，最新远程同步状态由 Git 记录确认。
+- 当前开发仓库位于 Desktop/Machine Learning/group project/SmartToken-integration-review；最新远程同步状态由 Git 记录确认。
 - 团队目标 Python 3.11 已实际复验通过；上游新增依赖仍需进入同一环境联调。
 - 真实 ML/DL、模型 API、质量评测、UI 和实验均未由本次 Mock 验证替代。
 - JSON 核心字段 V1.0 不变；补充诊断与开销日志的本地表示须由上下游评审。
