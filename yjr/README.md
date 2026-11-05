@@ -1,5 +1,7 @@
 # YJR · 11/07 前交付（2026-11-05 更新）
 
+**真实模型目录已单独补齐**：当前入口 `configs/models.json` 包含 7 个真实型号；版本/官方价格分档及来源见 `configs/model_sources.json`，质量规则见 `configs/quality_policy.json`。只使用真实公开数据。按用户要求调用保持未验证，不进行模型 API 请求；当前可执行 CandidateMatrix 因而保守为空，离线公开质量核查可独立使用。[完整交付与复现](docs/REAL_CATALOG.md)。
+
 状态：**READY_FOR_REVIEW**。11/07 前对应 V1.7 的 11/04 节点，没有独立 11/07 节点。最终 DDL 为 **2026-11-25**。本轮补齐调参、阈值/不平衡分析、输入/DAG 初联调与约束测试，并提前准备模型比较基础；真实 LY 数据尚未交付，正式 F1 和真实联调仍待验收。
 
 已完成可离线训练/推理的八维多标签基线、分组与样本检查、Macro/Micro-F1、Streamlit 输入/DAG/模型比较组件、Catalog 及 SYH 服务兼容与约束边界测试。LY 真实数据训练和团队真实模型调用仍待主责验收。本轮没有调用真实 LLM。
@@ -54,13 +56,13 @@ Mock 演示才显式使用 `allow_unknown_quality=True`。不提供默认真实�
 - `tests/`：数据泄漏、训练推理、独立手算 F1、候选排除、DAG、Streamlit AppTest 和 SYH RunService 兼容冒烟。
 - `experiments/synthetic/`：实际生成的训练模型、指标、运行日志；**仅 smoke 证据，不是正式分类成果**。
 
-`python -B -m yjr.prepare_mock` 可重建 Mock（只在需要刷新演示时运行）。模型与价格逐字复制 SYH 原 fixture，`provider=mock`、`callable=true` 仅表示 Mock Adapter 可接，不证明真实 API 可调用。价格是规范虚拟值，所有质量分数保持 null。真实价格与能力目前没有来源，不能用于实际选型或实验结论。
+`python -B -m yjr.prepare_mock` 仅重建旧 Mock 回归样本。fixtures 中价格是规范虚拟值，不参与新真实目录。真实目录使用 configs/models.json 和 data/catalog/lmspeed.snapshot.json，来源和限制见 docs/REAL_CATALOG.md。
 
 ## 待交付与验收边界
 
 LY 提供真实任务文本/八维标签、原问题组 ID、来源与版本、train/val/test 划分、弱标签掩码/人工复核情况；当前脚本要求完整标签，部分未知标签不得当负例直接导入。相似改写/翻译/子任务由 LY 归入同一原问题组；代码另外拦截规范化后完全相同文本跨集合，无法自动发现全部语义近重复。
 
-LLC 提供真实可调用精确模型 ID/版本、消息构建和精确计数；YJR 据可核对的服务商价格日期与同尺度质量证据补真实 Catalog。质量偏好差异目前没有证据，不把三种偏好虚构映射为阈值。SYH/LY 下游签收后才可标 ACCEPTED。
+本轮真实 Catalog 已有可核对的官方价格、版本和同源质量参考。LLC 消息构建、精确计数和真实调用验证留待执行阶段；用户本轮明确只要目录与筛选。质量偏好差异仍无业务验证，不把三种偏好虚构映射成质量保证。SYH/LY 下游签收后才可标 ACCEPTED。
 
 Sentence Transformer + sklearn/MLP 留待 LY 数据到位后对照；本实现明确是独立轻量 LR，不冒称已运行 Sentence Transformer。模型比较基础已于本轮提前准备，真实联调属于后续节点。
 

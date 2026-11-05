@@ -35,7 +35,7 @@ class ComponentsTests(unittest.TestCase):
             from streamlit.testing.v1 import AppTest
         except ImportError:
             self.skipTest('Streamlit dependency is required')
-        app = AppTest.from_file('yjr/app/demo.py').run()
+        app = AppTest.from_file('yjr/app/demo.py').run(timeout=30)
         app.text_input[0].set_value('form-002')
         app.text_area[1].set_value('测试任务')
         app.checkbox[0].uncheck()

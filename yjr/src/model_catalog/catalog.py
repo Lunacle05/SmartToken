@@ -39,7 +39,7 @@ class Catalog:
             eligible[sid] = []
             for model in self.models:
                 mid = model['model_id']
-                ok, reason = is_feasible(task, model, self.policy)
+                ok, reason = self.is_feasible(task, model, self.policy)
                 reserve = self.reservations.get((sid, mid))
                 if ok and (model['context_window_tokens'] == 0 or
                            (reserve is not None and sum(reserve) > model['context_window_tokens'])):
@@ -51,7 +51,13 @@ class Catalog:
         return dict(schema_version='1.0', request_id=task_plan['request_id'],
                     eligible_models=eligible, rejected=rejected)
 
+    def is_feasible(self, subtask, model, constraints):
+        return is_feasible(subtask, model, constraints)
 
-def filter_candidates(task_plan, *, catalog):
-    """For explicit callers; bind Catalog.filter_candidates for SYH's unary call."""
+
+def filter_candidates(task_plan, *, catalog=None):
+    """Default to reviewed real data; explicit Catalog injection remains supported."""
+    if catalog is None:
+        from yjr.src.model_catalog.real_catalog import RealCatalog
+        catalog = RealCatalog()
     return catalog.filter_candidates(task_plan)
