@@ -1,0 +1,148 @@
+$ python syh/fixtures/validate_handoff.py
+PASS：request_id / LY TaskPlan / DAG / YJR 候选池 / LLC 预测覆盖 / LLM 成功与失败响应
+
+exit_code=0
+
+$ python -m unittest discover -s yjr/tests -v
+test_default_unknown_rejected_and_mock_opt_in (test_catalog.CatalogTests.test_default_unknown_rejected_and_mock_opt_in) ... ok
+test_direct_only (test_catalog.CatalogTests.test_direct_only) ... ok
+test_quality_each_dimension_and_source (test_catalog.CatalogTests.test_quality_each_dimension_and_source) ... ok
+test_rejection_reasons (test_catalog.CatalogTests.test_rejection_reasons) ... ok
+test_window_complete_reservation_and_no_mutation (test_catalog.CatalogTests.test_window_complete_reservation_and_no_mutation) ... ok
+test_comparison_cost_and_missing_prediction (test_components.ComponentsTests.test_comparison_cost_and_missing_prediction) ... ok
+test_injected_ly_plan_and_request_validation (test_components.ComponentsTests.test_injected_ly_plan_and_request_validation) ... ok
+test_request_form_interaction (test_components.ComponentsTests.test_request_form_interaction) ... 2026-11-05 18:02:18.142 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_budget_and_window_equalities (test_constraints.ConstraintBoundaries.test_budget_and_window_equalities) ... ok
+test_balanced_weights_change_imbalanced_training (test_evaluation.EvaluationTests.test_balanced_weights_change_imbalanced_training) ... ok
+test_test_labels_cannot_change_selection (test_evaluation.EvaluationTests.test_test_labels_cannot_change_selection) ... ok
+test_thresholds_use_validation_only (test_evaluation.EvaluationTests.test_thresholds_use_validation_only) ... ok
+test_f1_against_hand_calculation_and_empty_prediction (test_ml.MLTests.test_f1_against_hand_calculation_and_empty_prediction) ... ok
+test_leakage_and_invalid_samples (test_ml.MLTests.test_leakage_and_invalid_samples) ... ok
+test_missing_training_class (test_ml.MLTests.test_missing_training_class) ... ok
+test_training_inference_reload (test_ml.MLTests.test_training_inference_reload) ... ok
+test_direct_only (test_service_compat.ServiceTests.test_direct_only) ... ok
+test_mock_end_to_end (test_service_compat.ServiceTests.test_mock_end_to_end) ... ok
+test_no_candidates_budget_and_predicted_context (test_service_compat.ServiceTests.test_no_candidates_budget_and_predicted_context) ... ok
+test_mock_frozen_fields (test_streamlit.StreamlitTests.test_mock_frozen_fields) ... ok
+test_select_task_and_invalid_dependencies (test_streamlit.StreamlitTests.test_select_task_and_invalid_dependencies) ... 2026-11-05 18:02:19.053 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_errors (test_task_plan.DAGTests.test_errors) ... ok
+test_valid (test_task_plan.DAGTests.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 1.423s
+
+OK
+
+exit_code=0
+
+$ python -m yjr.src.task_decomposer.ml_baselines --dataset yjr/fixtures/task_labels.synthetic.json --output C:\Users\26357\Desktop\Machine Learning\group project\SmartToken-integration-review\yjr\experiments\synthetic-1107\baseline --synthetic
+{
+  "data_kind": "synthetic",
+  "seed": 42,
+  "epochs": 80,
+  "learning_rate": 0.5,
+  "baseline": "hashed-char-logistic-v1",
+  "dataset_sha256": "206c92479a9eac122ce3cfbf26220a21cc6520a118e41528728e249e6425e4a2",
+  "thresholds": {
+    "agents": 0.5,
+    "coding": 0.5,
+    "reasoning": 0.5,
+    "knowledge": 0.5,
+    "math": 0.5,
+    "multilingual": 0.5,
+    "multimodal": 0.5,
+    "instruction_following": 0.5
+  },
+  "metrics": {
+    "val": {
+      "macro_f1": 1.0,
+      "micro_f1": 1.0,
+      "per_label_f1": {
+        "agents": 1.0,
+        "coding": 1.0,
+        "reasoning": 1.0,
+        "knowledge": 1.0,
+        "math": 1.0,
+        "multilingual": 1.0,
+        "multimodal": 1.0,
+        "instruction_following": 1.0
+      },
+      "n": 16,
+      "empty_predictions": 0,
+      "support": {
+        "agents": 3,
+        "coding": 3,
+        "reasoning": 3,
+        "knowledge": 3,
+        "math": 3,
+        "multilingual": 3,
+        "multimodal": 3,
+        "instruction_following": 3
+      }
+    },
+    "test": {
+      "macro_f1": 1.0,
+      "micro_f1": 1.0,
+      "per_label_f1": {
+        "agents": 1.0,
+        "coding": 1.0,
+        "reasoning": 1.0,
+        "knowledge": 1.0,
+        "math": 1.0,
+        "multilingual": 1.0,
+        "multimodal": 1.0,
+        "instruction_following": 1.0
+      },
+      "n": 16,
+      "empty_predictions": 0,
+      "support": {
+        "agents": 3,
+        "coding": 3,
+        "reasoning": 3,
+        "knowledge": 3,
+        "math": 3,
+        "multilingual": 3,
+        "multimodal": 3,
+        "instruction_following": 3
+      }
+    }
+  }
+}
+
+exit_code=0
+
+$ python -m yjr.src.task_decomposer.evaluate_baselines --dataset yjr/fixtures/task_labels.synthetic.json --output C:\Users\26357\Desktop\Machine Learning\group project\SmartToken-integration-review\yjr\experiments\synthetic-1107\tuned --synthetic
+{
+  "data_kind": "synthetic",
+  "selected_trial": 0,
+  "test": {
+    "macro_f1": 1.0,
+    "micro_f1": 1.0,
+    "per_label_f1": {
+      "agents": 1.0,
+      "coding": 1.0,
+      "reasoning": 1.0,
+      "knowledge": 1.0,
+      "math": 1.0,
+      "multilingual": 1.0,
+      "multimodal": 1.0,
+      "instruction_following": 1.0
+    },
+    "n": 16,
+    "empty_predictions": 0,
+    "support": {
+      "agents": 3,
+      "coding": 3,
+      "reasoning": 3,
+      "knowledge": 3,
+      "math": 3,
+      "multilingual": 3,
+      "multimodal": 3,
+      "instruction_following": 3
+    }
+  }
+}
+
+exit_code=0

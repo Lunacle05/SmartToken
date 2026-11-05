@@ -83,13 +83,19 @@ class Classifier:
         if set(self.thresholds) != set(LABELS) or any(type(v) not in (int, float) or not math.isfinite(v) or not 0 <= v <= 1 for v in self.thresholds.values()):
             raise ValueError('thresholds require all eight labels with finite values in [0,1]')
 
-    def fit(self, train, *, epochs=80, learning_rate=0.5, seed=42):
+    def fit(self, train, *, epochs=80, learning_rate=0.5, seed=42, balanced=False):
         if type(epochs) is not int or epochs < 1 or not math.isfinite(learning_rate) or learning_rate <= 0:
             raise ValueError('invalid training settings')
         # Validate full data before calling fit; avoid empty/single-class direct usage.
         if not train or any(sum(d in r['labels'] for r in train) in (0, len(train)) for d in LABELS):
             raise ValueError('training requires both classes for each dimension')
         samples = [(features(r['text'], self.size), set(r['labels'])) for r in train]
+        # Compute weights from train only; val/test prevalence must not affect fitting.
+        if type(balanced) is not bool:
+            raise ValueError('balanced must be bool')
+        positive = {d: sum(d in r['labels'] for r in train) for d in LABELS}
+        weights = {d: (len(train)/(2*positive[d]), len(train)/(2*(len(train)-positive[d])))
+                   if balanced else (1.0, 1.0) for d in LABELS}
         rng = random.Random(seed)
         for _ in range(epochs):
             rng.shuffle(samples)
@@ -97,6 +103,7 @@ class Classifier:
                 for j, label in enumerate(LABELS):
                     w = self.weights[j]
                     error = sigmoid(self.bias[j] + sum(w[k]*v for k, v in x.items())) - (label in labels)
+                    error *= weights[label][0 if label in labels else 1]
                     for k, v in x.items():
                         w[k] -= learning_rate * error * v
                     self.bias[j] -= learning_rate * error

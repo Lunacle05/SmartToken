@@ -1,8 +1,8 @@
-# YJR · 截至 2026-10-31
+# YJR · 11/07 前交付（2026-11-05 更新）
 
-状态：**READY_FOR_REVIEW**。补齐 V1.7 的 10/25 接口交付与 10/30 YJR MVP；V1.7 没有独立的 10/31 节点。最终 DDL 为 **2026-11-25**。本目录仅含 YJR 工作，不修改其他成员模块。
+状态：**READY_FOR_REVIEW**。11/07 前对应 V1.7 的 11/04 节点，没有独立 11/07 节点。最终 DDL 为 **2026-11-25**。本轮补齐调参、阈值/不平衡分析、输入/DAG 初联调与约束测试，并提前准备模型比较基础；真实 LY 数据尚未交付，正式 F1 和真实联调仍待验收。
 
-已完成可离线训练/推理的八维多标签基线、分组与样本检查、Macro/Micro-F1、DAG Streamlit 组件、Catalog 筛选及 SYH 服务兼容测试。`is_feasible` 属于提前准备的 11/04 基础。未宣布 LY 真实数据训练、团队真实 MVP、11/04 或之后真实验收通过；团队 10/30 的真实模型调用须由 LLC/SYH 验收。本轮没有调用真实 LLM。
+已完成可离线训练/推理的八维多标签基线、分组与样本检查、Macro/Micro-F1、Streamlit 输入/DAG/模型比较组件、Catalog 及 SYH 服务兼容与约束边界测试。LY 真实数据训练和团队真实模型调用仍待主责验收。本轮没有调用真实 LLM。
 
 ## 安装与运行
 
@@ -62,4 +62,19 @@ LY 提供真实任务文本/八维标签、原问题组 ID、来源与版本、t
 
 LLC 提供真实可调用精确模型 ID/版本、消息构建和精确计数；YJR 据可核对的服务商价格日期与同尺度质量证据补真实 Catalog。质量偏好差异目前没有证据，不把三种偏好虚构映射为阈值。SYH/LY 下游签收后才可标 ACCEPTED。
 
-Sentence Transformer + sklearn/MLP 留待 LY 数据到位后对照；本实现明确是独立轻量 LR，不冒称已运行 Sentence Transformer。模型比较组件属于后续准备，本轮没有将其标为 10/30 必交或已完成。
+Sentence Transformer + sklearn/MLP 留待 LY 数据到位后对照；本实现明确是独立轻量 LR，不冒称已运行 Sentence Transformer。模型比较基础已于本轮提前准备，真实联调属于后续节点。
+
+## 本轮新增与复现
+
+`src/task_decomposer/evaluate_baselines.py` 比较三组 epoch/学习率/类别权重配置；仅用 train 训练并计算平衡权重，仅用 val 选逐维阈值和配置，选定后报告一次 test。无验证正例的维度保持 0.5。analysis.json 保存各集合正负样本数、验证曲线、逐维 F1/support 和 test 错例 ID/组/标签/分数；不导出测试原文。
+
+```powershell
+python -B -m yjr.src.task_decomposer.evaluate_baselines --dataset yjr/fixtures/task_labels.synthetic.json --output yjr/experiments/synthetic-1107/tuned --synthetic
+yjr/.venv/Scripts/python.exe -B -m yjr.verify
+```
+
+新证据位于 `experiments/synthetic-1107/`，汇总为 `experiments/task_ml_metrics.csv`，每行带 synthetic 标记。旧 synthetic/ 保留 10/31 记录。真实数据用 LY 文件路径替换 dataset，去掉 --synthetic；数据来源、标签及分组仍需 LY 签收。
+
+`render_request_input()` 生成冻结 RunRequest；`analyze_request(request, analyze)` 注入 LY 的函数，验证同 request_id、任务数及 DAG。Demo 提供输入表单和 Mock 计划编辑器，目前没有接入 LY 的真实页面/主 API。
+
+`render_model_comparison(plan, candidates, models, predictions=None, decision=None)` 展示候选、预测单任务费用、排除原因与 SYH 选择理由，校验同 request_id 和完整预测覆盖。没有预测时费用保持 null；完整成本由 SYH 负责。函数位于 app/components/model_comparison.py，供 LLC Results 页面复用。交接与真实验收缺项见 docs/handoff_2026-11-07.md。

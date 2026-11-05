@@ -1,0 +1,72 @@
+{
+  "data_kind": "synthetic",
+  "seed": 42,
+  "epochs": 80,
+  "learning_rate": 0.5,
+  "baseline": "hashed-char-logistic-v1",
+  "dataset_sha256": "206c92479a9eac122ce3cfbf26220a21cc6520a118e41528728e249e6425e4a2",
+  "thresholds": {
+    "agents": 0.5,
+    "coding": 0.5,
+    "reasoning": 0.5,
+    "knowledge": 0.5,
+    "math": 0.5,
+    "multilingual": 0.5,
+    "multimodal": 0.5,
+    "instruction_following": 0.5
+  },
+  "metrics": {
+    "val": {
+      "macro_f1": 1.0,
+      "micro_f1": 1.0,
+      "per_label_f1": {
+        "agents": 1.0,
+        "coding": 1.0,
+        "reasoning": 1.0,
+        "knowledge": 1.0,
+        "math": 1.0,
+        "multilingual": 1.0,
+        "multimodal": 1.0,
+        "instruction_following": 1.0
+      },
+      "n": 16,
+      "empty_predictions": 0,
+      "support": {
+        "agents": 3,
+        "coding": 3,
+        "reasoning": 3,
+        "knowledge": 3,
+        "math": 3,
+        "multilingual": 3,
+        "multimodal": 3,
+        "instruction_following": 3
+      }
+    },
+    "test": {
+      "macro_f1": 1.0,
+      "micro_f1": 1.0,
+      "per_label_f1": {
+        "agents": 1.0,
+        "coding": 1.0,
+        "reasoning": 1.0,
+        "knowledge": 1.0,
+        "math": 1.0,
+        "multilingual": 1.0,
+        "multimodal": 1.0,
+        "instruction_following": 1.0
+      },
+      "n": 16,
+      "empty_predictions": 0,
+      "support": {
+        "agents": 3,
+        "coding": 3,
+        "reasoning": 3,
+        "knowledge": 3,
+        "math": 3,
+        "multilingual": 3,
+        "multimodal": 3,
+        "instruction_following": 3
+      }
+    }
+  }
+}
