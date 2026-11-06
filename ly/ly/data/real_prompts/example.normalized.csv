@@ -1,0 +1,3 @@
+﻿request_id,session_id,timestamp,language,original_prompt,turn_index,has_material,material_reference
+example-0001,example-session-0001,2026-11-06T10:00:00Z,zh,先分析这份报告，再总结三条建议。,0,False,
+example-0002,example-session-0002,2026-11-06T10:05:00Z,en,"Read the attached CSV, clean it, and summarize the results.",0,True,material://uploads/example-abc123

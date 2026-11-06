@@ -1,0 +1,87 @@
+{
+  "threshold": 0.5,
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "brier_score": 0.0004990595087982858,
+  "confusion_matrix": {
+    "labels": [
+      0,
+      1
+    ],
+    "values": [
+      [
+        30,
+        0
+      ],
+      [
+        0,
+        70
+      ]
+    ]
+  },
+  "support": {
+    "negative": 30,
+    "positive": 70,
+    "total": 100
+  },
+  "roc_auc": 1.0,
+  "average_precision": 1.0,
+  "calibration_bins": [
+    {
+      "lower": 0.0,
+      "upper": 0.1,
+      "count": 30,
+      "mean_probability": 0.009678798994553728,
+      "positive_rate": 0.0
+    },
+    {
+      "lower": 0.9,
+      "upper": 1.0,
+      "count": 70,
+      "mean_probability": 0.985509493875365,
+      "positive_rate": 1.0
+    }
+  ],
+  "expected_calibration_error": 0.013046993985610605,
+  "groups": {
+    "original_split": {
+      "test": {
+        "accuracy": 1.0,
+        "support": 46
+      },
+      "valid": {
+        "accuracy": 1.0,
+        "support": 54
+      }
+    },
+    "family": {
+      "direct_normal": {
+        "accuracy": 1.0,
+        "support": 30
+      },
+      "split_2_parallel": {
+        "accuracy": 1.0,
+        "support": 10
+      },
+      "split_2_sequential": {
+        "accuracy": 1.0,
+        "support": 22
+      },
+      "split_3_sequential": {
+        "accuracy": 1.0,
+        "support": 15
+      },
+      "split_4_sequential": {
+        "accuracy": 1.0,
+        "support": 16
+      },
+      "split_chinese": {
+        "accuracy": 1.0,
+        "support": 7
+      }
+    }
+  },
+  "error_rows": 0
+}

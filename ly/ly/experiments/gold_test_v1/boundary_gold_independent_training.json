@@ -1,0 +1,8 @@
+{
+  "model_path": "ly/data/models/dataB_600/boundary_gold_independent_bundle.joblib",
+  "training_rows": 355,
+  "threshold": 0.05,
+  "threshold_selection": "train_only_5_fold_cv",
+  "out_of_fold_f1": 0.9943342776203966,
+  "seed": 42
+}

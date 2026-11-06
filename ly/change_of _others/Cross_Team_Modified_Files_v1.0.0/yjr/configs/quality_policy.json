@@ -1,0 +1,20 @@
+{
+  "source_id": "lmspeed-v3-lower80:425ef909ceecca000d020025d07d30fda88790a1809dd741437cad289de53728",
+  "scale": "LMSpeed V3 0..100, lower endpoint of reported central 80% interval",
+  "minimum_quality": {
+    "agents": 50.0,
+    "coding": 50.0,
+    "reasoning": 50.0,
+    "knowledge": 50.0,
+    "math": 50.0,
+    "multilingual": 50.0,
+    "multimodal": 50.0,
+    "instruction_following": 50.0
+  },
+  "allow_unknown_quality": false,
+  "rated_only": true,
+  "threshold_basis": "50 is the neutral V3 cohort reference (50+15*mu); an engineering reference rule, not validated task accuracy",
+  "evidence_snapshot_sha256": "425ef909ceecca000d020025d07d30fda88790a1809dd741437cad289de53728",
+  "unknown_policy": "reject; estimated, provisional, absent, unmatched version and missing intervals remain null",
+  "no_cross_source_blending": true
+}

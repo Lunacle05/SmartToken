@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "request_id": "demo-001",
+  "subtasks": [
+    {
+      "subtask_id": "T1",
+      "instruction": "先写Python计算Q1销售额100和Q2销售额120的增长率（全局约束：用中文；两条建议）",
+      "depends_on": [],
+      "input_refs": [
+        "original_prompt"
+      ],
+      "dimensions": [
+        "math",
+        "reasoning",
+        "instruction_following"
+      ],
+      "dimension_confidence": {
+        "math": 0.24848,
+        "reasoning": 0.204747,
+        "instruction_following": 0.151649
+      },
+      "output_type": "text"
+    },
+    {
+      "subtask_id": "T2",
+      "instruction": "用中文解释结果（全局约束：用中文；两条建议）",
+      "depends_on": [
+        "T1"
+      ],
+      "input_refs": [
+        "original_prompt",
+        "T1.output"
+      ],
+      "dimensions": [
+        "reasoning",
+        "knowledge",
+        "instruction_following"
+      ],
+      "dimension_confidence": {
+        "reasoning": 0.15223,
+        "knowledge": 0.366946,
+        "instruction_following": 0.150725
+      },
+      "output_type": "text"
+    },
+    {
+      "subtask_id": "T3",
+      "instruction": "给出两条建议（全局约束：用中文；两条建议）",
+      "depends_on": [
+        "T2"
+      ],
+      "input_refs": [
+        "original_prompt",
+        "T2.output"
+      ],
+      "dimensions": [
+        "reasoning",
+        "knowledge"
+      ],
+      "dimension_confidence": {
+        "reasoning": 0.220665,
+        "knowledge": 0.206386
+      },
+      "output_type": "text"
+    }
+  ],
+  "direct_task": {
+    "subtask_id": "DIRECT",
+    "instruction": "先写Python计算Q1销售额100和Q2销售额120的增长率，然后用中文解释结果，最后给出两条建议。",
+    "depends_on": [],
+    "input_refs": [
+      "original_prompt"
+    ],
+    "dimensions": [
+      "reasoning"
+    ],
+    "dimension_confidence": {
+      "reasoning": 0.252744
+    },
+    "output_type": "text"
+  }
+}

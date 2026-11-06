@@ -1,0 +1,96 @@
+{
+  "prediction_source": "ly/data/models/task_classifier/sentence_transformer_active_learning_targeted_v1/test_predictions.parquet",
+  "test_data": "../data/splits_external_reviewed/dataA_test.parquet",
+  "rows": 170,
+  "error_rows": 245,
+  "per_label": {
+    "coding": {
+      "support": 170,
+      "positive_support": 28,
+      "false_positive": 4,
+      "false_negative": 7,
+      "correct": 159
+    },
+    "math": {
+      "support": 170,
+      "positive_support": 40,
+      "false_positive": 11,
+      "false_negative": 18,
+      "correct": 141
+    },
+    "reasoning": {
+      "support": 170,
+      "positive_support": 108,
+      "false_positive": 57,
+      "false_negative": 1,
+      "correct": 112
+    },
+    "knowledge": {
+      "support": 170,
+      "positive_support": 98,
+      "false_positive": 36,
+      "false_negative": 6,
+      "correct": 128
+    },
+    "multimodal": {
+      "support": 170,
+      "positive_support": 12,
+      "false_positive": 0,
+      "false_negative": 3,
+      "correct": 167
+    },
+    "multilingual": {
+      "support": 170,
+      "positive_support": 21,
+      "false_positive": 11,
+      "false_negative": 2,
+      "correct": 157
+    },
+    "agents": {
+      "support": 170,
+      "positive_support": 2,
+      "false_positive": 0,
+      "false_negative": 1,
+      "correct": 169
+    },
+    "instruction_following": {
+      "support": 170,
+      "positive_support": 74,
+      "false_positive": 86,
+      "false_negative": 2,
+      "correct": 82
+    }
+  },
+  "most_errors": [
+    [
+      "instruction_following",
+      {
+        "support": 170,
+        "positive_support": 74,
+        "false_positive": 86,
+        "false_negative": 2,
+        "correct": 82
+      }
+    ],
+    [
+      "reasoning",
+      {
+        "support": 170,
+        "positive_support": 108,
+        "false_positive": 57,
+        "false_negative": 1,
+        "correct": 112
+      }
+    ],
+    [
+      "knowledge",
+      {
+        "support": 170,
+        "positive_support": 98,
+        "false_positive": 36,
+        "false_negative": 6,
+        "correct": 128
+      }
+    ]
+  ]
+}

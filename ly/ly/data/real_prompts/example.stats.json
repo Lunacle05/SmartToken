@@ -1,0 +1,13 @@
+{
+  "input": "ly\\data\\real_prompts\\example.csv",
+  "output": "ly\\data\\real_prompts\\example.normalized.csv",
+  "rows": 2,
+  "unique_request_ids": 2,
+  "unique_sessions": 2,
+  "duplicate_prompts": 0,
+  "languages": {
+    "zh": 1,
+    "en": 1
+  },
+  "material_rows": 1
+}

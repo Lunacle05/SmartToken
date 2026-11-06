@@ -1,0 +1,61 @@
+﻿case_id,mode,prompt,expected_should_split,predicted_should_split,expected_task_count,predicted_task_count,expected_dependency_mode,predicted_dependency_mode,taskplan_valid,constraint_preserved,instructions,fallback_reason
+R001,rule,解释一下傅里叶变换。,0,0,0,0,none,none,1,1,解释一下傅里叶变换。,no_reliable_boundary
+R002,rule,写一个Python函数判断字符串是否是回文。,0,0,0,0,none,none,1,1,写一个Python函数判断字符串是否是回文。,no_reliable_boundary
+R003,rule,把这句话翻译成英文：今天心情不错。,0,0,0,0,none,none,1,1,把这句话翻译成英文：今天心情不错。,no_reliable_boundary
+R004,rule,用中文总结这篇文章的主要观点。,0,0,0,0,none,none,1,1,用中文总结这篇文章的主要观点。,no_reliable_boundary
+R005,rule,给我三条健康生活建议。,0,0,0,0,none,none,1,1,给我三条健康生活建议。,no_reliable_boundary
+R006,rule,说明一下OAuth的基本流程。,0,0,0,0,none,none,1,1,说明一下OAuth的基本流程。,no_reliable_boundary
+R007,rule,用英文写一封语气得体的商务道歉邮件。,0,0,0,0,none,none,1,1,用英文写一封语气得体的商务道歉邮件。,no_reliable_boundary
+R008,rule,分析这组月度销售数据的趋势。,0,0,0,0,none,none,1,1,分析这组月度销售数据的趋势。,no_reliable_boundary
+R009,rule,解释一下数据库索引的作用。,0,0,0,0,none,none,1,1,解释一下数据库索引的作用。,no_reliable_boundary
+R010,rule,给我推荐三本机器学习入门书。,0,0,0,0,none,none,1,1,给我推荐三本机器学习入门书。,no_reliable_boundary
+R011,rule,用中文写一首关于秋天的短诗。,0,0,0,0,none,none,1,1,用中文写一首关于秋天的短诗。,no_reliable_boundary
+R012,rule,设计一个简洁的用户登录页面原型。,0,0,0,0,none,none,1,1,设计一个简洁的用户登录页面原型。,no_reliable_boundary
+R013,rule,解释量子纠缠的基本概念。,0,0,0,0,none,none,1,1,解释量子纠缠的基本概念。,no_reliable_boundary
+R014,rule,写一个SQL查询统计每个区域的销售额。,0,0,0,0,none,none,1,1,写一个SQL查询统计每个区域的销售额。,no_reliable_boundary
+R015,rule,帮我制定一个两天的上海旅行计划。,0,0,0,0,none,none,1,1,帮我制定一个两天的上海旅行计划。,no_reliable_boundary
+R016,rule,先解释机器学习的基本概念，然后给出两个实际应用例子。,1,1,2,2,sequential,sequential,1,1,先解释机器学习的基本概念，然后给出两个实际应用例子。 || 先解释机器学习的基本概念 || 给出两个实际应用例子,
+R017,rule,先写Python代码计算增长率，再解释输出结果的含义。,1,1,2,2,sequential,sequential,1,1,先写Python代码计算增长率，再解释输出结果的含义。 || 先写Python代码计算增长率 || 解释输出结果的含义,
+R018,rule,首先分析这组数据，然后生成趋势说明，最后给出两条建议。,1,1,3,3,sequential,sequential,1,1,首先分析这组数据，然后生成趋势说明，最后给出两条建议。 || 分析这组数据（全局约束：两条建议） || 生成趋势说明（全局约束：两条建议） || 给出两条建议（全局约束：两条建议）,
+R019,rule,先写一封英文邮件，然后翻译成中文。,1,1,2,2,sequential,sequential,1,1,先写一封英文邮件，然后翻译成中文。 || 先写一封英文邮件 || 翻译成中文,
+R020,rule,先比较两个技术方案，然后推荐一个，最后说明理由。,1,1,3,3,sequential,sequential,1,1,先比较两个技术方案，然后推荐一个，最后说明理由。 || 先比较两个技术方案 || 推荐一个 || 说明理由,
+R021,rule,第一步调研用户需求，第二步设计问卷，第三步输出报告。,1,1,3,3,sequential,sequential,1,1,第一步调研用户需求，第二步设计问卷，第三步输出报告。 || 调研用户需求 || 设计问卷 || 输出报告,
+R022,rule,先写代码实现功能，然后运行测试，最后给出部署说明。,1,1,3,3,sequential,sequential,1,1,先写代码实现功能，然后运行测试，最后给出部署说明。 || 先写代码实现功能 || 运行测试 || 给出部署说明,
+R023,rule,同时分析A方案和B方案，分别给出优缺点。,1,1,2,2,parallel,parallel,1,1,同时分析A方案和B方案，分别给出优缺点。 || 分析A方案和B方案 || 给出优缺点,
+R024,rule,先总结这篇文章，再翻译成英文，最后给出三个备选标题。,1,1,3,3,sequential,sequential,1,1,先总结这篇文章，再翻译成英文，最后给出三个备选标题。 || 先总结这篇文章 || 翻译成英文 || 给出三个备选标题,
+R025,rule,先设计数据库表结构，然后生成SQL，最后解释查询结果。,1,1,3,3,sequential,sequential,1,1,先设计数据库表结构，然后生成SQL，最后解释查询结果。 || 先设计数据库表结构 || 生成SQL || 解释查询结果,
+R026,rule,先解释这个公式，然后用具体数字举例。,1,1,2,2,sequential,sequential,1,1,先解释这个公式，然后用具体数字举例。 || 先解释这个公式 || 用具体数字举例,
+R027,rule,先生成产品文案，然后翻译成日语，最后检查语气是否自然。,1,1,3,3,sequential,sequential,1,1,先生成产品文案，然后翻译成日语，最后检查语气是否自然。 || 先生成产品文案 || 翻译成日语 || 检查语气是否自然,
+R028,rule,先分析市场，然后写三个推广策略，最后估算预算。,1,1,3,3,sequential,sequential,1,1,先分析市场，然后写三个推广策略，最后估算预算。 || 先分析市场 || 写三个推广策略 || 估算预算,
+R029,rule,先写测试用例，然后修复这个Bug，最后执行回归测试。,1,1,3,3,sequential,sequential,1,1,先写测试用例，然后修复这个Bug，最后执行回归测试。 || 先写测试用例 || 修复这个Bug || 执行回归测试,
+R030,rule,先读取文件，然后清洗数据，最后生成一份分析报告。,1,1,3,3,sequential,sequential,1,1,先读取文件，然后清洗数据，最后生成一份分析报告。 || 先读取文件 || 清洗数据 || 生成一份分析报告,
+R001,ml,解释一下傅里叶变换。,0,0,0,0,none,none,1,1,解释一下傅里叶变换。,no_reliable_boundary
+R002,ml,写一个Python函数判断字符串是否是回文。,0,0,0,0,none,none,1,1,写一个Python函数判断字符串是否是回文。,no_reliable_boundary
+R003,ml,把这句话翻译成英文：今天心情不错。,0,0,0,0,none,none,1,1,把这句话翻译成英文：今天心情不错。,no_reliable_boundary
+R004,ml,用中文总结这篇文章的主要观点。,0,0,0,0,none,none,1,1,用中文总结这篇文章的主要观点。,no_reliable_boundary
+R005,ml,给我三条健康生活建议。,0,0,0,0,none,none,1,1,给我三条健康生活建议。,no_reliable_boundary
+R006,ml,说明一下OAuth的基本流程。,0,0,0,0,none,none,1,1,说明一下OAuth的基本流程。,no_reliable_boundary
+R007,ml,用英文写一封语气得体的商务道歉邮件。,0,0,0,0,none,none,1,1,用英文写一封语气得体的商务道歉邮件。,no_reliable_boundary
+R008,ml,分析这组月度销售数据的趋势。,0,0,0,0,none,none,1,1,分析这组月度销售数据的趋势。,no_reliable_boundary
+R009,ml,解释一下数据库索引的作用。,0,0,0,0,none,none,1,1,解释一下数据库索引的作用。,no_reliable_boundary
+R010,ml,给我推荐三本机器学习入门书。,0,0,0,0,none,none,1,1,给我推荐三本机器学习入门书。,no_reliable_boundary
+R011,ml,用中文写一首关于秋天的短诗。,0,0,0,0,none,none,1,1,用中文写一首关于秋天的短诗。,no_reliable_boundary
+R012,ml,设计一个简洁的用户登录页面原型。,0,0,0,0,none,none,1,1,设计一个简洁的用户登录页面原型。,no_reliable_boundary
+R013,ml,解释量子纠缠的基本概念。,0,0,0,0,none,none,1,1,解释量子纠缠的基本概念。,no_reliable_boundary
+R014,ml,写一个SQL查询统计每个区域的销售额。,0,0,0,0,none,none,1,1,写一个SQL查询统计每个区域的销售额。,no_reliable_boundary
+R015,ml,帮我制定一个两天的上海旅行计划。,0,0,0,0,none,none,1,1,帮我制定一个两天的上海旅行计划。,no_reliable_boundary
+R016,ml,先解释机器学习的基本概念，然后给出两个实际应用例子。,1,1,2,2,sequential,sequential,1,1,先解释机器学习的基本概念，然后给出两个实际应用例子。 || 先解释机器学习的基本概念 || 给出两个实际应用例子,
+R017,ml,先写Python代码计算增长率，再解释输出结果的含义。,1,1,2,2,sequential,sequential,1,1,先写Python代码计算增长率，再解释输出结果的含义。 || 先写Python代码计算增长率 || 解释输出结果的含义,
+R018,ml,首先分析这组数据，然后生成趋势说明，最后给出两条建议。,1,1,3,3,sequential,sequential,1,1,首先分析这组数据，然后生成趋势说明，最后给出两条建议。 || 分析这组数据（全局约束：两条建议） || 生成趋势说明（全局约束：两条建议） || 给出两条建议（全局约束：两条建议）,
+R019,ml,先写一封英文邮件，然后翻译成中文。,1,1,2,2,sequential,sequential,1,1,先写一封英文邮件，然后翻译成中文。 || 先写一封英文邮件 || 翻译成中文,
+R020,ml,先比较两个技术方案，然后推荐一个，最后说明理由。,1,1,3,3,sequential,sequential,1,1,先比较两个技术方案，然后推荐一个，最后说明理由。 || 先比较两个技术方案 || 推荐一个 || 说明理由,
+R021,ml,第一步调研用户需求，第二步设计问卷，第三步输出报告。,1,1,3,3,sequential,sequential,1,1,第一步调研用户需求，第二步设计问卷，第三步输出报告。 || 调研用户需求 || 设计问卷 || 输出报告,
+R022,ml,先写代码实现功能，然后运行测试，最后给出部署说明。,1,1,3,3,sequential,sequential,1,1,先写代码实现功能，然后运行测试，最后给出部署说明。 || 先写代码实现功能 || 运行测试 || 给出部署说明,
+R023,ml,同时分析A方案和B方案，分别给出优缺点。,1,1,2,2,parallel,parallel,1,1,同时分析A方案和B方案，分别给出优缺点。 || 分析A方案和B方案 || 给出优缺点,
+R024,ml,先总结这篇文章，再翻译成英文，最后给出三个备选标题。,1,1,3,3,sequential,sequential,1,1,先总结这篇文章，再翻译成英文，最后给出三个备选标题。 || 先总结这篇文章 || 翻译成英文 || 给出三个备选标题,
+R025,ml,先设计数据库表结构，然后生成SQL，最后解释查询结果。,1,1,3,3,sequential,sequential,1,1,先设计数据库表结构，然后生成SQL，最后解释查询结果。 || 先设计数据库表结构 || 生成SQL || 解释查询结果,
+R026,ml,先解释这个公式，然后用具体数字举例。,1,1,2,2,sequential,sequential,1,1,先解释这个公式，然后用具体数字举例。 || 先解释这个公式 || 用具体数字举例,
+R027,ml,先生成产品文案，然后翻译成日语，最后检查语气是否自然。,1,1,3,3,sequential,sequential,1,1,先生成产品文案，然后翻译成日语，最后检查语气是否自然。 || 先生成产品文案 || 翻译成日语 || 检查语气是否自然,
+R028,ml,先分析市场，然后写三个推广策略，最后估算预算。,1,1,3,3,sequential,sequential,1,1,先分析市场，然后写三个推广策略，最后估算预算。 || 先分析市场 || 写三个推广策略 || 估算预算,
+R029,ml,先写测试用例，然后修复这个Bug，最后执行回归测试。,1,1,3,3,sequential,sequential,1,1,先写测试用例，然后修复这个Bug，最后执行回归测试。 || 先写测试用例 || 修复这个Bug || 执行回归测试,
+R030,ml,先读取文件，然后清洗数据，最后生成一份分析报告。,1,1,3,3,sequential,sequential,1,1,先读取文件，然后清洗数据，最后生成一份分析报告。 || 先读取文件 || 清洗数据 || 生成一份分析报告,

@@ -1,0 +1,107 @@
+{
+  "candidate_level": {
+    "threshold": 0.05,
+    "accuracy": 0.9915966386554622,
+    "precision": 0.9915966386554622,
+    "recall": 1.0,
+    "f1": 0.9957805907172996,
+    "brier_score": 0.009998536622796721,
+    "confusion_matrix": {
+      "labels": [
+        0,
+        1
+      ],
+      "values": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          118
+        ]
+      ]
+    },
+    "support": {
+      "negative": 1,
+      "positive": 118,
+      "total": 119
+    },
+    "roc_auc": 0.9915254237288136,
+    "average_precision": 0.9998575701467026,
+    "calibration_bins": [
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "count": 9,
+        "mean_probability": 0.8540973171272638,
+        "positive_rate": 0.8888888888888888
+      },
+      {
+        "lower": 0.9,
+        "upper": 1.0,
+        "count": 110,
+        "mean_probability": 0.9442274315010857,
+        "positive_rate": 1.0
+      }
+    ],
+    "expected_calibration_error": 0.05418577042634623,
+    "groups": {
+      "split_2_parallel": {
+        "accuracy": 1.0,
+        "support": 10
+      },
+      "split_2_sequential": {
+        "accuracy": 1.0,
+        "support": 22
+      },
+      "split_3_sequential": {
+        "accuracy": 1.0,
+        "support": 30
+      },
+      "split_4_sequential": {
+        "accuracy": 1.0,
+        "support": 48
+      },
+      "split_chinese": {
+        "accuracy": 0.8888888888888888,
+        "support": 9
+      }
+    }
+  },
+  "prompt_level": {
+    "support": 100,
+    "exact_sequence_match": 0.99,
+    "set_match": 0.99,
+    "off_by_one": 0.01,
+    "near_boundary_match": 1.0,
+    "count_mae": 0.01
+  },
+  "groups": {
+    "direct_normal": {
+      "exact_sequence_match": 1.0,
+      "support": 30
+    },
+    "split_2_parallel": {
+      "exact_sequence_match": 1.0,
+      "support": 10
+    },
+    "split_2_sequential": {
+      "exact_sequence_match": 1.0,
+      "support": 22
+    },
+    "split_3_sequential": {
+      "exact_sequence_match": 1.0,
+      "support": 15
+    },
+    "split_4_sequential": {
+      "exact_sequence_match": 1.0,
+      "support": 16
+    },
+    "split_chinese": {
+      "exact_sequence_match": 0.8571428571428571,
+      "support": 7
+    }
+  },
+  "error_rows": 1
+}

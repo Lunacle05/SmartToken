@@ -1,0 +1,7 @@
+joblib>=1.6,<2
+numpy>=2.3,<3
+pandas>=3.0,<4
+scikit-learn>=1.9,<2
+pyarrow>=15,<27
+sentence-transformers>=6.2,<7
+openpyxl>=3.1,<4
