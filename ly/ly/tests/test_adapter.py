@@ -92,6 +92,10 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(plan["subtasks"][0]["step_id"], "T1")
         self.assertEqual(plan["subtasks"][0]["order"], 1)
         self.assertEqual(plan["subtasks"][0]["dimensions"], ["math", "knowledge"])
+        self.assertEqual(
+            plan["subtasks"][0]["dimension_confidence"],
+            {"math": 0.8, "knowledge": 0.7},
+        )
 
     def test_split_plan_maps_dependencies_and_context(self) -> None:
         legacy = task_plan_to_task_plans(_split_plan(), "先解释机器学习，然后给出两个例子。")
@@ -103,6 +107,10 @@ class AdapterTests(unittest.TestCase):
             [{"step_id": "T1", "mode": "full_output"}],
         )
         self.assertIn("{{T1.output}}", subtasks[1]["prompt_template"])
+        self.assertEqual(
+            subtasks[1]["dimension_confidence"],
+            {"reasoning": 0.7, "knowledge": 0.6},
+        )
 
     def test_empty_dimensions_use_instruction_following_fallback(self) -> None:
         plan = _direct_plan()
