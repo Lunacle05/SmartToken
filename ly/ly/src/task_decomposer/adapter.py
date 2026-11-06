@@ -119,6 +119,17 @@ def _context_from(task: Mapping[str, Any]) -> List[Dict[str, str]]:
     return contexts
 
 
+def _dimension_confidence(task: Mapping[str, Any]) -> Dict[str, float]:
+    """Preserve LY's real per-dimension confidence in the LLC contract."""
+    confidence = task.get("dimension_confidence", {})
+    if not isinstance(confidence, dict):
+        raise AdapterError(
+            "INVALID_TASK",
+            "dimension_confidence must be an object",
+        )
+    return dict(confidence)
+
+
 def task_plan_to_task_plans(
     plan: Mapping[str, Any],
     original_prompt: str,
@@ -157,6 +168,7 @@ def task_plan_to_task_plans(
                 "order": index,
                 "prompt_template": _prompt_template(task),
                 "dimensions": _dimensions(task),
+                "dimension_confidence": _dimension_confidence(task),
                 "depends_on": list(task.get("depends_on", [])),
                 "context_from": _context_from(task),
             }
