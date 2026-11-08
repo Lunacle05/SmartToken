@@ -4,6 +4,23 @@ from pathlib import Path
 
 
 class StreamlitTests(unittest.TestCase):
+    def test_review_page_reads_saved_ly_output_and_renders_no_solution(self):
+        try:
+            from streamlit.testing.v1 import AppTest
+        except ImportError:
+            self.skipTest('install yjr/requirements-ui.txt to validate Streamlit interactions')
+        app = AppTest.from_file('yjr/app/review.py').run(timeout=30)
+        self.assertEqual(len(app.exception), 0)
+        self.assertEqual(len(app.error), 0)
+        self.assertTrue(any('T1 → T2 → T3' in item.value for item in app.caption))
+        self.assertTrue(any('无可行方案' in item.value for item in app.warning))
+        self.assertTrue(any('等待 LLC PredictionMatrix' in item.value for item in app.info))
+        app.selectbox(key='review_dag_task').select('T3').run(timeout=30)
+        self.assertTrue(any('54.40%' in item.value for item in app.markdown))
+        app.selectbox(key='theoretical').select('T3').run(timeout=30)
+        self.assertEqual(len(app.exception), 0)
+        self.assertEqual(len(app.dataframe[-1].value), 7)
+
     def test_select_task_and_invalid_dependencies(self):
         # Optional UI dependency is explicit; core tests do not require installation.
         try:

@@ -1,8 +1,10 @@
-# YJR · 11/07 前交付（2026-11-05 更新）
+# YJR · 11/10 交付（2026-11-08 更新）
+
+**READY_FOR_REVIEW**。审阅页已读取 LY 的归档 TaskPlan，可导入同请求的预测和决策，并展示正式与理论候选。八维 F1 归档复算、子任务覆盖审阅和 SYH 穷举核对见 [11/10 交接](docs/handoff_2026-11-10.md)。
 
 **真实模型目录已单独补齐**：当前入口 `configs/models.json` 包含 7 个真实型号；版本/官方价格分档及来源见 `configs/model_sources.json`，质量规则见 `configs/quality_policy.json`。只使用真实公开数据。按用户要求调用保持未验证，不进行模型 API 请求；当前可执行 CandidateMatrix 因而保守为空，离线公开质量核查可独立使用。[完整交付与复现](docs/REAL_CATALOG.md)。
 
-状态：**READY_FOR_REVIEW**。11/07 前对应 V1.7 的 11/04 节点，没有独立 11/07 节点。最终 DDL 为 **2026-11-25**。本轮补齐调参、阈值/不平衡分析、输入/DAG 初联调与约束测试，并提前准备模型比较基础；真实 LY 数据尚未交付，正式 F1 和真实联调仍待验收。
+11/04 节点的调参、阈值和不平衡分析见 [基线交接](docs/handoff_2026-11-07.md)。最终 DDL 为 **2026-11-25**。
 
 只做理论选型时，可用 `RealCatalog().theoretical_candidate_matrix(task_plan)`，或运行目录 CLI 并添加 `--theoretical`。随附的理论矩阵保留证据不足的型号供比较，逐项标明质量状态、窗口和单价。 [理论候选矩阵](docs/REAL_CATALOG.md#理论候选矩阵)
 
@@ -18,6 +20,8 @@ python -B -m yjr.src.task_decomposer.ml_baselines --dataset yjr/fixtures/task_la
 python -B -m venv yjr/.venv
 yjr/.venv/Scripts/python.exe -m pip install -r yjr/requirements-ui.txt
 yjr/.venv/Scripts/python.exe -B -m yjr.verify
+yjr/.venv/Scripts/python.exe -X utf8 -B -m yjr.verify_1110
+yjr/.venv/Scripts/python.exe -B -m streamlit run yjr/app/review.py --browser.gatherUsageStats=false
 yjr/.venv/Scripts/python.exe -B -m streamlit run yjr/app/demo.py --browser.gatherUsageStats=false
 ```
 
@@ -41,7 +45,7 @@ candidates = catalog.filter_candidates(task_plan)
 render_dag(task_plan, key='ly_plan')
 ```
 
-Mock 演示才显式使用 `allow_unknown_quality=True`。不提供默认真实目录或默默替换上游。目录保持裸数组，CandidateMatrix 只有 `schema_version/request_id/eligible_models/rejected`，排除行只有 `subtask_id/model_id/reason_code`。
+Mock 演示可显式使用 `allow_unknown_quality=True`。仓库默认真实目录通过 `RealCatalog()` 读取。目录保持裸数组，CandidateMatrix 只有 `schema_version/request_id/eligible_models/rejected`，排除行只有 `subtask_id/model_id/reason_code`。
 
 初筛没有 LLC 预测时，无法精确确认窗口或依赖上下文是否容纳；候选代表“尚未排除”，不代表可执行。已知完整输入与输出上限可通过内部 `token_reservations={(subtask_id, model_id): (input_tokens, output_cap)}` 注入（不是新增 JSON 字段）。SYH 始终继续检查预测窗口、完整预算并在真实执行前重新计数。`is_feasible` 只处理单候选能力和质量；预算/依赖组合由唯一 SYH 求解器判断。
 
@@ -62,11 +66,11 @@ Mock 演示才显式使用 `allow_unknown_quality=True`。不提供默认真实�
 
 ## 待交付与验收边界
 
-LY 提供真实任务文本/八维标签、原问题组 ID、来源与版本、train/val/test 划分、弱标签掩码/人工复核情况；当前脚本要求完整标签，部分未知标签不得当负例直接导入。相似改写/翻译/子任务由 LY 归入同一原问题组；代码另外拦截规范化后完全相同文本跨集合，无法自动发现全部语义近重复。
+LY 归档预测已用于复核八维指标。独立重训仍需 LY 交付训练和验证数据、原问题组 ID 及划分说明。当前训练脚本要求完整标签，部分未知标签需先复核。相似改写、翻译和子任务由 LY 归入同一原问题组。代码另检查规范化后完全相同的文本跨集合。
 
 本轮真实 Catalog 已有可核对的官方价格、版本和同源质量参考。LLC 消息构建、精确计数和真实调用验证留待执行阶段；用户本轮明确只要目录与筛选。质量偏好差异仍无业务验证，不把三种偏好虚构映射成质量保证。SYH/LY 下游签收后才可标 ACCEPTED。
 
-Sentence Transformer + sklearn/MLP 留待 LY 数据到位后对照；本实现明确是独立轻量 LR，不冒称已运行 Sentence Transformer。模型比较基础已于本轮提前准备，真实联调属于后续节点。
+YJR 自有训练脚本实现轻量 LR。LY 已保存的 Sentence Transformer 与 Active Learning 计划可用于 DAG 审阅。正式费用联调等待 LLC 预测交付。
 
 ## 本轮新增与复现
 
@@ -79,6 +83,6 @@ yjr/.venv/Scripts/python.exe -B -m yjr.verify
 
 新证据位于 `experiments/synthetic-1107/`，汇总为 `experiments/task_ml_metrics.csv`，每行带 synthetic 标记。旧 synthetic/ 保留 10/31 记录。真实数据用 LY 文件路径替换 dataset，去掉 --synthetic；数据来源、标签及分组仍需 LY 签收。
 
-`render_request_input()` 生成冻结 RunRequest；`analyze_request(request, analyze)` 注入 LY 的函数，验证同 request_id、任务数及 DAG。Demo 提供输入表单和 Mock 计划编辑器，目前没有接入 LY 的真实页面/主 API。
+`render_request_input()` 生成冻结 RunRequest，`analyze_request(request, analyze)` 可注入 LY 函数并验证 request_id、任务数及 DAG。Demo 提供输入表单和 Mock 编辑器，`app/review.py` 读取 LY 归档和用户上传的 V1.0 文件。
 
 `render_model_comparison(plan, candidates, models, predictions=None, decision=None)` 展示候选、预测单任务费用、排除原因与 SYH 选择理由，校验同 request_id 和完整预测覆盖。没有预测时费用保持 null；完整成本由 SYH 负责。函数位于 app/components/model_comparison.py，供 LLC Results 页面复用。交接与真实验收缺项见 docs/handoff_2026-11-07.md。

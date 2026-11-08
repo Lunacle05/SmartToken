@@ -16,9 +16,9 @@ def is_feasible(subtask, model, constraints):
         score, threshold = model['quality_scores'].get(dim), minimum.get(dim)
         if score is None or not model.get('quality_source') or threshold is None:
             unknown = True
-            if not allow:
-                return False, 'QUALITY_UNKNOWN'
         elif score < threshold:
             return False, 'QUALITY_RULE_FAILED'
+    if unknown and not allow:
+        return False, 'QUALITY_UNKNOWN'
     # Full workflow budget and model-specific predicted context are checked by SYH.
     return True, 'eligible; quality unknown (explicit policy)' if unknown else 'eligible; historical quality rule passed'

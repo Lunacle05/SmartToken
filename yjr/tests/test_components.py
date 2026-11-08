@@ -1,6 +1,9 @@
 import unittest
 from syh.src.mocks import load
 from syh.src.contracts import ContractError
+from syh.src.optimizer.costs import CostPolicy
+from syh.src.optimizer.plan_selector import choose_execution_plan
+from syh.src.optimizer.solver import assign_models
 from yjr.app.components.request_input import build_request, analyze_request
 from yjr.app.components.model_comparison import comparison_rows
 
@@ -29,6 +32,19 @@ class ComponentsTests(unittest.TestCase):
         pred['predictions'].pop()
         with self.assertRaises(ContractError):
             comparison_rows(load('02_'), load('04_'), load('03_'), pred)
+
+    def test_comparison_uses_solver_choice_and_checks_all_selected_assignments(self):
+        request, plan, models, candidates, predictions = [load(prefix) for prefix in ('01_', '02_', '03_', '04_', '05_')]
+        allocations = assign_models(plan, candidates, predictions, request['constraints'], models,
+                                    request=request, policy=CostPolicy(allow_unknown_quality=True))
+        decision = choose_execution_plan(request, allocations)
+        rows = comparison_rows(plan, candidates, models, predictions, decision)
+        chosen = [r for r in rows if r['selected']]
+        self.assertEqual({r['subtask_id'] for r in chosen}, {'T1', 'T2'})
+        self.assertTrue(all(r['selection_reason'] for r in chosen))
+        decision['assignments'].pop()
+        with self.assertRaisesRegex(ContractError, 'assignment coverage'):
+            comparison_rows(plan, candidates, models, predictions, decision)
 
     def test_request_form_interaction(self):
         try:
