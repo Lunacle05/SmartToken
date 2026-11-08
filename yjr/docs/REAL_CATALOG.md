@@ -89,3 +89,19 @@ python -B -m yjr.verify_real_catalog
 ```
 
 显式联网更新（仅公开读取，不调用模型）：先安装现有 UI 依赖中的 requests，再运行 `python -B -m yjr.refresh_catalog_sources --as-of YYYY-MM-DD`。所有八个页面解析成功才覆盖快照。更新日期/规格需要一起复核，旧 build 脚本的日期锁会阻止未经复核混入新快照。旧 Mock 文件不会被自动替换为真实上游。
+
+## 理论候选矩阵
+
+`CandidateMatrix.theoretical.json` 按任务列出型号、所需维度的质量参考值、筛选理由、声明的上下文窗口和已核对的目录单价。每次生成都直接读取仓库内的目录和质量快照，模型调用次数为零。
+
+- `qualified` 表示声明能力满足已明确的输入和工具条件，所需维度的参考值均达到现有门槛。
+- `provisional` 表示证据不足，保留供理论比较。未知质量保留 `null`。仅有「多模态」标签时，支持非文本输入的型号仍需核对具体模态。
+- `excluded` 表示有明确的能力限制或已知低于门槛的维度。即使另有未知维度，已知未达标仍优先排除。
+
+随附结果使用现有 `TaskPlan.user_request.json`。知识、编程和指令遵循三个维度下，6 个型号待定，DeepSeek V4 Pro 因编程参考值 46.2 低于 50 被排除，0 个型号满足全部门槛。上下文和价格列分别提供目录窗口和单位费率，完成整单估价需要实际 Token 数量或预测。
+
+理论输出用 `purpose=theoretical_candidate_analysis` 和 `tasks` 标识。SYH 执行流程使用 V1.0 `CandidateMatrix.json` 和 `filter_candidates()`。Python 中可用 `RealCatalog().theoretical_candidate_matrix(task_plan)` 读取理论结果。
+
+```powershell
+python -B -m yjr.src.model_catalog.real_catalog --theoretical --task-plan yjr/data/catalog/TaskPlan.user_request.json --output yjr/data/catalog
+```

@@ -4,6 +4,8 @@
 
 状态：**READY_FOR_REVIEW**。11/07 前对应 V1.7 的 11/04 节点，没有独立 11/07 节点。最终 DDL 为 **2026-11-25**。本轮补齐调参、阈值/不平衡分析、输入/DAG 初联调与约束测试，并提前准备模型比较基础；真实 LY 数据尚未交付，正式 F1 和真实联调仍待验收。
 
+只做理论选型时，可用 `RealCatalog().theoretical_candidate_matrix(task_plan)`，或运行目录 CLI 并添加 `--theoretical`。随附的理论矩阵保留证据不足的型号供比较，逐项标明质量状态、窗口和单价。 [理论候选矩阵](docs/REAL_CATALOG.md#理论候选矩阵)
+
 已完成可离线训练/推理的八维多标签基线、分组与样本检查、Macro/Micro-F1、Streamlit 输入/DAG/模型比较组件、Catalog 及 SYH 服务兼容与约束边界测试。LY 真实数据训练和团队真实模型调用仍待主责验收。本轮没有调用真实 LLM。
 
 ## 安装与运行

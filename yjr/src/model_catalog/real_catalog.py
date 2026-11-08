@@ -1,4 +1,4 @@
-"""Frozen online CandidateMatrix plus explicitly separate offline quality audit."""
+"""Executable candidate filtering and theoretical comparison from a reviewed catalog."""
 import argparse
 from copy import deepcopy
 import hashlib
@@ -49,6 +49,15 @@ class RealCatalog(Catalog):
         require(constraints.get('minimum_quality', self.policy['minimum_quality']) == self.policy['minimum_quality'], 'quality policy mismatch')
         return base_feasible(subtask, model, dict(constraints, **self.policy))
 
+    def _quality_issues(self, task, model):
+        for dimension in task['dimensions']:
+            score = model['quality_scores'].get(dimension)
+            threshold = self.policy['minimum_quality'].get(dimension)
+            if score is None or threshold is None:
+                yield dimension, 'QUALITY_UNKNOWN'
+            elif score < threshold:
+                yield dimension, 'QUALITY_RULE_FAILED'
+
     def offline_quality_report(self, task_plan):
         """Do not mark a model callable to perform offline scoring.
 
@@ -62,13 +71,7 @@ class RealCatalog(Catalog):
             sid = task['subtask_id']
             qualified[sid] = []
             for model in self.models:
-                reasons = []
-                for dim in task['dimensions']:
-                    value = model['quality_scores'].get(dim)
-                    if value is None:
-                        reasons.append(f'{dim}:QUALITY_UNKNOWN')
-                    elif value < self.policy['minimum_quality'][dim]:
-                        reasons.append(f'{dim}:QUALITY_RULE_FAILED')
+                reasons = [f'{dimension}:{reason}' for dimension, reason in self._quality_issues(task, model)]
                 if reasons:
                     excluded.append(dict(subtask_id=sid, model_id=model['model_id'], reasons=reasons))
                 else:
@@ -76,6 +79,47 @@ class RealCatalog(Catalog):
         return dict(request_id=task_plan['request_id'], purpose='offline_quality_reference_only',
                     not_for_execution=True, source_id=self.rules['source_id'],
                     qualified_by_quality=qualified, excluded=excluded)
+
+    def theoretical_candidate_matrix(self, task_plan):
+        """Compare declared capabilities and evidence independently of runtime access."""
+        validate_plan(task_plan)
+        tasks = {}
+        for task in [task_plan['direct_task']] + task_plan['subtasks']:
+            dimensions = task['dimensions']
+            rows = []
+            for model in self.models:
+                excluded, pending = [], []
+                modalities = set(model['input_modalities'])
+                if 'text' not in modalities:
+                    excluded.append('UNSUPPORTED_TEXT_INPUT')
+                if 'multimodal' in dimensions:
+                    if modalities - {'text'}:
+                        pending.append('MODALITY_REQUIREMENT_UNSPECIFIED')
+                    else:
+                        excluded.append('UNSUPPORTED_MODALITY')
+                if 'agents' in dimensions and not model['supports_tools']:
+                    excluded.append('UNSUPPORTED_TOOLS')
+                if model['context_window_tokens'] == 0:
+                    excluded.append('CONTEXT_TOO_SMALL')
+                for dimension, reason in self._quality_issues(task, model):
+                    if reason == 'QUALITY_UNKNOWN':
+                        pending.append(f'{dimension}:{reason}')
+                    else:
+                        excluded.append(f'{dimension}:{reason}')
+                status = 'qualified'
+                if excluded:
+                    status = 'excluded'
+                elif pending:
+                    status = 'provisional'
+                rows.append(dict(model_id=model['model_id'], status=status,
+                                 exclusion_reasons=excluded, pending_reasons=pending,
+                                 quality_scores={d: model['quality_scores'].get(d) for d in dimensions},
+                                 context_window_tokens=model['context_window_tokens'],
+                                 pricing=model['pricing'].copy(), price_date=model['price_date']))
+            tasks[task['subtask_id']] = dict(required_dimensions=dimensions.copy(), models=rows)
+        return dict(request_id=task_plan['request_id'], purpose='theoretical_candidate_analysis',
+                    source_id=self.rules['source_id'], minimum_quality=self.policy['minimum_quality'].copy(),
+                    context_assessment='catalog_window_only', tasks=tasks)
 
 
 def filter_candidates(task_plan):
@@ -87,11 +131,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--task-plan', required=True)
     parser.add_argument('--output', required=True)
+    parser.add_argument('--theoretical', action='store_true', help='Write the theoretical comparison matrix')
     args = parser.parse_args()
     plan = json.loads(Path(args.task_plan).read_text(encoding='utf-8'))
     catalog = RealCatalog()
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
+    if args.theoretical:
+        matrix = catalog.theoretical_candidate_matrix(plan)
+        (output/'CandidateMatrix.theoretical.json').write_text(
+            json.dumps(matrix, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+        print('Wrote CandidateMatrix.theoretical.json.')
+        return
     for name, data in [('CandidateMatrix.json', catalog.filter_candidates(plan)),
                        ('offline_quality_report.json', catalog.offline_quality_report(plan))]:
         (output/name).write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')

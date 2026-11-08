@@ -62,6 +62,26 @@ class RealCatalogTests(unittest.TestCase):
         self.assertEqual(before, json.dumps(self.catalog.models, sort_keys=True))
         self.assertTrue(all(any('QUALITY_UNKNOWN' in reason for reason in r['reasons']) for r in report['excluded']))
 
+    def test_theoretical_matrix_keeps_unknown_separate_from_below_threshold(self):
+        matrix = self.catalog.theoretical_candidate_matrix(self.plan)
+        self.assertEqual(matrix, json.loads((ROOT/'data/catalog/CandidateMatrix.theoretical.json').read_text(encoding='utf-8')))
+        self.assertEqual(matrix['request_id'], self.plan['request_id'])
+        self.assertNotIn('eligible_models', matrix)
+        rows = matrix['tasks']['DIRECT']['models']
+        self.assertEqual(sum(row['status'] == 'provisional' for row in rows), 6)
+        rejected = [row for row in rows if row['status'] == 'excluded']
+        self.assertEqual([row['model_id'] for row in rejected], ['deepseek-v4-pro'])
+        self.assertEqual(rejected[0]['exclusion_reasons'], ['coding:QUALITY_RULE_FAILED'])
+        self.assertIsNone(rejected[0]['quality_scores']['knowledge'])
+        self.assertEqual(self.catalog.filter_candidates(self.plan)['eligible_models'], {'DIRECT': []})
+
+    def test_theoretical_mode_can_qualify_documented_scores_without_callable(self):
+        self.plan['direct_task']['dimensions'] = ['reasoning']
+        rows = self.catalog.theoretical_candidate_matrix(self.plan)['tasks']['DIRECT']['models']
+        self.assertEqual({row['model_id'] for row in rows if row['status'] == 'qualified'},
+                         {'claude-opus-5-5', 'deepseek-v4-pro'})
+        self.assertTrue(all(not model['callable'] for model in self.catalog.models))
+
     def test_source_mismatch_and_unknown_bypass_fail_closed(self):
         model = self.catalog.models[0].copy()
         model['quality_source'] = None  # deliberate corruption, never emitted
