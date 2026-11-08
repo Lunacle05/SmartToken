@@ -1,0 +1,424 @@
+{
+  "passed": true,
+  "real_llm_calls": 0,
+  "ly_source": "ly/ly/fixtures",
+  "prediction_source": "synthetic",
+  "execution_source": "mock",
+  "cases": [
+    {
+      "case": "direct",
+      "mock_call_order": [
+        "DIRECT"
+      ],
+      "candidate_matrix": {
+        "schema_version": "1.0",
+        "request_id": "demo-001-direct",
+        "eligible_models": {
+          "DIRECT": [
+            "demo-model-a",
+            "demo-model-b"
+          ],
+          "T1": [
+            "demo-model-a",
+            "demo-model-b"
+          ],
+          "T2": [
+            "demo-model-a",
+            "demo-model-b"
+          ],
+          "T3": [
+            "demo-model-a",
+            "demo-model-b"
+          ]
+        },
+        "rejected": []
+      },
+      "optimization_decision": {
+        "schema_version": "1.0",
+        "request_id": "demo-001-direct",
+        "plan_comparison": [
+          {
+            "plan_type": "direct",
+            "estimated_total_cost_usd": 0.000124
+          },
+          {
+            "plan_type": "split",
+            "estimated_total_cost_usd": 0.00168
+          }
+        ],
+        "status": "feasible",
+        "selected_plan": "direct",
+        "assignments": [
+          {
+            "subtask_id": "DIRECT",
+            "model_id": "demo-model-a",
+            "estimated_task_cost_usd": 0.000124,
+            "selection_reason": "DIRECT/demo-model-a: base predicted task cost 0.000124 USD; direct has minimum full predicted cost 0.000124 USD within budget 0.05 USD; 0.001556 USD below split; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          }
+        ],
+        "overhead_cost_est_usd": 0.0,
+        "estimated_total_cost_usd": 0.000124
+      },
+      "run_result": {
+        "schema_version": "1.0",
+        "request_id": "demo-001-direct",
+        "status": "completed",
+        "selected_plan": "direct",
+        "final_answer": "Mock response DIRECT",
+        "execution_trace": [
+          {
+            "subtask_id": "DIRECT",
+            "model_id": "demo-model-a",
+            "actual_input_tokens": 110,
+            "actual_output_tokens": 250,
+            "actual_cost_usd": 0.000555,
+            "latency_ms": 1300,
+            "status": "succeeded",
+            "output": "Mock response DIRECT",
+            "usage_source": "provider"
+          }
+        ],
+        "actual_overhead_cost_usd": 0.0,
+        "actual_total_cost_usd": 0.000555,
+        "total_latency_ms": 1,
+        "quality_check_passed": null
+      },
+      "reconciliation": {
+        "accounting_consistent": true,
+        "complete_actual_usage": true,
+        "actual_total_cost_usd": 0.000555,
+        "journal_consistent": true,
+        "recorded_attempts": 1
+      }
+    },
+    {
+      "case": "split",
+      "mock_call_order": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "candidate_matrix": {
+        "schema_version": "1.0",
+        "request_id": "demo-001-split",
+        "eligible_models": {
+          "DIRECT": [
+            "demo-model-a",
+            "demo-model-b"
+          ],
+          "T1": [
+            "demo-model-a",
+            "demo-model-b"
+          ],
+          "T2": [
+            "demo-model-a",
+            "demo-model-b"
+          ],
+          "T3": [
+            "demo-model-a",
+            "demo-model-b"
+          ]
+        },
+        "rejected": []
+      },
+      "optimization_decision": {
+        "schema_version": "1.0",
+        "request_id": "demo-001-split",
+        "plan_comparison": [
+          {
+            "plan_type": "direct",
+            "estimated_total_cost_usd": 0.00166
+          },
+          {
+            "plan_type": "split",
+            "estimated_total_cost_usd": 0.000372
+          }
+        ],
+        "status": "feasible",
+        "selected_plan": "split",
+        "assignments": [
+          {
+            "subtask_id": "T1",
+            "model_id": "demo-model-a",
+            "estimated_task_cost_usd": 0.000124,
+            "selection_reason": "T1/demo-model-a: base predicted task cost 0.000124 USD; split has minimum full predicted cost 0.000372 USD within budget 0.05 USD; 0.001288 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          },
+          {
+            "subtask_id": "T2",
+            "model_id": "demo-model-a",
+            "estimated_task_cost_usd": 0.000124,
+            "selection_reason": "T2/demo-model-a: base predicted task cost 0.000124 USD; split has minimum full predicted cost 0.000372 USD within budget 0.05 USD; 0.001288 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          },
+          {
+            "subtask_id": "T3",
+            "model_id": "demo-model-a",
+            "estimated_task_cost_usd": 0.000124,
+            "selection_reason": "T3/demo-model-a: base predicted task cost 0.000124 USD; split has minimum full predicted cost 0.000372 USD within budget 0.05 USD; 0.001288 USD below direct; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+          }
+        ],
+        "overhead_cost_est_usd": 0.0,
+        "estimated_total_cost_usd": 0.000372
+      },
+      "run_result": {
+        "schema_version": "1.0",
+        "request_id": "demo-001-split",
+        "status": "completed",
+        "selected_plan": "split",
+        "final_answer": "Mock response T3",
+        "execution_trace": [
+          {
+            "subtask_id": "T1",
+            "model_id": "demo-model-a",
+            "actual_input_tokens": 110,
+            "actual_output_tokens": 250,
+            "actual_cost_usd": 0.000555,
+            "latency_ms": 1300,
+            "status": "succeeded",
+            "output": "Mock response T1",
+            "usage_source": "provider"
+          },
+          {
+            "subtask_id": "T2",
+            "model_id": "demo-model-a",
+            "actual_input_tokens": 110,
+            "actual_output_tokens": 250,
+            "actual_cost_usd": 0.000555,
+            "latency_ms": 1300,
+            "status": "succeeded",
+            "output": "Mock response T2",
+            "usage_source": "provider"
+          },
+          {
+            "subtask_id": "T3",
+            "model_id": "demo-model-a",
+            "actual_input_tokens": 110,
+            "actual_output_tokens": 250,
+            "actual_cost_usd": 0.000555,
+            "latency_ms": 1300,
+            "status": "succeeded",
+            "output": "Mock response T3",
+            "usage_source": "provider"
+          }
+        ],
+        "actual_overhead_cost_usd": 0.0,
+        "actual_total_cost_usd": 0.001665,
+        "total_latency_ms": 1,
+        "quality_check_passed": null
+      },
+      "reconciliation": {
+        "accounting_consistent": true,
+        "complete_actual_usage": true,
+        "actual_total_cost_usd": 0.001665,
+        "journal_consistent": true,
+        "recorded_attempts": 3
+      }
+    },
+    {
+      "case": "no_candidates",
+      "mock_call_order": [],
+      "candidate_matrix": {
+        "schema_version": "1.0",
+        "request_id": "demo-001-no_candidates",
+        "eligible_models": {
+          "DIRECT": [],
+          "T1": [],
+          "T2": [],
+          "T3": []
+        },
+        "rejected": [
+          {
+            "subtask_id": "DIRECT",
+            "model_id": "claude-opus-5-5",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "DIRECT",
+            "model_id": "claude-sonnet-5-5",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "DIRECT",
+            "model_id": "claude-haiku-5-5",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "DIRECT",
+            "model_id": "claude-haiku-4-5-20251001",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "DIRECT",
+            "model_id": "claude-sonnet-4-5-20250929",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "DIRECT",
+            "model_id": "deepseek-flash",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "DIRECT",
+            "model_id": "deepseek-v4-pro",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T1",
+            "model_id": "claude-opus-5-5",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T1",
+            "model_id": "claude-sonnet-5-5",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T1",
+            "model_id": "claude-haiku-5-5",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T1",
+            "model_id": "claude-haiku-4-5-20251001",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T1",
+            "model_id": "claude-sonnet-4-5-20250929",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T1",
+            "model_id": "deepseek-flash",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T1",
+            "model_id": "deepseek-v4-pro",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T2",
+            "model_id": "claude-opus-5-5",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T2",
+            "model_id": "claude-sonnet-5-5",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T2",
+            "model_id": "claude-haiku-5-5",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T2",
+            "model_id": "claude-haiku-4-5-20251001",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T2",
+            "model_id": "claude-sonnet-4-5-20250929",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T2",
+            "model_id": "deepseek-flash",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T2",
+            "model_id": "deepseek-v4-pro",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T3",
+            "model_id": "claude-opus-5-5",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T3",
+            "model_id": "claude-sonnet-5-5",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T3",
+            "model_id": "claude-haiku-5-5",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T3",
+            "model_id": "claude-haiku-4-5-20251001",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T3",
+            "model_id": "claude-sonnet-4-5-20250929",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T3",
+            "model_id": "deepseek-flash",
+            "reason_code": "UNAVAILABLE"
+          },
+          {
+            "subtask_id": "T3",
+            "model_id": "deepseek-v4-pro",
+            "reason_code": "UNAVAILABLE"
+          }
+        ]
+      },
+      "optimization_decision": {
+        "schema_version": "1.0",
+        "request_id": "demo-001-no_candidates",
+        "plan_comparison": [
+          {
+            "plan_type": "direct",
+            "estimated_total_cost_usd": null,
+            "reasons": [
+              "NO_ELIGIBLE_MODEL"
+            ]
+          },
+          {
+            "plan_type": "split",
+            "estimated_total_cost_usd": null,
+            "reasons": [
+              "NO_ELIGIBLE_MODEL"
+            ]
+          }
+        ],
+        "status": "infeasible",
+        "assignments": [],
+        "error": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "No feasible allocation; see plan_comparison",
+          "stage": "optimizer"
+        }
+      },
+      "run_result": {
+        "schema_version": "1.0",
+        "request_id": "demo-001-no_candidates",
+        "status": "failed",
+        "selected_plan": null,
+        "final_answer": null,
+        "execution_trace": [],
+        "actual_overhead_cost_usd": 0.0,
+        "actual_total_cost_usd": 0.0,
+        "total_latency_ms": 0,
+        "quality_check_passed": null,
+        "error": {
+          "code": "NO_FEASIBLE_PLAN",
+          "message": "Optimizer rejected workflow",
+          "stage": "runner"
+        }
+      },
+      "reconciliation": {
+        "accounting_consistent": true,
+        "complete_actual_usage": true,
+        "actual_total_cost_usd": 0.0,
+        "journal_consistent": true,
+        "recorded_attempts": 0
+      }
+    }
+  ]
+}
