@@ -1,3 +1,5 @@
+> **历史快照（2026-11-05）**：本文件原样保留历史 SHA 追踪，不是 2026-11-16 最新缺失文件清单。最新资产与修复结果请看 [`REPAIR_20261116.md`](REPAIR_20261116.md)、`ly/FILE_MANIFEST.csv` 与 `ly/DELIVERY_MANIFEST.json`。
+
 # LY Artifact Manifest
 
 Date: 2026-11-05  

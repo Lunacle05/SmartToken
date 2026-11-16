@@ -1,6 +1,18 @@
+# 最新交接导航：2026-11-16
+
+- [四模型、ML 拆分与 LLC 实际接口](docs/README_四模型_ML拆分与LLC接口.md)
+- [逐项数据集来源与用途](docs/README_逐项数据集来源与用途.md)
+- [GitHub 上传、运行条件和大权重](docs/README_GitHub上传与部署.md)
+
+**本发行 ZIP 含两种 Tokenizer 和全部冻结小模型，但不含原始 `model.safetensors`。** 原始 Data B 双模型已恢复，当前默认 `--splitter auto` 在它们存在时选择 ML；历史 README / manifest 关于大权重已打包或拆分器缺失的陈述可能属于旧阶段。如有差异，以当前实际文件、SHA256 和严格预检结果为准。
+
+---
+
+> **2026-11-16 V0.5.1 Data A 三维集成更新（请先读）：** `docs/V051_DATA_INTEGRATION_TEAM_HANDOFF_20261116.md`。已加入 Multilingual / Multimodal / Agents 的源追溯、分组隔离与 target-only Shadow 训练通路，既有 V5/C/Best8/Hybrid 原始模型保持不变。用户认可标签用于研究开发，但 **不是双人盲测 Gold**；统一四后端新 F1 尚未执行。原始“默认 V5”仅代表发布默认，不代表它性能最好。
+
 # SmartToken LY — 冻结八维分类器 + TaskDecomposer / TaskPlan + 团队接入
 
-**交付类型：只修改仓库 `ly/` 目录的源码、模型资产及说明。** 本版本在团队上传的 `SmartToken-main (3).zip` 同级架构下构建；不会提交 LLC/YJR/SYH/WYP 的任何代码修改。
+**2026-11-16 更新：** 请先阅读 [`docs/REPAIR_20261116.md`](docs/REPAIR_20261116.md)。本次已补齐原始 V5 encoder 和 Data A 输入；除了 `ly/`，另有少量 LLC 前端联调建议改动，**须 LLC 负责人审核**。后文属于原始历史说明，不再代表当前缺失状态。
 
 ## 一句话结论
 
@@ -41,6 +53,6 @@ ly/
 
 ## 特别提醒
 
-当前 ZIP **包含五份原始冻结 joblib 与原始 SPM / Tokenizer**，但**不包含体积过大的原始 `model.safetensors`**。它是真实新文本推理的硬依赖，必须由本地原件补齐并校验 SHA256。没有它不能宣称整套四模型可运行或生产验收通过。项目中不会用公共 E5 下载替代。
+当前 ZIP **包含五份原始冻结 joblib 与原始 SPM / Tokenizer**，且**现已包含来自本次上传、按 SHA256 验证的原始 `model.safetensors`**。它是真实新文本推理的硬依赖，权重哈希核对通过；是否能在 Python3.11 完成实际推理仍须安装运行依赖并进行验收，不能仅凭权重就宣称生产验收通过。项目中不会用公共 E5 下载替代。
 
 历史文件如 `README_LEGACY_SNAPSHOT.md` 属旧版交付说明，不能覆盖本 README 所列最新结论。

@@ -288,7 +288,7 @@ def _stats(frame: pd.DataFrame, candidates: pd.DataFrame) -> Dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--reviewed", default="data/processed/dataA_reviewed.parquet")
+    parser.add_argument("--reviewed", default="ly/data/annotations/dataA_reviewed.parquet")
     parser.add_argument("--out-csv", default="data/annotations/dataB_seed.csv")
     parser.add_argument("--out-parquet", default="data/annotations/dataB_seed.parquet")
     parser.add_argument("--candidates-csv", default="data/annotations/dataB_candidates.csv")

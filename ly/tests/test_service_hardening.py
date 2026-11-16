@@ -72,11 +72,7 @@ class ServiceHardeningTests(unittest.TestCase):
                     "127.0.0.1",
                     "--port",
                     str(port),
-                    "--classifier",
-                    str(
-                        PROJECT_ROOT
-                        / "ly/data/models/task_classifier/logreg/model_bundle.joblib"
-                    ),
+                    "--backend", "demo_mock", "--allow-demo-mock",
                     "--should-split-model",
                     str(
                         PROJECT_ROOT

@@ -1,4 +1,0 @@
-{
-  "targeted": "40 passed",
-  "all_existing": "47 passed, 4 failed; three old tests depend on missing V2 model, one service test assumes missing old logreg model and conflicts with frozen-V5-only entry"
-}

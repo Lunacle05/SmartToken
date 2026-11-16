@@ -31,6 +31,7 @@ from ly.src.task_decomposer.adapter import (
     task_plan_to_task_plans,
 )
 from ly.src.task_decomposer.classifier import TaskClassifier
+from ly.src.task_decomposer.demo_classifier import DemoRuleClassifier
 from ly.src.task_decomposer.research_backends import build_classifier, V5_PATH
 from ly.src.task_decomposer.decomposer import TaskDecomposer
 from ly.src.task_decomposer.ml_splitter import MlSplitter
@@ -48,33 +49,45 @@ class DecomposerService:
         classifier_path: Path | None = None,
         should_split_path: Path | None = None,
         boundary_path: Path | None = None,
-        splitter: str = "rule",
+        splitter: str = "auto",
         allow_research_backend: bool = False,
         acknowledge_research: bool = False,
-        enable_explicit_mixed: bool = False,
-        enable_explicit_parallel: bool = False,
+        allow_demo_mock: bool = False,
+        enable_explicit_mixed: bool = True,
+        enable_explicit_parallel: bool = True,
     ) -> None:
-        if backend != "v5" and not allow_research_backend:
+        if backend == "demo_mock":
+            if not allow_demo_mock:
+                raise PermissionError("DEMO MOCK is not a trained classifier: use --allow-demo-mock explicitly")
+        elif backend != "v5" and not allow_research_backend:
             raise PermissionError("Non-V5 backends require --allow-research-backend")
         if classifier_path is not None and backend != "v5":
             raise ValueError("--classifier can only override the V5 backend")
-        # Only use the frozen official V5 joblib for the default endpoint.
         if classifier_path is not None and classifier_path.resolve() != V5_PATH.resolve():
             raise ValueError("--classifier must point to the frozen official V5 file")
         self.classifier = (
+            DemoRuleClassifier() if backend == "demo_mock" else
             TaskClassifier(classifier_path) if classifier_path is not None
             else build_classifier(backend, accept_unverified_encoder=acknowledge_research)
         )
         self.backend = backend
-        self.splitter_name = splitter
-        if splitter == "ml":
-            if should_split_path is None or boundary_path is None:
-                raise ValueError("ML splitter requires both original split model paths")
-            self.splitter = MlSplitter(should_split_path, boundary_path)
-        elif splitter == "rule":
-            self.splitter = None
-        else:
+        # Keep direct DecomposerService() and the CLI consistent: auto uses
+        # the restored historical Data B models rather than silently rules.
+        if should_split_path is None:
+            should_split_path = PROJECT_ROOT / "ly/data/models/dataB_600/structural_should_split_bundle.joblib"
+        if boundary_path is None:
+            boundary_path = PROJECT_ROOT / "ly/data/models/dataB_600/boundary_gold_independent_bundle.joblib"
+        have_data_b = bool(should_split_path and boundary_path
+                           and Path(should_split_path).is_file() and Path(boundary_path).is_file())
+        if splitter not in ("auto", "ml", "rule"):
             raise ValueError(f"unsupported splitter: {splitter}")
+        if splitter == "ml" and not have_data_b:
+            raise FileNotFoundError("Data B ML splitter requires the original should_split and boundary bundles")
+        self.splitter_name = "ml" if have_data_b and splitter in ("ml", "auto") else "rule"
+        self.splitter = (MlSplitter(should_split_path, boundary_path)
+                         if self.splitter_name == "ml" else None)
+        self.splitter_evidence = (self.splitter.provenance if self.splitter is not None
+                                  else "rule_fallback_missing_dataB" if splitter == "auto" else "rule_explicit")
         self.decomposer = TaskDecomposer(
             self.classifier, splitter=self.splitter,
             enable_explicit_mixed=enable_explicit_mixed,
@@ -168,9 +181,14 @@ class Handler(BaseHTTPRequestHandler):
                     "status": "ok",
                     "schema_version": "1.0",
                     "splitter": self.service.splitter_name,
-                    "models_loaded": True,
+                    "splitter_evidence": self.service.splitter_evidence,
+                    "models_loaded": (self.service.backend != "demo_mock"
+                                      or self.service.splitter_name == "ml"),
+                    "classifier_model_loaded": self.service.backend != "demo_mock",
+                    "splitter_model_loaded": self.service.splitter_name == "ml",
                     "backend": self.service.backend,
-                    "research_only": self.service.backend != "v5",
+                    "demo_only": self.service.backend == "demo_mock",
+                    "research_only": self.service.backend not in ("v5", "demo_mock"),
                 },
             )
             self._log_request(status=200, latency_ms=(time.perf_counter()-started)*1000)
@@ -227,6 +245,7 @@ class Handler(BaseHTTPRequestHandler):
                 plan = self.service.analyze(request)
                 validate_plan_for_request(plan, request)
                 legacy = task_plan_to_task_plans(plan, request["original_prompt"])
+                legacy['run_request_v1'] = request  # optional metadata; canonical /task-plan remains authoritative
                 self._send_json(200, legacy)
                 self._log_request(status=200, request_id=request_id, latency_ms=(time.perf_counter()-started)*1000)
                 return
@@ -248,7 +267,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8101)
-    parser.add_argument("--backend", choices=["v5", "candidate_c", "best8", "hybrid_h1"], default="v5")
+    parser.add_argument("--backend", choices=["v5", "candidate_c", "best8", "hybrid_h1", "demo_mock"], default="v5")
+    parser.add_argument("--allow-demo-mock", action="store_true", help="Required for synthetic demo labels; never claim ML inference")
     parser.add_argument("--allow-research-backend", action="store_true",
                         help="Required for C / Best8 / Hybrid; never promoted to default")
     parser.add_argument("--acknowledge-research", action="store_true",
@@ -257,10 +277,12 @@ def main() -> None:
                         help="Optional absolute frozen official V5 joblib path only")
     parser.add_argument("--should-split-model", type=Path, default=PROJECT_ROOT / "ly/data/models/dataB_600/structural_should_split_bundle.joblib")
     parser.add_argument("--boundary-model", type=Path, default=PROJECT_ROOT / "ly/data/models/dataB_600/boundary_gold_independent_bundle.joblib")
-    parser.add_argument("--splitter", choices=["rule", "ml"], default="rule",
-                        help="Rule splitter works without optional DataB artifacts; ML requires original bundles")
-    parser.add_argument("--enable-explicit-mixed", action="store_true")
-    parser.add_argument("--enable-explicit-parallel", action="store_true")
+    parser.add_argument("--splitter", choices=["auto", "rule", "ml"], default="auto",
+                        help="Auto prefers original DataB ML bundles; otherwise explicitly reports rule fallback")
+    parser.add_argument("--enable-explicit-mixed", action="store_true", default=True)
+    parser.add_argument("--disable-explicit-mixed", dest="enable_explicit_mixed", action="store_false")
+    parser.add_argument("--enable-explicit-parallel", action="store_true", default=True)
+    parser.add_argument("--disable-explicit-parallel", dest="enable_explicit_parallel", action="store_false")
     parser.add_argument("--api-key", default=os.environ.get("LY_API_KEY") or os.environ.get("SMARTTOKEN_LY_API_KEY"))
     parser.add_argument("--rate-limit", type=int, default=120)
     parser.add_argument("--rate-window-seconds", type=float, default=60.0)
@@ -278,6 +300,7 @@ def main() -> None:
         splitter=args.splitter,
         allow_research_backend=args.allow_research_backend,
         acknowledge_research=args.acknowledge_research,
+        allow_demo_mock=args.allow_demo_mock,
         enable_explicit_mixed=args.enable_explicit_mixed,
         enable_explicit_parallel=args.enable_explicit_parallel,
     )

@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Mapping
 
-from .validator import validate_plan, validate_run_request
+from .validator import TaskPlanValidationError, validate_plan, validate_run_request
 
 
 class AdapterError(ValueError):
@@ -33,34 +33,46 @@ def llc_request_to_run_request(payload: Mapping[str, Any]) -> Dict[str, Any]:
     if not isinstance(payload, dict):
         raise AdapterError("INVALID_REQUEST", "request body must be a JSON object")
 
-    prompt_id = _require_nonempty_str(payload.get("prompt_id"), "prompt_id")
-    original_prompt = _require_nonempty_str(
-        payload.get("original_prompt"), "original_prompt"
-    )
+    # /plans uses prompt_id; the canonical V1.0 /task-plan uses request_id.
+    # Accept either alias, but never silently choose between conflicting IDs.
+    id_a, id_b = payload.get("prompt_id"), payload.get("request_id")
+    if id_a is not None and id_b is not None and id_a != id_b:
+        raise AdapterError("INVALID_REQUEST", "prompt_id and request_id must match")
+    prompt_id = _require_nonempty_str(id_a if id_a is not None else id_b, "prompt_id/request_id")
+    original_prompt = _require_nonempty_str(payload.get("original_prompt"), "original_prompt")
 
     input_refs = payload.get("input_refs", [])
     if input_refs:
         raise AdapterError(
             "MATERIAL_NOT_SUPPORTED",
-            "input_refs content is not supported in Task Decomposer v0.1",
+            "input_refs content is not supported in Task Decomposer v1.0; supply text in original_prompt",
         )
 
+    # Defaults apply ONLY when a legacy /plans client omitted these fields.
+    # If the user supplied settings they must not be silently overwritten.
+    defaults = {
+        "constraints": {"budget_usd": 0.0, "quality_priority": "balanced", "max_subtasks": 4, "allow_split": True},
+        "generation": {"temperature": 0.2, "max_output_tokens": 1024},
+    }
     request: Dict[str, Any] = {
-        "schema_version": "1.0",
+        "schema_version": payload.get("schema_version", "1.0"),
         "request_id": prompt_id,
         "original_prompt": original_prompt,
-        "constraints": {
-            "budget_usd": 0.0,
-            "quality_priority": "balanced",
-            "max_subtasks": 4,
-            "allow_split": True,
-        },
-        "generation": {
-            "temperature": 0.2,
-            "max_output_tokens": 1024,
-        },
     }
-    validate_run_request(request)
+    for name in ("constraints", "generation"):
+        incoming = payload.get(name)
+        if incoming is None:
+            request[name] = dict(defaults[name])
+        elif not isinstance(incoming, dict):
+            raise AdapterError("INVALID_REQUEST", f"{name} must be an object")
+        else:
+            # A provided partial object uses documented defaults only for omitted keys.
+            # Reject unexpected keys at the canonical validator below.
+            request[name] = {**defaults[name], **incoming}
+    try:
+        validate_run_request(request)
+    except TaskPlanValidationError as exc:
+        raise AdapterError("INVALID_REQUEST", str(exc)) from exc
     return request
 
 
@@ -175,6 +187,9 @@ def task_plan_to_task_plans(
             }
         )
 
+    # Non-breaking informational sidecar: the legacy executor still reads only
+    # `plans[]`, while official consumers MUST use /task-plan and V1.0 TaskPlan.
+    # Without this sidecar a legacy conversion loses the Direct alternative.
     return {
         "schema_version": "1.0",
         "plans": [
@@ -185,4 +200,5 @@ def task_plan_to_task_plans(
                 "subtasks": legacy_subtasks,
             }
         ],
+        "canonical_task_plan": dict(plan),
     }

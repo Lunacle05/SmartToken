@@ -41,7 +41,9 @@ def test_real_server_constructs_ly_taskplan_not_second_planner(monkeypatch):
     monkeypatch.setattr(serve,'build_classifier',lambda backend,**kwargs:KnownFakeClassifier())
     app=DecomposerService(enable_explicit_parallel=True)
     assert app.backend=='v5'
-    assert app.splitter_name=='rule'
+    # Default auto now picks up the restored original Data B ML bundles.
+    assert app.splitter_name=='ml'
+    assert app.splitter_evidence == 'HISTORICAL_REGISTERED_DATA_B_SHA256_VERIFIED'
     p=app.analyze(request())
     assert [t['instruction'] for t in p['subtasks']]==[
         '总结A文档，输出三个要点','总结B文档，输出三个要点']

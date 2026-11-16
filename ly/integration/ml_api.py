@@ -31,9 +31,22 @@ def _get_bridge() -> PlannerBridge:
 @app.get('/health')
 def health():
     status = artifact_status()
-    # This is artifact readiness, not an actual inference test.
+    from .bridge import DATA_B_SHOULD_SPLIT, DATA_B_BOUNDARY
     return dict(status='AVAILABLE_CODE', model_files=status,
-                note='SentenceTransformer runtime/model cache and Runner provider not verified here')
+                original_data_b_splitter_available=DATA_B_SHOULD_SPLIT.is_file() and DATA_B_BOUNDARY.is_file(),
+                note='Asset readiness only; live inference and LLM provider are separate checks')
+
+
+@app.post('/task-plan')
+def task_plan(payload: dict, authorization: str | None = Header(default=None)):
+    """Canonical TaskPlan V1.0 endpoint for YJR/LLC/SYH: Direct preserved."""
+    _check_auth(authorization)
+    try:
+        return _get_bridge().analyze(payload)
+    except ConfigurationBlocked as exc:
+        return JSONResponse(status_code=503,content={'error':str(exc),'code':'MODEL_OR_RUNTIME_NOT_READY'})
+    except (ValueError,KeyError,TypeError) as exc:
+        return JSONResponse(status_code=422,content={'error':str(exc),'code':'INVALID_REQUEST_OR_PLAN'})
 
 
 @app.post('/plans')

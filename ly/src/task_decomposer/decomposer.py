@@ -30,8 +30,8 @@ class TaskDecomposer:
         classifier: ClassificationProtocol,
         splitter: SplitterProtocol | None = None,
         *,
-        enable_explicit_mixed: bool = False,
-        enable_explicit_parallel_objects: bool = False,
+        enable_explicit_mixed: bool = True,
+        enable_explicit_parallel_objects: bool = True,
     ) -> None:
         self.classifier = classifier
         self.splitter = splitter
@@ -53,6 +53,11 @@ class TaskDecomposer:
         r"(?:最后|最终|第三步)\s*(?P<last>.+?)\s*[。.!！]?\s*$", re.S
     )
     _MIXED_ACTIONS = ("翻译", "计算", "分析", "提取", "识别", "总结", "检查", "生成", "写", "绘制", "整理", "查询", "统计", "校验", "转写", "概括")
+    # A model can find a syntactically valid split that cuts a connective away
+    # from its action. Prefer Direct to executing such an incomplete task.
+    _INCOMPLETE_TAIL_RE = re.compile(
+        r"(?:并(?:在|且|与)?|和|与|以及|并且|或者|and|or|before|after)\s*$", re.I
+    )
 
     def _explicit_parallel_instructions(self, prompt: str) -> list[str] | None:
         match = self._PARALLEL_OBJECT_RE.fullmatch(prompt)
@@ -167,6 +172,18 @@ class TaskDecomposer:
             validate_plan_for_request(plan, request)
             return plan
 
+        # Mixed sequential + parallel cues without a validated fork/join pattern
+        # must not be forced into a misleading single chain (or all-parallel DAG).
+        # Returning Direct is safer than a valid-but-semantically-false DAG.
+        prompt_text = request["original_prompt"]
+        has_sequence = bool(re.search(r"(?:先|首先|然后|接着|最后|第[一二三四]步|\b(?:first|then|finally)\b)", prompt_text, re.I))
+        has_parallel = bool(re.search(r"(?:同时|分别|\b(?:meanwhile|in parallel)\b)", prompt_text, re.I))
+        if has_sequence and has_parallel:
+            self.last_fallback_reason = "mixed_dependencies_not_confident"
+            plan = self._direct_plan(request)
+            validate_plan_for_request(plan, request)
+            return plan
+
         if self.splitter is None:
             candidates = generate_split_candidates(
                 request["original_prompt"],
@@ -179,6 +196,27 @@ class TaskDecomposer:
             )
         if len(candidates.instructions) < 2:
             self.last_fallback_reason = "no_reliable_boundary"
+            plan = self._direct_plan(request)
+            validate_plan_for_request(plan, request)
+            return plan
+
+        if any(
+            not instruction.strip()
+            or self._INCOMPLETE_TAIL_RE.search(
+                re.split(r"(?:（全局约束：| \(Global constraints:)", instruction, maxsplit=1)[0].strip()
+            )
+            for instruction in candidates.instructions
+        ):
+            self.last_fallback_reason = "split_contains_incomplete_fragment"
+            plan = self._direct_plan(request)
+            validate_plan_for_request(plan, request)
+            return plan
+
+        # "并分别" normally applies a shared output requirement to distinct
+        # objects. Without a recognized object structure, making a parallel
+        # DAG from the surrounding verbs would silently change user intent.
+        if re.search(r"同时.+?并分别", prompt_text, re.S):
+            self.last_fallback_reason = "parallel_objects_not_confident"
             plan = self._direct_plan(request)
             validate_plan_for_request(plan, request)
             return plan

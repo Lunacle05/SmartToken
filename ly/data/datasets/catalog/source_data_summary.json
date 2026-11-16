@@ -1,0 +1,54 @@
+{
+  "created_utc": "2026-11-16T07:01:46.838162+00:00",
+  "scope": "ly_only_data_overlay",
+  "original_source_files": 96,
+  "original_source_bytes": 133234813,
+  "groups": {
+    "Data A - source": 3,
+    "Data A - provenance": 3,
+    "v0.5.1 - policy": 2,
+    "v0.5.1 - diagnostic": 5,
+    "v0.5.1 - target-only Shadow": 6,
+    "v0.5.1 - rare3 review": 12,
+    "V14 - historical labels": 1,
+    "V14 - split": 1,
+    "V14 - evaluation": 7,
+    "Data B - historical gold": 11,
+    "Data B - predictions": 1,
+    "v0.5.1 - frozen 320": 7,
+    "v0.5.1 - saved predictions": 10,
+    "Legacy Reviewed - worklist": 4,
+    "Legacy Reviewed - audit": 12,
+    "v0.5.1 - historical drafts": 6,
+    "Upstream - xRouteBench": 1,
+    "Historical review archives": 4
+  },
+  "missing_sources": [
+    {
+      "asset": "Candidate C exact training pool",
+      "expected": "3,954 exact training rows, 3,621 prompt groups, per-sample inclusion ledger + split and Gold version",
+      "status": "NOT_FOUND_IN_AVAILABLE_ARCHIVES",
+      "why": "The larger Data A pool and 1,061 reviewed rows are not a drop-in substitute for the exact frozen Candidate C training split."
+    },
+    {
+      "asset": "Data B 600 original train / candidate table",
+      "expected": "dataB_600.parquet and dataB_candidates_600.parquet, 420 train / 90 valid / 90 test, boundary generation manifest",
+      "status": "NOT_FOUND_IN_AVAILABLE_ARCHIVES",
+      "why": "The two ML splitter joblib weights exist in source package, but source Silver training Parquet is absent."
+    },
+    {
+      "asset": "Truly new human adjudicated 8-dim blind Gold",
+      "expected": "signed independent evaluation with adequate support per dimension",
+      "status": "NOT_AVAILABLE",
+      "why": "v0.5.1 48/48 and old historic eval sets have already been used and are not independent human-blind Gold."
+    },
+    {
+      "asset": "Real provider token usage labels",
+      "expected": "model_id, request_id, subtask_id, provider input/output tokens, actual cost and status",
+      "status": "NOT_AVAILABLE_IN_LY_DATASETS",
+      "why": "LLC Token Predictor must obtain execution receipts from LLC/SYH/provider."
+    }
+  ],
+  "no_training_or_evaluation_was_performed": true,
+  "caution": "Contains original research TEST labels separately under TEST_GOLD_PRIVATE; not independent blind Gold."
+}

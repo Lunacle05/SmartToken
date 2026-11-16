@@ -1,3 +1,5 @@
+> **2026-11-16 修复确认：** 本次交付已恢复原始权重，SHA256 匹配；如运行环境缺 `sentence_transformers`，严格运行预检仍可能报依赖缺失。以 `docs/REPAIR_20261116.md` 为最新验收说明。
+
 # 冻结模型、Tokenizer 与大权重交付说明
 
 ## 1. 本包已包含的可验证权重
@@ -14,7 +16,7 @@
 
 所有上述资产都有原始 SHA256 校验。用 `python ly/scripts/preflight_delivery.py` 检查，详情输出为 JSON。仓库中没有任何重新保存后的 joblib。
 
-## 2. **唯一尚缺的大型权重**
+## 2. **2026-11-16 已补齐的大型权重（本段历史说明保留）**
 
 将你电脑上的原始文件原样复制到：
 
@@ -22,7 +24,7 @@
 
 **预期 SHA256**：`7a77d5da5ee721c7c740e4082447d3026b6521d3eac5edb93edb6aa88f03b7d7`
 
-不能代用公共 `intfloat/multilingual-e5-small`、不能从网络自动下载、不能用空文件占位。此包已经包含该目录里的 `modules.json`、`config.json`、`config_sentence_transformers.json`、`sentence_bert_config.json`、`1_Pooling/config.json`、`2_Normalize/config.json`、`tokenizer.json`、`tokenizer_config.json`，仅**不包含**大权重。`model.safetensors` 缺少时，V5/C/Best8/Hybrid 的**真实新文本推理不具备可运行条件**，但静态哈希、TaskPlan 和接口测试可运行。
+不能代用公共 `intfloat/multilingual-e5-small`、不能从网络自动下载、不能用空文件占位。此包已经包含该目录里的 `modules.json`、`config.json`、`config_sentence_transformers.json`、`sentence_bert_config.json`、`1_Pooling/config.json`、`2_Normalize/config.json`、`tokenizer.json`、`tokenizer_config.json`，现**包含**经本次上传 SHA256 验证的大权重。此前 `model.safetensors` 缺少时，V5/C/Best8/Hybrid 的**真实新文本推理不具备可运行条件**，但静态哈希、TaskPlan 和接口测试可运行。
 
 Windows PowerShell 校验：
 

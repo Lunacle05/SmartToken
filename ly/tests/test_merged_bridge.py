@@ -56,9 +56,11 @@ def test_mixed_explicit_fork_join_and_refs():
     assert d.last_plan_strategy == 'explicit_mixed_fork_join'
 
 
-def test_planner_default_is_unchanged_opt_in():
+def test_planner_defaults_enable_tested_explicit_grammar():
     d=TaskDecomposer(FixedTestClassifier())
-    assert d.enable_explicit_mixed is False and d.enable_explicit_parallel_objects is False
+    assert d.enable_explicit_mixed is True and d.enable_explicit_parallel_objects is True
+    p=d.analyze(request('同时总结A文档和B文档，分别输出三个要点。'))
+    assert len(p['subtasks']) == 2 and not any(t['depends_on'] for t in p['subtasks'])
 
 
 def test_llc_returns_real_ly_plan_schema():

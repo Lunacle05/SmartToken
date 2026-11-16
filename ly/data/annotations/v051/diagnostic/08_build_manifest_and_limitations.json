@@ -1,0 +1,76 @@
+{
+  "created": "2026-11-16",
+  "label_policy": "v0.5.1 (NOT YET RATIFIED by LY and YJR)",
+  "source_files": {
+    "dataA_reviewed.parquet": "d6d526913d2bd600e186365ba5670c3d463cc3471cb462a747eda0ce3a891db1",
+    "dataA_pooled.parquet": "ca47c0b54090d0e89f71377333556e21779a12f6ddff9d1daa3ddc78885a88f9",
+    "dataA_pooled_with_external.parquet": "eb48ca1edf400b9eca8a3699bd98a5b74c9653efbe4cda57ad74149be0c24132",
+    "SmartToken_LY_八维标注完整规范_v0.5.1.md": "aebcea2a8b73c6404bd652d9ca2e556c43dfbafd4ed1b07081d6b292ad809a57"
+  },
+  "source_reviewed_rows": 1061,
+  "source_human_reviewed": 1061,
+  "source_confidence": {
+    "high": 481,
+    "medium": 580
+  },
+  "source_review_layers": {
+    "ANCHOR_pilot_gold": 50,
+    "L1_source_verification": 264,
+    "L2_arena_gold": 697,
+    "L3_rule_promotion_check": 50
+  },
+  "source_weak_label_count": 14033,
+  "source_pending_review_count": 3515,
+  "source_merged_total": 18448,
+  "external_weak_rows": 900,
+  "source_reviewed_row_overlap_pooled": 1055,
+  "diagnostic_rows": 124,
+  "diagnostic_original_test_only": true,
+  "diagnostic_group_and_exact_prompt_split_checked": true,
+  "diagnostic_exclusions": {
+    "group_crosses_split": 2,
+    "exact_current_message_in_train_or_valid": 15,
+    "duplicate_group": 1
+  },
+  "diagnostic_proposed_positive_support": {
+    "coding": 8,
+    "math": 31,
+    "reasoning": 56,
+    "knowledge": 67,
+    "multimodal": 7,
+    "multilingual": 6,
+    "agents": 0,
+    "instruction_following": 32
+  },
+  "diagnostic_agents_positive_support": 0,
+  "diagnostic_policy_changed_count": 35,
+  "diagnostic_AIrereview_unchanged_count": 12,
+  "challenge_rows": 96,
+  "challenge_not_blind": true,
+  "challenge_proposed_positive_support": {
+    "coding": 20,
+    "math": 30,
+    "reasoning": 47,
+    "knowledge": 42,
+    "multimodal": 23,
+    "multilingual": 20,
+    "agents": 10,
+    "instruction_following": 24
+  },
+  "challenge_policy_changed_count": 10,
+  "AI_manual_review_proposal_rows": 61,
+  "AI_revision_proposals_count": 45,
+  "all_outputs_can_claim_independent_blind_gold": false,
+  "no_external_model_predictions_computed": true,
+  "four_backend_comparison_status": "INPUTS_READY; NOT EXECUTED",
+  "model_selection_prohibition": "Do not promote any backend from these provisional metrics. Independent dual-reviewed Gold, provenance and deployment are required.",
+  "data_governance_notes": [
+    "Original human_reviewed labels remain unchanged in original_* columns.",
+    "Proposed 0/1 labels mix existing human-reviewed labels and explicit AI suggested corrections; source distinguished row-wise.",
+    "No second independent human reviewer, adjudication signatures, or evidence of no prior model exposure were supplied.",
+    "The legacy source split and exact normalized current_message were checked; near duplicates and historical model training overlap not fully excluded.",
+    "Agents support is zero in this diagnostic origin-test subset; eight-dimensional Macro-F1 from it is not appropriate for model promotion.",
+    "External BFCL/XNLI +900 are weak labels, excluded from reference label assignment.",
+    "V1.7 team multilingual example differs from local V0.5.1 zh/en default; policy conflict needs joint decision."
+  ]
+}

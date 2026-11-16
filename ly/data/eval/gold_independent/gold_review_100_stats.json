@@ -1,0 +1,31 @@
+{
+  "total_rows": 100,
+  "by_split": {
+    "valid": 54,
+    "test": 46
+  },
+  "by_family": {
+    "direct_normal": 30,
+    "split_2_parallel": 10,
+    "split_2_sequential": 22,
+    "split_3_sequential": 15,
+    "split_4_sequential": 16,
+    "split_chinese": 7
+  },
+  "by_should_split": {
+    "direct": 30,
+    "split": 70
+  },
+  "by_review_status": {
+    "gold": 100,
+    "pending": 0
+  },
+  "by_source_label_status": {
+    "existing_gold": 18,
+    "silver_candidate": 82
+  },
+  "version": "gold_independent_v1.0.0",
+  "review_method": "human_review_user_confirmed",
+  "confirmed_at": "2026-11-05"
+  }
+}

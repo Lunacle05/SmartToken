@@ -12,6 +12,8 @@ from ly.src.task_decomposer.adapter import (
     llc_request_to_run_request, task_plan_to_task_plans,
 )
 from ly.src.task_decomposer.decomposer import TaskDecomposer
+from ly.src.task_decomposer.demo_classifier import DemoRuleClassifier
+from ly.src.task_decomposer.ml_splitter import MlSplitter
 from ly.src.task_decomposer.research_backends import (
     build_classifier, sha256_file, V5_PATH, CANDIDATE_C_PATH,
     CANDIDATE_C_VECTORIZER_PATH, BEST8_DIR, BEST8_SPM_PATH, BEST8_SPM_SHA256,
@@ -35,6 +37,14 @@ def artifact_status() -> dict[str, Any]:
         'candidate_c_feature_partner': (CANDIDATE_C_VECTORIZER_PATH, CANDIDATE_B_SHA256),
         'best8_v14_headbank': (BEST8_DIR/'research_head_bank_RESEARCH_ONLY.joblib', BEST8_SHA256),
         'best8_v14_reconstructed_spm': (BEST8_SPM_PATH, BEST8_SPM_SHA256),
+        'data_b_structural_should_split': (
+            Path(__file__).resolve().parents[1] / 'data/models/dataB_600/structural_should_split_bundle.joblib',
+            '6cd2859302d7045dbfd8fa16f47b1f987425ee963b2f83f6c647d61efe13918f'
+        ),
+        'data_b_gold_independent_boundary': (
+            Path(__file__).resolve().parents[1] / 'data/models/dataB_600/boundary_gold_independent_bundle.joblib',
+            'f239e94222f4402ef32f146953c440ba107e58ee71828b3927c3ae5ec146ae8e'
+        ),
     }
     data = {}
     for label, (path, expected) in specs.items():
@@ -49,16 +59,25 @@ def artifact_status() -> dict[str, Any]:
     return data
 
 
+DATA_B_SHOULD_SPLIT = Path(__file__).resolve().parents[1] / 'data/models/dataB_600/structural_should_split_bundle.joblib'
+DATA_B_BOUNDARY = Path(__file__).resolve().parents[1] / 'data/models/dataB_600/boundary_gold_independent_bundle.joblib'
+
+
 class PlannerBridge:
     """A single classifier/planner instance for the existing LY public entrypoint."""
     def __init__(self, classifier=None, *, backend: str = 'v5',
                  allow_research: bool = False, accept_unverified_encoder: bool = False,
-                 enable_explicit_mixed: bool = False, enable_explicit_parallel: bool = False):
+                 enable_explicit_mixed: bool = True, enable_explicit_parallel: bool = True,
+                 splitter_mode: str = 'auto', allow_demo_mock: bool = False):
         if classifier is None:
-            if backend != 'v5' and not allow_research:
+            if backend == 'demo_mock':
+                if not allow_demo_mock:
+                    raise ConfigurationBlocked('Explicit SMARTTOKEN_ALLOW_DEMO_MOCK=1 required; MOCK is not real ML')
+                classifier = DemoRuleClassifier()
+            elif backend != 'v5' and not allow_research:
                 raise ConfigurationBlocked('Research backend explicitly disabled; V5 remains default')
             status = artifact_status()
-            if not status['v5_official']['hash_verified']:
+            if backend != 'demo_mock' and not status['v5_official']['hash_verified']:
                 raise ConfigurationBlocked('Official V5 weight missing or SHA256 mismatch')
             if backend in ('candidate_c','hybrid_h1'):
                 if not status['candidate_c']['hash_verified'] or not status['candidate_c_feature_partner']['hash_verified']:
@@ -68,13 +87,33 @@ class PlannerBridge:
                         or not status['best8_v14_reconstructed_spm']['hash_verified']
                         or not accept_unverified_encoder):
                     raise ConfigurationBlocked('Best8 requires verified Head Bank and explicit research-only opt-in')
-            try:
-                classifier = build_classifier(backend,accept_unverified_encoder=accept_unverified_encoder)
-            except (OSError, ImportError, ModuleNotFoundError) as exc:
-                raise ConfigurationBlocked(f'Model inference unavailable: {type(exc).__name__}: {exc}') from exc
+            if backend != 'demo_mock':
+                try:
+                    classifier = build_classifier(backend,accept_unverified_encoder=accept_unverified_encoder)
+                except (OSError, ImportError, ModuleNotFoundError) as exc:
+                    raise ConfigurationBlocked(f'Model inference unavailable: {type(exc).__name__}: {exc}') from exc
         self.classifier = classifier
+        if splitter_mode not in ('auto', 'rule', 'ml'):
+            raise ConfigurationBlocked('SMARTTOKEN_LY_SPLITTER must be auto, rule, or ml')
+        ml_available = DATA_B_SHOULD_SPLIT.is_file() and DATA_B_BOUNDARY.is_file()
+        if splitter_mode == 'ml' and not ml_available:
+            raise ConfigurationBlocked('Data B trained bundles are missing; cannot claim ML splitter')
+        use_ml = ml_available and splitter_mode in ('auto', 'ml')
+        if use_ml and not (
+            artifact_status()['data_b_structural_should_split']['hash_verified']
+            and artifact_status()['data_b_gold_independent_boundary']['hash_verified']
+        ):
+            raise ConfigurationBlocked(
+                'Data B default model hash mismatch: refuse to unpickle unregistered production models'
+            )
+        self.splitter_name = 'ml' if use_ml else 'rule'
+        splitter = MlSplitter(DATA_B_SHOULD_SPLIT, DATA_B_BOUNDARY) if use_ml else None
+        self.splitter_evidence = (splitter.provenance if splitter is not None else
+                                  'rule_template_fallback_missing_dataB' if splitter_mode == 'auto' and not ml_available
+                                  else 'rule_explicit')
         self.decomposer = TaskDecomposer(
             classifier,
+            splitter=splitter,
             enable_explicit_mixed=enable_explicit_mixed,
             enable_explicit_parallel_objects=enable_explicit_parallel,
         )
@@ -91,7 +130,9 @@ class PlannerBridge:
         plan = self.analyze(request)
         # The LLC v1.0 format cannot accept all-zero dimensions. A structured
         # error is safer than the historical IF=1 fabrication.
-        return task_plan_to_task_plans(plan, request['original_prompt'])
+        legacy = task_plan_to_task_plans(plan, request['original_prompt'])
+        legacy['run_request_v1'] = request  # optional read-only sidecar; not the legacy executor contract
+        return legacy
 
 
 def bridge_from_environment() -> PlannerBridge:
@@ -100,6 +141,8 @@ def bridge_from_environment() -> PlannerBridge:
         backend=backend,
         allow_research=os.getenv('SMARTTOKEN_ALLOW_RESEARCH','0')=='1',
         accept_unverified_encoder=os.getenv('SMARTTOKEN_ACCEPT_UNVERIFIED_ENCODER','0')=='1',
-        enable_explicit_mixed=os.getenv('SMARTTOKEN_ENABLE_EXPLICIT_MIXED','0')=='1',
-        enable_explicit_parallel=os.getenv('SMARTTOKEN_ENABLE_EXPLICIT_PARALLEL','0')=='1',
+        enable_explicit_mixed=os.getenv('SMARTTOKEN_ENABLE_EXPLICIT_MIXED','1')=='1',
+        enable_explicit_parallel=os.getenv('SMARTTOKEN_ENABLE_EXPLICIT_PARALLEL','1')=='1',
+        splitter_mode=os.getenv('SMARTTOKEN_LY_SPLITTER','auto').strip().lower(),
+        allow_demo_mock=os.getenv('SMARTTOKEN_ALLOW_DEMO_MOCK','0')=='1',
     )

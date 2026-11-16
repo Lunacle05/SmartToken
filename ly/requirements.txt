@@ -1,10 +1,13 @@
 joblib>=1.6,<2
 numpy>=2.3,<3
 pandas>=3.0,<4
-scikit-learn>=1.9,<2
+scikit-learn==1.9.1  # restored original Data B joblib estimator version
 pyarrow>=15,<27
 sentence-transformers>=6.2,<7
 sentencepiece>=0.2.1,<0.3
 openpyxl>=3.1,<4
 torch>=2.2,<3
 safetensors>=0.4,<1
+
+# LY Prompt / DAG Streamlit UI (reuses YJR component)
+streamlit>=1.37,<2

@@ -202,7 +202,7 @@ def _stats(frame: pd.DataFrame, candidates: pd.DataFrame) -> Dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--pooled", default="ly/data/processed/dataA_pooled.parquet")
+    parser.add_argument("--pooled", default="ly/data/annotations/dataA_pooled.parquet")
     parser.add_argument("--out-csv", default="ly/data/annotations/dataB_600.csv")
     parser.add_argument("--out-parquet", default="ly/data/annotations/dataB_600.parquet")
     parser.add_argument("--candidates-csv", default="ly/data/annotations/dataB_candidates_600.csv")

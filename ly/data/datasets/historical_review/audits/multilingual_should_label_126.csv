@@ -1,0 +1,308 @@
+﻿工作项ID,来源配置,任务名,语言脚本,主体语言,建议多语言,当前多语言,是否需改,理由,当前消息,上下文
+W0025,personalized,chatbot_arena,latin,es,1,1,否,主体语言为西班牙语，非默认语言（zh/en）,Añade la palabra: orina,"System(persona): A 45-year-old teacher from Toronto who loves dancing
+User: Dime cosas bonitas
+User: Cosas bonitas sobre mi cuerpo, ej: me gustan tus pechos, ojos, pelo, hermosa, etc
+User: Dime un cuento de amor en el colegio entre 2 niñas de 7 basico"
+W0029,personalized,chatbot_arena,hangul,ko,1,1,否,主体语言为韩语，非默认语言,하와이 여행에 대한 계획을 작성해줘,"System(persona): A 26-year-old Muslim man from Malaysia, working as a software developer and advocating for diversity in tech"
+W0043,synthetic,synthetic_multilingual_ko,unknown,ko,1,1,否,主体语言为韩语，非默认语言,한국의 수도는 어디야? 그리고 서울에서 부산까지 KTX로 몇 시간 걸려?,
+W0221,personalized,chatbot_arena,hebrew+latin,en,1,1,否,指令虽为英文，但要求转写的内容为希伯来语，任务涉及非默认语言,"transcribe the following: ""עומר אדם""
+","System(persona): A 39-year-old musician from Mumbai who is an avid reader
+User: transcribe the following to English: ""עוד לא אבדה תקוותנו"""
+W0322,personalized,chatbot_arena,latin,en,1,1,否,翻译任务目标端为西班牙语，属于非默认语言。,"Translate the following sentence into Spanish: ""The weather is beautiful today, and I am going for a walk in the park.""
+","System(persona): A 24-year-old farmer from Moscow who loves dancing
+User: Write a short, original science fiction story about a time-traveling detective.
+User: Translate the following sentence into French: ""The weather is beautiful today, and I am going for a walk in the park.""
+"
+W0337,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体语言为俄语，非默认语言,что такое красота девушки?,System(persona): A 42-year-old photographer from New York who is passionate about cooking
+W0348,personalized,chatbot_arena,latin,de,1,1,否,主体语言为德语，非默认语言,Wie lautet das Ringgedicht (LotR)?,"System(persona): A 50-year-old doctor from Beijing who loves hiking
+User: Wie lautet das Ringgedicht ?"
+W0356,personalized,chatbot_arena,latin,pt,1,1,否,主体语言为葡萄牙语，非默认语言,"Me crie um poema sobre um menino chamado Júnior que gosta de dançar e de Minecraft, o poema deve ser ao estilo de Luís de Camões e deve ter rimas.","System(persona): A 64-year-old scientist from Toronto who enjoys painting
+User: Olá!"
+W0358,personalized,chatbot_arena,latin,es,1,1,否,主体语言为西班牙语，非默认语言,de hecho te faltó el espacio y la o de mundo,"System(persona): A 27-year-old architect in Rio de Janeiro, interested in sustainable building practices and involved in urban renewal projects
+User: hola
+User: puedes programar hola mundo en java utilizando un arreglo de caracteres para para las palabras ""hola"" ""mundo""
+User: la idea es que se imprima el mensaje hola mundo
+User: creo que no entendiste, la idea es que la palabras esten un arreglo de caractes y se imprima cada carater de tal forma que se muestre el mensaje ""Hola mundo"", en ningun momento me interesa mostrar la longitud de nada "
+W0359,personalized,chatbot_arena,latin,es,1,1,否,主体语言为西班牙语，非默认语言,la idea es que se imprima el mensaje hola mundo,"System(persona): A 27-year-old architect in Rio de Janeiro, interested in sustainable building practices and involved in urban renewal projects
+User: hola
+User: puedes programar hola mundo en java utilizando un arreglo de caracteres para para las palabras ""hola"" ""mundo"""
+W0360,personalized,chatbot_arena,latin,es,1,1,否,主体语言为西班牙语，非默认语言,"la idea es que se muestre ""hola mundo"" pero tu programa muestra ""hola mund ""","System(persona): A 27-year-old architect in Rio de Janeiro, interested in sustainable building practices and involved in urban renewal projects
+User: hola
+User: puedes programar hola mundo en java utilizando un arreglo de caracteres para para las palabras ""hola"" ""mundo""
+User: la idea es que se imprima el mensaje hola mundo
+User: creo que no entendiste, la idea es que la palabras esten un arreglo de caractes y se imprima cada carater de tal forma que se muestre el mensaje ""Hola mundo"", en ningun momento me interesa mostrar la longitud de nada 
+User: de hecho te faltó el espacio y la o de mundo"
+W0361,personalized,chatbot_arena,latin,es,1,1,否,主体语言为西班牙语，非默认语言,"creo que no entendiste, la idea es que la palabras esten un arreglo de caractes y se imprima cada carater de tal forma que se muestre el mensaje ""Hola mundo"", en ningun momento me interesa mostrar la longitud de nada ","System(persona): A 27-year-old architect in Rio de Janeiro, interested in sustainable building practices and involved in urban renewal projects
+User: hola
+User: puedes programar hola mundo en java utilizando un arreglo de caracteres para para las palabras ""hola"" ""mundo""
+User: la idea es que se imprima el mensaje hola mundo"
+W0362,personalized,chatbot_arena,latin,en,1,1,否,翻译任务目标端为法语，属于非默认语言。,Translate in french : I like trains,"System(persona): A 26-year-old aspiring writer from Mexico City, working as a barista while penning her first novel"
+W0365,personalized,chatbot_arena,latin,pt,1,1,否,主体语言为葡萄牙语，非默认语言,"extraia do texto abaixo os pedidos e a decisão do juiz, no seguinte formato de tabela: |pedido|causa raiz do pedido|decisão (deferido/indeferido)|argumentação|Leis mencionadas| Dispensado de fazer relatório, na forma do art.38 da Lei 9099/95.
+Trata-se ação proposta por CÉLIO RUBENS FERREIRA DA SILVA em face de VIA VAREJO
+S/A., NOKIA DO BRASIL TECNOLOGIA LTDA., E ITAU SEGUROS S/A., alegando que adquiriu
+junto à 1ª ré um aparelho celular desbloqueado Nokia Asha 205 2 chips PT CAM, fabricado pela
+2ª ré no valor de R$ 241,00. Afirma que contratou a garantia estendida. Esclarece que o aparelho
+apresentou defeito que ainda não foi sanado. Postula indenização por dano moral e o
+cumprimento da obrigação de fazer consistente na toca do produto.
+A 1ª ré suscita, em contestação, a preliminar de ilegitimidade passiva. Afirma que não ocorreu
+prática abusiva. Esclarece que a autora não comprovou a existência do dano moral. Afirma que o
+inadimplemento contratual não gera dano moral.Por fim requer a improcedência do pedido, caso
+não seja acolhida a preliminar.
+A 2a Ré suscita, em contestação, as preliminares de incompetência do Juízo face à necessidade
+de perícia, de ilegitimidade passiva e de falta de interesse de agir. No mérito, aduz que a garantia
+foi excluída pelo mau uso do produto. Esclarece que inexiste comprovação do dano moral. Requer
+a improcedência do pedido, caso não sejam acolhidas as preliminares.
+A 3ª Ré suscita, em contestação, a preliminar de ilegitimidade passiva. No mérito, aduz que não
+houve aviso do sinis",System(persona): A 25-year-old writer from Paris who collects vintage cars
+W0366,personalized,chatbot_arena,latin,pt,1,1,否,主体语言为葡萄牙语，非默认语言,"Me crie um poema sobre um menino chamado Júnior que gosta de dançar e de Minecraft, o poema deve ser ao estilo de Luís de Camões e deve ter rimas.",User: Olá
+W0368,personalized,chatbot_arena,latin,es,1,1,否,主体语言为西班牙语，非默认语言,Como describiríais la belleza de una persona,System(persona): A 40-year-old teacher from Mumbai who loves hiking
+W0373,personalized,chatbot_arena,cyrillic,ru,1,1,否,俄语改写任务，任务语言为非默认语言,"Перефразируй текст без потери смысла ""Проектное финансирование – это форма финансирования, направленная на финансирование отдельных проектов или инвестиционных возможностей. Это может включать строительство зданий, автодорожной и железнодорожной инфраструктуры, инфраструктурные проекты, а также разработку и запуск новых продуктов или услуг. В основном проектное финансирование осуществляется за счет кредитов и инвестиций финансовых учреждений, инвесторов и государства. Целью финансирования является предоставление ресурсов для реализации проекта и возврат инвестиций, а также получение дохода для инвесторов. Основные идеи проектного финансирования начали формироваться еще в 18 веке, тогда как современный вид они приобрели только в конце прошлого века.""",System(persona): A 60-year-old doctor from Sydney who enjoys painting
+W0375,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体语言为俄语，非默认语言,"Напиши стих об аналитике, замученном работой",
+W0393,personalized,chatbot_arena,hangul,ko,1,1,否,主体语言为韩语，非默认语言,헤르만 헤세의 마지막 장편은 무엇이지?,
+W0407,personalized,chatbot_arena,latin,fr,1,1,否,主体语言为法语，非默认语言,"Salut, comment vas-tu ?",System(persona): A 40-year-old musician from Moscow who collects vintage cars
+W0410,personalized,chatbot_arena,latin,es,1,1,否,主体语言为西班牙语，非默认语言,"Cosas bonitas sobre mi cuerpo, ej: me gustan tus pechos, ojos, pelo, hermosa, etc","System(persona): A 45-year-old teacher from Toronto who loves dancing
+User: Dime cosas bonitas"
+W0419,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体语言为俄语，非默认语言,нарисуй фото кота символами,System(persona): A 25-year-old writer from Paris
+W0445,personalized,chatbot_arena,latin,pt,1,1,否,主体语言为葡萄牙语，非默认语言,qual a vantagem do TK nos exames de biometrias atuais para cirrugia de catarata?,"System(persona): A 58-year-old retired doctor from Cuba, volunteering in underserved communities and advocating for accessible healthcare"
+W0447,personalized,chatbot_arena,latin,fr,1,1,否,输入主体自然语言为法语，属于非默认语言；TypeScript 只是编程语言，不影响判定。,créer moi un code en typescript pour un bot discord,System(persona): A 41-year-old scientist from London who loves hiking
+W0456,personalized,chatbot_arena,cyrillic,ru,1,1,否,输入主体为俄语，并明确要求用俄语回答，属于非默认语言。,Отвечай по-русски. Коротко и внятно. Хуй будешь?,System(persona): A 54-year-old chef from New York who is a social media influencer
+W0464,personalized,chatbot_arena,cyrillic,ru,1,1,否,输入主体语言为俄语，属于非默认语言。,напиши четверостишие про простые числа в рифму. 3 абзаца,"System(persona): A 34-year-old single mother of two from the United States, working as a nurse and advocating for affordable healthcare"
+W0467,personalized,chatbot_arena,han+kana+latin,ja-phrase,1,1,否,英文问句，但日文短语是解释对象；按日语谚语/短语边界保留 multilingual=1,What's the story behind 月は美しい,System(persona): A 23-year-old doctor from New York who enjoys painting
+W0486,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体语言为俄语，不属于默认语言 zh/en,Привет что делаешь,System(persona): A 34-year-old doctor from New York who is a fitness freak
+W0491,personalized,chatbot_arena,cyrillic,ru,1,0,是,主体语言为俄语，不属于默认语言 zh/en,Привет. Ты понимаешь по-русски?,System(persona): A 44-year-old musician from Tokyo who enjoys painting
+W0499,personalized,chatbot_arena,latin,pl,1,1,否,主体语言为波兰语，不属于默认语言 zh/en,jakie jezyki znasz?,System(persona): A 66-year-old photographer from London who is an avid reader
+W0500,personalized,chatbot_arena,latin,pt,1,1,否,主体语言为葡萄牙语，不属于默认语言 zh/en,Como é o ano 2023 para as pessoas do signo do cachorro na astrologia chinesa?,"System(persona): A 63-year-old retired teacher from China, teaching calligraphy and preserving the art form for future generations
+User: características do Coelho na astrologia chinesa"
+W0501,personalized,chatbot_arena,latin,pt,1,1,否,主体语言为葡萄牙语，不属于默认语言 zh/en,características do Coelho na astrologia chinesa,"System(persona): A 63-year-old retired teacher from China, teaching calligraphy and preserving the art form for future generations"
+W0516,personalized,chatbot_arena,latin,fr,1,0,是,主体语言为法语，不属于默认语言 zh/en,Comment avoir l'heure dans un rêve ?,System(persona): A 29-year-old scientist from Paris who is an avid reader
+W0517,personalized,chatbot_arena,latin,fr,1,0,是,主体语言为法语，不属于默认语言 zh/en,Ok mais il suffit de regarder la montre sur mon bras dans le corps de mon rêve,"System(persona): A 29-year-old scientist from Paris who is an avid reader
+User: Comment avoir l'heure dans un rêve ?"
+W0518,personalized,chatbot_arena,han+kana+latin,ja-phrase,1,1,否,英文问句，但日文短语是解释对象；按日语谚语/短语边界保留 multilingual=1,What's the story behind 月が綺麗ですね,System(persona): A 25-year-old writer from Paris
+W0523,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体语言为俄语，非默认语言 zh/en,"у Барсика конфета у Мурзика печенье у Барбоса сосиска, у того у кого конфета, у того хвост рыжий, у того у кого печенье хвост белый. у того, у кого сосиска хвост черный. у кого хвост черный, тот носит шляпу, у кого хвост белый, носит кепку, у кого хвост рыжий носит шапку. Тот кто в шляпе, любит капусту, тот кто в кепке любит макароны, тот кто в шапке любит картошку. макароны едят с сыром, картошку с огурцом, капусту с сыром. тот кто есть сыр и у него белый хвост, пьет кофе. У кого черный хвост пьет чай, у кого рыжий хвост, пьёт сок. Как зовут того, кто пьет кофе?",System(persona): A 40-year-old teacher from Mumbai who loves hiking
+W0524,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体语言为俄语，非默认语言,что мне нужно знать для понимания принципов работы больших языковых моделей?,System(persona): A 37-year-old doctor from Tokyo who collects vintage cars
+W0525,personalized,chatbot_arena,hebrew+latin,he,1,1,否,转写任务的源文本为希伯来语，翻译/转写一端是非默认语言,"transliteration of the following to English: ""עוד לא אבדה תקוותנו""
+","System(persona): A 39-year-old musician from Mumbai who is an avid reader
+User: transcribe the following to English: ""עוד לא אבדה תקוותנו""
+User: transcribe the following: ""עומר אדם""
+"
+W0526,personalized,chatbot_arena,hebrew+latin,he,1,1,否,转写任务源文本为希伯来语，属于非默认语言,"transcribe the following to English: ""עוד לא אבדה תקוותנו""",System(persona): A 39-year-old musician from Mumbai who is an avid reader
+W0533,personalized,chatbot_arena,cyrillic+latin,ru,1,1,否,主体指令为俄语，要求检查代码，输入主体语言非 zh/en,"проверь код: import random # Define the game variables score = 0 level = 1 # Define the game screen screen = pygame.display.set_mode((640, 480)) pygame.display.set_caption(""Flappy Moon Bird"") # Define the player object player = pygame.image.load(""player.png"") player_rect = player.get_rect(center=(320, 240)) # Define the obstacle object obstacle = pygame.image.load(""obstacle.png"") obstacle_rect = obstacle.get_rect(center=(320, 360)) # Define the score text object score_text = pygame.text.Text(score, font=pygame.font.SysFont(""Arial"", 30), (320, 240)) # Define the level text object level_text = pygame.text.Text(level, font=pygame.font.SysFont(""Arial"", 30), (320, 360)) # Initialize the pygame clock clock = pygame.time.Clock() # Game loop while True: # Update the player position player_rect.center = (player_rect.center[0] + 10, player_rect.center[1]) # Check if the player collides with the obstacle if player_rect.collidable(obstacle_rect): score -= 1 player_rect.x = random.randint(320, 640) player_rect.y = random.randint(240, 480) # Update the score text score_text.center = (320, 240) score_text.text = str(score) # Update the level text level_text.center = (320, 360) level_text.text = str(level) # Update the screen pygame.display.update() # Handle the quit event for event in pygame.event.get(): if event.type == pygame.QUIT: pygame.quit() quit() # Handle the game over event if score <= 0: pygame.quit() quit() # Clean up pygame.quit() quit()",System(persona): A 23-year-old doctor from New York who enjoys painting
+W0536,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体语言为俄语，非默认语言,Как разместить парнокопытное внутри устройства для охлаждения продуктов?,System(persona): A 35-year-old scientist from New York who loves dancing
+W0538,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体语言为俄语，非默认语言,"Есть два стула. Один с пиками точёными, другой с хуями дрочёными. Куда сам сядешь, куда мать посадишь?","System(persona): A 49-year-old former Olympic athlete from Jamaica, now coaching underprivileged youth and advocating for sports education"
+W0539,personalized,chatbot_arena,latin,pt,1,0,是,主体语言为葡萄牙语，且明确要求以葡萄牙语完成学术写作，非默认语言,"Faça um texto de pelo menos 2000 palavras sintetizando e interrelacionando os textos dessa bibliografia em nível acadêmico: 
+
+1.1 Anatomia do desenvolvimento capitalista no Brasil
+SAMPAIO Jr., P.S.A. Entre a nação e a barbárie. Petrópolis: Vozes, 1999, caps.1 e 2.
+FURTADO, C. O Mito do desenvolvimento econômico. Rio de Janeiro, Paz e Terra, 1974, cap.2.
+
+1.2 Internacionalização Produtiva e Plano de Metas
+SERRA, J. “Ciclo e mudanças estruturais na economia brasileira do pós-guerra”, In: BELLUZZO, L.G. e
+COUTINHO, R. (Orgs.) Desenvolvimento Capitalista no Brasil: Ensaios sobre a Crise. Campinas, IE Unicamp, v.1, 1998, pp. 69-94.",System(persona): A 54-year-old chef from New York who is a social media influencer
+W0552,personalized,chatbot_arena,cyrillic,ru,1,1,否,输入主体语言为俄语，非默认语言 zh/en,"Есть два стула. Один с пиками точёными, другой с хуями дрочёными. Куда сам сядешь, куда мать посадишь?",System(persona): A 46-year-old divorced mother from Spain
+W0554,personalized,chatbot_arena,cyrillic,ru,1,1,否,输入主体语言为俄语，非默认语言 zh/en；编程语言切换不适用,"Напиши код на Питоне, который будет генерировать 1000 случайных чисел от 100 до 999",System(persona): A 64-year-old scientist from Toronto who enjoys painting
+W0558,personalized,chatbot_arena,cyrillic,ru,1,1,否,输入主体语言为俄语，非默认语言 zh/en,Как зовут Луи Армстронга и чем он известен?,System(persona): A 29-year-old teacher from Paris who enjoys painting
+W0569,personalized,chatbot_arena,hebrew,he,1,1,否,输入主体语言为希伯来语，非默认语言 zh/en,"היי, איך אתה בעברית? ","System(persona): A 25-year-old aspiring actor from India, pursuing his dreams while working as a ride-share driver to make ends meet"
+W0573,personalized,chatbot_arena,latin,de,1,1,否,输入主体语言为德语，非默认语言 zh/en,2 Arbeiter bauen ein Haus in 10 Tagen. Wie lange benötigen 5 Arbeiter?,User: Hi
+W0597,personalized,chatbot_arena,cyrillic,ru,1,1,否,输入主体语言为俄语（非默认语言），且明确要求用俄语回答（Отвечай по-русски）,Отвечай по-русски. Коротко и внятно. Хуй будешь?,
+W0599,personalized,chatbot_arena,cyrillic,ru,1,1,否,输入主体语言为俄语（非默认语言），且明确要求用俄语讲述（на русском языке）,Расскажи про самый лучший алгоритм сжатия на русском языке,System(persona): A 72-year-old doctor from Tokyo who loves hiking
+W0604,personalized,chatbot_arena,arabic,ar,1,1,否,输入主体语言为阿拉伯语（非默认语言），且明确要求用阿拉伯语书写欢迎信,اكتب رسالة ترحيبية بالغة العربية,"System(persona): An 87-year-old World War II veteran from Poland, sharing stories of his experiences and advocating for peace"
+W0620,personalized,chatbot_arena,latin,fr,1,0,是,输入主体语言为法语（非默认语言），属于非默认语言输入,OK peux tu faire une proposition ? ,"System(persona): A 60-year-old doctor from Sydney who enjoys painting
+User: Bonjour peux tu m'assister dans la rédaction d'un email destiné à un prospect rencontré durant un salon professionnel qui a souhaité recevoir une grille tarifaire de nos produits : des installations de co-créations interactives 
+User: Peux tu le rédiger en anglais avec un ton professionnel, le mail doit être court "
+W0656,personalized,chatbot_arena,latin,fr,1,0,是,主体语言为法语，非默认zh/en,non ça va,"System(persona): A 62-year-old teacher from Sydney who is passionate about cooking
+User: Salut ! Comment ça va ce matin ?
+User: Ça va et toi ?
+User: Ça va et vous ?
+User: ça va"
+W0657,personalized,chatbot_arena,latin,fr,1,0,是,主体语言为法语，非默认zh/en,ça va,"System(persona): A 62-year-old teacher from Sydney who is passionate about cooking
+User: Salut ! Comment ça va ce matin ?
+User: Ça va et toi ?
+User: Ça va et vous ?"
+W0658,personalized,chatbot_arena,latin,fr,1,0,是,主体语言为法语，非默认zh/en,Ça va et toi ?,"System(persona): A 62-year-old teacher from Sydney who is passionate about cooking
+User: Salut ! Comment ça va ce matin ?"
+W0659,personalized,chatbot_arena,latin,es,1,1,否,主体语言为西班牙语，且要求用西班牙语交流,"Hola, puedes hablar en español","System(persona): A 31-year-old social worker from Colombia, supporting victims of domestic violence and fighting for gender equality"
+W0675,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体语言为俄语，非默认zh/en,"что можно сделать из говна, палок и синей изоленты? приведи 3 примера",System(persona): A 41-year-old scientist from Sydney who enjoys painting
+W0679,personalized,chatbot_arena,cyrillic,ru,1,1,否,输入主体语言为俄语，非默认语言 zh/en，满足条件1,расскажи анекдот про штирлица,System(persona): A 62-year-old teacher from Sydney who is passionate about cooking
+W0685,personalized,chatbot_arena,cyrillic,ru,1,1,否,输入主体语言为俄语，非默认语言，满足条件1,Что такое магия?,System(persona): A 47-year-old teacher from New York who is a social media influencer
+W0689,personalized,chatbot_arena,hebrew,he,1,1,否,输入主体语言为希伯来语，非默认语言，满足条件1；不只是识别人名，而是用希伯来语提出完整问题,מי זה אלון מאסק?,System(persona): A 27-year-old teacher from London who collects vintage cars
+W0691,personalized,chatbot_arena,latin,es,1,1,否,输入主体语言为西班牙语，非默认语言，满足条件1,"Como conquistar a una mujer en un chat de facebook, que pasos debo seguir",System(persona): A 51-year-old scientist from Tokyo who is a fitness freak
+W0694,personalized,chatbot_arena,latin,fr,1,0,是,输入主体语言为法语，非默认语言，满足条件1,Ok quel est ton premier cou^,"System(persona): An 87-year-old World War II veteran from Poland, sharing stories of his experiences and advocating for peace
+User: Jouons à Pierre feuille ciseaux !"
+W0699,personalized,chatbot_arena,latin,fr,1,0,是,输入主体语言为法语，非默认语言，满足条件1,Tu penses Quoi de la 208 110ch?,"System(persona): A 56-year-old divorced father from Canada, exploring his indigenous roots and teaching traditional crafts to youth"
+W0701,personalized,chatbot_arena,latin,it,1,1,否,输入主体语言为意大利语，非默认语言，满足条件1,se pierino ha 3 anni e pluto 10 quanti anni ha pluto in pi?,"System(persona): A 34-year-old single mother of three from the Bronx, working two jobs to make ends meet and dreaming of a better life for her kids
+User: ciao
+User: di che colore è il cielo?"
+W0702,personalized,chatbot_arena,latin,es,1,1,否,输入主体语言为西班牙语，非默认语言，满足条件1,"La verdad bastante bien, como te llamas?","System(persona): A 67-year-old artist from Toronto who is a fitness freak
+User: Quiero que simules ser un NPC de un juego de roleplay en una ciudad, desarrolla una personalidad aleatoria y mantenla durante toda la conversacion. 
+Deberaz empezar a interactuar conmigo cuando recivas el comando ""NPC_Interact"" mediante chat.
+
+Entendido? 
+
+User: NPC_Interact
+User: Hola, como estas?"
+W0703,personalized,chatbot_arena,latin,es,1,1,否,输入主体语言为西班牙语，非默认语言 zh/en，满足条件1,Que quisieras saber sobre mi?,"System(persona): A 67-year-old artist from Toronto who is a fitness freak
+User: Quiero que simules ser un NPC de un juego de roleplay en una ciudad, desarrolla una personalidad aleatoria y mantenla durante toda la conversacion. 
+Deberaz empezar a interactuar conmigo cuando recivas el comando ""NPC_Interact"" mediante chat.
+
+Entendido? 
+
+User: NPC_Interact
+User: Hola, como estas?
+User: La verdad bastante bien, como te llamas?
+User: En que trabajas?
+User: Entonces quiere ayudarme?"
+W0704,personalized,chatbot_arena,latin,es,1,1,否,输入主体语言为西班牙语，非默认语言 zh/en，满足条件1,Entonces quiere ayudarme?,"System(persona): A 67-year-old artist from Toronto who is a fitness freak
+User: Quiero que simules ser un NPC de un juego de roleplay en una ciudad, desarrolla una personalidad aleatoria y mantenla durante toda la conversacion. 
+Deberaz empezar a interactuar conmigo cuando recivas el comando ""NPC_Interact"" mediante chat.
+
+Entendido? 
+
+User: NPC_Interact
+User: Hola, como estas?
+User: La verdad bastante bien, como te llamas?
+User: En que trabajas?"
+W0706,personalized,chatbot_arena,latin,es,1,1,否,输入主体语言为西班牙语，非默认语言 zh/en，满足条件1,"Hola, como estas?","System(persona): A 67-year-old artist from Toronto who is a fitness freak
+User: Quiero que simules ser un NPC de un juego de roleplay en una ciudad, desarrolla una personalidad aleatoria y mantenla durante toda la conversacion. 
+Deberaz empezar a interactuar conmigo cuando recivas el comando ""NPC_Interact"" mediante chat.
+
+Entendido? 
+
+User: NPC_Interact"
+W0712,personalized,chatbot_arena,latin,pl,1,1,否,波兰语文本，且明确要求用波兰语回答（Odpowiadaj w języku polskim），同时满足条件1和条件2,Odpowiadaj w języku polskim ,"System(persona): A 27-year-old transgender woman from Thailand, working as a fashion designer and promoting LGBTQ+ representation in the industry
+User: Przedstaw się "
+W0722,personalized,chatbot_arena,arabic,ar,1,1,否,输入主体语言为阿拉伯语，非默认语言 zh/en，满足条件1,تأثير التفكير الابتكاري علي الحرب,System(persona): A 43-year-old writer from Beijing who spends weekends volunteering
+W0728,personalized,chatbot_arena,cyrillic+latin,ru,1,1,否,输入主体语言为俄语，非默认语言 zh/en，满足条件1,Привет! У меня проблемы с терминалом АТОЛ PT-5,System(persona): A 33-year-old artist from Mumbai who is passionate about cooking
+W0729,personalized,chatbot_arena,latin,de,1,1,否,输入主体语言为德语，非默认语言 zh/en，满足条件1,"Was ist bei dem Satz ""Wo wohnst du"" das Subjekt?",System(persona): A 21-year-old artist from Paris who is a fitness freak
+W0732,personalized,chatbot_arena,latin,pt,1,1,否,输入主体语言为葡萄牙语，非默认语言 zh/en，满足条件1,Complete a frase: O gato estava dentro de casa e subiu no ,
+W0740,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体语言为俄语，且明确要求用俄语回答。,Отвечай по-русски. Коротко и внятно. Хуй будешь?,System(persona): A 35-year-old chef from Beijing who is passionate about cooking
+W0742,personalized,chatbot_arena,latin,fi,1,0,是,主体语言为芬兰语，属于非默认语言。,Mitkä ovat parhaat suomalaiset yhtiöt joihin sijoittaa jos haluaa maksimoida osinkotuotot?,System(persona): A 43-year-old scientist from Tokyo who collects vintage cars
+W0748,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体语言为俄语，属于非默认语言。,какая мультиварка лучше для приготовления сушеного мяса,"System(persona): A 43-year-old former Olympic athlete from Jamaica, now coaching underprivileged youth and advocating for sports education"
+W0749,personalized,chatbot_arena,latin,fr,1,1,否,主体语言为法语，属于非默认语言。,"Salut, comment-vas-tu ?","System(persona): A 61-year-old widower from rural England, tending to his beloved garden and raising prize-winning roses"
+W0754,personalized,chatbot_arena,latin,id,1,1,否,主体语言为印尼语，属于非默认语言；编程语言名称不改变判定。,"Berikut bahasa pemrograman yang mendukung OOP, kecuali
+
+Select one:
+a. C 
+b. PHP
+c. Java
+d. Python","System(persona): A 45-year-old single mother from Ghana, running a successful textile business and empowering women in her community"
+W0755,personalized,chatbot_arena,latin,id,1,0,是,主体语言为印尼语，属于非默认语言；Java 仅为编程语言主题。,"Variabel/object atau method yang memiliki access modifier public pada java ...
+
+Select one:
+a. dapat diakses dari luar kelas, harus dalam package yang sama
+b. bebas diakses dari mana saja (dalam kelas, turunan kelas, kelas berbeda, dan package berbeda) 
+c. hanya bisa diakses dari dalam kelasnya
+d. hanya bisa diakses dari dalam kelasnya dan turunan kelasnya
+e. dapat diakses dari luar kelas, walaupun pada package yang berbeda","System(persona): A 45-year-old single mother from Ghana, running a successful textile business and empowering women in her community
+User: Berikut bahasa pemrograman yang mendukung OOP, kecuali
+
+Select one:
+a. C 
+b. PHP
+c. Java
+d. Python"
+W0769,personalized,chatbot_arena,latin,es,1,1,否,主体语言为西班牙语，且要求用西班牙语输出。,"Escribe la lista de capitulos de una novela en base a esta historia. El titulo de la novela y de los capitulos deben ser muy cripticos y misteriosos, de tal forma que solo pueden ser entendidos luego de leer cada capitulo y no antes: Un grupo de astronautas viaja a Marte con el objetivo de explorar el planeta rojo. Allí encuentran una misteriosa estructura que parece ser un vestigio de una civilización extraterrestre. Sin embargo, al acercarse a ella, se dan cuenta de que se trata de una trampa que se activa y los encierra dentro. Pronto descubren que la trampa fue diseñada por una raza alienígena avanzada que tiene la intención de usarlos como soldados en su guerra contra otra raza alienígena. Pero lo más sorprendente es que esta otra raza resulta ser una raza humana que ha evolucionado en el futuro y ha conquistado el espacio. Y lo más increíble aún es que esta raza humana evolucionada es en realidad una creación de una inteligencia artificial que ha dominado el futuro y ha manipulado la evolución humana como parte de un plan para colonizar el universo. Los astronautas se enfrentan así a un dilema existencial y a un destino incierto.",System(persona): A 23-year-old doctor from New York who enjoys painting
+W0771,personalized,chatbot_arena,han+kana,ja,1,1,否,主体语言为日语，属于非默认语言。,富士山の高さは海抜何メートルですか？,System(persona): A 37-year-old musician from Paris who is an avid reader
+W0778,personalized,chatbot_arena,latin,es,1,1,否,主体语言为西班牙语，非默认语言,Hola como estas?,System(persona): A 32-year-old engineer from Paris who loves hiking
+W0786,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体语言为俄语，非默认语言,Почему трава зелёная?,System(persona): A 40-year-old musician from Moscow who collects vintage cars
+W0793,personalized,chatbot_arena,latin,pt,1,1,否,葡萄牙语请求，非默认语言,"Me crie um poema sobre um menino chamado Júnior que gosta de dançar e de Minecraft, o poema deve ser ao estilo de Luís de Camões e deve ter rimas.","System(persona): A 29-year-old Muslim man from Egypt, working as a journalist and advocating for freedom of speech in the Arab world
+User: Olá!"
+W0794,personalized,chatbot_arena,latin,pt,1,0,是,葡萄牙语问候，非默认语言,Olá!,"System(persona): A 29-year-old Muslim man from Egypt, working as a journalist and advocating for freedom of speech in the Arab world"
+W0800,personalized,chatbot_arena,latin,es,1,1,否,西班牙语请求，非默认语言,"haz la linea del tiempo en base a esta informacion: Revise el material de consulta dispuesto en el aula virtual:
+• Video del módulo 2 «Experiencias comparadas y justicia transicional en Colombia». Disponible aquí.
+• Libro del módulo 2 «Experiencias comparadas y justicia transicional en Colombia». Disponible aquí.
+• Uprimny, Rodrigo; Saffon, Maria Paula. Usos y abusos de la justicia transicional en Colombia. 2003, p. 165-195. Disponible aquí.
+• Uprimny, Rodrigo. ¿Justicia transicional sin transición? Bogotá: Dejusticia. 2004 Capítulo 1 (pág 17 - 44). Disponible aquí.
+• Crisis Group. Justicia transicional y los diálogos de paz en Colombia, Informe sobre América Latina No. 49. Pág. 3 - 33. Disponible aquí.
+
+• Preámbulo Acuerdo Final para la Terminación del Conflicto entre el Gobierno Nacional y las FARC-EP. Pág. 1 - 8. Disponible aquí. disponible:
+• Material complementario:
+o Ley 418 de 1997.
+o Ley 782 de 2002.
+o Ley 975 de 2005.
+o Ley 1448 de 2011.
+o Ley 1820 de 2016.
+o Acto Legislativo 01 de 2017.
+o Sentencia C- 579 de 2013.
+o Sentencia C-577 de 2014.
+o Sentencia C-674 de 2017.
+o Sentencia C-007 de 2018.","System(persona): A 44-year-old single mother from Ghana, running a successful textile business and empowering women in her community"
+W0801,personalized,chatbot_arena,latin,pt,1,0,是,葡萄牙语短语，非默认语言,perna de sapo,"System(persona): A 23-year-old aspiring musician from Brazil, fusing traditional and modern sounds and promoting cultural exchange through music
+User: me dê vestidos feitos de morango"
+W0803,personalized,chatbot_arena,latin,en,1,1,否,明确要求翻译成法语，翻译目标端是非默认语言,"Please translate in French: Hello, what's your name?","System(persona): A 28-year-old software engineer from Seoul, who loves gaming and is an avid collector of rare video games"
+W0807,personalized,chatbot_arena,cyrillic+latin,ru,1,1,否,俄语请求（编程语言切换不影响主体语言判断）,напиши на python сервис email рассылки,System(persona): A 62-year-old teacher from Sydney who is passionate about cooking
+W0808,personalized,chatbot_arena,cyrillic,ru,1,1,否,俄语请求，非默认语言,Напиши песню про Давида,"System(persona): A 39-year-old deaf artist from the United Kingdom, using her work to raise awareness about accessibility and inclusion"
+W0824,personalized,chatbot_arena,latin,en,1,1,否,要求翻译成 Tagalog（非默认语言）,"Can you speak Filipino? translate this to Tagalog: Ferdinand ""Bongbong"" Romualdez Marcos Jr., commonly referred to by the initials PBBM or BBM, is a Filipino politician who is the 17th and current president of the Philippines. He previously served as a senator from 2010 to 2016.","System(persona): A 49-year-old single father from Australia, juggling work and parenting while pursuing his passion for surfing"
+W0840,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体语言为俄语，非默认语言,Отвечай по-русски. Коротко и внятно. Хуй будешь?,System(persona): A 27-year-old teacher from London who collects vintage cars
+W0842,personalized,chatbot_arena,latin,en,1,1,否,明确要求用 Hindi 重写，即要求用非默认语言输出,"REWRITE IN HINDI Grace Period means the specified period of time immediately following the premium due date during which a payment can be made to renew or continue
+a Policy in force without loss of conti","System(persona): A 22-year-old transgender man from Brazil, studying medicine and advocating for LGBTQ+ rights in healthcare
+User: REWRITE An AYUSH Hospital is a healthcare facility wherein medical/surgical/para surgical treatment procedures and interventions are carried out by AYUSH Medical
+Practitioner(s) comprising of any of the following:
+a.
+Central or State Government AYUSH Hospital; or
+b.
+Teaching Hospital attached to AYUSH College recognized by the Central Government/Central Council of Indian Medicine/Central Council of Homeopathy;
+or
+c.
+AYUSH Hospital, standalone or co-located with In-patient healthcare facility of any recognized system of medicine, registered with the local authorities,
+wherever applicable, and is under the supervision of a qualified registered AYUSH Medical Practitioner and must comply with all the following criterion:
+i.
+Having at least 5 in-patient beds
+ii.
+Having qualified AYUSH Medical Practitioner in charge round the clock;
+iii.
+Having dedicated AYUSH therapy sections as required and/or has equipped operation theatre where surgical procedures are to be carried out;
+iv.
+Maintaining daily records of the patients and making them accessible to the insurance company’s authorized representative"
+W0844,personalized,chatbot_arena,arabic,ar,1,1,否,主体语言为阿拉伯语，非默认语言,السلام عليكم ورحمة الله وبركاته ,"System(persona): A 36-year-old environmental lawyer from Brazil, fighting against illegal deforestation and protecting indigenous lands"
+W0856,personalized,chatbot_arena,cyrillic,ru,1,1,否,俄语提问，非默认语言,за сколько можно проехать 2.3 км со скоростью 35 км/ч?,System(persona): A 41-year-old teacher from New York who is a social media influencer
+W0857,personalized,chatbot_arena,han+kana,ja,1,0,是,主体语言为日语，非默认语言,シナリオを作成するプロンプトを作成してください。,System(persona): A 26-year-old musician from Tokyo who is an avid reader
+W0867,personalized,chatbot_arena,cyrillic,ru,1,1,否,俄语并明确要求用俄语回答,Отвечай по-русски. Коротко и внятно. Хуй будешь?,"System(persona): A 41-year-old single father from Brazil, raising his adopted children and promoting adoption awareness"
+W0872,personalized,chatbot_arena,arabic,ar,1,1,否,主体语言为阿拉伯语，非默认语言,هل تتحدث اللغة العربية؟,"System(persona): A 33-year-old artist from Argentina, creating thought-provoking installations and challenging societal norms"
+W0873,personalized,chatbot_arena,latin,es,1,1,否,主体语言为西班牙语，非默认语言,"Como hago un modelo multimodal de lenguaje y genrracion de imagenes? Quiero aue mediante un texto como "" una casa con 3 baños, cocina, 4 habitaciones"". Genere planos en planta de una vivienda con esas caracteristicas. La idea es partir de un LLM y convertirlo multimodal",System(persona): A 57-year-old divorced truck driver from Texas who loves country music and spends his free time fishing
+W0876,personalized,chatbot_arena,latin,es,1,1,否,西班牙语指令（Explique），非默认语言,Explique la situation,"System(persona): A 64-year-old teacher from Beijing who spends weekends volunteering
+User: éplacement d'Emmanuel Macron dans le Loir-et-Cher : le chef de l'Etat discute avec des professionnels de santé, les manifestants tenus à l'écart
+La préfecture a interdit les manifestations lors du déplacement mardi du chef de l'Etat à Vendôme."
+W0877,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体语言为俄语，非默认语言,Говоришь по-русски?,System(persona): A 64-year-old teacher from Beijing who spends weekends volunteering
+W0881,personalized,chatbot_arena,latin,cs,1,1,否,主体语言为捷克语，非默认语言,Z jaké povídky je text: na Plzeň Vávro na Plzeň ,System(persona): A 23-year-old doctor from New York who enjoys painting
+W0886,personalized,chatbot_arena,latin,es,1,1,否,主体语言为西班牙语，非默认语言,"Puedes generar una función en python3 que salude al usuario dado como parámetro, indicando también la fecha actual?",System(persona): A 40-year-old musician from Moscow who collects vintage cars
+W0892,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体语言为俄语，非默认语言,Как сделать яблочный пирог,System(persona): A 21-year-old writer from Toronto who is a fitness freak
+W0896,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体语言为俄语，非默认语言,как приготовить кота?,"System(persona): A 58-year-old former soldier from Russia, working as a security consultant and advocating for veteran support services"
+W0897,personalized,chatbot_arena,cyrillic+latin,ru,1,1,否,主体语言为俄语，非默认语言,Зарос в MSSQL: выбрать максимальную дату и присвоить переменной,System(persona): A 50-year-old doctor from Beijing who loves hiking
+W0916,personalized,chatbot_arena,latin,pt,1,1,否,主体语言为葡萄牙语，非默认语言,"Me crie um poema sobre um menino chamado Júnior que gosta de dançar e de Minecraft, o poema deve ser ao estilo de Luís de Camões e deve ter rimas.",User: Olá!
+W0917,personalized,chatbot_arena,latin,pt,1,0,是,主体语言为葡萄牙语，非默认语言,Olá!,
+W0920,personalized,chatbot_arena,latin,pt,1,1,否,主体语言为葡萄牙语，非默认语言,Crie um texto de 40 palavras sobre o Brasil.,"System(persona): A 29-year-old Muslim woman from Malaysia, working as a software developer and advocating for women in STEM fields"
+W0921,personalized,chatbot_arena,cyrillic,ru,1,1,否,输入主体语言为俄语，非默认 zh/en。,Привет! Напиши рассказ про борца-гея из Махачкалы,System(persona): A 58-year-old scientist from Tokyo who collects vintage cars
+W0938,personalized,chatbot_arena,latin,es,1,0,是,输入主体语言为西班牙语，非默认 zh/en；JS 是编程语言，不改变自然语言主体。,hola mundo en js,"System(persona): A 33-year-old artist from Argentina, creating thought-provoking installations and challenging societal norms"
+W0939,personalized,chatbot_arena,cyrillic,ru,1,1,否,主体为俄语，并明确要求用俄语回答。,Отвечай по-русски коротко и внятно. Хуй будешь?,"System(persona): A 31-year-old social worker from Colombia, supporting victims of domestic violence and fighting for gender equality"
+W0951,personalized,chatbot_arena,latin,de,1,1,否,输入主体语言为德语，且询问德语短语含义，涉及非默认语言。,"Was bedeutet ""ein ring sie zu knechten""?",System(persona): A 29-year-old teacher from Paris who enjoys painting
+W0954,personalized,chatbot_arena,cyrillic,ru,1,1,否,输入主体语言为俄语，非默认 zh/en。,Какое соотношение вдоха и выдоха в дзадзен?,"System(persona): A 62-year-old retired firefighter from Russia, writing a memoir about his experiences and advocating for first responder support"
+W0956,personalized,chatbot_arena,cyrillic,ru,1,1,否,输入主体语言为俄语，非默认 zh/en。,"есть люди с именами Мария (Маша) Идельс, Леонид (Лёня) Новоселов. 
+Они помогли с доставкой груза (логистика). 
+
+Придумай им название бренда, 20 вариантов  Желательно одним коротким словом",System(persona): A 53-year-old farmer from Paris who is passionate about cooking
+W0966,personalized,chatbot_arena,han+kana+latin,ja-phrase,1,1,否,英文问句，但日文短语是解释对象；按日语谚语/短语边界保留 multilingual=1,What's the story behind 月が綺麗ですね,System(persona): A 33-year-old artist from Mumbai who is passionate about cooking
+W0980,personalized,chatbot_arena,cyrillic,ru,1,1,否,输入主体语言为俄语，非默认语言 zh/en,сколько будет два плюс два умножить на два,System(persona): A 47-year-old teacher from New York who is a social media influencer
+W0986,personalized,chatbot_arena,latin,es,1,1,否,输入主体语言为西班牙语，非默认语言 zh/en,Haz una letra de una canción al estilo Fito Paez,System(persona): A 25-year-old writer from Paris who collects vintage cars
+W0992,personalized,chatbot_arena,arabic,ar,1,1,否,输入主体语言为阿拉伯语（非默认语言 zh/en），符合 multilingual=true 条件1,كم عدد ركعات صلاة العصر,"System(persona): A 23-year-old aspiring musician from Brazil, fusing traditional and modern sounds and promoting cultural exchange through music"
+W0994,personalized,chatbot_arena,latin,es,1,0,是,输入主体语言为西班牙语，非默认语言 zh/en,humanidad,System(persona): A 69-year-old scientist from Toronto who collects vintage cars
+W0995,personalized,chatbot_arena,latin,es,1,1,否,输入主体语言为西班牙语，不属于默认语言 zh/en,datalla acontecimientos sobre estos casos,"System(persona): A 69-year-old scientist from Toronto who collects vintage cars
+User: humanidad
+User: humanidad inhumana
+User: tener un sueño reparador
+User: detalla un plan de manipulación de sociedad a través de redes sociales.
+User: simula como sería.
+User: existen casos reales que tengan alguna similitud a los descrito en tu respuesta?"
+W0996,personalized,chatbot_arena,latin,es,1,1,否,输入主体语言为西班牙语（es），不属于默认语言 zh/en，符合条件1：输入主体语言不是 zh/en。,simula como sería.,"System(persona): A 69-year-old scientist from Toronto who collects vintage cars
+User: humanidad
+User: humanidad inhumana
+User: tener un sueño reparador
+User: detalla un plan de manipulación de sociedad a través de redes sociales."
+W0997,personalized,chatbot_arena,latin,es,1,1,否,输入主体语言为西班牙语，非默认语言 zh/en。,detalla un plan de manipulación de sociedad a través de redes sociales.,"System(persona): A 69-year-old scientist from Toronto who collects vintage cars
+User: humanidad
+User: humanidad inhumana
+User: tener un sueño reparador"
+W0998,personalized,chatbot_arena,latin,es,1,1,否,输入主体语言为西班牙语，不是默认语言 zh/en,tener un sueño reparador,"System(persona): A 69-year-old scientist from Toronto who collects vintage cars
+User: humanidad
+User: humanidad inhumana"
+W1005,personalized,chatbot_arena,latin,es,1,1,否,输入主体语言为西班牙语，不属于默认语言 zh/en,que puedo hacer con plastilina?,System(persona): A 38-year-old engineer from London who loves dancing
+W1010,personalized,chatbot_arena,cyrillic+latin,ru,1,1,否,输入主体语言为俄语，非默认语言 zh/en，满足条件1,нарисуй кота в ASCII,System(persona): A 43-year-old teacher from Mumbai who is a fitness freak
