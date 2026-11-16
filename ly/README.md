@@ -1,146 +1,46 @@
-# LY Deliverable v1.0.0
+# SmartToken LY — 冻结八维分类器 + TaskDecomposer / TaskPlan + 团队接入
 
-这是 **LY Task Decomposer 的独立交付包**。
+**交付类型：只修改仓库 `ly/` 目录的源码、模型资产及说明。** 本版本在团队上传的 `SmartToken-main (3).zip` 同级架构下构建；不会提交 LLC/YJR/SYH/WYP 的任何代码修改。
 
-本包只包含 LY 自己负责的代码、测试、文档、评估证据，以及 LY 自己维护的跨组接口说明。
+## 一句话结论
 
-不包含：
+- **当前正式默认**：官方 V5（冻结，历史八维 Macro-F1=0.6726）。
+- **当前可保留的主要研发基线**：Candidate C（冻结，旧191 VALID八维 Macro-F1=0.7491；之前48条研究 Test 的 Macro-F1=0.7455）。
+- **研究候选**：Best8、Hybrid-H1。后者固定为 C 的 Coding/Reasoning + Best8 六维；**未证明超过 C**。
+- **最新修复**：V14 五维已使用历史重建 SentencePiece 128 tokens、prompt-only 384维 normalized Embedding；V5 三维仍走独立 FastTokenizer 512 tokens；阈值、模型文件均不变。
+- **目标仍是可信独立 Gold 上八维正类 Macro-F1≥0.85，挑战0.90**。没有证据宣称当前已经达标。
 
-- YJR 源代码
-- LLC 源代码
-- SYH 源代码
-- WYP 源代码
-- 模型权重
-- 原始大数据集
-- 本地数据库
-- 运行日志
+## 首先阅读
 
----
+1. [GitHub 交付范围 / 启动 / 验收](docs/README_GitHub交付与启动.md)
+2. [全部模型权重、Encoder 及 Git LFS](docs/README_权重与Encoder.md)
+3. [八维真实指标与指标口径](docs/README_八维评估结果.md)
+4. [LLC / YJR / SYH 对接契约](docs/README_团队接口联调.md)
+5. [v0.5.1 八维标注完整规范](docs/SmartToken_LY_八维标注完整规范_v0.5.1.md)
+6. [V14 最终输入路径证据](reviews/v14_original_input_path_confirmation/v14_original_input_path_confirmation.md)
 
-## 1. 目录结构
-
-```text
-LY_Deliverable_v1.0.0/
-├─ README.md
-├─ MISSING_DELIVERABLES.md
-├─ CHANGE_SCOPE.md
-├─ FILE_MANIFEST.csv
-├─ ly/
-│  ├─ README.md
-│  ├─ requirements.txt
-│  ├─ src/task_decomposer/
-│  ├─ scripts/
-│  ├─ tests/
-│  ├─ docs/
-│  ├─ fixtures/
-│  ├─ data/eval/gold_independent/
-│  ├─ data/real_prompts/
-│  └─ experiments/
-├─ docs/
-└─ integration/
-```
-
----
-
-## 2. 模块说明
-
-| 路径 | 内容 |
-|---|---|
-| `ly/src/task_decomposer/` | LY 核心模块：RunRequest 校验、TaskPlan 生成、DAG 校验、分类器、splitter、adapter |
-| `ly/scripts/` | 训练、评估、服务、active learning、真实流量导入、监控、告警等脚本 |
-| `ly/tests/` | LY 单元测试、gold 测试、服务加固测试 |
-| `ly/docs/` | LY 模块级设计、运行、审查、真实流量、上下文、材料、授权说明 |
-| `ly/fixtures/` | RunRequest / TaskPlan 示例 |
-| `ly/data/eval/gold_independent/` | 独立 gold 测试集与泄漏检查证据 |
-| `ly/data/real_prompts/` | 真实用户流量导入模板、示例和校验结果 |
-| `ly/experiments/` | gold 评估、PR 曲线、错误分析、回归结果 |
-| `docs/` | LY 阶段报告、交付清单、部署、运维、安全、复现、版本冻结 |
-| `integration/` | LY 维护的跨组接口与内部集成 runner，不包含其他组员源代码 |
-
----
-
-## 3. 运行边界
-
-本包是 **交付快照**，不是完整自运行工程。
-
-原因：
-
-1. 模型权重被排除。
-2. 原始大数据被排除。
-3. `integration/team_e2e_internal_10.py` 和 `integration/team_e2e_internal_30.py` 依赖完整 `SmartToken-main` 中的 YJR / LLC / SYH 模块。
-
-如果要在完整工程中运行：
-
-```powershell
-cd SmartToken-main
-python -X utf8 -m unittest discover -s ly/tests -v
-python -X utf8 ly/scripts/e2e_mock.py
-python -X utf8 ly/scripts/evaluate_task_decomposer.py
-python -X utf8 ly/scripts/evaluate_gold_test.py
-```
-
-模型权重与数据 artifact 的 SHA256 见：
+## 核心目录
 
 ```text
-docs/ARTIFACT_MANIFEST.md
+ly/
+├── src/task_decomposer/   # 唯一正式 TaskDecomposer、TaskPlan、规则/ML split、DAG 校验、冻结分类后端
+├── scripts/               # LY 服务、离线评估、权重校验和训练历史脚本
+├── integration/           # LY 侧的 LLC / SYH / YJR 适配入口；不修改其他成员源码
+├── models/v5/             # 原始 V5 joblib
+├── experiments/shadow_candidates_v3/  # Candidate C + Candidate B 冻结原件
+├── experiments/best8_v14_v5/           # V14 Head Bank、SPM、V5 Bundle、研究协议与 OOF
+├── data/models/task_classifier/.../embedding_model/  # Tokenizer/模型配置；需本地补 model.safetensors
+├── evaluation/            # 修复前历史预测的可追溯聚合指标，不包含私有 Test Gold
+├── reviews/               # V14 原始训练输入来源证据
+├── tests/                 # 定向回归与数据流测试
+├── docs/                  # 交付/权重/评估/团队联调说明及历史文档
+├── requirements.txt
+├── .gitattributes          # 巨型 safetensors 的 Git LFS 规则
+└── .gitignore
 ```
 
----
+## 特别提醒
 
-## 4. 当前 LY 状态
+当前 ZIP **包含五份原始冻结 joblib 与原始 SPM / Tokenizer**，但**不包含体积过大的原始 `model.safetensors`**。它是真实新文本推理的硬依赖，必须由本地原件补齐并校验 SHA256。没有它不能宣称整套四模型可运行或生产验收通过。项目中不会用公共 E5 下载替代。
 
-已完成：
-
-1. RunRequest / TaskPlan v1.7 主链路
-2. 独立 gold 测试集
-3. Sentence Transformer 分类器
-4. Active Learning v1 / v2
-5. 服务认证、限流、日志、监控、告警
-6. PR 曲线与错误分析
-7. 真实用户流量导入接口
-8. LY 侧跨组接口
-9. 版本冻结准备文档
-
-仍被外部阻塞：
-
-1. 真实用户流量日志
-2. 真实 Token Predictor
-3. 真实 Provider Adapter
-4. 真实 model pool
-5. 真实 usage / cost / latency
-
-详细缺口见：
-
-```text
-MISSING_DELIVERABLES.md
-```
-
----
-
-## 5. 复现入口
-
-完整复现说明：
-
-```text
-docs/REPRODUCIBILITY.md
-```
-
-模型与数据版本：
-
-```text
-docs/ARTIFACT_MANIFEST.md
-```
-
-服务运行：
-
-```text
-ly/docs/Service_Runbook.md
-```
-
-真实流量导入：
-
-```text
-ly/docs/Real_Traffic_Intake_Schema.md
-ly/scripts/collect_real_prompts.py
-```
-
+历史文件如 `README_LEGACY_SNAPSHOT.md` 属旧版交付说明，不能覆盖本 README 所列最新结论。

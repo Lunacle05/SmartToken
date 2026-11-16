@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+.venv/
+logs/
+TaskPlan.json
+runs/
+*.sqlite3
+*.db
+# Legacy labelled datasets and evaluation Gold: retain only in approved local archive;
+# do not commit them publicly without an explicit provenance/privacy review.
+data/eval/gold_independent/
+experiments/best8_v14_v5/active_learning_gold_v4_4000.csv

@@ -1,0 +1,261 @@
+{
+  "plan_id": "LY_V14_V16_CHAMPION_CHALLENGER",
+  "plan_date": "2026-11-10",
+  "research_only": true,
+  "objective": {
+    "positive_class_f1_each_target": 0.9,
+    "macro_f1_target": 0.9,
+    "macro_definition": "mean of eight positive-class F1 values"
+  },
+  "label_order": [
+    "coding",
+    "math",
+    "reasoning",
+    "knowledge",
+    "multimodal",
+    "multilingual",
+    "agents",
+    "instruction_following"
+  ],
+  "data": {
+    "source": "V12 verified 3831 row historical reviewed dataset",
+    "train": 2434,
+    "validation": 603,
+    "retrospective_research_holdout": 794,
+    "development_pool_rows": 3037,
+    "development_pool_splits": [
+      "train",
+      "valid"
+    ],
+    "group_by": [
+      "V12 group_id",
+      "normalized prompt",
+      "conversation root"
+    ],
+    "historical_holdout_can_select_models": false,
+    "v9_ai_provisional_is_gold": false
+  },
+  "validation": {
+    "outer": {
+      "strategy": "GroupKFold",
+      "n_splits": 5,
+      "seed": 20261110
+    },
+    "inner": {
+      "strategy": "GroupKFold",
+      "n_splits": 3
+    },
+    "threshold_grid": [
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8
+    ],
+    "bootstrap": {
+      "unit": "group_id",
+      "n_repeats": 1500,
+      "paired": true
+    },
+    "report": [
+      "f1",
+      "precision",
+      "recall",
+      "average_precision",
+      "tp",
+      "fp",
+      "fn",
+      "support_pos",
+      "macro_f1",
+      "micro_f1",
+      "exact_match"
+    ]
+  },
+  "feature_space_candidates": {
+    "embedding_lr": {
+      "embedding_dim": 384,
+      "C": [
+        0.3,
+        1.0,
+        3.0
+      ],
+      "class_weight": [
+        "none",
+        "balanced"
+      ]
+    },
+    "early_fusion_lr": {
+      "word_ngram": [
+        1,
+        2
+      ],
+      "word_max_features": 25000,
+      "char_analyzer": "char_wb",
+      "char_ngram": [
+        3,
+        5
+      ],
+      "char_max_features": 35000,
+      "embedding_scale": [
+        2.0
+      ],
+      "embedding_scale_followup_if_winner": [
+        1.0,
+        4.0
+      ],
+      "C": [
+        0.3,
+        1.0,
+        3.0
+      ],
+      "class_weight": [
+        "none",
+        "balanced"
+      ]
+    },
+    "late_fusion": {
+      "weights": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "choose_on_inner_only": true
+    }
+  },
+  "experiments": [
+    {
+      "id": "EXP-00",
+      "title": "Tokenizer and input parity",
+      "priority": "P0",
+      "date": "2026-11-10",
+      "targets": [
+        "all"
+      ]
+    },
+    {
+      "id": "EXP-01",
+      "title": "Same-fold baseline and head registry",
+      "priority": "P0",
+      "date": "2026-11-11",
+      "targets": [
+        "all"
+      ]
+    },
+    {
+      "id": "EXP-02",
+      "title": "Embedding vs early vs late fusion",
+      "priority": "P0",
+      "date": "2026-11-12",
+      "targets": [
+        "all"
+      ]
+    },
+    {
+      "id": "EXP-03",
+      "title": "Reasoning hard examples",
+      "priority": "P0",
+      "date": "2026-11-13",
+      "targets": [
+        "reasoning"
+      ]
+    },
+    {
+      "id": "EXP-04",
+      "title": "Instruction-following constraint features",
+      "priority": "P0",
+      "date": "2026-11-13",
+      "targets": [
+        "instruction_following"
+      ]
+    },
+    {
+      "id": "EXP-05",
+      "title": "Math and Agents specialized heads",
+      "priority": "P1",
+      "date": "2026-11-14",
+      "targets": [
+        "math",
+        "agents"
+      ]
+    },
+    {
+      "id": "EXP-06",
+      "title": "Selected context / truncation",
+      "priority": "P1",
+      "date": "2026-11-14",
+      "targets": [
+        "all"
+      ],
+      "requires": [
+        "EXP-00"
+      ]
+    },
+    {
+      "id": "EXP-07",
+      "title": "Small MLP head",
+      "priority": "P2",
+      "date": "optional",
+      "targets": [
+        "reasoning",
+        "instruction_following"
+      ]
+    },
+    {
+      "id": "EXP-08",
+      "title": "Multimodal low support and metadata",
+      "priority": "P0",
+      "date": "2026-11-15",
+      "targets": [
+        "multimodal"
+      ]
+    },
+    {
+      "id": "EXP-09",
+      "title": "Train-only label conflict and weak labels",
+      "priority": "P2",
+      "date": "optional",
+      "targets": [
+        "all"
+      ]
+    },
+    {
+      "id": "EXP-10",
+      "title": "Per-label selection, rollback and TaskPlan integration",
+      "priority": "P0",
+      "date": "2026-11-17",
+      "targets": [
+        "all"
+      ]
+    }
+  ],
+  "promotion_gate": {
+    "needs_same_folds_and_labels": true,
+    "pooled_oof_f1_min_gain": 0.02,
+    "min_non_degrading_folds_of_five": 4,
+    "pr_auc_max_drop": 0.02,
+    "max_precision_drop": 0.03,
+    "max_recall_drop": 0.03,
+    "group_bootstrap_prefer_ci_above_zero": true,
+    "multimodal_auto_promotion_allowed": false,
+    "independent_blind_required_for_verified_90_percent_claim": true
+  },
+  "release": {
+    "must_preserve_v5_rollback": true,
+    "taskplan_schema_version": "1.0",
+    "integration_deadline": "2026-11-17",
+    "final_deadline": "2026-11-25",
+    "llm_adapter_owner": "LLC",
+    "classifier_owner": "LY",
+    "assistant_classifier_coowner": "YJR"
+  }
+}

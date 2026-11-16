@@ -1,0 +1,130 @@
+{
+  "status": "RESEARCH_ONLY_NOT_PRODUCTION_READY",
+  "development_samples": 3037,
+  "final_choices": {
+    "coding": {
+      "family": "F1_EARLY_LR",
+      "cid": 5,
+      "config": {
+        "C": 3.0,
+        "class_weight": "balanced"
+      },
+      "alpha": 1.0,
+      "threshold": 0.5,
+      "threshold_source": "INNER_OOF_F1",
+      "inner_oof_f1": 0.8542094455852156,
+      "inner_oof_ap": 0.9132746652287161,
+      "inner_positive_support": 239,
+      "inner_negative_support": 2798
+    },
+    "math": {
+      "family": "F0_EMBED_LR",
+      "cid": 5,
+      "config": {
+        "C": 3.0,
+        "class_weight": "balanced"
+      },
+      "alpha": 1.0,
+      "threshold": 0.65,
+      "threshold_source": "INNER_OOF_F1",
+      "inner_oof_f1": 0.784037558685446,
+      "inner_oof_ap": 0.873013595434163,
+      "inner_positive_support": 432,
+      "inner_negative_support": 2605
+    },
+    "reasoning": {
+      "family": "F2_LATE_FUSION",
+      "cid": 5,
+      "config": {
+        "C": 3.0,
+        "class_weight": "balanced"
+      },
+      "alpha": 0.5,
+      "threshold": 0.45,
+      "threshold_source": "INNER_OOF_F1",
+      "inner_oof_f1": 0.6764091858037579,
+      "inner_oof_ap": 0.7201015532762617,
+      "inner_positive_support": 848,
+      "inner_negative_support": 2189
+    },
+    "knowledge": {
+      "family": "F0_EMBED_LR",
+      "cid": 4,
+      "config": {
+        "C": 3.0,
+        "class_weight": null
+      },
+      "alpha": 1.0,
+      "threshold": 0.4,
+      "threshold_source": "INNER_OOF_F1",
+      "inner_oof_f1": 0.84223242329065,
+      "inner_oof_ap": 0.919119500738719,
+      "inner_positive_support": 1855,
+      "inner_negative_support": 1182
+    },
+    "multimodal": {
+      "family": "F0_EMBED_LR",
+      "cid": 5,
+      "config": {
+        "C": 3.0,
+        "class_weight": "balanced"
+      },
+      "alpha": 1.0,
+      "threshold": 0.5,
+      "threshold_source": "FIXED_LOW_SUPPORT",
+      "inner_oof_f1": 0.3561643835616438,
+      "inner_oof_ap": 0.4040221734920613,
+      "inner_positive_support": 25,
+      "inner_negative_support": 3012
+    },
+    "multilingual": {
+      "family": "F0_EMBED_LR",
+      "cid": 4,
+      "config": {
+        "C": 3.0,
+        "class_weight": null
+      },
+      "alpha": 1.0,
+      "threshold": 0.3,
+      "threshold_source": "INNER_OOF_F1",
+      "inner_oof_f1": 0.9300567107750473,
+      "inner_oof_ap": 0.9592654934057989,
+      "inner_positive_support": 274,
+      "inner_negative_support": 2763
+    },
+    "agents": {
+      "family": "F1_EARLY_LR",
+      "cid": 3,
+      "config": {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "alpha": 1.0,
+      "threshold": 0.55,
+      "threshold_source": "INNER_OOF_F1",
+      "inner_oof_f1": 0.7299270072992701,
+      "inner_oof_ap": 0.7697895625547135,
+      "inner_positive_support": 215,
+      "inner_negative_support": 2822
+    },
+    "instruction_following": {
+      "family": "F1_EARLY_LR",
+      "cid": 4,
+      "config": {
+        "C": 3.0,
+        "class_weight": null
+      },
+      "alpha": 1.0,
+      "threshold": 0.35,
+      "threshold_source": "INNER_OOF_F1",
+      "inner_oof_f1": 0.7438752783964365,
+      "inner_oof_ap": 0.8166023236677411,
+      "inner_positive_support": 864,
+      "inner_negative_support": 2173
+    }
+  },
+  "artifact_sha256": "fd6fd5fb5299a1e2610747512cc8846dba09da7d74239501fddc4260dd69f7cf",
+  "holdout_evaluation_used": false,
+  "smoke_test": "PASSED_8_SAMPLES",
+  "seconds": 34.71
+}

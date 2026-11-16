@@ -1,0 +1,558 @@
+{
+  "validation": {
+    "v5": {
+      "macro_f1": 0.6126875,
+      "dimensions": {
+        "coding": {
+          "F1": 0.8,
+          "TP": 4,
+          "FP": 0,
+          "FN": 2,
+          "TN": 42,
+          "support": 6
+        },
+        "math": {
+          "F1": 0.77778,
+          "TP": 14,
+          "FP": 7,
+          "FN": 1,
+          "TN": 26,
+          "support": 15
+        },
+        "reasoning": {
+          "F1": 0.61538,
+          "TP": 16,
+          "FP": 19,
+          "FN": 1,
+          "TN": 12,
+          "support": 17
+        },
+        "knowledge": {
+          "F1": 0.66667,
+          "TP": 12,
+          "FP": 3,
+          "FN": 9,
+          "TN": 24,
+          "support": 21
+        },
+        "multimodal": {
+          "F1": 0.91667,
+          "TP": 11,
+          "FP": 0,
+          "FN": 2,
+          "TN": 35,
+          "support": 13
+        },
+        "multilingual": {
+          "F1": 1.0,
+          "TP": 4,
+          "FP": 0,
+          "FN": 0,
+          "TN": 44,
+          "support": 4
+        },
+        "agents": {
+          "F1": 0.0,
+          "TP": 0,
+          "FP": 1,
+          "FN": 2,
+          "TN": 45,
+          "support": 2
+        },
+        "instruction_following": {
+          "F1": 0.125,
+          "TP": 3,
+          "FP": 40,
+          "FN": 2,
+          "TN": 3,
+          "support": 5
+        }
+      }
+    },
+    "candidate_c": {
+      "macro_f1": 0.718505,
+      "dimensions": {
+        "coding": {
+          "F1": 0.90909,
+          "TP": 5,
+          "FP": 0,
+          "FN": 1,
+          "TN": 42,
+          "support": 6
+        },
+        "math": {
+          "F1": 0.81081,
+          "TP": 15,
+          "FP": 7,
+          "FN": 0,
+          "TN": 26,
+          "support": 15
+        },
+        "reasoning": {
+          "F1": 0.61538,
+          "TP": 16,
+          "FP": 19,
+          "FN": 1,
+          "TN": 12,
+          "support": 17
+        },
+        "knowledge": {
+          "F1": 0.72727,
+          "TP": 16,
+          "FP": 7,
+          "FN": 5,
+          "TN": 20,
+          "support": 21
+        },
+        "multimodal": {
+          "F1": 0.96,
+          "TP": 12,
+          "FP": 0,
+          "FN": 1,
+          "TN": 35,
+          "support": 13
+        },
+        "multilingual": {
+          "F1": 1.0,
+          "TP": 4,
+          "FP": 0,
+          "FN": 0,
+          "TN": 44,
+          "support": 4
+        },
+        "agents": {
+          "F1": 0.66667,
+          "TP": 1,
+          "FP": 0,
+          "FN": 1,
+          "TN": 46,
+          "support": 2
+        },
+        "instruction_following": {
+          "F1": 0.05882,
+          "TP": 1,
+          "FP": 28,
+          "FN": 4,
+          "TN": 15,
+          "support": 5
+        }
+      }
+    },
+    "best8": {
+      "macro_f1": 0.74684625,
+      "dimensions": {
+        "coding": {
+          "F1": 1.0,
+          "TP": 6,
+          "FP": 0,
+          "FN": 0,
+          "TN": 42,
+          "support": 6
+        },
+        "math": {
+          "F1": 0.81081,
+          "TP": 15,
+          "FP": 7,
+          "FN": 0,
+          "TN": 26,
+          "support": 15
+        },
+        "reasoning": {
+          "F1": 0.58182,
+          "TP": 16,
+          "FP": 22,
+          "FN": 1,
+          "TN": 9,
+          "support": 17
+        },
+        "knowledge": {
+          "F1": 0.74074,
+          "TP": 20,
+          "FP": 13,
+          "FN": 1,
+          "TN": 14,
+          "support": 21
+        },
+        "multimodal": {
+          "F1": 0.91667,
+          "TP": 11,
+          "FP": 0,
+          "FN": 2,
+          "TN": 35,
+          "support": 13
+        },
+        "multilingual": {
+          "F1": 1.0,
+          "TP": 4,
+          "FP": 0,
+          "FN": 0,
+          "TN": 44,
+          "support": 4
+        },
+        "agents": {
+          "F1": 0.66667,
+          "TP": 2,
+          "FP": 2,
+          "FN": 0,
+          "TN": 44,
+          "support": 2
+        },
+        "instruction_following": {
+          "F1": 0.25806,
+          "TP": 4,
+          "FP": 22,
+          "FN": 1,
+          "TN": 21,
+          "support": 5
+        }
+      }
+    },
+    "hybrid_h1": {
+      "macro_f1": 0.7396775,
+      "dimensions": {
+        "coding": {
+          "F1": 0.90909,
+          "TP": 5,
+          "FP": 0,
+          "FN": 1,
+          "TN": 42,
+          "support": 6
+        },
+        "math": {
+          "F1": 0.81081,
+          "TP": 15,
+          "FP": 7,
+          "FN": 0,
+          "TN": 26,
+          "support": 15
+        },
+        "reasoning": {
+          "F1": 0.61538,
+          "TP": 16,
+          "FP": 19,
+          "FN": 1,
+          "TN": 12,
+          "support": 17
+        },
+        "knowledge": {
+          "F1": 0.74074,
+          "TP": 20,
+          "FP": 13,
+          "FN": 1,
+          "TN": 14,
+          "support": 21
+        },
+        "multimodal": {
+          "F1": 0.91667,
+          "TP": 11,
+          "FP": 0,
+          "FN": 2,
+          "TN": 35,
+          "support": 13
+        },
+        "multilingual": {
+          "F1": 1.0,
+          "TP": 4,
+          "FP": 0,
+          "FN": 0,
+          "TN": 44,
+          "support": 4
+        },
+        "agents": {
+          "F1": 0.66667,
+          "TP": 2,
+          "FP": 2,
+          "FN": 0,
+          "TN": 44,
+          "support": 2
+        },
+        "instruction_following": {
+          "F1": 0.25806,
+          "TP": 4,
+          "FP": 22,
+          "FN": 1,
+          "TN": 21,
+          "support": 5
+        }
+      }
+    }
+  },
+  "research_test": {
+    "v5": {
+      "macro_f1": 0.63037,
+      "dimensions": {
+        "coding": {
+          "F1": 0.83333,
+          "TP": 5,
+          "FP": 0,
+          "FN": 2,
+          "TN": 41,
+          "support": 7
+        },
+        "math": {
+          "F1": 0.91892,
+          "TP": 17,
+          "FP": 3,
+          "FN": 0,
+          "TN": 28,
+          "support": 17
+        },
+        "reasoning": {
+          "F1": 0.65455,
+          "TP": 18,
+          "FP": 19,
+          "FN": 0,
+          "TN": 11,
+          "support": 18
+        },
+        "knowledge": {
+          "F1": 0.63158,
+          "TP": 12,
+          "FP": 6,
+          "FN": 8,
+          "TN": 22,
+          "support": 20
+        },
+        "multimodal": {
+          "F1": 0.91667,
+          "TP": 11,
+          "FP": 2,
+          "FN": 0,
+          "TN": 35,
+          "support": 11
+        },
+        "multilingual": {
+          "F1": 0.85714,
+          "TP": 3,
+          "FP": 0,
+          "FN": 1,
+          "TN": 44,
+          "support": 4
+        },
+        "agents": {
+          "F1": 0.0,
+          "TP": 0,
+          "FP": 0,
+          "FN": 2,
+          "TN": 46,
+          "support": 2
+        },
+        "instruction_following": {
+          "F1": 0.23077,
+          "TP": 6,
+          "FP": 40,
+          "FN": 0,
+          "TN": 2,
+          "support": 6
+        }
+      }
+    },
+    "candidate_c": {
+      "macro_f1": 0.74551375,
+      "dimensions": {
+        "coding": {
+          "F1": 0.85714,
+          "TP": 6,
+          "FP": 1,
+          "FN": 1,
+          "TN": 40,
+          "support": 7
+        },
+        "math": {
+          "F1": 0.87179,
+          "TP": 17,
+          "FP": 5,
+          "FN": 0,
+          "TN": 26,
+          "support": 17
+        },
+        "reasoning": {
+          "F1": 0.66667,
+          "TP": 18,
+          "FP": 18,
+          "FN": 0,
+          "TN": 12,
+          "support": 18
+        },
+        "knowledge": {
+          "F1": 0.83721,
+          "TP": 18,
+          "FP": 5,
+          "FN": 2,
+          "TN": 23,
+          "support": 20
+        },
+        "multimodal": {
+          "F1": 0.95652,
+          "TP": 11,
+          "FP": 1,
+          "FN": 0,
+          "TN": 36,
+          "support": 11
+        },
+        "multilingual": {
+          "F1": 1.0,
+          "TP": 4,
+          "FP": 0,
+          "FN": 0,
+          "TN": 44,
+          "support": 4
+        },
+        "agents": {
+          "F1": 0.66667,
+          "TP": 1,
+          "FP": 0,
+          "FN": 1,
+          "TN": 46,
+          "support": 2
+        },
+        "instruction_following": {
+          "F1": 0.10811,
+          "TP": 2,
+          "FP": 29,
+          "FN": 4,
+          "TN": 13,
+          "support": 6
+        }
+      }
+    },
+    "best8": {
+      "macro_f1": 0.72455375,
+      "dimensions": {
+        "coding": {
+          "F1": 0.93333,
+          "TP": 7,
+          "FP": 1,
+          "FN": 0,
+          "TN": 40,
+          "support": 7
+        },
+        "math": {
+          "F1": 0.82927,
+          "TP": 17,
+          "FP": 7,
+          "FN": 0,
+          "TN": 24,
+          "support": 17
+        },
+        "reasoning": {
+          "F1": 0.63158,
+          "TP": 18,
+          "FP": 21,
+          "FN": 0,
+          "TN": 9,
+          "support": 18
+        },
+        "knowledge": {
+          "F1": 0.74074,
+          "TP": 20,
+          "FP": 14,
+          "FN": 0,
+          "TN": 14,
+          "support": 20
+        },
+        "multimodal": {
+          "F1": 0.88,
+          "TP": 11,
+          "FP": 3,
+          "FN": 0,
+          "TN": 34,
+          "support": 11
+        },
+        "multilingual": {
+          "F1": 0.85714,
+          "TP": 3,
+          "FP": 0,
+          "FN": 1,
+          "TN": 44,
+          "support": 4
+        },
+        "agents": {
+          "F1": 0.57143,
+          "TP": 2,
+          "FP": 3,
+          "FN": 0,
+          "TN": 43,
+          "support": 2
+        },
+        "instruction_following": {
+          "F1": 0.35294,
+          "TP": 6,
+          "FP": 22,
+          "FN": 0,
+          "TN": 20,
+          "support": 6
+        }
+      }
+    },
+    "hybrid_h1": {
+      "macro_f1": 0.71941625,
+      "dimensions": {
+        "coding": {
+          "F1": 0.85714,
+          "TP": 6,
+          "FP": 1,
+          "FN": 1,
+          "TN": 40,
+          "support": 7
+        },
+        "math": {
+          "F1": 0.82927,
+          "TP": 17,
+          "FP": 7,
+          "FN": 0,
+          "TN": 24,
+          "support": 17
+        },
+        "reasoning": {
+          "F1": 0.66667,
+          "TP": 18,
+          "FP": 18,
+          "FN": 0,
+          "TN": 12,
+          "support": 18
+        },
+        "knowledge": {
+          "F1": 0.74074,
+          "TP": 20,
+          "FP": 14,
+          "FN": 0,
+          "TN": 14,
+          "support": 20
+        },
+        "multimodal": {
+          "F1": 0.88,
+          "TP": 11,
+          "FP": 3,
+          "FN": 0,
+          "TN": 34,
+          "support": 11
+        },
+        "multilingual": {
+          "F1": 0.85714,
+          "TP": 3,
+          "FP": 0,
+          "FN": 1,
+          "TN": 44,
+          "support": 4
+        },
+        "agents": {
+          "F1": 0.57143,
+          "TP": 2,
+          "FP": 3,
+          "FN": 0,
+          "TN": 43,
+          "support": 2
+        },
+        "instruction_following": {
+          "F1": 0.35294,
+          "TP": 6,
+          "FP": 22,
+          "FN": 0,
+          "TN": 20,
+          "support": 6
+        }
+      }
+    }
+  }
+}
