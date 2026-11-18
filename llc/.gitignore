@@ -16,3 +16,5 @@ node_modules/
 *.pid
 *.zip
 *.tar.gz
+# Official tokenizer files are deployed separately using their hash manifest.
+artifacts/qwen-tokenizer/

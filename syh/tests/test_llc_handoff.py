@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def evidence(name='english'):
-    return json.loads((ROOT / f'llc/docs/evidence/prediction-{name}.json').read_text(encoding='utf-8'))
+    llc_root = ROOT if (ROOT/'pipeline.py').is_file() else ROOT/'llc'
+    return json.loads((llc_root / f'docs/evidence/prediction-{name}.json').read_text(encoding='utf-8'))
 
 
 class SyntheticCatalog(Catalog):

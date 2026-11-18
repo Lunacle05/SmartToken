@@ -61,6 +61,7 @@ Mock API 默认将运行账本存入 `syh/logs/mock_runs.sqlite3`，相同 reque
 - `src/contracts.py`：V1.0 结构、DAG、预测覆盖及 LLC 结果校验。
 - `src/llc_handoff.py`：LLC 原生预测结果经 YJR Catalog 和完整输入计数适配后，调用现有优化器。[11/18 接入记录](docs/LLC_HANDOFF_2026_11_18.md)。
 - `server.py`：服务器环境检查、API 启动及单条请求执行和对账。[AutoDL 准备说明](docs/AUTODL_PREPARATION.md)。
+- `team_integration.py`：服务器真实 ML/DL、LLC Adapter 与 YJR/SYH 的装配。[服务器合并记录](docs/SERVER_INTEGRATION_2026_11_18.md)。
 - `src/optimizer/`：完整美元成本、约束、唯一精确求解器（可分离求解/分支定界）及最终选择。
 - `src/workflow_runner/runner.py`：拓扑执行、上下文传递、预算预检、显式重试及账本。
 - `src/service.py`：LY → YJR → LLC → SYH 主链路和 JSONL。

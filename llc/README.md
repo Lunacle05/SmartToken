@@ -1,6 +1,8 @@
 # SmartToken：任务规划与 Token 预测交付版
 
-更新日期：2026-11-18。仓库外层按要求放在 `llc/`，进入以后全部按功能组织，不再包含 `llc/ly/syh/yjr` 这种按组员名字命名的内部项目或兼容链接。
+更新日期：2026-11-18。仓库外层位于 `llc/`。ML/DL 和模型调用按功能组织，服务器集成时导入仓库根部的 SYH/YJR 实现。
+
+SYH 接入已提供 `syh.team_integration:create_service`、单任务 Ollama Adapter、持久化账本和认证网关转发。服务器执行 `bash scripts/start-syh.sh` 后，Web 网关 POST `/api/v1/run` 可接收冻结 RunRequest。默认质量检查启用，Qwen 尚缺目录质量评分时返回不可行。说明见仓库根部 `syh/docs/SERVER_INTEGRATION_2026_11_18.md`。
 
 **当前结论：可以交给 SYH 开始写优化算法、联调真实预测接口；还不能宣称任意输入均可全自动优化并执行。** 已在服务器实际跑通英文 prompt → ML 规划/八维标签 → DL v3 → 50 个已训练模型的输出 Token 预测，并通过真实 HTTP 与 Node 网关验证。中文复杂输入有真实预测，但部分仍返回 `needs_review`；依赖步骤在获得实际上游输出前不会伪造完整预测。实测结果见 [交付验收](docs/交付验收.md)。
 
@@ -188,6 +190,6 @@ python scripts/smoke_real.py --outdir outputs/real-check-001
 
 ## 6. 交给 SYH 的范围
 
-请从 [optimization/README.md](optimization/README.md) 开始。现在可以接入真实 `TaskPlan + prediction_matrix` 开发优化算法；候选模型价格、质量门槛、成本口径和真实调用资格须另外提供并验证。`optimization/solver.py` 有明确接口，尚未替 SYH 实现算法。
+请从 [optimization/README.md](optimization/README.md) 开始。`optimization/solver.py` 已复用现有 SYH 求解器，输入需先补全完整输入计数并按冻结 CandidateMatrix 筛选。模型目录、质量和计价来源随配置提供。
 
 ML 权重目前只是 37 条训练请求、11 条验证请求的人工审核种子版本。DL v3 有 50 个固定模型、历史测试集 MAE 1186.59 Token，不能把历史公共测试当成独立依赖子任务准确率证明。保留这些限制是交付状态的一部分。

@@ -15,8 +15,8 @@ def build_optimization_input(prediction_result: dict, candidate_matrix: dict) ->
         raise ValueError("prediction is incomplete or requires review/context")
     if prediction_result.get("status") != "ok" or prediction_result.get("pending_predictions"):
         raise ValueError("only complete predictions may enter optimization")
-    if not isinstance(candidate_matrix, dict) or not isinstance(candidate_matrix.get("candidates"), list) or not candidate_matrix["candidates"]:
-        raise ValueError("supply real candidate_matrix.candidates with model capabilities and prices")
+    if not isinstance(candidate_matrix, dict):
+        raise ValueError("supply CandidateMatrix")
     request_id = prediction_result["request_id"]
     if candidate_matrix.get("request_id") != request_id:
         raise ValueError("candidate_matrix request_id must match prediction request_id")
@@ -24,7 +24,17 @@ def build_optimization_input(prediction_result: dict, candidate_matrix: dict) ->
     if matrix.get("request_id") != request_id:
         raise ValueError("prediction_matrix request_id mismatch")
     model_ids = {row["model_id"] for row in matrix["predictions"]}
-    if any(not isinstance(row, dict) or row.get("model_id") not in model_ids for row in candidate_matrix["candidates"]):
+    if "eligible_models" in candidate_matrix:
+        eligible = candidate_matrix["eligible_models"]
+        if not isinstance(eligible, dict) or not eligible or any(not isinstance(mids, list) for mids in eligible.values()):
+            raise ValueError("invalid eligible_models")
+        selected = [mid for mids in eligible.values() for mid in mids]
+    else:
+        rows = candidate_matrix.get("candidates")
+        if not isinstance(rows, list) or not rows or any(not isinstance(row, dict) for row in rows):
+            raise ValueError("supply candidate model rows")
+        selected = [row.get("model_id") for row in rows]
+    if any(mid not in model_ids for mid in selected):
         raise ValueError("candidates must use trained model IDs; no fuzzy matching")
     return {"run_request": prediction_result["run_request"], "task_plan": prediction_result["task_plan"],
             "prediction_matrix": matrix, "candidate_matrix": candidate_matrix}

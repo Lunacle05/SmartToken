@@ -188,13 +188,13 @@ async function reportRoute(req,res) {
  * authz, tenant isolation, rate limiting and auditing around every route.
  */
 async function forwardService(req,res,{
-  url,apiKey='',method='POST',payload=null
+  url,apiKey='',method='POST',payload=null,timeoutMs=45000
 }) {
   if(!url) return sendJSON(res,501,{
     error:'对接服务尚未配置：请在后端配置 ML / DL / Executor 服务地址；也可在前端导入 JSON 文件。'
   });
   const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),45000);
+  const timer=setTimeout(()=>controller.abort(),timeoutMs);
   try {
     const response=await fetch(url,{
       method,signal:controller.signal,
@@ -293,6 +293,9 @@ createServer(async(req,res)=>{
     if(req.method==='POST'&&pathname==='/api/plans') return await gatewayML(req,res);
     if(req.method==='POST'&&pathname==='/api/token-predictions') return await gatewayDL(req,res);
     if(req.method==='POST'&&pathname==='/api/executions') return await gatewayExecutor(req,res);
+    if(req.method==='POST'&&pathname==='/api/v1/run') return await forwardService(req,res,{
+      url:process.env.SYH_RUN_SERVICE_URL,apiKey:process.env.SMARTTOKEN_API_KEY,payload:await readJSON(req),timeoutMs:180000
+    });
     if(req.method==='GET'&&pathname==='/api/model-pool') {
       if(!process.env.DL_MODEL_POOL_SERVICE_URL)
         return sendJSON(res,200,{source:'local_ollama',models:MODEL?[{model_id:MODEL}]:[]});
