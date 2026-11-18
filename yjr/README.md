@@ -1,5 +1,7 @@
 # YJR · 11/10 交付（2026-11-08 更新）
 
+2026-11-18 已从与 DL 预测器匹配的 LLMRouterBench 原始记录恢复 Qwen3-8B 的编程、数学、推理、知识历史分数。全部 15,527 条模型记录精确匹配，说明与复现见 [同源能力参考](docs/QWEN_DATASET_QUALITY.md)。
+
 **READY_FOR_REVIEW**。审阅页已读取 LY 的归档 TaskPlan，可导入同请求的预测和决策，并展示正式与理论候选。八维 F1 归档复算、子任务覆盖审阅和 SYH 穷举核对见 [11/10 交接](docs/handoff_2026-11-10.md)。
 
 **真实模型目录已单独补齐**：当前入口 `configs/models.json` 包含 7 个真实型号；版本/官方价格分档及来源见 `configs/model_sources.json`，质量规则见 `configs/quality_policy.json`。只使用真实公开数据。按用户要求调用保持未验证，不进行模型 API 请求；当前可执行 CandidateMatrix 因而保守为空，离线公开质量核查可独立使用。[完整交付与复现](docs/REAL_CATALOG.md)。

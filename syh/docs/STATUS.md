@@ -4,6 +4,8 @@
 
 ## 11/18 LLC 接入进度
 
+同源质量参考已补齐。已从当前 DL 对应的 LLMRouterBench 数据精确匹配 Qwen3-8B 的 15,527 条逐题评分，恢复四项训练部分的历史能力参考，其他四维保留未知。文件为 yjr/data/catalog/qwen3_dataset_quality.json，量化部署差异和口径详见 yjr/docs/QWEN_DATASET_QUALITY.md。
+
 服务器合并已完成。单任务 Ollama Adapter、真实输入计数、RunService 工厂、冻结 API 网关及 SQLite 已部署。服务器 LLC 241 项、SYH 99 项回归通过。默认质量模式的 12 个拒绝路径均有对账记录且生成调用数为零。
 
 用户随后明确要求继续，已在独立联调进程使用未评分 Qwen，完成三条真实 ML/DL Direct 链路及两个经审核的 Split Runner 专项。7 次调用计数与账本一致。独立答案核查四个场景通过，一个两期复利错误（应 121、输出 110）。至少十条完整真实自动端到端仍待 ML 复核和更多案例支持，详见 SERVER_INTEGRATION_2026_11_18.md。
