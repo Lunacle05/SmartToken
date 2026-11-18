@@ -17,7 +17,7 @@
 
 Qwen 缺少 YJR 目录维度质量评分，默认质量规则拒绝未知分数。服务器保持 SMARTTOKEN_INTEGRATION_ALLOW_UNKNOWN_QUALITY=0。
 
-已经对十个不同英文任务请求和两个 Split Runner 验收计划进行默认模式检查。一个英文质数请求和两个 Split 验收计划在质量门槛返回不可行，其余九个英文请求被 ML 标为待复核。12 个请求均保存拒绝结果，provider_calls=0，账本全部自洽。它们属于拒绝路径验收。真实生成端到端完成数保持为零。
+首轮对十个不同英文任务请求和两个 Split Runner 验收计划进行默认模式检查。一个英文质数请求和两个 Split 验收计划在质量门槛返回不可行，其余九个英文请求被 ML 标为待复核。12 个请求均保存拒绝结果，provider_calls=0，账本全部自洽。后续授权进程的真实生成结果见下文。
 
 先前组件校准的三次真实 Ollama 调用用于输入计数验证，证据在 tokenizer-calibration.json。上一轮真实单模型网页执行证据保存在服务器 outputs/reproduction-20261118-01/。
 
@@ -55,10 +55,10 @@ bash scripts/start-web.sh
 
 批量真实调用验收入口为 python -m syh.verify_live_integration --output-dir 一个新目录。该命令可能实际调用模型，使用当前质量策略。它会记录 ML/DL 自动路径和明确标记的 Split Runner 专项场景。当前默认质量检查下调用数为零。
 
-## 尚未完成与批准事项
+## 授权后的真实验收及剩余事项
 
-尝试临时允许未知质量评分、执行真实批量任务时，自动审批拒绝了该操作。理由是用户尚未明确授权该质量门槛例外。其余默认模式验证已完成，例外未启用。
+首轮自动审批因缺少明确授权拒绝了未知质量例外。随后用户明确要求继续，已仅在独立联调进程启用 SMARTTOKEN_INTEGRATION_ALLOW_UNKNOWN_QUALITY=1，真实回执和结果见 [授权联调证据](authorized-live-2026-11-18/README.md)。
 
-如用户明确批准，可仅在联调验收中配置 SMARTTOKEN_INTEGRATION_ALLOW_UNKNOWN_QUALITY=1。质量分数保持缺失，quality_check_passed 保持 null，结果须标记质量未验证。ML needs_review 门槛仍生效，模型效果问题会继续在日志中体现。
+最新批次三条 ML/DL 自动 Direct 链路和两个经审核的 Split Runner 专项均完成，7 次调用的 Token 计数和账本一致。独立核查四个场景通过，一个两期复利回答错误，原始结果已保留。质量分数继续缺失，quality_check_passed 保持 null。ML needs_review 门槛仍生效。
 
 11/17 的至少十条完整真实端到端、真实 Split 及多模型价格/质量对比尚未验收，30 条 A/B/C 正式实验仍待团队共同完成。

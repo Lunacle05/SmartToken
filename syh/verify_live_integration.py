@@ -36,7 +36,11 @@ def request(rid, prompt):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir', type=Path, required=True)
+    parser.add_argument('--prompts-file', type=Path, help='JSON list of development smoke prompts')
     args = parser.parse_args(argv)
+    prompts = json.loads(args.prompts_file.read_text(encoding='utf-8')) if args.prompts_file else PROMPTS
+    if not isinstance(prompts, list) or not prompts or any(not isinstance(p, str) or not p.strip() for p in prompts):
+        parser.error('prompts must be a nonempty list of strings')
     args.output_dir.mkdir(parents=True, exist_ok=False)
     service = load_service()
     service.run_store = SQLiteRunStore(args.output_dir/'runs.sqlite3')
@@ -76,7 +80,7 @@ def main(argv=None):
                             error=result.get('error'), accounting_consistent=accounting['accounting_consistent']))
         print(json.dumps(records[-1]), flush=True)
 
-    for index, prompt in enumerate(PROMPTS, 1):
+    for index, prompt in enumerate(prompts, 1):
         captured.clear()
         req = request(f'{prefix}-ml-{index}', prompt)
         before = len(calls)
@@ -89,11 +93,15 @@ def main(argv=None):
     # model ties at zero USD, so the normal optimizer correctly prefers Direct.
     for index in (1, 2):
         captured.clear()
-        req = request(f'{prefix}-split-{index}', 'Calculate growth from 100 to 120, then explain the result.')
+        prompt = ('Calculate growth from 100 to 120, then explain the result.' if index == 1 else
+                  'Calculate the final amount starting at 100 with ten percent growth for two periods, then explain it.')
+        calculation = ('Calculate the percentage growth from 100 to 120. Return only the percentage.' if index == 1 else
+                       'Calculate the final amount starting at 100 with ten percent compound growth for two periods. Return only the amount.')
+        req = request(f'{prefix}-split-{index}', prompt)
         tasks = [
-            dict(subtask_id='T1', instruction='Calculate the percentage growth from 100 to 120. Return only the percentage.',
+            dict(subtask_id='T1', instruction=calculation,
                  dimensions=['math'], depends_on=[], input_refs=['original_prompt'], output_type='text'),
-            dict(subtask_id='T2', instruction='Explain the growth rate from T1 in one short sentence.',
+            dict(subtask_id='T2', instruction='Explain the numerical result from T1 in one short sentence.',
                  dimensions=['reasoning'], depends_on=['T1'], input_refs=['original_prompt','T1.output'], output_type='text'),
         ]
         direct = dict(subtask_id='DIRECT', instruction=req['original_prompt'], dimensions=['math','reasoning'],

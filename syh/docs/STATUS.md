@@ -4,7 +4,9 @@
 
 ## 11/18 LLC 接入进度
 
-服务器合并已完成。单任务 Ollama Adapter、真实输入计数、RunService 工厂、冻结 API 网关及 SQLite 已部署。服务器 LLC 241 项、SYH 99 项回归通过。默认质量模式的 12 个拒绝路径均有对账记录且生成调用数为零。未知质量例外因自动审批拒绝而未启用，完整真实端到端仍待授权及 ML 计划复核，详见 SERVER_INTEGRATION_2026_11_18.md。
+服务器合并已完成。单任务 Ollama Adapter、真实输入计数、RunService 工厂、冻结 API 网关及 SQLite 已部署。服务器 LLC 241 项、SYH 99 项回归通过。默认质量模式的 12 个拒绝路径均有对账记录且生成调用数为零。
+
+用户随后明确要求继续，已在独立联调进程使用未评分 Qwen，完成三条真实 ML/DL Direct 链路及两个经审核的 Split Runner 专项。7 次调用计数与账本一致。独立答案核查四个场景通过，一个两期复利错误（应 121、输出 110）。至少十条完整真实自动端到端仍待 ML 复核和更多案例支持，详见 SERVER_INTEGRATION_2026_11_18.md。
 
 补充部署准备已完成。提供 syh.server 的 check/serve/run、配置模板及 AutoDL 操作说明。本地全量 99 项测试和五项统一验收通过，部署 CLI 的 HTTP/重启防重/对账实跑通过。Linux 服务器与真实模型调用待连接后验证，见 AUTODL_PREPARATION.md。
 
