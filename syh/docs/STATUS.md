@@ -4,6 +4,8 @@
 
 ## 11/18 LLC 接入进度
 
+补充部署准备已完成。提供 syh.server 的 check/serve/run、配置模板及 AutoDL 操作说明。本地全量 99 项测试和五项统一验收通过，部署 CLI 的 HTTP/重启防重/对账实跑通过。Linux 服务器与真实模型调用待连接后验证，见 AUTODL_PREPARATION.md。
+
 已核对 02924a2 的预测交付，新增 LLC 原生结果到 SYH 冻结优化接口的适配。使用已保存的真实权重预测证据与合成输入计数进行求解验证，待复核、缺上下文、缺输入计数及规划回执的路径有明确阻断。
 
 本地 Python 3.11 共 96 项测试通过，统一验收五项通过。LY 历史样例与 YJR 的 Direct、Split、无候选三路径复验通过。LLC 本地测试为 15/19，通过其余四项需 joblib/numpy。记录见 LLC_HANDOFF_2026_11_18.md 和 llc-handoff-verification-2026-11-18.json。

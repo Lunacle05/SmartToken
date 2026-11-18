@@ -11,6 +11,7 @@
 7. [ALGORITHM_WALKTHROUGH](ALGORITHM_WALKTHROUGH.md)：四个手算案例、复现命令和算法讲解依据。
 8. [UPSTREAM_ACCEPTANCE](UPSTREAM_ACCEPTANCE.md)：LY 样例、YJR Catalog 与 SYH 的离线接入验收。
 9. [LLC_HANDOFF_2026_11_18](LLC_HANDOFF_2026_11_18.md)：最新预测交付、适配验证和真实执行缺项。
+10. [AUTODL_PREPARATION](AUTODL_PREPARATION.md)：服务器检查、Mock 部署、真实组件配置和对账命令。
 
 `plan_v1.7.md`、`upstream_v1.7.md` 是开发依据；冻结 JSON 不随前端展示格式改变。
 `verification*`、`live-http*`、`test-results*` 与验收目录是对应阶段的历史执行证据，不能代表每次新提交都已经重新测试。
