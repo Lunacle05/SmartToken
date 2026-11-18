@@ -13,7 +13,7 @@ from yjr.src.model_catalog.real_catalog import RealCatalog
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LY_FIXTURES = Path('ly/ly/fixtures')
+LY_FIXTURES = Path('syh/examples/ly-handoff-2026-11-08')
 
 
 def run_case(case, catalog, policy):
