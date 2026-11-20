@@ -30,6 +30,9 @@ class CostPolicy:
     # Demo only: production quality policy is provided by YJR.
     allow_unknown_quality: bool = False
     minimum_quality: dict = field(default_factory=dict)
+    # Explicit opt-in for a single comparable historical success-fraction cohort.
+    quality_mode: str | None = None
+    quality_source: str | None = None
 
 
 def validate_policy(policy, models):
@@ -39,6 +42,10 @@ def validate_policy(policy, models):
     require(type(policy.input_includes_context) is bool and type(policy.allow_unknown_quality) is bool, 'policy flags must be bool')
     require(isinstance(policy.minimum_quality, dict) and set(policy.minimum_quality) <= DIMENSIONS and
             all(number(x) for x in policy.minimum_quality.values()), 'invalid quality thresholds')
+    require(policy.quality_mode in (None, 'bottleneck_0_1'), 'invalid quality objective')
+    if policy.quality_mode:
+        require(isinstance(policy.quality_source, str) and bool(policy.quality_source.strip()), 'missing comparable quality source')
+        require(all(x <= 1 for x in policy.minimum_quality.values()), 'success-fraction thresholds must be 0..1')
     catalog = {m['model_id']: m for m in models}
     for extra in (policy.planner, policy.merge):
         if extra is not None:

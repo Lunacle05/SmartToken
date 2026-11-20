@@ -299,6 +299,14 @@ createServer(async(req,res)=>{
     if(req.method==='POST'&&pathname==='/api/v1/routes') return await forwardService(req,res,{
       url:process.env.SYH_ROUTES_SERVICE_URL,apiKey:process.env.SMARTTOKEN_API_KEY,payload:await readJSON(req),preserveStatus:true
     });
+    if(req.method==='GET'&&pathname==='/api/v1/offline/catalog') return await forwardService(req,res,{
+      url:process.env.SYH_OFFLINE_SERVICE_BASE_URL?process.env.SYH_OFFLINE_SERVICE_BASE_URL+'/api/v1/offline/catalog':'',
+      apiKey:process.env.SMARTTOKEN_API_KEY,method:'GET',preserveStatus:true
+    });
+    if(req.method==='POST'&&pathname==='/api/v1/offline/routes') return await forwardService(req,res,{
+      url:process.env.SYH_OFFLINE_SERVICE_BASE_URL?process.env.SYH_OFFLINE_SERVICE_BASE_URL+'/api/v1/offline/routes':'',
+      apiKey:process.env.SMARTTOKEN_API_KEY,payload:await readJSON(req),preserveStatus:true
+    });
     if(req.method==='GET'&&pathname==='/api/model-pool') {
       if(!process.env.DL_MODEL_POOL_SERVICE_URL)
         return sendJSON(res,200,{source:'local_ollama',models:MODEL?[{model_id:MODEL}]:[]});

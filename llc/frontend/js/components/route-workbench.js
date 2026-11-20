@@ -6,10 +6,14 @@ const names={coding:'编程',math:'数学',reasoning:'推理',knowledge:'知识'
 const money=n=>typeof n==='number'&&Number.isFinite(n)?`$${n.toFixed(8)}`:'—';
 
 export function renderRoutesHtml(view) {
-  const cards=(view.routes||[]).map(route=>`<article class="route-card">
+  const routes=view.recommendations?view.recommendations.map((r,i)=>r.route?{...r.route,rank:i+1,label:r.label,preference:r.preference,same_as:r.same_as,historical_outcome:r.historical_outcome}:null):(view.routes||[]);
+  const cards=routes.map((route,i)=>route?`<article class="route-card">
     <div class="subtask-head"><strong>路径 ${e(route.rank)} · ${e(route.label)}</strong>
       <span class="badge">${route.plan_type==='direct'?'Direct · 直接完成':'Split · 分步完成'}</span></div>
     <p class="route-cost">完整预计费用 ${money(route.estimated_total_cost_usd)}</p>
+    ${typeof route.estimated_quality==='number'?`<p>路径质量代理 ${e((route.estimated_quality*100).toFixed(2))}%</p><p class="pipeline-footnote">性价比：${route.efficiency_status==='zero_cost_positive_quality'?'零增量费用，按质量排序':route.quality_per_usd===null?'未定义':e(route.quality_per_usd.toFixed(2))+' / USD'}</p>`:''}
+    ${route.same_as?`<p class="pipeline-note">与 ${e({cost_first:'省钱推荐',balanced:'均衡推荐',quality_first:'质量推荐'}[route.same_as])} 选中同一路径</p>`:''}
+    ${route.historical_outcome?`<p class="pipeline-footnote">选路后查得原记录：得分 ${e(route.historical_outcome.score)}，历史记录费用 ${money(route.historical_outcome.cost)}；原生成设置。</p>`:''}
     <p class="pipeline-footnote">其中规划 / 汇总 / 上下文 / 重试：${money(route.overhead_cost_est_usd)}</p>
     <ol class="route-steps">${route.steps.map(step=>`<li>
       <strong>${e(step.subtask_id)} · ${e(step.model_id)}</strong>
@@ -22,8 +26,9 @@ export function renderRoutesHtml(view) {
     </li>`).join('')}</ol>
     ${(route.auxiliary_calls||[]).map(call=>`<p class="pipeline-footnote">${call.role==='planner'?'规划':'汇总'}模型：${e(call.model_id)} · 单次预计费用 ${money(call.cost_est_usd)}</p>`).join('')}
     <p class="pipeline-note">${route.quality_evidence_status==='configured'?'已满足配置的能力门槛':'能力证据或门槛未齐全'} · 本次回答正确性待验证</p>
-  </article>`).join('');
-  return `<p class="pipeline-note">${view.data_mode==='mock'?'Mock 联调数据 · ':''}可调用模型 ${e(view.callable_model_count)} 个 · 可行路径 ${e(view.routes?.length||0)} / 3${view.missing_routes?` · 缺少 ${e(view.missing_routes)} 条`:''}</p>
+  </article>`:`<article class="route-card"><strong>${e(view.recommendations[i].label)}</strong><p>当前约束下无可行方案</p></article>`).join('');
+  const offline=view.data_mode?.startsWith('offline');
+  return `<p class="pipeline-note">${offline?(view.data_mode==='offline_simulation'?'离线 Split 模拟':'历史数据离线选路')+' · 零 API 调用 · 离线候选 '+e(view.offline_model_count)+' 个':`${view.data_mode==='mock'?'Mock 联调数据 · ':''}可调用模型 ${e(view.callable_model_count)} 个`} · 可行路径 ${e(view.routes?.length||0)} / 3${view.missing_routes?` · 缺少 ${e(view.missing_routes)} 条`:''}</p>
     ${cards?`<div class="route-grid">${cards}</div>`:'<div class="pipeline-empty">当前约束下没有可行路径。</div>'}
     ${(view.notes||[]).map(n=>`<p class="pipeline-footnote">${e(n)}</p>`).join('')}
     ${(view.candidate_rejections||[]).some(r=>r.reason_code==='QUALITY_UNKNOWN')?'<p class="pipeline-note">候选筛选受阻：模型能力评分、来源或质量门槛尚未齐全。</p>':''}
@@ -31,22 +36,43 @@ export function renderRoutesHtml(view) {
 }
 
 export function mountRouteWorkbench(container,getPrompt) {
-  container.innerHTML=`<div class="pipeline-panel-head"><div><h2>最优模型路径 · 前三名</h2>
+  container.innerHTML=`<div class="pipeline-panel-head"><div><h2>模型路径 · 省钱 / 均衡 / 质量取舍</h2>
     <p>后台用任务计划、Token 预测与可调用模型计算；显示每个模型负责的具体任务。</p></div></div>
-    <div class="route-controls"><label>预算 USD<input class="input" id="route-budget" type="number" min="0" step="0.01" value="0.05"/></label>
-      <label>每次输出上限<input class="input" id="route-cap" type="number" min="1" max="8192" step="1" value="512"/></label>
-      <button class="btn btn-primary" id="route-preview" type="button">计算三条可行路径</button></div>
-    <p class="pipeline-footnote">按完整预计费用排序；不足三条按实际数量显示。预览不调用执行模型。</p>
+    <div class="route-controls"><label>评估方式<select class="input" id="route-mode"><option value="offline">历史数据 / 模拟 · 零 API</option><option value="live">当前部署模型预览</option></select></label>
+      <label>偏好<select class="input" id="route-priority"><option value="balanced">均衡</option><option value="cost_first">省钱</option><option value="quality_first">质量优先</option></select></label>
+      <label>预算 USD<input class="input" id="route-budget" type="number" min="0" step="0.01" value="0.05"/></label>
+      <label>每次输出上限<input class="input" id="route-cap" type="number" min="1" max="131072" step="1" value="32768"/></label>
+      <button class="btn btn-primary" id="route-preview" type="button">计算推荐路径</button></div>
+    <div class="route-controls"><label>历史问题 / 模拟场景<select class="input" id="route-sample"><option value="">正在读取离线样例…</option></select></label><button class="btn" id="route-load-sample" type="button">载入问题</button></div>
+    <p class="pipeline-footnote" id="route-offline-status">离线评估只支持载入的历史问题或标明的 Split 场景；不会调用 LLM。</p>
     <div id="route-output" aria-live="polite"><div class="pipeline-empty">填入上方完整 Prompt 后，点击计算查看模型路径。</div></div>`;
   const button=container.querySelector('#route-preview'),output=container.querySelector('#route-output');
-  let generation=0,lastKey=null;
-  const inputKey=()=>JSON.stringify([getPrompt(),container.querySelector('#route-budget').value,container.querySelector('#route-cap').value]);
+  let generation=0,lastKey=null,samples=[];
+  const inputKey=()=>JSON.stringify([getPrompt(),...Array.from(container.querySelectorAll('input,select')).map(el=>el.value)]);
   function invalidate() {
     generation++;
     lastKey=inputKey();
     output.textContent='输入或约束已变更，请重新计算路径。';
   }
   container.querySelectorAll('input').forEach(input=>input.addEventListener('input',invalidate));
+  container.querySelectorAll('select').forEach(input=>input.addEventListener('change',invalidate));
+  container.querySelector('#route-mode').addEventListener('change',()=>{
+    const cap=container.querySelector('#route-cap');cap.max=container.querySelector('#route-mode').value==='offline'?'131072':'8192';
+    if(Number(cap.value)>Number(cap.max))cap.value=cap.max;
+  });
+  container.querySelector('#route-load-sample').addEventListener('click',()=>{
+    const sample=samples.find(s=>s.sample_id===container.querySelector('#route-sample').value);
+    if(!sample)return;
+    document.getElementById('original-prompt').value=sample.prompt;
+    if(document.getElementById('supplementary-material'))document.getElementById('supplementary-material').value='';
+    invalidate();
+  });
+  fetch(`${CONFIG.API_BASE_URL.replace(/\/$/,'')}/api/v1/offline/catalog`).then(async response=>{
+    if(!response.ok)throw new Error('离线数据尚未配置');
+    const catalog=await response.json();samples=catalog.samples;
+    container.querySelector('#route-sample').innerHTML=samples.map(s=>`<option value="${e(s.sample_id)}">${e(s.label)} · ${e(s.sample_id.slice(-8))}</option>`).join('');
+    container.querySelector('#route-offline-status').textContent=`离线候选 ${catalog.model_ids.length} 个 · 实验质量门槛 ${catalog.minimum_quality} · 载入历史问题或 Split 场景后计算，零 LLM API 调用。`;
+  }).catch(error=>container.querySelector('#route-offline-status').textContent=error.message);
   // Invalidate visible old recommendations immediately after prompt edits.
   document.getElementById('original-prompt')?.addEventListener('input',invalidate);
   document.getElementById('supplementary-material')?.addEventListener('input',invalidate);
@@ -54,17 +80,18 @@ export function mountRouteWorkbench(container,getPrompt) {
     const original_prompt=getPrompt();
     const budget=Number(container.querySelector('#route-budget').value);
     const cap=Number(container.querySelector('#route-cap').value);
-    if(!original_prompt.trim()||!Number.isFinite(budget)||budget<0||!Number.isInteger(cap)||cap<1||cap>8192){
-      output.textContent='请输入完整 Prompt、有效非负预算及 1–8192 的整数输出上限。';return;
+    const mode=container.querySelector('#route-mode').value,priority=container.querySelector('#route-priority').value;
+    if(!original_prompt.trim()||!Number.isFinite(budget)||budget<0||!Number.isInteger(cap)||cap<1||cap>(mode==='offline'?131072:8192)){
+      output.textContent='请输入完整 Prompt、有效非负预算及范围内的整数输出上限。';return;
     }
     const ticket=++generation,key=inputKey();
     lastKey=key;
     button.disabled=true;output.textContent='正在计算可行路径…';
     try {
       const request={schema_version:'1.0',request_id:makeId('routes'),original_prompt,
-        constraints:{budget_usd:budget,quality_priority:'cost_first',max_subtasks:4,allow_split:true},
+        constraints:{budget_usd:budget,quality_priority:priority,max_subtasks:4,allow_split:true},
         generation:{temperature:0,max_output_tokens:cap}};
-      const response=await fetch(`${CONFIG.API_BASE_URL.replace(/\/$/,'')}/api/v1/routes`,{
+      const response=await fetch(`${CONFIG.API_BASE_URL.replace(/\/$/,'')}/api/v1/${mode==='offline'?'offline/':''}routes`,{
         method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});
       const data=await response.json();
       if(ticket!==generation||key!==inputKey())return;

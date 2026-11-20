@@ -17,3 +17,6 @@ python -m syh.benchmark
 ```
 
 数学定义、剪枝证明及限制见 [SOLVER_DESIGN](../../docs/SOLVER_DESIGN.md)。
+# 11/20 质量/费用策略
+
+objectives.py 定义同源 0..1 历史质量短板代理、三种目标及精确性价比比较；通过内部 CostPolicy 显式配置，不扩展冻结 JSON。routes.py 同时返回省钱、均衡、质量三种推荐，并说明重合。最新数学口径、离线数据范围及验证见 ../../docs/OFFLINE_TRADEOFF.md。

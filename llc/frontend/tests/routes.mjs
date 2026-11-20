@@ -21,9 +21,18 @@ assert.doesNotMatch(html,/<img/);
 assert.match(html,/\$0\.00000000/);
 assert.match(html,/本次回答正确性待验证/);
 assert.match(renderRoutesHtml({...view,candidate_rejections:[{reason_code:'QUALITY_UNKNOWN'}]}),/候选筛选受阻/);
+const profiles={...view,data_mode:'offline_replay',offline_model_count:5,
+  recommendations:[{preference:'cost_first',label:'省钱推荐',route:{...view.routes[0],estimated_quality:.8,quality_per_usd:null,efficiency_status:'zero_cost_positive_quality'}},
+    {preference:'balanced',label:'均衡推荐',same_as:'cost_first',route:{...view.routes[0],estimated_quality:.8,quality_per_usd:null,efficiency_status:'zero_cost_positive_quality'}},
+    {preference:'quality_first',label:'质量推荐',route:null}]};
+assert.match(renderRoutesHtml(profiles),/均衡推荐/);
+assert.match(renderRoutesHtml(profiles),/选中同一路径/);
+assert.match(renderRoutesHtml(profiles),/零 API 调用/);
+assert.match(renderRoutesHtml(profiles),/零增量费用/);
 
 const seen=[];
 const upstream=createServer(async(req,res)=>{
+  if(req.method==='GET'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({mode:'offline',execution_supported:false,samples:[]}));return;}
   const chunks=[];
   for await(const chunk of req)chunks.push(chunk);
   const body=JSON.parse(Buffer.concat(chunks).toString());
@@ -38,7 +47,7 @@ const port=holder.address().port;await new Promise(resolve=>holder.close(resolve
 const auth={Authorization:'Basic '+Buffer.from('smartspace:route-test').toString('base64')};
 const app=spawn(process.execPath,[fileURLToPath(new URL('../../llm/server/index.js',import.meta.url))],{
   env:{...process.env,HOST:'127.0.0.1',PORT:String(port),LLM_MODEL:'',SMARTSPACE_ACCESS_PASSWORD:'route-test',
-    SMARTTOKEN_API_KEY:'test-backend-key',SYH_ROUTES_SERVICE_URL:`http://127.0.0.1:${upstream.address().port}/api/v1/routes`},
+    SMARTTOKEN_API_KEY:'test-backend-key',SYH_OFFLINE_SERVICE_BASE_URL:`http://127.0.0.1:${upstream.address().port}`,SYH_ROUTES_SERVICE_URL:`http://127.0.0.1:${upstream.address().port}/api/v1/routes`},
   stdio:['ignore','pipe','pipe']});
 let stderr='';app.stderr.on('data',chunk=>stderr+=chunk);
 try{
@@ -61,6 +70,10 @@ try{
   const blocked=await fetch(endpoint,{method:'POST',headers:{...auth,'Content-Type':'application/json'},body:JSON.stringify({...request,original_prompt:'review'})});
   assert.equal(blocked.status,422);
   assert.equal((await blocked.json()).error.code,'REVIEW_REQUIRED');
+  const catalog=await fetch(`http://127.0.0.1:${port}/api/v1/offline/catalog`,{headers:auth});
+  assert.equal(catalog.status,200);assert.equal((await catalog.json()).execution_supported,false);
+  const offline=await fetch(`http://127.0.0.1:${port}/api/v1/offline/routes`,{method:'POST',headers:{...auth,'Content-Type':'application/json'},body:JSON.stringify(request)});
+  assert.equal(offline.status,200);assert.deepEqual(await offline.json(),view);
   console.log('Route cards, HTML escaping, authentication, exact RunRequest proxy and review rejection passed.');
 }finally{
   if(app.exitCode===null&&app.signalCode===null){const done=once(app,'exit');app.kill();await done;}

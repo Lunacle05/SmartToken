@@ -3,17 +3,18 @@ from copy import deepcopy
 from syh.src.contracts import topological
 from syh.src.optimizer.costs import CostPolicy, usd
 from syh.src.optimizer.solver import assign_models, conservative_feasible
+from syh.src.optimizer.objectives import allocation_key, efficiency
 
 
 def rank_routes(request, plan, candidates, predictions, models, *, policy=None,
-                is_feasible=conservative_feasible):
+                is_feasible=conservative_feasible, _profiles=True):
     policy = policy or CostPolicy()
     allocations = assign_models(plan, candidates, predictions, request['constraints'], models,
                                 request=request, policy=policy, is_feasible=is_feasible, top_k=3)
     catalog = {m['model_id']: m for m in models}
     preds = {(p['subtask_id'], p['model_id']): p for p in predictions['predictions']}
     ranked = [(row, best) for row in allocations for best in row.get('ranked', [])]
-    ranked.sort(key=lambda item: (item[1]['total'], item[0]['plan_type'] != 'direct', item[1]['key'][1]))
+    ranked.sort(key=lambda item: allocation_key(*item))
     routes = []
     for rank, (row, best) in enumerate(ranked[:3], 1):
         tasks = [plan['direct_task']] if row['plan_type'] == 'direct' else topological(plan['subtasks'])
@@ -44,28 +45,49 @@ def rank_routes(request, plan, candidates, predictions, models, *, policy=None,
                           cost_est_usd=float(usd(extra.input_tokens, extra.output_tokens, catalog[extra.model_id])))
                      for role, extra in [('planner', policy.planner),
                          ('merge', policy.merge if row['plan_type'] == 'split' else None)] if extra]
-        routes.append(dict(rank=rank, label='最低预计费用' if rank == 1 else f'费用备选 {rank}',
+        ratio, ratio_status = efficiency(best['total'], best.get('quality'))
+        routes.append(dict(rank=rank, label=('当前偏好推荐' if policy.quality_mode else '最低预计费用') if rank == 1 else f'备选 {rank}',
                            plan_type=row['plan_type'], steps=steps,
                            auxiliary_calls=auxiliary,
                            estimated_total_cost_usd=float(best['total']),
                            overhead_cost_est_usd=float(best['overhead']),
+                           estimated_quality=float(best['quality']) if best.get('quality') is not None else None,
+                           quality_definition=policy.quality_mode,
+                           quality_per_usd=ratio, efficiency_status=ratio_status,
                            quality_evidence_status='incomplete' if unknown else 'configured',
                            answer_quality_verified=False))
-    return dict(routing_view_version='1.0', request_id=request['request_id'],
+    view = dict(routing_view_version='1.0', request_id=request['request_id'],
                 status='ready' if routes else 'infeasible', requested_routes=3, routes=routes,
                 missing_routes=3-len(routes),
-                ranking='full_predicted_usd_then_direct_then_model_ids',
+                ranking=request['constraints']['quality_priority'] if policy.quality_mode else 'full_predicted_usd_then_direct_then_model_ids',
                 scope='given_task_plan_and_callable_candidates',
                 quality_priority=request['constraints']['quality_priority'],
-                quality_priority_differentiated=False,
+                quality_priority_differentiated=bool(policy.quality_mode),
                 callable_model_count=sum(m['callable'] for m in models),
                 data_mode='mock' if models and all(m['provider']=='mock' for m in models) else 'configured',
                 predictor_version=predictions['predictor_version'],
                 candidate_rejections=deepcopy(candidates.get('rejected', [])),
                 rejections=[dict(plan_type=a['plan_type'], reasons=a['reasons']) for a in allocations],
                 notes=['仅比较上游提供的 Direct 和 Split 拆分及候选模型；费用包含配置的规划、汇总、上下文和重试。',
-                       '路径按同一质量约束内的预计费用排名；三种质量偏好当前使用同一策略。',
+                       ('省钱最小化完整费用；均衡最大化质量/完整费用；质量优先在预算内最大化质量。' if policy.quality_mode else '质量取舍策略未配置，当前仅按预计费用排序。'),
+                       '配置的路径质量代理为各步骤所需能力历史分的最小值，不是最终答案正确率。',
                        '能力分数为历史参考；路径通过约束不代表本次回答已经验证正确。',
                        '本地零 Token 单价不含 GPU 租金；同价时优先 Direct。',
                        '费用是预测值；执行前按实际输入和输出上限预留预算，届时仍可能因预算不足而停止。',
                        '不足三条时显示实际可行数量；depends_on 表示依赖，列表顺序不表示独立任务必须串联。'])
+    if _profiles and policy.quality_mode:
+        recommendations, seen = [], {}
+        for priority, label in [('cost_first','省钱推荐'),('balanced','均衡推荐'),('quality_first','质量推荐')]:
+            other_request = deepcopy(request)
+            other_request['constraints']['quality_priority'] = priority
+            result = view if priority == request['constraints']['quality_priority'] else rank_routes(
+                other_request, plan, candidates, predictions, models, policy=policy,
+                is_feasible=is_feasible, _profiles=False)
+            route = result['routes'][0] if result['routes'] else None
+            identity = (route['plan_type'], tuple((s['subtask_id'],s['model_id']) for s in route['steps'])) if route else None
+            same_as = seen.get(identity) if route else None
+            if route: seen.setdefault(identity, priority)
+            recommendations.append(dict(preference=priority, label=label, route=route,
+                                        same_as=same_as, status='ready' if route else 'infeasible'))
+        view['recommendations'] = recommendations
+    return view

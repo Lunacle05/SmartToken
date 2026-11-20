@@ -4,6 +4,7 @@ from decimal import Decimal
 from heapq import heappop, heappush
 from syh.src.contracts import validate_inputs, require, topological
 from syh.src.optimizer.costs import CostPolicy, estimate_workflow, validate_policy, overhead_feasible, usd
+from syh.src.optimizer.objectives import task_quality, objective_prefix
 
 
 def required_capabilities(subtask, model):
@@ -63,7 +64,7 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
         if not overhead_feasible(policy.planner, models) or (plan_type == 'split' and not overhead_feasible(policy.merge, models)):
             allocations.append(dict(plan_type=plan_type, best=None, reasons=['OVERHEAD_MODEL_UNAVAILABLE_OR_CONTEXT_TOO_SMALL']))
             continue
-        pools, base_costs = {}, {}
+        pools, base_costs, qualities = {}, {}, {}
         for task in tasks:
             sid, pool = task['subtask_id'], []
             for mid in candidates['eligible_models'][sid]:
@@ -72,6 +73,10 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
                     ok, why = is_feasible(deepcopy(task), deepcopy(models[mid]), deepcopy(dict(constraints, minimum_quality=policy.minimum_quality, allow_unknown_quality=policy.allow_unknown_quality)))
                     require(type(ok) is bool and isinstance(why, str), 'is_feasible must return (bool, reason)')
                 p = preds[sid, mid]
+                if policy.quality_mode:
+                    qualities[sid, mid] = task_quality(task, models[mid], policy)
+                    if qualities[sid, mid] is None:
+                        ok, why = False, 'QUALITY_OBJECTIVE_EVIDENCE_UNAVAILABLE'
                 # Reserve the actual configured generation cap, not predicted output alone.
                 if p['input_tokens_est'] + max(p['output_tokens_est'], request['generation']['max_output_tokens']) > models[mid]['context_window_tokens']:
                     ok, why = False, 'CONTEXT_TOO_SMALL'
@@ -95,15 +100,21 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
                 reasons.add('BUDGET_EXCEEDED')
                 return False
             key = total, tuple(assignment[t['subtask_id']] for t in tasks)
+            quality = min(qualities[sid, mid] for sid, mid in assignment.items()) if policy.quality_mode else None
+            prefix = objective_prefix(total, quality, constraints['quality_priority'])
+            if prefix is None:
+                reasons.add('EFFICIENCY_UNDEFINED_ZERO_COST_ZERO_QUALITY')
+                return False
             ranked.append(dict(key=key, assignment={t['subtask_id']: assignment[t['subtask_id']] for t in tasks},
-                               task_costs=task_costs, overhead=overhead, total=total))
-            ranked.sort(key=lambda row: row['key'])
+                               task_costs=task_costs, overhead=overhead, total=total,
+                               quality=quality, rank_key=(*prefix, key[1])))
+            ranked.sort(key=lambda row: row['rank_key'])
             del ranked[top_k:]
             best = ranked[0]
             return True
 
         if stats['cartesian_combinations']:
-            if policy.input_includes_context:
+            if policy.input_includes_context and not policy.quality_mode:
                 # Fixed overhead and a common positive retry multiplier leave
                 # no cross-task term: individual minima are globally optimal.
                 stats['algorithm'] = 'separable_exact'
@@ -127,7 +138,7 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
                                 seen.add(neighbor)
                                 heappush(heap, state(neighbor))
             else:
-                stats['algorithm'] = 'branch_and_bound_exact'
+                stats['algorithm'] = 'branch_and_bound_objective_exact' if policy.quality_mode else 'branch_and_bound_exact'
                 ordered = topological(tasks)
                 suffix = [Decimal(0)] * (len(ordered) + 1)
                 for i in range(len(ordered) - 1, -1, -1):
@@ -150,7 +161,7 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
                     # price at its target. Independent minima may not be jointly
                     # attainable, but cannot exceed any feasible transfer cost.
                     transfer_bound = Decimal(0)
-                    for future in ordered[index:]:
+                    for future in ([] if policy.input_includes_context else ordered[index:]):
                         sid = future['subtask_id']
                         for ref in future['input_refs']:
                             if ref.endswith('.output'):
@@ -163,10 +174,20 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
                         reasons.add('BUDGET_EXCEEDED')
                         return
                     boundary = ranked[-1] if len(ranked) == top_k else None
-                    if boundary is not None and lower > boundary['total']:
+                    if policy.quality_mode and boundary is not None:
+                        # Independent upper bounds on future quality and lower
+                        # bounds on cost remain optimistic even when coupled.
+                        q_upper = min([qualities[sid, mid] for sid, mid in assignment.items()] +
+                            [max(qualities[t['subtask_id'], mid] for mid in pools[t['subtask_id']]) for t in ordered[index:]])
+                        prefix = objective_prefix(lower, q_upper, constraints['quality_priority'])
+                        optimistic_ids = tuple(assignment.get(t['subtask_id'], minimum_ids[t['subtask_id']]) for t in tasks)
+                        if prefix is not None and (*prefix, optimistic_ids) >= boundary['rank_key']:
+                            stats['pruned_bound'] += 1
+                            return
+                    if not policy.quality_mode and boundary is not None and lower > boundary['total']:
                         stats['pruned_bound'] += 1
                         return
-                    if boundary is not None and lower == boundary['total']:
+                    if not policy.quality_mode and boundary is not None and lower == boundary['total']:
                         optimistic_ids = tuple(assignment.get(t['subtask_id'], minimum_ids[t['subtask_id']]) for t in tasks)
                         if optimistic_ids >= boundary['key'][1]:
                             stats['pruned_tie'] += 1
@@ -176,7 +197,7 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
                         return
                     task = ordered[index]
                     sid = task['subtask_id']
-                    extra = sum(preds[ref[:-7], assignment[ref[:-7]]]['output_tokens_est'] for ref in task['input_refs'] if ref.endswith('.output'))
+                    extra = 0 if policy.input_includes_context else sum(preds[ref[:-7], assignment[ref[:-7]]]['output_tokens_est'] for ref in task['input_refs'] if ref.endswith('.output'))
                     for mid in pools[sid]:
                         p = preds[sid, mid]
                         if p['input_tokens_est'] + extra + max(p['output_tokens_est'], request['generation']['max_output_tokens']) > models[mid]['context_window_tokens']:

@@ -32,6 +32,7 @@ def optimize(*, run_request: dict, task_plan: dict, prediction_matrix: dict, can
         raise ValueError('Quality/context flags must be 0 or 1')
     policy = CostPolicy(
         minimum_quality=quality.get('minimum_quality', {}),
+        quality_mode=quality.get('quality_mode'),quality_source=quality.get('quality_source'),
         allow_unknown_quality=unknown == '1', input_includes_context=context == '1')
     allocations = assign_models(task_plan, candidate_matrix, prediction_matrix,
                                 run_request['constraints'], models, request=run_request, policy=policy)
