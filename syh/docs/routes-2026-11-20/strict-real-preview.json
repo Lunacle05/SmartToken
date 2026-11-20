@@ -1,0 +1,44 @@
+{
+  "routing_view_version": "1.0",
+  "request_id": "routes-strict-live-20261120",
+  "status": "infeasible",
+  "requested_routes": 3,
+  "routes": [],
+  "missing_routes": 3,
+  "ranking": "full_predicted_usd_then_direct_then_model_ids",
+  "scope": "given_task_plan_and_callable_candidates",
+  "quality_priority": "cost_first",
+  "quality_priority_differentiated": false,
+  "callable_model_count": 1,
+  "data_mode": "configured",
+  "predictor_version": "model_aware_v3:instruction-only-context-forecast-v1",
+  "candidate_rejections": [
+    {
+      "subtask_id": "DIRECT",
+      "model_id": "qwen3-8b",
+      "reason_code": "QUALITY_UNKNOWN"
+    }
+  ],
+  "rejections": [
+    {
+      "plan_type": "direct",
+      "reasons": [
+        "NO_ELIGIBLE_MODEL"
+      ]
+    },
+    {
+      "plan_type": "split",
+      "reasons": [
+        "SPLIT_DISABLED_OR_INVALID_SIZE"
+      ]
+    }
+  ],
+  "notes": [
+    "仅比较上游提供的 Direct 和 Split 拆分及候选模型；费用包含配置的规划、汇总、上下文和重试。",
+    "路径按同一质量约束内的预计费用排名；三种质量偏好当前使用同一策略。",
+    "能力分数为历史参考；路径通过约束不代表本次回答已经验证正确。",
+    "本地零 Token 单价不含 GPU 租金；同价时优先 Direct。",
+    "费用是预测值；执行前按实际输入和输出上限预留预算，届时仍可能因预算不足而停止。",
+    "不足三条时显示实际可行数量；depends_on 表示依赖，列表顺序不表示独立任务必须串联。"
+  ]
+}

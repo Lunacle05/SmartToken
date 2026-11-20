@@ -21,3 +21,7 @@
 [第五批统一验收](acceptance-stage5-py311/README.md) 覆盖测试、本地 HTTP 和合成性能验证。
 [第六批统一验收](acceptance-stage6-py311/README.md) 进一步覆盖预算压力、存储故障与手算案例。
 历史 GITHUB_UPLOAD.md 保留早期上传说明；现在使用 Git 同步。
+
+## 最新功能
+
+- [三条模型路径与优化边界](TOP_THREE_ROUTES.md)：11/20 精确排名、页面入口、API、验证和剩余工作。

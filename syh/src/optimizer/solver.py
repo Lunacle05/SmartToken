@@ -1,6 +1,7 @@
 from math import prod
 from copy import deepcopy
 from decimal import Decimal
+from heapq import heappop, heappush
 from syh.src.contracts import validate_inputs, require, topological
 from syh.src.optimizer.costs import CostPolicy, estimate_workflow, validate_policy, overhead_feasible, usd
 
@@ -33,12 +34,13 @@ def conservative_feasible(subtask, model, constraints):
 
 
 def assign_models(task_plan, candidates, predictions, constraints, costs,
-                  *, request, policy=None, is_feasible=conservative_feasible, diagnostics=None):
+                  *, request, policy=None, is_feasible=conservative_feasible, diagnostics=None, top_k=1):
     """Exact separable minimization or branch-and-bound for V1 2..4 tasks.
 
     diagnostics is an optional local measurement sink, never an upstream field.
     """
     policy = policy or CostPolicy()
+    require(type(top_k) is int and 1 <= top_k <= 3, 'top_k must be 1..3')
     validate_inputs(request, task_plan, candidates, predictions, costs)
     require(constraints == request['constraints'], 'constraints mismatch')
     validate_policy(policy, costs)
@@ -50,7 +52,7 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
     allocations = []
     for plan_type, tasks in [('direct', [task_plan['direct_task']]), ('split', task_plan['subtasks'])]:
         tasks = sorted(tasks, key=lambda t: t['subtask_id'])
-        reasons, best = set(), None
+        reasons, best, ranked = set(), None, []
         stats = dict(algorithm='not_searched', cartesian_combinations=0, visited_nodes=0,
                      complete_allocations=0, pruned_budget=0, pruned_bound=0, pruned_context=0, pruned_tie=0)
         if diagnostics is not None:
@@ -91,11 +93,14 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
             if total > budget:
                 stats['pruned_budget'] += 1
                 reasons.add('BUDGET_EXCEEDED')
-                return
+                return False
             key = total, tuple(assignment[t['subtask_id']] for t in tasks)
-            if best is None or key < best['key']:
-                best = dict(key=key, assignment={t['subtask_id']: assignment[t['subtask_id']] for t in tasks},
-                            task_costs=task_costs, overhead=overhead, total=total)
+            ranked.append(dict(key=key, assignment={t['subtask_id']: assignment[t['subtask_id']] for t in tasks},
+                               task_costs=task_costs, overhead=overhead, total=total))
+            ranked.sort(key=lambda row: row['key'])
+            del ranked[top_k:]
+            best = ranked[0]
+            return True
 
         if stats['cartesian_combinations']:
             if policy.input_includes_context:
@@ -103,7 +108,24 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
                 # no cross-task term: individual minima are globally optimal.
                 stats['algorithm'] = 'separable_exact'
                 stats['visited_nodes'] = sum(len(pool) for pool in pools.values())
-                consider({sid: pool[0] for sid, pool in pools.items()})
+                # Enumerate only the k cheapest product states. Moving one index
+                # increases (cost, canonical IDs), including exact-price ties.
+                sids = [t['subtask_id'] for t in tasks]
+                def state(indices):
+                    mids = tuple(pools[sid][i] for sid, i in zip(sids, indices))
+                    return sum((base_costs[sid, mid] for sid, mid in zip(sids, mids)), Decimal(0)), mids, indices
+                initial = (0,) * len(sids)
+                heap, seen = [state(initial)], {initial}
+                while heap and len(ranked) < top_k:
+                    _, mids, indices = heappop(heap)
+                    if not consider(dict(zip(sids, mids))):  # remaining states cost at least as much
+                        break
+                    for i, sid in enumerate(sids):
+                        if indices[i] + 1 < len(pools[sid]):
+                            neighbor = indices[:i] + (indices[i] + 1,) + indices[i+1:]
+                            if neighbor not in seen:
+                                seen.add(neighbor)
+                                heappush(heap, state(neighbor))
             else:
                 stats['algorithm'] = 'branch_and_bound_exact'
                 ordered = topological(tasks)
@@ -140,12 +162,13 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
                         stats['pruned_budget'] += 1
                         reasons.add('BUDGET_EXCEEDED')
                         return
-                    if best is not None and lower > best['total']:
+                    boundary = ranked[-1] if len(ranked) == top_k else None
+                    if boundary is not None and lower > boundary['total']:
                         stats['pruned_bound'] += 1
                         return
-                    if best is not None and lower == best['total']:
+                    if boundary is not None and lower == boundary['total']:
                         optimistic_ids = tuple(assignment.get(t['subtask_id'], minimum_ids[t['subtask_id']]) for t in tasks)
-                        if optimistic_ids >= best['key'][1]:
+                        if optimistic_ids >= boundary['key'][1]:
                             stats['pruned_tie'] += 1
                             return
                     if index == len(ordered):
@@ -166,4 +189,6 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
 
                 search(0, Decimal(0))
         allocations.append(dict(plan_type=plan_type, best=best, reasons=sorted(reasons) or ([] if best else ['NO_ELIGIBLE_MODEL'])))
+        if top_k > 1:
+            allocations[-1]['ranked'] = ranked
     return allocations

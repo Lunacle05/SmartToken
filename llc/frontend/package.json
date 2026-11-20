@@ -6,7 +6,7 @@
   "description": "SmartSpace modular front-end and optional API bridge",
   "scripts": {
     "start": "node ../llm/server/index.js",
-    "test": "node tests/smoke.mjs && node tests/local-qwen.mjs && node tests/local-executor.mjs && node tests/ollama-backend.mjs"
+    "test": "node tests/smoke.mjs && node tests/local-qwen.mjs && node tests/local-executor.mjs && node tests/ollama-backend.mjs && node tests/routes.mjs"
   },
   "engines": {
     "node": ">=20"

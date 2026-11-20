@@ -188,7 +188,7 @@ async function reportRoute(req,res) {
  * authz, tenant isolation, rate limiting and auditing around every route.
  */
 async function forwardService(req,res,{
-  url,apiKey='',method='POST',payload=null,timeoutMs=45000
+  url,apiKey='',method='POST',payload=null,timeoutMs=45000,preserveStatus=false
 }) {
   if(!url) return sendJSON(res,501,{
     error:'对接服务尚未配置：请在后端配置 ML / DL / Executor 服务地址；也可在前端导入 JSON 文件。'
@@ -205,13 +205,13 @@ async function forwardService(req,res,{
       ...(method==='POST'?{body:JSON.stringify(payload??{})}:{})
     });
     const raw=await response.text();
-    if(!response.ok) {
+    if(!response.ok&&!preserveStatus) {
       return sendJSON(res,502,{error:`对接服务返回 HTTP ${response.status}`,detail:raw.slice(0,400)});
     }
     let data;
     try {data=JSON.parse(raw);}
     catch {return sendJSON(res,502,{error:'对接服务未返回有效 JSON'});}
-    sendJSON(res,200,data);
+    sendJSON(res,preserveStatus?response.status:200,data);
   }catch(error) {
     return sendJSON(res,502,{error:'对接服务网络错误或超时',detail:String(error.message||error)});
   }finally {clearTimeout(timer);}
@@ -295,6 +295,9 @@ createServer(async(req,res)=>{
     if(req.method==='POST'&&pathname==='/api/executions') return await gatewayExecutor(req,res);
     if(req.method==='POST'&&pathname==='/api/v1/run') return await forwardService(req,res,{
       url:process.env.SYH_RUN_SERVICE_URL,apiKey:process.env.SMARTTOKEN_API_KEY,payload:await readJSON(req),timeoutMs:180000
+    });
+    if(req.method==='POST'&&pathname==='/api/v1/routes') return await forwardService(req,res,{
+      url:process.env.SYH_ROUTES_SERVICE_URL,apiKey:process.env.SMARTTOKEN_API_KEY,payload:await readJSON(req),preserveStatus:true
     });
     if(req.method==='GET'&&pathname==='/api/model-pool') {
       if(!process.env.DL_MODEL_POOL_SERVICE_URL)

@@ -13,11 +13,13 @@ import {beginExecution,getExecution} from '../services/execution-service.js';
 import {generateReport} from '../services/report-service.js';
 import {downloadBlob} from '../services/download.js';
 import {headerActions,renderSidebarHistory,showToast} from '../components/shell.js';
+import {mountRouteWorkbench} from '../components/route-workbench.js';
 
 let sessionId=null;
 let busy=false;
 let models=null;
 let executionPollTimer=null;
+let refreshRoutes=()=>{};
 const $=(id)=>document.getElementById(id);
 const workflow=()=>getWorkflow(sessionId)||{};
 const session=()=>getSession(sessionId);
@@ -192,6 +194,7 @@ function renderExecution() {
 }
 function refreshAll() {
   renderTaskPlan();renderPredictions();renderExecution();updateUiStatus();
+  refreshRoutes();
 }
 async function handlePlan() {
   preserveDraft();
@@ -383,7 +386,7 @@ export function initPipelinePage() {
         <div><div class="eyebrow">ML × DL INTEGRATION</div>
           <h1>任务拆分与 Token 分析</h1>
           <p>前端接收完整 Prompt，ML 输出可执行子任务，DL 按候选模型预测 Token。执行后的真实用量与优化建议再汇总进入报告。</p></div>
-        <div class="pipeline-badges"><span class="badge">task_plans.json v1.0</span><span class="badge">接口待联调</span></div>
+        <div class="pipeline-badges"><span class="badge">task_plans.json v1.0</span><a class="btn" href="#route-workbench">查看最优模型路径</a></div>
       </div>
       <div class="pipeline-flow">
         <span class="current">01 · 原始 Prompt</span><i>→</i><span>02 · ML 任务计划</span><i>→</i>
@@ -481,6 +484,7 @@ export function initPipelinePage() {
           </section>
         </div>
       </div>
+      <section class="pipeline-panel" id="route-workbench" style="margin-top:17px"></section>
       <div class="pipeline-report-card" style="margin-top:17px">
         <div><strong>05 · 交付给客户的优化报告</strong><p>最终报告可汇总 ML 子任务、DL 预测、真实执行数据与实施建议，支持 MD/PDF 下载。没有真实数据就保留空值。</p></div>
         <button class="btn btn-primary" id="generate-compiled-report" type="button">${icon('report',{size:'small'})} 生成关联报告</button>
@@ -488,6 +492,10 @@ export function initPipelinePage() {
     </div>
   </section>`;
   $('generate-plan').addEventListener('click',handlePlan);
+  refreshRoutes=mountRouteWorkbench($('route-workbench'),()=>{
+    const material=$('supplementary-material').value.trim();
+    return $('original-prompt').value+(material?'\n\n补充资料：\n'+material:'');
+  });
   $('load-example').addEventListener('click',loadExample);
   $('from-chat').addEventListener('click',()=>{
     const latest=[...session().messages].reverse().find(m=>m.role==='user');
