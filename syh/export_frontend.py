@@ -11,6 +11,7 @@ from syh.src.demo_service import DemoService
 def export(dom,output):
     root=Path(__file__).resolve().parents[1];frontend=root/'llc/frontend'
     html=Path(dom).read_text(encoding='utf-8')
+    html=re.sub(r'(<div class="syh-overview">.*?</span>)\s*<p>.*?</p>\s*<p>.*?</p>',r'\1',html,flags=re.S)
     html=re.sub(r'<script\b[^>]*>.*?</script>','',html,flags=re.S|re.I)
     def css(match):
         tag=match.group(0);found=re.search(r'href="([^"]+)"',tag)
@@ -52,7 +53,7 @@ def export(dom,output):
     '''
     html=html.replace('</body>','<script type="module">'+boot.replace('</script','<\\/script')+'</script></body>')
     output=Path(output);output.parent.mkdir(parents=True,exist_ok=True)
-    output.write_text('<!doctype html>\n'+html,encoding='utf-8')
+    output.write_text('\n'.join(line.rstrip() for line in ('<!doctype html>\n'+html).splitlines())+'\n',encoding='utf-8')
     return dict(file=str(output),bytes=output.stat().st_size,profiles=3,offline=True)
 
 

@@ -17,7 +17,7 @@ export function demoCard(route,baseline){
     <div class="syh-metrics"><span>质量参考 <b>${pct(route.estimated_quality*100)}</b></span><span>性价比 <b>${route.quality_per_usd===null?'零费用 / 未定义':route.quality_per_usd.toFixed(2)+' / USD'}</b></span></div>
     <p class="syh-saving">${saving===null||saving===undefined?'暂无可比基线':saving>=0?'预计节省 '+money(saving)+'（'+pct(route.comparison.estimated_saving_percent)+'）':'预计多花 '+money(-saving)}</p>
     <ol>${route.steps.map(s=>`<li><strong>${e(s.model_id)}</strong><small>${e(s.subtask_id)} · ${s.dimensions.map(d=>e(names[d]||d)).join(' / ')} · 依赖 ${e(s.depends_on.join('、')||'无')}</small><p>${e(s.function)}</p><small>预计输入 ${e(s.input_tokens_est)} / 输出 ${e(s.output_tokens_est)} Token</small></li>`).join('')}</ol>
-    <details><summary>为什么选择 / 费用依据</summary><p>满足当前预算和质量门槛，按此区域的目标精确排名。费用含已配置的上下文、规划、汇总和重试。</p><p>对照模型：${e(baseline?.model_id||'无')}；质量是历史短板参考或已标明的情景假设，不是答案正确率。</p>${route.steps.map(s=>`<p>${e(s.model_id)}：${s.quality_evidence.map(q=>e(names[q.dimension]||q.dimension)+' '+pct(q.score*100)+'（门槛 '+pct(q.minimum*100)+'）').join('；')}</p>`).join('')}</details>
+    <details><summary>为什么选择 / 费用依据</summary><p>满足当前预算和质量门槛，按此区域的目标精确排名。费用含已配置的上下文、规划、汇总和重试。</p><p>对照模型：${e(baseline?.model_id||'无')}，直接完成预计 ${money(baseline?.estimated_cost_usd)}；节省为预计差额。质量是历史短板参考或情景假设，不是答案正确率。</p>${route.steps.some(s=>s.quality_evidence.some(q=>q.source?.startsWith('demo-assumed')))?'<p>部分维度缺少历史证据，0.5 为明确的 Demo 情景假设。</p>':''}${route.steps.map(s=>`<p>${e(s.model_id)}：${s.quality_evidence.map(q=>e(names[q.dimension]||q.dimension)+' '+pct(q.score*100)+'（门槛 '+pct(q.minimum*100)+'）').join('；')}</p>`).join('')}</details>
     <button type="button" class="btn btn-primary syh-choose" data-route="${e(route.route_id)}">选择此路径 · 模拟完成</button></article>`;
 }
 function resultHtml(result){
@@ -38,8 +38,7 @@ export function mountDemoWorkbench(container,plan,{result=null,onResult=()=>{}}=
   if(!document.getElementById('syh-demo-style')){
     const css=document.createElement('link');css.id='syh-demo-style';css.rel='stylesheet';css.href='/syh-assets/demo.css';document.head.append(css);
   }
-  container.innerHTML=`<div class="syh-demo"><div class="syh-overview"><span class="syh-tag">算法 Demo · 模拟执行 · 零 LLM 调用</span><p>当前质量门槛 ${plan.minimum_quality}；比较模型 ${plan.callable_model_count} 个。${e(plan.unsupported_quality_dimensions.length?'部分能力缺历史证据，使用 0.5 情景假设：'+plan.unsupported_quality_dimensions.join('、'):'使用共同训练部分的历史能力参考。')}</p>
-    <p>对照：${e(plan.baseline?.model_id||'暂无合格基线')} 直接完成 · 预计 ${money(plan.baseline?.estimated_cost_usd)}。节省为同一情景下的预计差额，不是已经省下的账单。</p></div>
+  container.innerHTML=`<div class="syh-demo"><div class="syh-overview"><span class="syh-tag">算法 Demo · 模拟执行 · 零 LLM 调用</span></div>
     <div class="syh-tabs" role="tablist" aria-label="推荐方向">${plan.recommendations.map((g,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-group="${e(g.preference)}">${e(g.label)} <small>${g.routes.length} 条路径</small></button>`).join('')}</div>
     ${plan.recommendations.map((g,i)=>`<section class="syh-group" data-panel="${e(g.preference)}" ${i?'hidden':''}><p class="syh-note">${({cost_first:'质量达标后，完整预计费用最低的前三条。',balanced:'质量达标后，估计质量 / 完整费用最高的前三条。',quality_first:'当前预算内，估计质量最高的前三条。'})[g.preference]}</p><div class="syh-paths">${g.routes.map(r=>demoCard(r,plan.baseline)).join('')||'<p>此约束下暂无可行路径，请调整预算或门槛。</p>'}</div></section>`).join('')}
     <p class="syh-note">各区域可能出现同一路径；最多各三条，不足时显示实际数量。拆分由 Demo 规则产生；新任务 Token 使用训练均值与长度情景模拟。</p>
