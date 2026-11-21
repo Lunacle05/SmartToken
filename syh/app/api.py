@@ -6,13 +6,28 @@ import os
 from pathlib import Path
 
 
-def create_app(service=None, offline=None):
+def create_app(service=None, offline=None, demo=None):
     app = FastAPI(title='SmartToken SYH V1.0')
     if offline is None:
         path=Path(os.environ.get('SMARTTOKEN_OFFLINE_BUNDLE',str(Path(__file__).resolve().parents[1]/'data/offline/bundle.json')))
         if path.is_file():
             from syh.src.offline import OfflineRouting
             offline=OfflineRouting.load(path)
+    if demo is None and offline is not None:
+        from syh.src.demo_service import DemoService
+        demo=DemoService(offline.bundle,os.environ.get('SMARTTOKEN_DEMO_DB',str(Path(__file__).resolve().parents[1]/'logs/demo.sqlite3')))
+
+    @app.post('/api/v1/demo/plan')
+    def demo_plan(payload: dict):
+        if demo is None:return JSONResponse(status_code=503,content=dict(error=dict(message='Demo 数据未配置')))
+        try:return demo.plan(payload)
+        except ContractError as exc:return JSONResponse(status_code=422,content=dict(error=dict(code=exc.code,message=str(exc))))
+
+    @app.post('/api/v1/demo/simulate')
+    def demo_simulate(payload: dict):
+        if demo is None:return JSONResponse(status_code=503,content=dict(error=dict(message='Demo 数据未配置')))
+        try:return demo.simulate(payload)
+        except ContractError as exc:return JSONResponse(status_code=422,content=dict(error=dict(code=exc.code,message=str(exc))))
 
     @app.get('/api/v1/offline/catalog')
     def offline_catalog():

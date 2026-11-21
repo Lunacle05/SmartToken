@@ -88,6 +88,7 @@ def rank_routes(request, plan, candidates, predictions, models, *, policy=None,
             same_as = seen.get(identity) if route else None
             if route: seen.setdefault(identity, priority)
             recommendations.append(dict(preference=priority, label=label, route=route,
+                                        routes=deepcopy(result['routes']),
                                         same_as=same_as, status='ready' if route else 'infeasible'))
         view['recommendations'] = recommendations
     return view

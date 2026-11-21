@@ -268,12 +268,12 @@ async function gatewayExecutionStatus(req,res,runId) {
   });
 }
 
-async function serveStatic(req,res,urlPath) {
+async function serveStatic(req,res,urlPath,root=ROOT) {
   let pathname;
   try { pathname=decodeURIComponent(urlPath==='/'?'/index.html':urlPath); }
   catch { return sendJSON(res,400,{error:'无效 URL'}); }
-  const target=path.resolve(ROOT,'.'+pathname);
-  if(target!==ROOT && !target.startsWith(ROOT+path.sep))
+  const target=path.resolve(root,'.'+pathname);
+  if(target!==root && !target.startsWith(root+path.sep))
     return sendJSON(res,403,{error:'Forbidden'});
   try {
     const fstat=await stat(target);
@@ -289,6 +289,15 @@ createServer(async(req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname;
   try {
     if(req.method==='POST'&&pathname==='/api/chat') return await chatRoute(req,res);
+    if(req.method==='POST'&&['/api/v1/demo/plan','/api/v1/demo/simulate'].includes(pathname)) return await forwardService(req,res,{
+      url:process.env.SYH_OFFLINE_SERVICE_BASE_URL?process.env.SYH_OFFLINE_SERVICE_BASE_URL+pathname:'',
+      apiKey:process.env.SMARTTOKEN_API_KEY,payload:await readJSON(req),preserveStatus:true
+    });
+    if(req.method==='GET'&&pathname.startsWith('/syh-assets/')) {
+      const project=path.resolve(ROOT,'..');
+      const syhRoot=process.env.SMARTTOKEN_SYH_WEB_ROOT||path.resolve(project,'../syh/web');
+      return await serveStatic(req,res,pathname.slice('/syh-assets'.length),syhRoot);
+    }
     if(req.method==='POST'&&pathname==='/api/reports/generate') return await reportRoute(req,res);
     if(req.method==='POST'&&pathname==='/api/plans') return await gatewayML(req,res);
     if(req.method==='POST'&&pathname==='/api/token-predictions') return await gatewayDL(req,res);

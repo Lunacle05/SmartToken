@@ -12,4 +12,5 @@ export ML_SERVICE_API_KEY="$SMARTTOKEN_API_KEY" DL_SERVICE_API_KEY="$SMARTTOKEN_
 export SYH_RUN_SERVICE_URL="${SYH_RUN_SERVICE_URL:-http://127.0.0.1:8200/api/v1/run}"
 export SYH_ROUTES_SERVICE_URL="${SYH_ROUTES_SERVICE_URL:-http://127.0.0.1:8200/api/v1/routes}"
 export SYH_OFFLINE_SERVICE_BASE_URL="${SYH_OFFLINE_SERVICE_BASE_URL:-http://127.0.0.1:8200}"
+if [[ -d syh/web ]]; then export SMARTTOKEN_SYH_WEB_ROOT="$PWD/syh/web"; else export SMARTTOKEN_SYH_WEB_ROOT="$(dirname "$PWD")/syh/web"; fi
 exec "${SMARTTOKEN_NODE:-node}" llm/server/index.js

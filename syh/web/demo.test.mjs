@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {demoCard,requestDemoPlan} from './demo-workbench.js';
+const plan=JSON.parse(await readFile(new URL('../docs/user-demo-2026-11-21/plan.json',import.meta.url),'utf8'));
+const route=structuredClone(plan.recommendations[0].routes[0]);
+route.steps[0].function='<img src=x onerror=alert(1)>';
+const html=demoCard(route,plan.baseline);
+assert.match(html,/预计节省|预计多花/);assert.match(html,/对照模型/);
+assert.match(html,/&lt;img/);assert.doesNotMatch(html,/<img/);
+assert.match(html,/选择此路径/);assert.match(html,/data-route=/);
+const calls=[];const original=globalThis.fetch;
+globalThis.fetch=async(url,options)=>{calls.push([url,JSON.parse(options.body)]);return{ok:true,json:async()=>plan};};
+await requestDemoPlan('用户的新任务',{budget:.01,floor:.5});
+globalThis.fetch=original;
+assert.equal(calls[0][0],'/api/v1/demo/plan');assert.equal(calls[0][1].prompt,'用户的新任务');
+assert.equal(calls[0][1].budget_usd,.01);
+console.log('SYH existing-frontend Demo card escaping, route identity, savings labels and free-input contract passed.');

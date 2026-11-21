@@ -38,13 +38,13 @@ export function renderRoutesHtml(view) {
 export function mountRouteWorkbench(container,getPrompt) {
   container.innerHTML=`<div class="pipeline-panel-head"><div><h2>模型路径 · 省钱 / 均衡 / 质量取舍</h2>
     <p>后台用任务计划、Token 预测与可调用模型计算；显示每个模型负责的具体任务。</p></div></div>
-    <div class="route-controls"><label>评估方式<select class="input" id="route-mode"><option value="offline">历史数据 / 模拟 · 零 API</option><option value="live">当前部署模型预览</option></select></label>
+    <div class="route-controls"><label>评估方式<select class="input" id="route-mode"><option value="offline">交互 Demo · 零 LLM 调用</option><option value="live">当前部署模型预览</option></select></label>
       <label>偏好<select class="input" id="route-priority"><option value="balanced">均衡</option><option value="cost_first">省钱</option><option value="quality_first">质量优先</option></select></label>
       <label>预算 USD<input class="input" id="route-budget" type="number" min="0" step="0.01" value="0.05"/></label>
       <label>每次输出上限<input class="input" id="route-cap" type="number" min="1" max="131072" step="1" value="32768"/></label>
       <button class="btn btn-primary" id="route-preview" type="button">计算推荐路径</button></div>
     <div class="route-controls"><label>历史问题 / 模拟场景<select class="input" id="route-sample"><option value="">正在读取离线样例…</option></select></label><button class="btn" id="route-load-sample" type="button">载入问题</button></div>
-    <p class="pipeline-footnote" id="route-offline-status">离线评估只支持载入的历史问题或标明的 Split 场景；不会调用 LLM。</p>
+    <p class="pipeline-footnote" id="route-offline-status">可自由输入任务，比较三类各最多三条路径，并选择路径查看模拟结果。</p>
     <div id="route-output" aria-live="polite"><div class="pipeline-empty">填入上方完整 Prompt 后，点击计算查看模型路径。</div></div>`;
   const button=container.querySelector('#route-preview'),output=container.querySelector('#route-output');
   let generation=0,lastKey=null,samples=[];
@@ -71,7 +71,7 @@ export function mountRouteWorkbench(container,getPrompt) {
     if(!response.ok)throw new Error('离线数据尚未配置');
     const catalog=await response.json();samples=catalog.samples;
     container.querySelector('#route-sample').innerHTML=samples.map(s=>`<option value="${e(s.sample_id)}">${e(s.label)} · ${e(s.sample_id.slice(-8))}</option>`).join('');
-    container.querySelector('#route-offline-status').textContent=`离线候选 ${catalog.model_ids.length} 个 · 实验质量门槛 ${catalog.minimum_quality} · 载入历史问题或 Split 场景后计算，零 LLM API 调用。`;
+    container.querySelector('#route-offline-status').textContent=`比较候选 ${catalog.model_ids.length} 个 · 实验质量门槛 ${catalog.minimum_quality} · 支持自由输入；也可载入示例。模型输出为模拟。`;
   }).catch(error=>container.querySelector('#route-offline-status').textContent=error.message);
   // Invalidate visible old recommendations immediately after prompt edits.
   document.getElementById('original-prompt')?.addEventListener('input',invalidate);
@@ -88,6 +88,12 @@ export function mountRouteWorkbench(container,getPrompt) {
     lastKey=key;
     button.disabled=true;output.textContent='正在计算可行路径…';
     try {
+      if(mode==='offline'){
+        const {requestDemoPlan,mountDemoWorkbench}=await import('/syh-assets/demo-workbench.js');
+        const demo=await requestDemoPlan(original_prompt,{budget});
+        if(ticket!==generation||key!==inputKey())return;
+        mountDemoWorkbench(output,demo);return;
+      }
       const request={schema_version:'1.0',request_id:makeId('routes'),original_prompt,
         constraints:{budget_usd:budget,quality_priority:priority,max_subtasks:4,allow_split:true},
         generation:{temperature:0,max_output_tokens:cap}};
