@@ -32,11 +32,13 @@ class TaskDecomposer:
         *,
         enable_explicit_mixed: bool = True,
         enable_explicit_parallel_objects: bool = True,
+        allow_rule_fallback: bool = True,
     ) -> None:
         self.classifier = classifier
         self.splitter = splitter
         self.enable_explicit_mixed = enable_explicit_mixed
         self.enable_explicit_parallel_objects = enable_explicit_parallel_objects
+        self.allow_rule_fallback = allow_rule_fallback
         self.last_plan_strategy = "original"
         self.last_fallback_reason: str | None = None
 
@@ -53,10 +55,18 @@ class TaskDecomposer:
         r"(?:最后|最终|第三步)\s*(?P<last>.+?)\s*[。.!！]?\s*$", re.S
     )
     _MIXED_ACTIONS = ("翻译", "计算", "分析", "提取", "识别", "总结", "检查", "生成", "写", "绘制", "整理", "查询", "统计", "校验", "转写", "概括")
-    # A model can find a syntactically valid split that cuts a connective away
-    # from its action. Prefer Direct to executing such an incomplete task.
+    # A model can cut a connective away from its action.  Do not confuse the
+    # mathematical noun "(1到100)的和/之和" with a trailing conjunction; and
+    # \b avoids matching English "or" inside "for", "before" etc.
     _INCOMPLETE_TAIL_RE = re.compile(
-        r"(?:并(?:在|且|与)?|和|与|以及|并且|或者|and|or|before|after)\s*$", re.I
+        r"(?:并(?:在|且|与)?|(?<![的之])和|与|以及|并且|或者|\b(?:and|or|before|after)\b)\s*$", re.I
+    )
+    # Only an unambiguous two-stage sequence can override a negative ML split
+    # decision.  Never fall back to rule splitting because of a lone "再" or
+    # "并且" in ordinary chat (e.g. 再吃一份冰淇淋).
+    _STRONG_SEQUENCE_RE = re.compile(
+        r"(?:先|首先|第一步)[^。！？.!?\n]{2,}?[，,；;]\s*(?:然后|接着|其次|最后|第二步)"
+        r"|\bfirst\b[^.!?\n]{2,}?,\s*(?:\bthen\b|\bnext\b|\bfinally\b)", re.I
     )
 
     def _explicit_parallel_instructions(self, prompt: str) -> list[str] | None:
@@ -139,43 +149,70 @@ class TaskDecomposer:
 
     def analyze(self, request: Mapping[str, Any]) -> Dict[str, Any]:
         self.last_fallback_reason = None
-        self.last_plan_strategy = "original"
+        self.last_plan_strategy = "direct"
         validate_run_request(request)
 
         constraints = request["constraints"]
-        # Do not enable new grammar by default: older V5 TaskPlans retain
-        # their original behavior unless the integration explicitly opts in.
-        if constraints["allow_split"] and constraints["max_subtasks"] >= 2:
-            if self.enable_explicit_parallel_objects:
-                chunks = self._explicit_parallel_instructions(request["original_prompt"])
-                if chunks:
-                    try:
-                        result = self._explicit_plan(request, chunks, "parallel")
-                    except TaskPlanValidationError:
-                        self.last_fallback_reason = "parallel_candidate_invalid"
-                    else:
-                        self.last_plan_strategy = "explicit_parallel_objects"
-                        return result
-            if self.enable_explicit_mixed and constraints["max_subtasks"] >= 4:
-                chunks = self._explicit_mixed_instructions(request["original_prompt"])
-                if chunks:
-                    try:
-                        result = self._explicit_plan(request, chunks, "mixed")
-                    except TaskPlanValidationError:
-                        self.last_fallback_reason = "mixed_candidate_invalid"
-                    else:
-                        self.last_plan_strategy = "explicit_mixed_fork_join"
-                        return result
         if not constraints["allow_split"] or constraints["max_subtasks"] < 2:
             self.last_fallback_reason = "split_disabled"
             plan = self._direct_plan(request)
             validate_plan_for_request(plan, request)
             return plan
 
+        prompt_text = request["original_prompt"]
+        # ML FIRST: the trained should_split + boundary estimators are invoked
+        # before any rule grammar can create a plan.  Only if they yield no
+        # usable boundaries is a narrow, auditable rule fallback considered.
+        if self.splitter is None:
+            candidates = generate_split_candidates(prompt_text, constraints["max_subtasks"])
+            source = "rule_split"
+        else:
+            candidates = self.splitter.generate_split_candidates(prompt_text, constraints["max_subtasks"])
+            source = "ml_split"
+            if self.allow_rule_fallback and len(candidates.instructions) < 2 and self._STRONG_SEQUENCE_RE.search(prompt_text):
+                rule = generate_split_candidates(prompt_text, constraints["max_subtasks"])
+                if len(rule.instructions) >= 2:
+                    candidates = rule
+                    source = "rule_fallback_explicit_sequence"
+
+        # A model does not predict DAG edges.  Strict explicit grammars can
+        # repair parallel/fork-join *edges* without attributing them to ML.
+        # These structures are also a transparent high-precision rule fallback
+        # if the ML boundary detector missed the same surface syntax.
+        grammar_fallback_allowed = (self.splitter is None or self.allow_rule_fallback
+                                    or len(candidates.instructions) >= 2)
+        if self.enable_explicit_parallel_objects and grammar_fallback_allowed:
+            chunks = self._explicit_parallel_instructions(prompt_text)
+            if chunks:
+                try:
+                    result = self._explicit_plan(request, chunks, "parallel")
+                except TaskPlanValidationError:
+                    self.last_fallback_reason = "parallel_candidate_invalid"
+                else:
+                    self.last_plan_strategy = (
+                        "ml_split_plus_explicit_parallel_dag" if source == "ml_split" and len(candidates.instructions) >= 2
+                        else "rule_fallback_explicit_parallel" if self.splitter is not None
+                        else "explicit_parallel_objects"
+                    )
+                    return result
+        if self.enable_explicit_mixed and grammar_fallback_allowed and constraints["max_subtasks"] >= 4:
+            chunks = self._explicit_mixed_instructions(prompt_text)
+            if chunks:
+                try:
+                    result = self._explicit_plan(request, chunks, "mixed")
+                except TaskPlanValidationError:
+                    self.last_fallback_reason = "mixed_candidate_invalid"
+                else:
+                    self.last_plan_strategy = (
+                        "ml_split_plus_explicit_mixed_dag" if source == "ml_split" and len(candidates.instructions) >= 2
+                        else "rule_fallback_explicit_mixed" if self.splitter is not None
+                        else "explicit_mixed_fork_join"
+                    )
+                    return result
+
         # Mixed sequential + parallel cues without a validated fork/join pattern
         # must not be forced into a misleading single chain (or all-parallel DAG).
         # Returning Direct is safer than a valid-but-semantically-false DAG.
-        prompt_text = request["original_prompt"]
         has_sequence = bool(re.search(r"(?:先|首先|然后|接着|最后|第[一二三四]步|\b(?:first|then|finally)\b)", prompt_text, re.I))
         has_parallel = bool(re.search(r"(?:同时|分别|\b(?:meanwhile|in parallel)\b)", prompt_text, re.I))
         if has_sequence and has_parallel:
@@ -184,16 +221,6 @@ class TaskDecomposer:
             validate_plan_for_request(plan, request)
             return plan
 
-        if self.splitter is None:
-            candidates = generate_split_candidates(
-                request["original_prompt"],
-                constraints["max_subtasks"],
-            )
-        else:
-            candidates = self.splitter.generate_split_candidates(
-                request["original_prompt"],
-                constraints["max_subtasks"],
-            )
         if len(candidates.instructions) < 2:
             self.last_fallback_reason = "no_reliable_boundary"
             plan = self._direct_plan(request)
@@ -251,6 +278,7 @@ class TaskDecomposer:
             validate_plan_for_request(plan, request)
             return plan
 
+        self.last_plan_strategy = source
         return copy.deepcopy(split_plan)
 
 

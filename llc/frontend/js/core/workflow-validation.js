@@ -43,9 +43,10 @@ export function inspectTaskPlans(bundle) {
       else seenSteps.set(step.step_id,i);
       if (step.order !== i+1) issue(`${at}.order`,'需按从 1 开始的连续执行顺序排列');
       if (!hasText(step.prompt_template)) issue(`${at}.prompt_template`,'必须是完整可执行指令');
-      if (!Array.isArray(step.dimensions) || !step.dimensions.length ||
+      if (!Array.isArray(step.dimensions) ||
+          new Set(step.dimensions).size!==step.dimensions.length ||
           step.dimensions.some(v => !DIMENSIONS.includes(v))) {
-        issue(`${at}.dimensions`,'必须为允许的八维标签数组');
+        issue(`${at}.dimensions`,'需为不重复的八维标签数组；允许 [] 表示通用文本任务');
       }
       if (!Array.isArray(step.depends_on)) issue(`${at}.depends_on`,'必须是数组');
       if (!Array.isArray(step.context_from)) issue(`${at}.context_from`,'必须是数组');

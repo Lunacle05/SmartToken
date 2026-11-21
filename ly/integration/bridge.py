@@ -75,14 +75,14 @@ class PlannerBridge:
                     raise ConfigurationBlocked('Explicit SMARTTOKEN_ALLOW_DEMO_MOCK=1 required; MOCK is not real ML')
                 classifier = DemoRuleClassifier()
             elif backend != 'v5' and not allow_research:
-                raise ConfigurationBlocked('Research backend explicitly disabled; V5 remains default')
+                raise ConfigurationBlocked('Research backend requires explicit SMARTTOKEN_ALLOW_RESEARCH=1')
             status = artifact_status()
             if backend != 'demo_mock' and not status['v5_official']['hash_verified']:
                 raise ConfigurationBlocked('Official V5 weight missing or SHA256 mismatch')
-            if backend in ('candidate_c','hybrid_h1'):
+            if backend in ('candidate_c','hybrid_h1','best_per_dimension'):
                 if not status['candidate_c']['hash_verified'] or not status['candidate_c_feature_partner']['hash_verified']:
                     raise ConfigurationBlocked('Original Candidate C and feature partner are required')
-            if backend in ('best8','hybrid_h1'):
+            if backend in ('best8','hybrid_h1','best_per_dimension'):
                 if (not status['best8_v14_headbank']['hash_verified']
                         or not status['best8_v14_reconstructed_spm']['hash_verified']
                         or not accept_unverified_encoder):
@@ -128,15 +128,20 @@ class PlannerBridge:
     def llc_plans(self, body: dict) -> dict:
         request = llc_request_to_run_request(body)
         plan = self.analyze(request)
-        # The LLC v1.0 format cannot accept all-zero dimensions. A structured
-        # error is safer than the historical IF=1 fabrication.
+        # Empty dimensions are legal for general-text/unknown labels.  Neither
+        # reject Direct nor synthesize an instruction_following prediction.
         legacy = task_plan_to_task_plans(plan, request['original_prompt'])
         legacy['run_request_v1'] = request  # optional read-only sidecar; not the legacy executor contract
+        legacy['planning_diagnostics'] = {
+            'splitter_backend': self.splitter_name,
+            'strategy': self.decomposer.last_plan_strategy,
+            'fallback_reason': self.decomposer.last_fallback_reason,
+        }
         return legacy
 
 
 def bridge_from_environment() -> PlannerBridge:
-    backend = os.getenv('SMARTTOKEN_LY_BACKEND','v5').strip().lower()
+    backend = os.getenv('SMARTTOKEN_LY_BACKEND','best_per_dimension').strip().lower()
     return PlannerBridge(
         backend=backend,
         allow_research=os.getenv('SMARTTOKEN_ALLOW_RESEARCH','0')=='1',

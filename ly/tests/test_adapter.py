@@ -112,14 +112,14 @@ class AdapterTests(unittest.TestCase):
             {"reasoning": 0.7, "knowledge": 0.6},
         )
 
-    def test_empty_dimensions_fail_closed_instead_of_forging_if(self) -> None:
+    def test_empty_dimensions_are_legal_general_text_without_forging_if(self) -> None:
         plan = _direct_plan()
         plan["direct_task"]["dimensions"] = []
         plan["direct_task"]["dimension_confidence"] = {}
         validate_plan(plan)
-        with self.assertRaises(AdapterError) as caught:
-            task_plan_to_task_plans(plan, "解释傅里叶变换。")
-        self.assertEqual(caught.exception.code, "CLASSIFICATION_EMPTY_OR_UNKNOWN")
+        result = task_plan_to_task_plans(plan, "解释傅里叶变换。")
+        self.assertEqual(result["plans"][0]["subtasks"][0]["dimensions"], [])
+        self.assertEqual(result["plans"][0]["subtasks"][0]["dimension_confidence"], {})
 
 
 

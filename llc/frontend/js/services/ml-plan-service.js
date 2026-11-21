@@ -44,12 +44,14 @@ export function createDemoTaskPlans(originalPrompt, promptId, material='') {
   return assertTaskPlans(bundle);
 }
 
-export async function requestTaskPlans({promptId,originalPrompt,material=''}) {
+export async function requestTaskPlans({promptId,originalPrompt,material='',constraints=null,generation=null}) {
   if(!String(originalPrompt||'').trim()) throw new Error('不能提交空的 Prompt');
   if(CONFIG.DEMO_MODE) return createDemoTaskPlans(originalPrompt,promptId,material);
   const body={
     prompt_id:promptId,
     original_prompt:originalPrompt,
+    ...(constraints?{constraints}:{}),
+    ...(generation?{generation}:{}),
     ...(material?.trim()?{input_refs:[{ref_id:'user-inline-material',content:material,source:'frontend_text'}]}:{})
   };
   const response=await fetch(`${CONFIG.API_BASE_URL.replace(/\/$/,'')}${CONFIG.ML_PLAN_PATH}`,{

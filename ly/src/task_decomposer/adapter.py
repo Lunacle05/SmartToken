@@ -51,7 +51,10 @@ def llc_request_to_run_request(payload: Mapping[str, Any]) -> Dict[str, Any]:
     # Defaults apply ONLY when a legacy /plans client omitted these fields.
     # If the user supplied settings they must not be silently overwritten.
     defaults = {
-        "constraints": {"budget_usd": 0.0, "quality_priority": "balanced", "max_subtasks": 4, "allow_split": True},
+        # Legacy /plans callers may omit a budget.  Use a clearly documented
+        # compatibility default, not 0.0 (which makes every paid run infeasible).
+        # The browser should send the real configured budget explicitly.
+        "constraints": {"budget_usd": 1.0, "quality_priority": "balanced", "max_subtasks": 4, "allow_split": True},
         "generation": {"temperature": 0.2, "max_output_tokens": 1024},
     }
     request: Dict[str, Any] = {
@@ -78,12 +81,12 @@ def llc_request_to_run_request(payload: Mapping[str, Any]) -> Dict[str, Any]:
 
 def _dimensions(task: Mapping[str, Any]) -> List[str]:
     dimensions = task.get("dimensions")
-    if not isinstance(dimensions, list) or not dimensions:
+    if not isinstance(dimensions, list):
         raise AdapterError(
-            "CLASSIFICATION_EMPTY_OR_UNKNOWN",
-            "No positive dimensions in frozen downstream contract. "
-            "All-zero is legal only with signed sidecar support; never invent IF.",
+            "INVALID_TASK",
+            "dimensions must be a list; [] is allowed for general-text tasks.",
         )
+    # Canonical validate_plan() checks the eight permitted names; never forge IF.
     return list(dimensions)
 
 

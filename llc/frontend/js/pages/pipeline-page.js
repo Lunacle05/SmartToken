@@ -13,11 +13,13 @@ import {beginExecution,getExecution} from '../services/execution-service.js';
 import {generateReport} from '../services/report-service.js';
 import {downloadBlob} from '../services/download.js';
 import {headerActions,renderSidebarHistory,showToast} from '../components/shell.js';
+import {mountRouteWorkbench} from '../components/route-workbench.js';
 
 let sessionId=null;
 let busy=false;
 let models=null;
 let executionPollTimer=null;
+let refreshRoutes=()=>{};
 const $=(id)=>document.getElementById(id);
 const workflow=()=>getWorkflow(sessionId)||{};
 const session=()=>getSession(sessionId);
@@ -90,7 +92,10 @@ function renderTaskPlan() {
     updateUiStatus();
     return;
   }
-  const method=plan.planning_method==='rules_ml'?'规则 / ML':'规划 LLM 辅助';
+  const diagnostics=bundle?.planning_diagnostics;
+  const method=diagnostics?.strategy
+    ? `${diagnostics.splitter_backend==='ml'?'ML 主路径':'规则主路径'} · ${diagnostics.strategy}`
+    : (plan.planning_method==='rules_ml'?'规则 / ML':'规划 LLM 辅助');
   const banner=document.createElement('div');
   banner.className='pipeline-note';
   banner.style.margin='0 0 13px';
@@ -103,7 +108,9 @@ function renderTaskPlan() {
     block.innerHTML=`
       <div class="subtask-head"><strong>Step ${escapeHtml(step.order)} · ${escapeHtml(step.step_id)}</strong><span class="badge">可执行子任务</span></div>
       <div class="subtask-template">${escapeHtml(step.prompt_template)}</div>
-      <div class="dimensions">${step.dimensions.map(d=>`<span class="dimension">${escapeHtml(d)}</span>`).join('')}</div>
+      <div class="dimensions">${step.dimensions.length
+        ? step.dimensions.map(d=>`<span class="dimension">${escapeHtml(d==='instruction_following'?'instruction_following · 辅助维度':d)}</span>`).join('')
+        : '<span class="dimension">General / Chit-chat（非第九维）</span>'}</div>
       <div class="dependency-line"><strong>依赖 depends_on：</strong>${escapeHtml(step.depends_on.join('、')||'无')}</div>
       <div class="dependency-line"><strong>上下文 context_from：</strong>${escapeHtml(contexts)}</div>`;
     place.append(block);
@@ -192,6 +199,7 @@ function renderExecution() {
 }
 function refreshAll() {
   renderTaskPlan();renderPredictions();renderExecution();updateUiStatus();
+  refreshRoutes();
 }
 async function handlePlan() {
   preserveDraft();
@@ -199,12 +207,28 @@ async function handlePlan() {
   if(!text.trim()) {showToast('请输入完整 Prompt');return;}
   readyState(true);showIssue('');
   try {
-    const bundle=await requestTaskPlans({promptId:makePromptId(),originalPrompt:text,material});
+    // Use the same visible budget/quality settings as the routing panel.
+    // The planning server must never silently transform missing settings to $0.
+    const budgetField=$('route-budget'),priorityField=$('route-priority'),capField=$('route-cap');
+    const budget=budgetField?Number(budgetField.value):0.05;
+    if(!Number.isFinite(budget)||budget<0||(budgetField&&!budgetField.value.trim()))
+      throw new Error('请填写有效的非负预算（USD）');
+    const priority=priorityField?.value||'balanced';
+    if(!['balanced','cost_first','quality_first'].includes(priority))
+      throw new Error('质量偏好无效');
+    const cap=capField?Number(capField.value):1024;
+    if(!Number.isSafeInteger(cap)||cap<1)throw new Error('每次输出上限必须是正整数');
+    const bundle=await requestTaskPlans({promptId:makePromptId(),originalPrompt:text,material,
+      constraints:{budget_usd:budget,quality_priority:priority,max_subtasks:4,allow_split:true},
+      generation:{temperature:0.2,max_output_tokens:cap}});
     const first=bundle.plans[0];
     updateWorkflow(sessionId,{
       promptId:first.prompt_id,selectedPromptId:first.prompt_id,
       originalPrompt:text,material,planBundle:bundle,predictions:null,execution:null,
-      planSource:CONFIG.DEMO_MODE?'本地规则演示':'ML 后端返回'
+      planSource:CONFIG.DEMO_MODE?'本地规则演示'
+        :bundle.planning_diagnostics
+          ?`LY ${bundle.planning_diagnostics.splitter_backend} · ${bundle.planning_diagnostics.strategy}`
+          :'规划服务返回（未附策略诊断）'
     });
     refreshAll();
     showToast('已获取并验证 task_plans.json');
@@ -383,7 +407,7 @@ export function initPipelinePage() {
         <div><div class="eyebrow">ML × DL INTEGRATION</div>
           <h1>任务拆分与 Token 分析</h1>
           <p>前端接收完整 Prompt，ML 输出可执行子任务，DL 按候选模型预测 Token。执行后的真实用量与优化建议再汇总进入报告。</p></div>
-        <div class="pipeline-badges"><span class="badge">task_plans.json v1.0</span><span class="badge">接口待联调</span></div>
+        <div class="pipeline-badges"><span class="badge">task_plans.json v1.0</span><a class="btn" href="#route-workbench">查看最优模型路径</a></div>
       </div>
       <div class="pipeline-flow">
         <span class="current">01 · 原始 Prompt</span><i>→</i><span>02 · ML 任务计划</span><i>→</i>
@@ -481,6 +505,7 @@ export function initPipelinePage() {
           </section>
         </div>
       </div>
+      <section class="pipeline-panel" id="route-workbench" style="margin-top:17px"></section>
       <div class="pipeline-report-card" style="margin-top:17px">
         <div><strong>05 · 交付给客户的优化报告</strong><p>最终报告可汇总 ML 子任务、DL 预测、真实执行数据与实施建议，支持 MD/PDF 下载。没有真实数据就保留空值。</p></div>
         <button class="btn btn-primary" id="generate-compiled-report" type="button">${icon('report',{size:'small'})} 生成关联报告</button>
@@ -488,6 +513,10 @@ export function initPipelinePage() {
     </div>
   </section>`;
   $('generate-plan').addEventListener('click',handlePlan);
+  refreshRoutes=mountRouteWorkbench($('route-workbench'),()=>{
+    const material=$('supplementary-material').value.trim();
+    return $('original-prompt').value+(material?'\n\n补充资料：\n'+material:'');
+  });
   $('load-example').addEventListener('click',loadExample);
   $('from-chat').addEventListener('click',()=>{
     const latest=[...session().messages].reverse().find(m=>m.role==='user');

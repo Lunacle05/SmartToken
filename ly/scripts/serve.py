@@ -187,6 +187,16 @@ class Handler(BaseHTTPRequestHandler):
                     "classifier_model_loaded": self.service.backend != "demo_mock",
                     "splitter_model_loaded": self.service.splitter_name == "ml",
                     "backend": self.service.backend,
+                    "dimension_head_mapping": (
+                        self.service.classifier.model_mapping()
+                        if callable(getattr(self.service.classifier, "model_mapping", None))
+                        else None
+                    ),
+                    "selection_evidence_status": (
+                        "research_validation_pre_spm_fix"
+                        if self.service.backend == "best_per_dimension"
+                        else None
+                    ),
                     "demo_only": self.service.backend == "demo_mock",
                     "research_only": self.service.backend not in ("v5", "demo_mock"),
                 },
@@ -246,6 +256,18 @@ class Handler(BaseHTTPRequestHandler):
                 validate_plan_for_request(plan, request)
                 legacy = task_plan_to_task_plans(plan, request["original_prompt"])
                 legacy['run_request_v1'] = request  # optional metadata; canonical /task-plan remains authoritative
+                legacy['planning_diagnostics'] = {
+                    'classifier_backend': self.service.backend,
+                    'dimension_head_sources': (
+                        {label: entry['selected_backend'] for label, entry in
+                         self.service.classifier.model_mapping().items()}
+                        if callable(getattr(self.service.classifier, 'model_mapping', None))
+                        else None
+                    ),
+                    'splitter_backend': self.service.splitter_name,
+                    'strategy': self.service.decomposer.last_plan_strategy,
+                    'fallback_reason': self.service.decomposer.last_fallback_reason,
+                }
                 self._send_json(200, legacy)
                 self._log_request(status=200, request_id=request_id, latency_ms=(time.perf_counter()-started)*1000)
                 return
@@ -267,12 +289,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8101)
-    parser.add_argument("--backend", choices=["v5", "candidate_c", "best8", "hybrid_h1", "demo_mock"], default="v5")
+    parser.add_argument("--backend", choices=["best_per_dimension", "v5", "candidate_c", "best8", "hybrid_h1", "demo_mock"], default="best_per_dimension")
     parser.add_argument("--allow-demo-mock", action="store_true", help="Required for synthetic demo labels; never claim ML inference")
     parser.add_argument("--allow-research-backend", action="store_true",
-                        help="Required for C / Best8 / Hybrid; never promoted to default")
+                        help="Required for non-V5 classifier backends; research caveats remain explicit")
     parser.add_argument("--acknowledge-research", action="store_true",
-                        help="Required for Best8 / Hybrid: V14 reconstructed cache lineage is not independent blind validation")
+                        help="Required for Best8 / Hybrid / best_per_dimension: V14 tokenizer parity not independently verified")
     parser.add_argument("--classifier", type=Path, default=None,
                         help="Optional absolute frozen official V5 joblib path only")
     parser.add_argument("--should-split-model", type=Path, default=PROJECT_ROOT / "ly/data/models/dataB_600/structural_should_split_bundle.joblib")

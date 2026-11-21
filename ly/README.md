@@ -1,3 +1,5 @@
+> **2026-11-21 八头选优纠正：** 请先读 `docs/FOUR_BACKEND_EIGHT_HEAD_SELECTION.md`。网页版 LY 8101 默认使用 `best_per_dimension`（四后端验证集逐维选优）；旧 V5 发布默认并不等于最佳分类。Best8 parity 仍属研究限制。
+
 # 最新交接导航：2026-11-16
 
 - [四模型、ML 拆分与 LLC 实际接口](docs/README_四模型_ML拆分与LLC接口.md)

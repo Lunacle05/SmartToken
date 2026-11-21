@@ -70,14 +70,14 @@ def test_llc_returns_real_ly_plan_schema():
     assert result['plans'][0]['subtasks'][0]['dimensions']==['knowledge']
 
 
-def test_all_zero_fails_closed_and_does_not_become_if():
+def test_all_zero_is_general_direct_and_does_not_become_if():
     class AllZero:
         def classify(self, text, context=''):
             return {'dimensions': [], 'dimension_confidence': {}}
     bridge=PlannerBridge(classifier=AllZero())
-    with pytest.raises(AdapterError) as e:
-        bridge.llc_plans(dict(prompt_id='P0002',original_prompt='请回答问题。'))
-    assert e.value.code=='CLASSIFICATION_EMPTY_OR_UNKNOWN'
+    response=bridge.llc_plans(dict(prompt_id='P0002',original_prompt='请回答问题。'))
+    assert response['plans'][0]['subtasks'][0]['dimensions']==[]
+    assert response['canonical_task_plan']['direct_task']['dimensions']==[]
 
 
 def test_model_mapping_frozen_without_loading_model_weights():
