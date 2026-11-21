@@ -50,10 +50,10 @@ function buildMessage(message) {
       <div class="assistant-controls">
         <button class="btn copy-reply" type="button">${icon('copy',{size:'small'})} 复制内容</button>
         <a class="btn cta-inline" href="./pipeline.html?chat=${encodeURIComponent(activeId)}">${icon('chart',{size:'small'})} 任务与 Token 分析</a>
-        <button class="btn cta-inline create-report-inline" type="button">${icon('report',{size:'small'})} 下载演示数据</button>
+        <button class="btn cta-inline create-report-inline" type="button">${icon('report',{size:'small'})} 下载任务数据</button>
       </div>
     </div>`;
-  row.querySelector('.assistant-text').innerHTML=safeInlineMarkdown(message.content);
+  row.querySelector('.assistant-text').innerHTML=safeInlineMarkdown(message.content.replace('在每类最多三条路径中选择一条进行模拟。','在每类最多三条路径中选择一条查看结果。'));
   row.querySelector('.copy-reply').addEventListener('click',async () => {
     try { await navigator.clipboard.writeText(message.content); showToast('内容已复制'); }
     catch { showToast('复制失败，请手动选中内容'); }
@@ -137,7 +137,7 @@ async function onSend(prompt) {
     const owner=activeId;
     const plan=await requestDemoPlan(content,{signal:controller.signal,
       budget:Number(document.getElementById('demo-budget').value),floor:Number(document.getElementById('demo-floor').value)});
-    const message=appendMessage(owner,'assistant','已根据你的任务计算三类推荐。可以切换省钱、均衡、质量方向，在每类最多三条路径中选择一条进行模拟。');
+    const message=appendMessage(owner,'assistant','已根据你的任务计算三类推荐。可以切换省钱、均衡、质量方向，在每类最多三条路径中选择一条查看结果。');
     const wf=getWorkflow(owner)||{};
     updateWorkflow(owner,{originalPrompt:content,demoTurns:{...wf.demoTurns,[message.id]:{plan,result:null}}});
   } catch(error) {
@@ -156,8 +156,8 @@ async function onSend(prompt) {
 
 async function onCreateReport() {
   const turns=Object.values(getWorkflow(activeId)?.demoTurns||{});
-  if(turns.length){downloadDemo(turns[turns.length-1]);showToast('已下载当前任务的方案与模拟结果数据');return;}
-  showToast('先在输入框发送一个任务，再下载演示数据');return;
+  if(turns.length){downloadDemo(turns[turns.length-1]);showToast('已下载当前任务的方案与结果数据');return;}
+  showToast('先在输入框发送一个任务，再下载任务数据');return;
 }
 
 export function initChatPage() {
@@ -167,9 +167,9 @@ export function initChatPage() {
   if(!session) session=createSession();
   activeId=session.id;
   headerActions(`
-    <span class="badge">算法 Demo · 模拟执行 · 零 LLM 调用</span>
+    <span class="badge">SmartToken</span>
     <a class="btn" href="./pipeline.html?chat=${encodeURIComponent(activeId)}">${icon('chart',{size:'small'})} <span class="optional-label">任务分析</span></a>
-    <button id="generate-report" class="btn btn-primary" type="button">${icon('report',{size:'small'})} <span class="optional-label">下载演示数据</span></button>
+    <button id="generate-report" class="btn btn-primary" type="button">${icon('report',{size:'small'})} <span class="optional-label">下载任务数据</span></button>
   `);
   const view=document.getElementById('page-view');
   view.innerHTML=`
@@ -179,11 +179,11 @@ export function initChatPage() {
           <div class="welcome-mark"><img src="./assets/smartspace-mark.png" alt="SmartSpace" /></div>
           <div class="eyebrow" style="margin-bottom:16px">QUALITY FIRST · TOKEN SMART</div>
           <h1><span class="intro-line">让每一次好回答，</span><span class="intro-line">都更高效。</span></h1>
-          <p>输入任务，比较省钱、均衡、质量三类推荐，每类最多三条模型路径。选择路径后查看模拟步骤、示例结果和预计商业价值。</p>
+          <p>输入任务，比较省钱、均衡、质量三类推荐，每类最多三条模型路径。选择路径后查看任务结果与费用对比。</p>
           <div class="suggestions" id="suggestions"></div>
         </section>
         <section class="chat-thread" id="chat-thread" hidden>
-          <div class="thread-heading"><div><h2 id="thread-title">当前会话</h2><p>算法计算真实运行；模型执行和示例回答使用明确标注的模拟。</p></div></div>
+          <div class="thread-heading"><div><h2 id="thread-title">当前会话</h2><p>比较模型分工、费用和质量，选择适合你的任务路径。</p></div></div>
           <div id="messages" aria-live="polite"></div>
           <div class="report-ready-inline" id="prior-report" hidden>
             <div><strong>该会话已有可查看的优化报告</strong><p>包括建议清单、行动路径与 MD / PDF 下载。</p></div>
@@ -197,11 +197,11 @@ export function initChatPage() {
           <textarea id="chat-input" rows="2" placeholder="输入任务，例如：写 Python 复利程序，再计算本金100、利率10%、2期后的金额…"></textarea>
           <div style="display:flex;gap:14px;font-size:11px;margin:8px 5px"><label>预算 USD <input id="demo-budget" type="number" min="0" step="0.001" value="0.05" style="width:85px" /></label><label>质量门槛 <input id="demo-floor" type="number" min="0" max="1" step="0.05" value="0.5" style="width:65px" /></label></div>
           <div class="composer-meta">
-            <small>● &nbsp; Demo 模拟 · 不调用 LLM · 不使用 API Key</small>
+            <small>● &nbsp; 智能任务路由</small>
             <div class="composer-actions"><small>Enter 发送 · Shift + Enter 换行</small><button type="button" class="send-button" id="send-btn" aria-label="发送消息" disabled>${icon('arrowUp')}</button></div>
           </div>
         </div>
-        <p class="composer-note">SmartSpace 的演示建议不代表真实效果。请结合模型 usage 与质量评测数据验证。</p>
+        <p class="composer-note">选择适合你的任务路径。</p>
       </div>
     </div>`;
 

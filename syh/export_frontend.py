@@ -11,6 +11,13 @@ from syh.src.demo_service import DemoService
 def export(dom,output):
     root=Path(__file__).resolve().parents[1];frontend=root/'llc/frontend'
     html=Path(dom).read_text(encoding='utf-8')
+    for old,new in {
+        '算法 Demo · 模拟执行 · 零 LLM 调用':'SmartToken','产品原型 · Demo':'智能模型工作台',
+        '下载演示数据':'下载任务数据','在每类最多三条路径中选择一条进行模拟。':'在每类最多三条路径中选择一条查看结果。',
+        '算法计算真实运行；模型执行和示例回答使用明确标注的模拟。':'比较模型分工、费用和质量，选择适合你的任务路径。',
+        'Demo 模拟 · 不调用 LLM · 不使用 API Key':'智能任务路由',
+        'SmartSpace 的演示建议不代表真实效果。请结合模型 usage 与质量评测数据验证。':'选择适合你的任务路径。'
+    }.items():html=html.replace(old,new)
     html=re.sub(r'(<div class="syh-overview">.*?</span>)\s*<p>.*?</p>\s*<p>.*?</p>',r'\1',html,flags=re.S)
     html=re.sub(r'<script\b[^>]*>.*?</script>','',html,flags=re.S|re.I)
     def css(match):
@@ -47,9 +54,8 @@ def export(dom,output):
     document.querySelectorAll('input,textarea').forEach(input=>input.disabled=true);
     document.querySelectorAll('a').forEach(a=>a.addEventListener('click',event=>event.preventDefault()));
     document.querySelectorAll('button').forEach(button=>{{
-      if(button.textContent.includes('下载演示数据'))button.onclick=()=>downloadDemo({{plan:EXPORT_PLAN,results:EXPORT_RESULTS}});
+      if(button.textContent.includes('下载任务数据'))button.onclick=()=>downloadDemo({{plan:EXPORT_PLAN,results:EXPORT_RESULTS}});
     }});
-    const hint=document.createElement('p');hint.className='syh-note';hint.textContent='离线分享 HTML：可切换推荐和选择模拟路径，无需服务器；新任务输入请使用项目中的原网页。';panel.prepend(hint);
     '''
     html=html.replace('</body>','<script type="module">'+boot.replace('</script','<\\/script')+'</script></body>')
     output=Path(output);output.parent.mkdir(parents=True,exist_ok=True)

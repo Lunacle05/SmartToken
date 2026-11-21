@@ -27,7 +27,7 @@ const profiles={...view,data_mode:'offline_replay',offline_model_count:5,
     {preference:'quality_first',label:'质量推荐',route:null}]};
 assert.match(renderRoutesHtml(profiles),/均衡推荐/);
 assert.match(renderRoutesHtml(profiles),/选中同一路径/);
-assert.match(renderRoutesHtml(profiles),/零 API 调用/);
+assert.match(renderRoutesHtml(profiles),/参考模型 5/);
 assert.match(renderRoutesHtml(profiles),/零增量费用/);
 
 const seen=[];

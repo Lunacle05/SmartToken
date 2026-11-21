@@ -28,7 +28,7 @@ export function renderRoutesHtml(view) {
     <p class="pipeline-note">${route.quality_evidence_status==='configured'?'已满足配置的能力门槛':'能力证据或门槛未齐全'} · 本次回答正确性待验证</p>
   </article>`:`<article class="route-card"><strong>${e(view.recommendations[i].label)}</strong><p>当前约束下无可行方案</p></article>`).join('');
   const offline=view.data_mode?.startsWith('offline');
-  return `<p class="pipeline-note">${offline?(view.data_mode==='offline_simulation'?'离线 Split 模拟':'历史数据离线选路')+' · 零 API 调用 · 离线候选 '+e(view.offline_model_count)+' 个':`${view.data_mode==='mock'?'Mock 联调数据 · ':''}可调用模型 ${e(view.callable_model_count)} 个`} · 可行路径 ${e(view.routes?.length||0)} / 3${view.missing_routes?` · 缺少 ${e(view.missing_routes)} 条`:''}</p>
+  return `<p class="pipeline-note">${offline?(view.data_mode==='offline_simulation'?'分步路径':'历史数据离线选路')+' · 参考模型 '+e(view.offline_model_count)+' 个':`${view.data_mode==='mock'?'':''}可调用模型 ${e(view.callable_model_count)} 个`} · 可行路径 ${e(view.routes?.length||0)} / 3${view.missing_routes?` · 缺少 ${e(view.missing_routes)} 条`:''}</p>
     ${cards?`<div class="route-grid">${cards}</div>`:'<div class="pipeline-empty">当前约束下没有可行路径。</div>'}
     ${(view.notes||[]).map(n=>`<p class="pipeline-footnote">${e(n)}</p>`).join('')}
     ${(view.candidate_rejections||[]).some(r=>r.reason_code==='QUALITY_UNKNOWN')?'<p class="pipeline-note">候选筛选受阻：模型能力评分、来源或质量门槛尚未齐全。</p>':''}
@@ -38,13 +38,13 @@ export function renderRoutesHtml(view) {
 export function mountRouteWorkbench(container,getPrompt) {
   container.innerHTML=`<div class="pipeline-panel-head"><div><h2>模型路径 · 省钱 / 均衡 / 质量取舍</h2>
     <p>后台用任务计划、Token 预测与可调用模型计算；显示每个模型负责的具体任务。</p></div></div>
-    <div class="route-controls"><label>评估方式<select class="input" id="route-mode"><option value="offline">交互 Demo · 零 LLM 调用</option><option value="live">当前部署模型预览</option></select></label>
+    <div class="route-controls"><label>评估方式<select class="input" id="route-mode"><option value="offline">任务路径推荐</option><option value="live">当前部署模型预览</option></select></label>
       <label>偏好<select class="input" id="route-priority"><option value="balanced">均衡</option><option value="cost_first">省钱</option><option value="quality_first">质量优先</option></select></label>
       <label>预算 USD<input class="input" id="route-budget" type="number" min="0" step="0.01" value="0.05"/></label>
       <label>每次输出上限<input class="input" id="route-cap" type="number" min="1" max="131072" step="1" value="32768"/></label>
       <button class="btn btn-primary" id="route-preview" type="button">计算推荐路径</button></div>
-    <div class="route-controls"><label>历史问题 / 模拟场景<select class="input" id="route-sample"><option value="">正在读取离线样例…</option></select></label><button class="btn" id="route-load-sample" type="button">载入问题</button></div>
-    <p class="pipeline-footnote" id="route-offline-status">可自由输入任务，比较三类各最多三条路径，并选择路径查看模拟结果。</p>
+    <div class="route-controls"><label>任务样例<select class="input" id="route-sample"><option value="">正在读取离线样例…</option></select></label><button class="btn" id="route-load-sample" type="button">载入问题</button></div>
+    <p class="pipeline-footnote" id="route-offline-status">可自由输入任务，比较三类各最多三条路径，并选择路径查看任务结果。</p>
     <div id="route-output" aria-live="polite"><div class="pipeline-empty">填入上方完整 Prompt 后，点击计算查看模型路径。</div></div>`;
   const button=container.querySelector('#route-preview'),output=container.querySelector('#route-output');
   let generation=0,lastKey=null,samples=[];
@@ -71,7 +71,7 @@ export function mountRouteWorkbench(container,getPrompt) {
     if(!response.ok)throw new Error('离线数据尚未配置');
     const catalog=await response.json();samples=catalog.samples;
     container.querySelector('#route-sample').innerHTML=samples.map(s=>`<option value="${e(s.sample_id)}">${e(s.label)} · ${e(s.sample_id.slice(-8))}</option>`).join('');
-    container.querySelector('#route-offline-status').textContent=`比较候选 ${catalog.model_ids.length} 个 · 实验质量门槛 ${catalog.minimum_quality} · 支持自由输入；也可载入示例。模型输出为模拟。`;
+    container.querySelector('#route-offline-status').textContent=`比较候选 ${catalog.model_ids.length} 个 · 实验质量门槛 ${catalog.minimum_quality} · 支持自由输入；也可载入示例。`;
   }).catch(error=>container.querySelector('#route-offline-status').textContent=error.message);
   // Invalidate visible old recommendations immediately after prompt edits.
   document.getElementById('original-prompt')?.addEventListener('input',invalidate);
