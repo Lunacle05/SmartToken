@@ -1,0 +1,56 @@
+[
+  {
+    "prompt": "Reply with only the number 4.",
+    "counted_input_tokens": 45,
+    "receipt": {
+      "schema_version": "1.0",
+      "request_id": "calibration-0",
+      "subtask_id": "DIRECT",
+      "model_id": "qwen3-8b",
+      "text": "4",
+      "input_tokens": 45,
+      "output_tokens": 2,
+      "usage_source": "provider",
+      "latency_ms": 78,
+      "status": "succeeded",
+      "error": null
+    },
+    "equal": true
+  },
+  {
+    "prompt": "计算 100 到 120 的增长率，只输出百分比。",
+    "counted_input_tokens": 56,
+    "receipt": {
+      "schema_version": "1.0",
+      "request_id": "calibration-1",
+      "subtask_id": "DIRECT",
+      "model_id": "qwen3-8b",
+      "text": "10.00%",
+      "input_tokens": 56,
+      "output_tokens": 7,
+      "usage_source": "provider",
+      "latency_ms": 71,
+      "status": "succeeded",
+      "error": null
+    },
+    "equal": true
+  },
+  {
+    "prompt": "Write a Python function to check whether an integer is prime.",
+    "counted_input_tokens": 49,
+    "receipt": {
+      "schema_version": "1.0",
+      "request_id": "calibration-2",
+      "subtask_id": "DIRECT",
+      "model_id": "qwen3-8b",
+      "text": "Here is a Python function to check whether an integer is prime:\n\n```python\ndef is_prime(n):\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n```\n\n### Explanation:\n- The function first checks if the number is less than or equal to 1, in which case it is not prime.\n- It then checks if the number is 2 or 3, which are prime.\n- It checks if the number is divisible by 2 or 3, which would make it non-prime.\n- It then checks for divisors starting from 5, checking in the form of `i` and `i + 2` (i.e., 5 and 7, 11 and 13, etc.), incrementing by 6 each time. This skips multiples of 2 and 3, which are already handled earlier.\n\nThis is an efficient method for checking primality.",
+      "input_tokens": 49,
+      "output_tokens": 267,
+      "usage_source": "provider",
+      "latency_ms": 3593,
+      "status": "succeeded",
+      "error": null
+    },
+    "equal": true
+  }
+]

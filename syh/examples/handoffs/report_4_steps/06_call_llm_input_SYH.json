@@ -1,0 +1,15 @@
+{
+  "request_id": "mock-report_4_steps",
+  "subtask_id": "T1",
+  "model_id": "demo-model-a",
+  "messages": [
+    {
+      "role": "user",
+      "content": "根据给定销售额100、120整理数据，计算增长率，解释变化，输出中文JSON总结。"
+    }
+  ],
+  "generation": {
+    "temperature": 0.2,
+    "max_output_tokens": 1024
+  }
+}

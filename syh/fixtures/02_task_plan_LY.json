@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "request_id": "demo-001",
+  "subtasks": [
+    {
+      "subtask_id": "T1",
+      "instruction": "编写Python代码计算季度增长率",
+      "dimensions": [
+        "coding",
+        "math"
+      ],
+      "dimension_confidence": {
+        "coding": 0.94,
+        "math": 0.96
+      },
+      "depends_on": [],
+      "input_refs": [
+        "original_prompt"
+      ],
+      "output_type": "text"
+    },
+    {
+      "subtask_id": "T2",
+      "instruction": "根据T1结果，用中文解释并总结",
+      "dimensions": [
+        "reasoning",
+        "multilingual",
+        "instruction_following"
+      ],
+      "dimension_confidence": {
+        "reasoning": 0.89,
+        "multilingual": 0.95,
+        "instruction_following": 0.91
+      },
+      "depends_on": [
+        "T1"
+      ],
+      "input_refs": [
+        "original_prompt",
+        "T1.output"
+      ],
+      "output_type": "text"
+    }
+  ],
+  "direct_task": {
+    "subtask_id": "DIRECT",
+    "instruction": "写Python计算Q1销售额100和Q2销售额120的增长率，并用中文解释和总结。",
+    "dimensions": [
+      "coding",
+      "math",
+      "reasoning",
+      "multilingual",
+      "instruction_following"
+    ],
+    "depends_on": [],
+    "input_refs": [
+      "original_prompt"
+    ],
+    "output_type": "text"
+  }
+}

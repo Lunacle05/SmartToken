@@ -1,0 +1,15 @@
+{
+  "checked_on": "2026-11-05",
+  "model_count": 7,
+  "inference_calls": 0,
+  "execution_verification": "unverified by user choice",
+  "regression_exit_code": 0,
+  "rated_dimension_values": 7,
+  "unknown_dimension_values": 49,
+  "sha256": {
+    "configs/models.json": "a5e07fa485e1e9f5776d7cb9ae59d0f08023a70b2083de6811d99eeeb315339f",
+    "configs/model_sources.json": "092f5fb0c2ee128971637d28c17d476adf43b160dd576f12cd0bc3cc9c713f13",
+    "configs/quality_policy.json": "336912ae5381a9cfb88fa2a97da8c32b8c2aded15f9b05a95b9f278863d8cd3b",
+    "data/catalog/lmspeed.snapshot.json": "ef9e4f56da71d0e0c97d426187bfbb477543e2663d34056343fb8feb9855981f"
+  }
+}

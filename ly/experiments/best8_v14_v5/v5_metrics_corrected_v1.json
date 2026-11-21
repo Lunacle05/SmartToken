@@ -1,0 +1,99 @@
+{
+  "model": "ly\\data\\models\\task_classifier\\sentence_transformer_active_learning_v5_multilingual_only\\model_bundle.joblib",
+  "metric_version": "multilabel_corrected_v1",
+  "test_rows": 170,
+  "overall": {
+    "micro": {
+      "precision": 0.7118279569892473,
+      "recall": 0.8642297650130548,
+      "f1": 0.7806603773584906
+    },
+    "macro": {
+      "precision": 0.8074672592356587,
+      "recall": 0.7979529912565627,
+      "f1": 0.7820367490807486
+    }
+  },
+  "per_label": {
+    "coding": {
+      "threshold": 0.5499999999999999,
+      "precision": 0.84,
+      "recall": 0.75,
+      "f1": 0.7924528301886793,
+      "positive_support": 28,
+      "negative_support": 142,
+      "roc_auc": 0.9698189134808852,
+      "average_precision": 0.8703361107492618
+    },
+    "math": {
+      "threshold": 0.7,
+      "precision": 0.8611111111111112,
+      "recall": 0.775,
+      "f1": 0.8157894736842105,
+      "positive_support": 40,
+      "negative_support": 130,
+      "roc_auc": 0.9719230769230769,
+      "average_precision": 0.856926896407396
+    },
+    "reasoning": {
+      "threshold": 0.39999999999999997,
+      "precision": 0.7196969696969697,
+      "recall": 0.8796296296296297,
+      "f1": 0.7916666666666666,
+      "positive_support": 108,
+      "negative_support": 62,
+      "roc_auc": 0.7231182795698925,
+      "average_precision": 0.7589900170119319
+    },
+    "knowledge": {
+      "threshold": 0.2,
+      "precision": 0.71875,
+      "recall": 0.9387755102040817,
+      "f1": 0.8141592920353983,
+      "positive_support": 98,
+      "negative_support": 72,
+      "roc_auc": 0.7723922902494331,
+      "average_precision": 0.8111710649134958
+    },
+    "multimodal": {
+      "threshold": 0.5499999999999999,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "positive_support": 12,
+      "negative_support": 158,
+      "roc_auc": 0.985759493670886,
+      "average_precision": 0.9099893162393164
+    },
+    "multilingual": {
+      "threshold": 0.6,
+      "precision": 0.7407407407407407,
+      "recall": 0.9523809523809523,
+      "f1": 0.8333333333333334,
+      "positive_support": 21,
+      "negative_support": 149,
+      "roc_auc": 0.9904122722914669,
+      "average_precision": 0.9378673992855306
+    },
+    "agents": {
+      "threshold": 0.5499999999999999,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "positive_support": 2,
+      "negative_support": 168,
+      "roc_auc": 0.9017857142857143,
+      "average_precision": 0.5285714285714286
+    },
+    "instruction_following": {
+      "threshold": 0.49999999999999994,
+      "precision": 0.5794392523364486,
+      "recall": 0.8378378378378378,
+      "f1": 0.6850828729281768,
+      "positive_support": 74,
+      "negative_support": 96,
+      "roc_auc": 0.7125563063063063,
+      "average_precision": 0.5733544795728452
+    }
+  }
+}

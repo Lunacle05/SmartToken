@@ -1,0 +1,17 @@
+{
+  "tool": "SYH handoff acceptance",
+  "mock": true,
+  "status": "failed",
+  "request_id": "demo-001",
+  "source_sha256": {
+    "01_run_request.json": "4589e859ec6f6fbbfa35cf8bf10e1a8d4598944715c1007890687794251dba8d",
+    "02_task_plan_LY.json": "5d2fe35813d665aaaa59ef7c2ef551c6fae2d88064dbe85a48a8d8a24cee4098",
+    "03_models_YJR.json": "f7ef12bbdf407ef9bd970e3a044d5a825530a74de512421cb7a48fef40d7f1bd",
+    "04_candidate_matrix_YJR.json": "0966227238fd48587370004103ec57813ff2b282803db161f5faef0d6fac804e",
+    "05_prediction_matrix_LLC.json": "524633aded637e345c61f707ae95d923b31ff77c183932760132cc54b3f6fb1b",
+    "06_call_llm_input_SYH.json": "b35ffb646f146981f0539b4119ad40164b47484aa7a9c8fc56dc9acf1d6b9edf",
+    "07_llm_call_result_success_LLC.json": "ec8945f5b2ab45bfa2206a3cd417b9531f4f471b91c4f22cc0783e6bdbfdf158",
+    "08_llm_call_result_failed_LLC.json": "7d482c08ee66f92a3f3d56bf4005e210b99ba76fc7044ae37f91fb9cdc34d81f"
+  },
+  "mock_call_count": 1
+}

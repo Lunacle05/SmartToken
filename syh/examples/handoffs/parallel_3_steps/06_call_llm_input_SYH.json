@@ -1,0 +1,15 @@
+{
+  "request_id": "mock-parallel_3_steps",
+  "subtask_id": "T1",
+  "model_id": "demo-model-a",
+  "messages": [
+    {
+      "role": "user",
+      "content": "分别计算10到20的增长率与20到30的增长率，然后比较结果。"
+    }
+  ],
+  "generation": {
+    "temperature": 0.2,
+    "max_output_tokens": 1024
+  }
+}

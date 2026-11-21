@@ -1,0 +1,13 @@
+
+> smartspace-web-starter@1.0.0 test
+> node tests/smoke.mjs && node tests/local-qwen.mjs && node tests/local-executor.mjs && node tests/ollama-backend.mjs
+
+✓ Provided task_plans.json v1.0 fixture validates
+✓ Demo keeps the complete input and does not invent subtasks
+✓ Cyclic dependency and invalid dimensions are rejected
+✓ Proposed DL prediction envelope validates and checks prompt_id linkage
+✓ Report includes plan/prediction annex without inventing actual token usage
+SmartSpace ML/DL integration smoke tests passed.
+Chat/report/execution and live ML gateway client contracts passed (mock HTTP responses).
+Local Qwen executor validates plans and records provider usage.
+Ollama-compatible backend chat, report and execution routes passed.

@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "scope": "strict quality gate; no generation calls",
+  "quality_unknown_allowed": false,
+  "syh_api_port": 8200,
+  "web_port": 6006,
+  "services": {
+    "syh": 4872,
+    "web": 4887
+  },
+  "gateway_status": 200,
+  "unauthorized_status": 401,
+  "duplicate_cached": true,
+  "run_result": {
+    "schema_version": "1.0",
+    "request_id": "integrated-strict-first-request",
+    "status": "failed",
+    "selected_plan": null,
+    "final_answer": null,
+    "execution_trace": [],
+    "actual_overhead_cost_usd": 0,
+    "actual_total_cost_usd": 0,
+    "total_latency_ms": 66,
+    "quality_check_passed": null,
+    "error": {
+      "code": "NO_FEASIBLE_PLAN",
+      "message": "Optimizer rejected workflow",
+      "stage": "runner"
+    }
+  },
+  "accounting": {
+    "accounting_consistent": true,
+    "complete_actual_usage": true,
+    "actual_total_cost_usd": 0,
+    "journal_consistent": true,
+    "recorded_attempts": 0
+  }
+}

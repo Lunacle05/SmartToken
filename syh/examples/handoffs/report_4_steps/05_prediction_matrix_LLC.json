@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "request_id": "mock-report_4_steps",
+  "predictor_version": "synthetic-handoff-v1",
+  "predictions": [
+    {
+      "subtask_id": "DIRECT",
+      "model_id": "demo-model-b",
+      "input_tokens_est": 500,
+      "output_tokens_est": 900
+    },
+    {
+      "subtask_id": "T1",
+      "model_id": "demo-model-a",
+      "input_tokens_est": 200,
+      "output_tokens_est": 120
+    },
+    {
+      "subtask_id": "T1",
+      "model_id": "demo-model-b",
+      "input_tokens_est": 200,
+      "output_tokens_est": 120
+    },
+    {
+      "subtask_id": "T2",
+      "model_id": "demo-model-a",
+      "input_tokens_est": 200,
+      "output_tokens_est": 120
+    },
+    {
+      "subtask_id": "T2",
+      "model_id": "demo-model-b",
+      "input_tokens_est": 200,
+      "output_tokens_est": 120
+    },
+    {
+      "subtask_id": "T3",
+      "model_id": "demo-model-a",
+      "input_tokens_est": 200,
+      "output_tokens_est": 120
+    },
+    {
+      "subtask_id": "T3",
+      "model_id": "demo-model-b",
+      "input_tokens_est": 200,
+      "output_tokens_est": 120
+    },
+    {
+      "subtask_id": "T4",
+      "model_id": "demo-model-a",
+      "input_tokens_est": 200,
+      "output_tokens_est": 120
+    },
+    {
+      "subtask_id": "T4",
+      "model_id": "demo-model-b",
+      "input_tokens_est": 200,
+      "output_tokens_est": 120
+    }
+  ]
+}

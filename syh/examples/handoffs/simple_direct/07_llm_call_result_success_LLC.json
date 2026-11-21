@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "request_id": "mock-simple_direct",
+  "subtask_id": "DIRECT",
+  "model_id": "demo-model-b",
+  "text": "[MOCK ONLY: simple_direct] Synthetic response for scheduling/accounting; not a verified answer.",
+  "input_tokens": 110,
+  "output_tokens": 250,
+  "usage_source": "provider",
+  "latency_ms": 1300,
+  "status": "succeeded",
+  "error": null
+}

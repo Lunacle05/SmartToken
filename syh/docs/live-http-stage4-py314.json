@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "mock_only": true,
+  "python": "3.14.3",
+  "live_http": true,
+  "completed_status": 200,
+  "duplicate_cached": true,
+  "conflicting_payload_http": 409,
+  "invalid_request_http": 422,
+  "zero_budget_calls": 0,
+  "restart_cached": true,
+  "total_mock_calls": 2,
+  "accounting": {
+    "accounting_consistent": true,
+    "complete_actual_usage": true,
+    "actual_total_cost_usd": 0.00111,
+    "journal_consistent": true,
+    "recorded_attempts": 2
+  },
+  "server_stopped": true
+}

@@ -1,0 +1,39 @@
+{
+  "suite": "SYH local acceptance",
+  "mock_only": true,
+  "real_llm_calls": 0,
+  "generated_at": "2026-11-18T11:19:24.607654+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "check": "tests",
+      "passed": true,
+      "exit_code": 0,
+      "report": "tests.json"
+    },
+    {
+      "check": "http",
+      "passed": true,
+      "exit_code": 0,
+      "report": "http.json"
+    },
+    {
+      "check": "benchmark",
+      "passed": true,
+      "exit_code": 0,
+      "report": "benchmark.json"
+    },
+    {
+      "check": "stress",
+      "passed": true,
+      "exit_code": 0,
+      "report": "stress.json"
+    },
+    {
+      "check": "walkthrough",
+      "passed": true,
+      "exit_code": 0,
+      "report": "walkthrough.json"
+    }
+  ]
+}
