@@ -17,7 +17,8 @@ class RunService:
     """Inject LY/YJR/LLC functions; never chooses an alternate provider adapter."""
     def __init__(self, *, analyze, filter_candidates, predict_tokens, models, adapter,
                  build_messages, count_input_tokens, policy=None,
-                 is_feasible=conservative_feasible, log_path=None, planner_receipts=None, run_store=None):
+                 is_feasible=conservative_feasible, log_path=None, planner_receipts=None, run_store=None,
+                 capture_pipeline=False, pipeline_source=None):
         self.analyze, self.filter_candidates, self.predict_tokens = analyze, filter_candidates, predict_tokens
         self.models, self.adapter = models, adapter
         self.build_messages, self.count_input_tokens = build_messages, count_input_tokens
@@ -26,6 +27,8 @@ class RunService:
         self.lock = Lock()
         self.last_decision = None
         self.run_store = run_store if run_store is not None else MemoryRunStore()
+        self.capture_pipeline = bool(capture_pipeline)
+        self.pipeline_source = pipeline_source if capture_pipeline else None
 
     def audit(self, row):
         if self.log_path:
@@ -120,8 +123,17 @@ class RunService:
             finally:
                 if self.planner_receipts and (planner_started or policy.planner is None):
                     receipts = self.planner_receipts(deepcopy(request))
+            if self.capture_pipeline:
+                audit(dict(schema_version='1.0', request_id=request['request_id'],
+                           kind='task_plan', task_plan=deepcopy(plan)))
             candidates = upstream(self.filter_candidates, 'NO_ELIGIBLE_MODEL', deepcopy(plan))
+            if self.capture_pipeline:
+                audit(dict(schema_version='1.0', request_id=request['request_id'],
+                           kind='candidate_matrix', candidate_matrix=deepcopy(candidates)))
             predictions = upstream(self.predict_tokens, 'PREDICTOR_ERROR', deepcopy(plan), deepcopy(candidates), deepcopy(request['generation']))
+            if self.capture_pipeline:
+                audit(dict(schema_version='1.0', request_id=request['request_id'],
+                           kind='prediction_matrix', prediction_matrix=deepcopy(predictions)))
             allocations = assign_models(plan, candidates, predictions, request['constraints'], models,
                                         request=request, policy=policy, is_feasible=self.is_feasible)
             decision = choose_execution_plan(request, allocations)

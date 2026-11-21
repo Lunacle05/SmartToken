@@ -4,6 +4,8 @@ from fastapi.responses import JSONResponse
 from syh.src.contracts import ContractError, validate_request
 import os
 from pathlib import Path
+import re
+from syh.src.execution_view import execution_view
 
 
 def create_app(service=None, offline=None, demo=None):
@@ -58,6 +60,18 @@ def create_app(service=None, offline=None, demo=None):
         except Exception:
             return JSONResponse(status_code=502, content=dict(status='blocked',
                 error=dict(code='PREVIEW_UPSTREAM_ERROR', message='Check ML/DL service logs')))
+
+    @app.get('/api/v1/runs/{request_id}/view')
+    def run_view(request_id: str):
+        # Loopback deployment only; gateway authenticates users. Do not
+        # expose the entire journal or arbitrary request contents.
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,95}', request_id):
+            return JSONResponse(status_code=422, content={'error':{'code':'INVALID_REQUEST_ID'}})
+        try:
+            return execution_view(service, request_id)
+        except ContractError as exc:
+            status = 404 if exc.code=='RUN_NOT_FOUND' else 409 if exc.code=='RUN_IN_PROGRESS' else 503 if exc.code=='UPSTREAM_NOT_CONFIGURED' else 422
+            return JSONResponse(status_code=status, content={'error':{'code':exc.code,'message':str(exc)}})
 
     @app.post('/api/v1/run')
     def run(request: dict):
