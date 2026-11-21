@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "request_id": "demo-001",
+  "subtask_id": "T1",
+  "model_id": "demo-model-a",
+  "text": "增长率 = (120 - 100) / 100 = 20%",
+  "input_tokens": 110,
+  "output_tokens": 250,
+  "usage_source": "provider",
+  "latency_ms": 1300,
+  "status": "succeeded",
+  "error": null
+}

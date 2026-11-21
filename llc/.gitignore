@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+.venv*/
 .env
 config/*.env
 artifacts/encoder/
@@ -18,3 +19,7 @@ node_modules/
 *.tar.gz
 # Official tokenizer files are deployed separately using their hash manifest.
 artifacts/qwen-tokenizer/
+
+# Small, frozen public/reviewed inputs required for reproducibility.
+!data/ml/**/*.csv
+!data/dl/*.arrow

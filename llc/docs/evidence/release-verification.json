@@ -1,0 +1,150 @@
+{
+  "verified_on": "2026-11-21",
+  "layout": "standalone llc directory, no sibling team directories",
+  "python_suites": {
+    "entry": 56,
+    "ml": 174,
+    "dl": 74,
+    "recommendation_backend": 185
+  },
+  "python_optional_skips": 1,
+  "frontend_suites": 6,
+  "real_stack": {
+    "verified": true,
+    "layout": "llc-only",
+    "cases": [
+      {
+        "case": "book",
+        "http": 200,
+        "status": "infeasible",
+        "totals": [
+          408,
+          568,
+          679,
+          1493,
+          4067
+        ],
+        "material_chars": 0
+      },
+      {
+        "case": "code",
+        "http": 200,
+        "status": "ready",
+        "totals": [
+          135,
+          388,
+          449,
+          2361,
+          3334
+        ],
+        "material_chars": 0
+      },
+      {
+        "case": "pdf",
+        "http": 200,
+        "status": "infeasible",
+        "totals": [
+          404,
+          483,
+          869,
+          1467,
+          2646
+        ],
+        "material_chars": 13
+      },
+      {
+        "case": "csv",
+        "http": 200,
+        "status": "infeasible",
+        "totals": [
+          385,
+          517,
+          919,
+          1624,
+          2780
+        ],
+        "material_chars": 13
+      },
+      {
+        "case": "docx",
+        "http": 200,
+        "status": "infeasible",
+        "totals": [
+          469,
+          566,
+          879,
+          1332,
+          2453
+        ],
+        "material_chars": 34
+      },
+      {
+        "case": "xlsx",
+        "http": 200,
+        "status": "needs_review",
+        "totals": [
+          410,
+          567,
+          880,
+          1534,
+          3011
+        ],
+        "material_chars": 9
+      },
+      {
+        "case": "scanned_pdf",
+        "http": 200,
+        "status": "needs_review",
+        "totals": [
+          473,
+          539,
+          896,
+          1724,
+          3405
+        ],
+        "material_chars": 21
+      }
+    ],
+    "ocr_tested": true,
+    "unauthenticated_http": 401,
+    "disabled_execution_http": 405,
+    "corrupt_pdf_http": 422,
+    "final_task_executions": 0,
+    "new_task_actual_tokens": null
+  },
+  "dataset_restore": {
+    "rows": 630909,
+    "original_parquet_sha256": "f7f782a430bd30c0aef9efaa3fcdaa6115ed0d9910f5c45fce117b907c8534c7",
+    "exact_original_bytes": true,
+    "compact_sha256": "7fd6b7d90aca17e8ff5a1c2265da0a134b6fbcfc8bf51d1690b007828b5b5464",
+    "writer_version": "25.0.1"
+  },
+  "ml_reproduction": {
+    "base": {
+      "sample_count": 48,
+      "label_only_clear_rate": 0.0,
+      "macro_positive_f1": 0.37512070500792305
+    },
+    "candidate": {
+      "sample_count": 48,
+      "label_only_clear_rate": 0.6875,
+      "macro_positive_f1": 0.735542328042328
+    }
+  },
+  "full_model_retraining_performed": false,
+  "optional_llm_experiment_executed": false,
+  "review_fixes": [
+    "local encoder override for optional ML/LLM commands",
+    "offline preflight does not require a provider",
+    "virtualenv interpreter path preserved",
+    "platform-independent release inventory sorting",
+    "standalone frontend/backend fixture path"
+  ],
+  "limitations": [
+    "Research validation is reused for calibration, not independent human Gold.",
+    "New task actual usage and answer quality remain unknown.",
+    "Full training commands are supplied; no new full-scale training run in this packaging task."
+  ],
+  "python_tests_total": 489,
+  "python_tests_passed": 488
+}

@@ -8,6 +8,7 @@ for command in [
     [sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-t', '.', '-v'],
     [sys.executable, '-m', 'unittest', 'discover', '-s', 'ml/tests', '-t', '.', '-v'],
     [sys.executable, '-m', 'unittest', 'discover', '-s', 'dl/tests', '-t', '.', '-v'],
+    [sys.executable, '-m', 'unittest', 'discover', '-s', 'syh/tests', '-t', '.', '-v'],
 ]:
     completed = subprocess.run(command, cwd=root)
     if completed.returncode:

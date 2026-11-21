@@ -8,10 +8,11 @@ import { icon } from '../core/icons.js';
 import { getSessions, getReports, createSession, getActiveSession } from '../core/store.js';
 import { escapeHtml } from '../core/utils.js';
 
-const pageNames = { chat:'对话工作台',pipeline:'任务与 Token 分析',reports:'报告中心','report-detail':'报告详情' };
+const pageNames = { chat:'对话工作台',pipeline:'任务与 Token 分析',recommendations:'ML / DL 预测工作台',reports:'报告中心','report-detail':'报告详情' };
 let toastTimer = null;
 
 export function renderShell(page) {
+  const recommendationOnly=page==='recommendations';
   document.getElementById('app').innerHTML = `
   <div class="app-shell" id="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="主导航">
@@ -21,20 +22,21 @@ export function renderShell(page) {
       <div class="brand-caption">QUALITY FIRST. TOKEN SMART.</div>
 
       <div class="sidebar-main">
-        <button class="btn btn-wide" id="new-chat" type="button">${icon('plus',{size:'small'})}<span>开启新对话</span></button>
+        <button class="btn btn-wide" id="new-chat" type="button">${icon('plus',{size:'small'})}<span>${recommendationOnly?'新建预测':'开启新对话'}</span></button>
         <div class="nav-kicker" style="margin-top:34px">工作区</div>
         <nav class="primary-nav" aria-label="产品功能">
+          ${recommendationOnly?`<a class="nav-link active" href="./index.html">${icon('chart',{size:'small'})}<span>ML / DL 预测</span></a>`:`
           <a class="nav-link ${page==='chat'?'active':''}" href="./index.html">${icon('chat',{size:'small'})}<span>对话工作台</span></a>
           <a class="nav-link ${page==='pipeline'?'active':''}" href="./pipeline.html">${icon('chart',{size:'small'})}<span>任务与 Token 分析</span></a>
-          <a class="nav-link ${['reports','report-detail'].includes(page)?'active':''}" href="./reports.html">${icon('report',{size:'small'})}<span>报告中心</span><span class="nav-count" id="report-count">0</span></a>
+          <a class="nav-link ${['reports','report-detail'].includes(page)?'active':''}" href="./reports.html">${icon('report',{size:'small'})}<span>报告中心</span><span class="nav-count" id="report-count">0</span></a>`}
         </nav>
-        <div class="sidebar-divider"></div>
+        ${recommendationOnly?'':`<div class="sidebar-divider"></div>
         <div class="nav-kicker">最近会话</div>
-        <div class="sidebar-history" id="sidebar-history" aria-label="最近会话"></div>
+        <div class="sidebar-history" id="sidebar-history" aria-label="最近会话"></div>`}
       </div>
       <div class="sidebar-bottom">
         <div class="workspace-name">SmartSpace Workspace</div>
-        <div class="workspace-sub"><span class="tiny-dot"></span> 智能模型工作台</div>
+        <div class="workspace-sub"><span class="tiny-dot"></span> ${recommendationOnly?'方案预测 · 不执行任务':'智能模型工作台'}</div>
       </div>
     </aside>
     <button class="mobile-overlay" id="mobile-overlay" aria-label="关闭侧栏" type="button"></button>
@@ -53,6 +55,7 @@ export function renderShell(page) {
 
   renderSidebarHistory(page);
   document.getElementById('new-chat').addEventListener('click', () => {
+    if(recommendationOnly){window.location.href='./index.html';return;}
     const session = createSession();
     window.location.href = `./index.html?chat=${encodeURIComponent(session.id)}`;
   });
@@ -63,7 +66,7 @@ export function renderShell(page) {
     if (event.key === 'Escape') appShell.classList.remove('sidebar-open');
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
-      window.location.href = './reports.html';
+      window.location.href = recommendationOnly?'./index.html':'./reports.html';
     }
   });
 }

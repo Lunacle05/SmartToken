@@ -1,0 +1,57 @@
+{
+  "policy_file": "SmartToken_LY_八维标注完整规范_v0.5.1.md",
+  "policy_sha256": "aebcea2a8b73c6404bd652d9ca2e556c43dfbafd4ed1b07081d6b292ad809a57",
+  "label_creator": "ChatGPT independent v0.5.1 annotation review; NOT human double-adjudicated Gold",
+  "status": "READY_FOR_RESEARCH_TRAINING_NOT_INDEPENDENT_BLIND_BENCHMARK",
+  "source": "xRouteBench original tasks; previously selected 320 samples",
+  "counts": {
+    "TRAIN": 224,
+    "VALIDATION": 48,
+    "TEST": 48
+  },
+  "positive_labels": {
+    "TRAIN": {
+      "coding": 26,
+      "math": 58,
+      "reasoning": 85,
+      "knowledge": 87,
+      "multimodal": 55,
+      "multilingual": 21,
+      "agents": 8,
+      "instruction_following": 24
+    },
+    "VALIDATION": {
+      "coding": 6,
+      "math": 15,
+      "reasoning": 17,
+      "knowledge": 21,
+      "multimodal": 13,
+      "multilingual": 4,
+      "agents": 2,
+      "instruction_following": 5
+    },
+    "TEST": {
+      "coding": 7,
+      "math": 17,
+      "reasoning": 18,
+      "knowledge": 20,
+      "multimodal": 11,
+      "multilingual": 4,
+      "agents": 2,
+      "instruction_following": 6
+    }
+  },
+  "qa_corrections_fields": 19,
+  "qa_corrections_rows": 15,
+  "confirmed_group_intersections": 0,
+  "input_feature": "text (current_message); context optional only for consistent runtime-context pipeline",
+  "full_historical_pool_isolation": "UNVERIFIED; 1061 worklist overlaps excluded, but full 3954 LY train and old 191 VALID/170 TEST/100 Agent holdout not available to compare",
+  "test": "TEST_GOLD_PRIVATE/test_labels.csv labels are provided for owner-only evaluation; do not give this file to training or tuning code",
+  "known_limits": [
+    "AI-labelled research data, not human Gold",
+    "Agents only two positives in each Validation/Test",
+    "Multilingual only four positives in each Validation/Test",
+    "textualized media, no verified image/video payload",
+    "full historical holdout overlap not excluded"
+  ]
+}

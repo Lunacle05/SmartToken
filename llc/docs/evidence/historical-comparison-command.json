@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/root/autodl-tmp/smarttoken-ml-venv/bin/python",
+    "-B",
+    "-m",
+    "ml.hybrid.cli",
+    "run",
+    "--inputs",
+    "ml/hybrid/examples/inputs.jsonl",
+    "--modes",
+    "baseline",
+    "llm",
+    "hybrid",
+    "--backend",
+    "v5",
+    "--outdir",
+    "outputs/comparison-v5-qwen3-001"
+  ],
+  "provider": {
+    "model": "qwen3:8b",
+    "timeout_seconds": 90,
+    "max_tokens": 2048,
+    "reasoning_effort": "none"
+  },
+  "purpose": "unlabelled six-case smoke; not independent accuracy evaluation"
+}

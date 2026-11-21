@@ -6,7 +6,8 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout, redirect_stderr
 from pathlib import Path
-from unittest.mock import patch
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 from ml.tests.test_hybrid_planner import ModelDouble, request
 
@@ -33,6 +34,25 @@ class InterfaceTests(unittest.TestCase):
         self.assertFalse(result["provider_configured"])
         self.assertNotEqual(code, 0)
 
+    def test_offline_preflight_verifies_artifact_without_constructing_provider(self):
+        artifact, encoder = Path("local-planner"), Path("local-encoder")
+        loader = Mock(return_value=ModelDouble())
+        models = SimpleNamespace(TaskModels=SimpleNamespace(load=loader))
+        with patch.dict("sys.modules", {"ml.hybrid.models": models}), patch.dict("os.environ", {}, clear=True):
+            with patch("ml.hybrid.llm.LLMClient.from_env", side_effect=AssertionError("offline must not construct provider")):
+                with redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()):
+                    try:
+                        code = self.cli.main(["preflight", "--offline", "--artifact", str(artifact),
+                            "--encoder-path", str(encoder)])
+                    except SystemExit:
+                        self.fail("preflight must accept --offline and --encoder-path")
+        self.assertEqual(code, 0)
+        result = json.loads(out.getvalue())
+        self.assertTrue(result["artifact_verified"])
+        self.assertFalse(result["provider_configured"])
+        self.assertFalse(result["provider_required"])
+        loader.assert_called_once_with(artifact, encoder_path=encoder)
+
     def test_plan_command_writes_actual_planner_output(self):
         from ml.hybrid.planner import HybridPlanner
         with tempfile.TemporaryDirectory() as directory:
@@ -43,6 +63,81 @@ class InterfaceTests(unittest.TestCase):
             result = json.loads(target.read_text(encoding="utf-8"))
             self.assertEqual(code, 0)
             self.assertEqual(result["plan"]["direct_task"]["dimensions"], ["knowledge"])
+
+    def test_planning_commands_forward_relocated_encoder_to_model_loader(self):
+        # Loading trusted weights is the expensive boundary; keep the real CLI
+        # parser and planner, and exercise an actual analysis with its result.
+        commands = [
+            ["plan", "--input", "request.json"],
+            ["run", "--inputs", "inputs.jsonl", "--outdir", "results"],
+            ["serve"],
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            artifact = Path(directory) / "planner"
+            encoder = Path(directory) / "relocated encoder"
+            for command in commands:
+                for mode in ("ml", "hybrid"):
+                    with self.subTest(command=command[0], mode=mode):
+                        loader = Mock(return_value=ModelDouble(learned=True))
+                        models = SimpleNamespace(TaskModels=SimpleNamespace(load=loader),
+                            FrozenModels=Mock(side_effect=AssertionError("must use supplied artifact")))
+                        with redirect_stderr(io.StringIO()):
+                            try:
+                                args = self.cli.parser().parse_args(command + ["--artifact", str(artifact),
+                                    "--encoder-path", str(encoder), "--offline"])
+                            except SystemExit:
+                                self.fail("planning command must accept --encoder-path")
+                        with patch.dict("sys.modules", {"ml.hybrid.models": models}):
+                            planner = self.cli.build_planner(args, mode)
+                        loader.assert_called_once_with(artifact, encoder_path=encoder)
+                        result = planner.analyze(request("解释光合作用"))
+                        self.assertEqual(result["plan"]["direct_task"]["dimensions"], ["knowledge"])
+
+    def test_preflight_passes_relocated_encoder_and_keeps_missing_artifact_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            artifact = Path(directory) / "planner"
+            encoder = Path(directory) / "relocated encoder"
+            loader = Mock(return_value=ModelDouble())
+            models = SimpleNamespace(TaskModels=SimpleNamespace(load=loader))
+            arguments = ["preflight", "--artifact", str(artifact), "--encoder-path", str(encoder)]
+            with patch.dict("sys.modules", {"ml.hybrid.models": models}), patch.dict("os.environ", {}, clear=True):
+                with redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()):
+                    try:
+                        code = self.cli.main(arguments)
+                    except SystemExit:
+                        self.fail("preflight must accept --encoder-path")
+                self.assertTrue(json.loads(out.getvalue())["artifact_verified"])
+                self.assertEqual(code, 2, "online preflight still requires provider configuration")
+                loader.assert_called_once_with(artifact, encoder_path=encoder)
+                loader.side_effect = ValueError("missing or malformed local model artifact")
+                with redirect_stderr(io.StringIO()) as err:
+                    self.assertEqual(self.cli.main(arguments), 2)
+                self.assertIn("missing or malformed", json.loads(err.getvalue())["detail"])
+
+    def test_pure_llm_ignores_artifacts_and_encoder_paths(self):
+        with redirect_stderr(io.StringIO()):
+            try:
+                args = self.cli.parser().parse_args(["plan", "--input", "request.json", "--mode", "llm",
+                    "--artifact", "missing-planner", "--encoder-path", "missing-encoder"])
+            except SystemExit:
+                self.fail("LLM mode must accept an unused encoder override")
+        env = {"HYBRID_LLM_API_URL": "http://127.0.0.1:11434/v1/chat/completions", "HYBRID_LLM_MODEL": "test-local"}
+        # A blocked model import proves pure LLM construction needs no ML runtime.
+        with patch.dict("sys.modules", {"ml.hybrid.models": None}), patch.dict("os.environ", env, clear=True):
+            planner = self.cli.build_planner(args)
+        self.assertEqual(planner.mode, "llm")
+        self.assertIsNone(planner.models)
+        self.assertIsNotNone(planner.llm)
+
+    def test_legacy_build_arguments_without_encoder_override_still_work(self):
+        args = SimpleNamespace(mode="ml", artifact=Path("existing-planner"), backend="v5",
+            offline=True, uncertainty_margin=.08, max_llm_calls=2)
+        loader = Mock(return_value=ModelDouble(learned=True))
+        models = SimpleNamespace(TaskModels=SimpleNamespace(load=loader), FrozenModels=None)
+        with patch.dict("sys.modules", {"ml.hybrid.models": models}):
+            result = self.cli.build_planner(args).analyze(request("解释光合作用"))
+        self.assertEqual(result["plan"]["direct_task"]["dimensions"], ["knowledge"])
+        loader.assert_called_once_with(args.artifact)
 
     def test_service_auth_is_required(self):
         from ml.hybrid.planner import HybridPlanner

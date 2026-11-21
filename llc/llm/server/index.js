@@ -81,11 +81,11 @@ function toSafeMessages(input) {
     .filter(m=>m && ['system','user','assistant'].includes(m.role) && typeof m.content==='string')
     .map(m=>({role:m.role, content:m.content.slice(0,12000)}));
 }
-async function readJSON(req) {
+async function readJSON(req,maxBytes=1024*1024) {
   const parts=[]; let length=0;
   for await(const chunk of req) {
     length+=chunk.length;
-    if(length>1024*1024) throw new Error('请求过大，最多 1MB');
+    if(length>maxBytes)throw Object.assign(new Error('请求体超过允许大小'),{status:413});
     parts.push(chunk);
   }
   try { return JSON.parse(Buffer.concat(parts).toString('utf8')); }
@@ -272,6 +272,10 @@ async function serveStatic(req,res,urlPath,root=ROOT) {
   let pathname;
   try { pathname=decodeURIComponent(urlPath==='/'?'/index.html':urlPath); }
   catch { return sendJSON(res,400,{error:'无效 URL'}); }
+  // The landing page must match the gateway's execution policy. Old bookmarks
+  // and chat history links enter the same recommendation-only workbench.
+  if(process.env.SMARTTOKEN_PLAN_ONLY==='1'&&['/index.html','/pipeline.html'].includes(pathname))
+    pathname='/recommendations.html';
   const target=path.resolve(root,'.'+pathname);
   if(target!==root && !target.startsWith(root+path.sep))
     return sendJSON(res,403,{error:'Forbidden'});
@@ -288,6 +292,10 @@ createServer(async(req,res)=>{
   if(!requireAccess(req,res))return;
   const pathname=new URL(req.url,'http://localhost').pathname;
   try {
+    if(process.env.SMARTTOKEN_PLAN_ONLY==='1'&&req.method==='POST'&&
+       ['/api/chat','/api/reports/generate','/api/executions','/api/v1/run'].includes(pathname)){
+      return sendJSON(res,405,{error:{code:'EXECUTION_DISABLED',message:'当前部署仅提供方案推荐，不执行模型任务。'}});
+    }
     if(req.method==='POST'&&pathname==='/api/chat') return await chatRoute(req,res);
     if(req.method==='POST'&&['/api/v1/demo/plan','/api/v1/demo/simulate'].includes(pathname)) return await forwardService(req,res,{
       url:process.env.SYH_OFFLINE_SERVICE_BASE_URL?process.env.SYH_OFFLINE_SERVICE_BASE_URL+pathname:'',
@@ -305,6 +313,9 @@ createServer(async(req,res)=>{
     if(req.method==='POST'&&pathname==='/api/v1/run') return await forwardService(req,res,{
       url:process.env.SYH_RUN_SERVICE_URL,apiKey:process.env.SMARTTOKEN_API_KEY,payload:await readJSON(req),timeoutMs:180000
     });
+    if(req.method==='POST'&&pathname==='/api/v1/recommendations') return await forwardService(req,res,{
+      url:process.env.SYH_RECOMMENDATION_SERVICE_URL||'',
+      apiKey:process.env.SMARTTOKEN_API_KEY,payload:await readJSON(req,12*1024*1024),timeoutMs:120000,preserveStatus:true});
     if(req.method==='POST'&&pathname==='/api/v1/routes') return await forwardService(req,res,{
       url:process.env.SYH_ROUTES_SERVICE_URL,apiKey:process.env.SMARTTOKEN_API_KEY,payload:await readJSON(req),preserveStatus:true
     });

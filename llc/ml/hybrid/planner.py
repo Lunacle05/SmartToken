@@ -66,6 +66,14 @@ class HybridPlanner:
     def _uncertain(self, scores):
         return any(abs(scores[d] - self.models.thresholds[d]) <= self.config.uncertainty_margin for d in DIMENSIONS)
 
+    def _uncertainty_details(self, scores):
+        return [{"dimension": d, "score": scores[d], "threshold": self.models.thresholds[d],
+                 "distance": abs(scores[d] - self.models.thresholds[d]),
+                 "margin": self.config.uncertainty_margin,
+                 "selected": scores[d] >= self.models.thresholds[d]}
+                for d in DIMENSIONS
+                if abs(scores[d] - self.models.thresholds[d]) <= self.config.uncertainty_margin]
+
     def _call(self, purpose, payload, audit):
         if self.llm is None or len(audit["llm_calls"]) >= self.config.max_llm_calls:
             return None
@@ -176,6 +184,12 @@ class HybridPlanner:
         def finish(plan):
             if plan is not None:
                 validate_plan_for_request(plan, request)
+            if self.models is not None:
+                relevant = ([task["subtask_id"] for task in plan.get("subtasks", [])]
+                            if plan else []) or ["DIRECT"]
+                audit["uncertain_dimensions"] = {
+                    task_id: self._uncertainty_details(audit["scores"][task_id])
+                    for task_id in relevant if task_id in audit["scores"]}
             audit["usage"] = summarize_usage(audit["llm_calls"])
             audit["latency_ms"] = round((time.perf_counter() - started) * 1000, 3)
             audit["reasons"] = list(dict.fromkeys(audit["reasons"]))

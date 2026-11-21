@@ -281,6 +281,9 @@ class TaskModels:
     """A trusted local fitted feature transform, eight heads and two gate heads."""
     def __init__(self, bundle, metadata):
         self._features = bundle["features"]
+        if metadata.get("coverage_training") and "label_features" not in bundle:
+            raise ValueError("coverage candidate is missing its label feature transform")
+        self._label_features = bundle.get("label_features", self._features)
         self._heads = bundle["heads"]
         self._gates = bundle["gates"]
         self.metadata = metadata
@@ -309,13 +312,17 @@ class TaskModels:
             if bundle["artifact_version"] != ARTIFACT_VERSION or set(bundle["heads"]) != set(LABELS) or set(bundle["gates"]) != {"split", "boundary"}:
                 raise ValueError("incomplete model artifact")
             if encoder_path is not None:
-                features = bundle["features"]
-                if features.encoder_path is None:
-                    raise ValueError("this artifact was trained without a local encoder")
                 relocated = _encoder_directory(encoder_path)
-                if _encoder_hash(relocated) != features.encoder_sha256:
-                    raise ValueError("relocated encoder hash differs from the trained artifact")
-                features.encoder_path, features._encoder = str(relocated), None
+                relocated_hash = _encoder_hash(relocated)
+                transforms = [bundle["features"]]
+                if "label_features" in bundle:
+                    transforms.append(bundle["label_features"])
+                for features in transforms:
+                    if features.encoder_path is None:
+                        raise ValueError("this artifact was trained without a local encoder")
+                    if relocated_hash != features.encoder_sha256:
+                        raise ValueError("relocated encoder hash differs from the trained artifact")
+                    features.encoder_path, features._encoder = str(relocated), None
             return cls(bundle, _artifact_metadata(directory, metadata, manifest))
         except (OSError, KeyError, TypeError, json.JSONDecodeError) as exc:
             raise ValueError("missing or malformed local model artifact") from exc
@@ -327,7 +334,11 @@ class TaskModels:
 
     def score_labels(self, text, context=""):
         with self._lock:
-            features = self._features.transform([_label_text(text, context)])
+            if self._label_features is not self._features and self._label_features.encoder_path:
+                if self._label_features.encoder_sha256 != self._features.encoder_sha256:
+                    raise ValueError("coverage candidate encoder differs from the original gate encoder")
+                self._label_features._encoder = self._features._local_encoder()
+            features = self._label_features.transform([_label_text(text, context)])
             return {label: _probability(self._heads[label].scores(features)[0], label) for label in LABELS}
 
     def score_split(self, prompt):

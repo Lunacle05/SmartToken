@@ -1,0 +1,15 @@
+{
+  "request_id": "demo-001",
+  "subtask_id": "T1",
+  "model_id": "demo-model-a",
+  "messages": [
+    {
+      "role": "user",
+      "content": "编写Python代码计算Q1=100、Q2=120的季度增长率。"
+    }
+  ],
+  "generation": {
+    "temperature": 0.2,
+    "max_output_tokens": 1024
+  }
+}

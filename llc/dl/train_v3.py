@@ -281,11 +281,26 @@ def evaluate_saved_predictor(data_dir: str | Path, artifact_dir: str | Path, *, 
     return _write_report(rows, test_mask, predictions, catalog, artifact_dir, 'test', annotation_metadata)
 
 
+def _load_local_encoder(path, device):
+    """Verify the frozen manifest before loading an explicitly local encoder."""
+    from scripts.download_encoder import prepare
+    path = Path(path).expanduser().resolve()
+    if not path.is_dir():
+        raise ValueError('A local encoder directory is required; training never downloads an encoder')
+    manifest_path = Path(__file__).resolve().parents[1] / 'artifacts/encoder-manifest.json'
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    prepare(path, manifest, source=path)
+    from sentence_transformers import SentenceTransformer
+    return SentenceTransformer(str(path), local_files_only=True, trust_remote_code=False, device=_device(device))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data-dir', type=Path, required=True)
     parser.add_argument('--output-dir', type=Path, required=True)
     parser.add_argument('--cache-dir', type=Path, required=True)
+    parser.add_argument('--encoder-path', type=Path,
+                        help='verified local frozen encoder; omitted retains the existing cache-based behavior')
     parser.add_argument('--epochs', type=int, default=12)
     parser.add_argument('--patience', type=int, default=3)
     parser.add_argument('--lr', type=float, default=0.001)
@@ -299,18 +314,19 @@ def main():
     mode.add_argument('--prepare-only', action='store_true')
     mode.add_argument('--evaluate-only', action='store_true')
     args = parser.parse_args()
+    encoder = _load_local_encoder(args.encoder_path, args.device) if args.encoder_path is not None else None
     if args.prepare_only:
-        features, index = prepare_feature_cache(args.data_dir, args.cache_dir, device=args.device)
+        features, index = prepare_feature_cache(args.data_dir, args.cache_dir, device=args.device, encoder=encoder)
         print(json.dumps({'unique_prompts': len(features), 'rows': len(index), 'text_dimensions': features.shape[1]}))
     elif args.evaluate_only:
         print(json.dumps(evaluate_saved_predictor(args.data_dir, args.output_dir, cache_dir=args.cache_dir,
-                                                  device=args.device, batch_size=args.batch_size)['overall'], indent=2))
+                                                  device=args.device, batch_size=args.batch_size, encoder=encoder)['overall'], indent=2))
     else:
         report = train_predictor_v3(args.data_dir, args.output_dir, cache_dir=args.cache_dir,
                                      epochs=args.epochs, patience=args.patience, lr=args.lr,
                                      hidden_dim=args.hidden_dim, raw_loss_weight=args.raw_loss_weight,
                                      seed=args.seed, device=args.device, batch_size=args.batch_size,
-                                     use_label_features=not args.no_label_features)
+                                     use_label_features=not args.no_label_features, encoder=encoder)
         print(json.dumps(report['overall'], indent=2))
 
 

@@ -1,9 +1,9 @@
-# LLC 单任务执行与 SYH 调度接入
+# 网关与可选 LLM 实验
 
-Node 网页与既有执行入口位于 server/。adapter.py 为当前本地 Ollama 提供冻结单任务调用回执，消息模板读取 server/prompts.js，执行使用实际 generation 参数及关闭思考模式的 Qwen 模板。
+`server/index.js` 提供网页与 API 转发。正常启动使用 `python scripts/run.py web`：绑定 loopback、要求 Basic 登录，并强制 `SMARTTOKEN_PLAN_ONLY=1`，聊天、报告生成与任务执行端点返回 405。
 
-count_input_tokens 使用固定版本官方 Qwen tokenizer，对完整系统消息、用户内容和生成前缀计数。三条中英文真实回执校准为 45/56/49，与 tokenizer 一致。未知用量保持 unavailable，输出截断保留已发生用量并返回 OUTPUT_TRUNCATED。重试由 SYH Runner 控制。
+完整 Prompt 源在 `server/prompts.js` 和 `../ml/hybrid/prompts.py`，可阅读的确定性导出在 `../prompts/exports/`。版本、Schema、示例请求和推理参数见 `../docs/LLM_EXPERIMENTS.md`。
 
-预测 ID 为 qwen3-8b，实际部署为 qwen3:8b。当前 Adapter 只允许本地 Ollama，不接受任意远程供应商。新模型需逐个确认 tokenizer、ID、价格和质量规则后添加。
+`adapter.py`、旧单任务执行器和 Node 生成逻辑保留为研究代码，默认启动器不会启用。可选 ML/LLM 规划实验需要用户自行准备匹配的 Ollama 模型；这不代表网站已部署或会执行五个参考模型，也不代表做过 LoRA/SFT。
 
-服务器从项目根执行 bash scripts/start-syh.sh。仓库中 SYH/YJR 位于上层根目录，服务器功能目录可同时包含 syh/、yjr/ 供现有实现复用。Web 网关的认证 POST /api/v1/run 转发冻结 RunRequest 到 SYH，返回冻结 RunResult。原有 /api/executions 保留单模型网页格式执行。
+固定 Qwen tokenizer 仅供旧执行研究接口使用，普通 Token 预测和只推荐网页不需要它。默认数据与小型预测模型的复现见 `../docs/REPRODUCE.md`。
