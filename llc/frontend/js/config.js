@@ -6,7 +6,7 @@
  * Never place provider API keys in frontend code.
  */
 export const CONFIG = Object.freeze({
-  DEMO_MODE: true,
+  DEMO_MODE: false,
   LLM_DEMO_MODE: false,
   EXECUTION_DEMO_MODE: false,
   API_BASE_URL: '',

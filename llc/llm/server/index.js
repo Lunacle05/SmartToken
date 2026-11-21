@@ -188,13 +188,13 @@ async function reportRoute(req,res) {
  * authz, tenant isolation, rate limiting and auditing around every route.
  */
 async function forwardService(req,res,{
-  url,apiKey='',method='POST',payload=null
+  url,apiKey='',method='POST',payload=null,timeoutMs=45000,preserveStatus=false
 }) {
   if(!url) return sendJSON(res,501,{
     error:'对接服务尚未配置：请在后端配置 ML / DL / Executor 服务地址；也可在前端导入 JSON 文件。'
   });
   const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),45000);
+  const timer=setTimeout(()=>controller.abort(),timeoutMs);
   try {
     const response=await fetch(url,{
       method,signal:controller.signal,
@@ -205,13 +205,13 @@ async function forwardService(req,res,{
       ...(method==='POST'?{body:JSON.stringify(payload??{})}:{})
     });
     const raw=await response.text();
-    if(!response.ok) {
+    if(!response.ok&&!preserveStatus) {
       return sendJSON(res,502,{error:`对接服务返回 HTTP ${response.status}`,detail:raw.slice(0,400)});
     }
     let data;
     try {data=JSON.parse(raw);}
     catch {return sendJSON(res,502,{error:'对接服务未返回有效 JSON'});}
-    sendJSON(res,200,data);
+    sendJSON(res,preserveStatus?response.status:200,data);
   }catch(error) {
     return sendJSON(res,502,{error:'对接服务网络错误或超时',detail:String(error.message||error)});
   }finally {clearTimeout(timer);}
@@ -268,12 +268,12 @@ async function gatewayExecutionStatus(req,res,runId) {
   });
 }
 
-async function serveStatic(req,res,urlPath) {
+async function serveStatic(req,res,urlPath,root=ROOT) {
   let pathname;
   try { pathname=decodeURIComponent(urlPath==='/'?'/index.html':urlPath); }
   catch { return sendJSON(res,400,{error:'无效 URL'}); }
-  const target=path.resolve(ROOT,'.'+pathname);
-  if(target!==ROOT && !target.startsWith(ROOT+path.sep))
+  const target=path.resolve(root,'.'+pathname);
+  if(target!==root && !target.startsWith(root+path.sep))
     return sendJSON(res,403,{error:'Forbidden'});
   try {
     const fstat=await stat(target);
@@ -289,10 +289,33 @@ createServer(async(req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname;
   try {
     if(req.method==='POST'&&pathname==='/api/chat') return await chatRoute(req,res);
+    if(req.method==='POST'&&['/api/v1/demo/plan','/api/v1/demo/simulate'].includes(pathname)) return await forwardService(req,res,{
+      url:process.env.SYH_OFFLINE_SERVICE_BASE_URL?process.env.SYH_OFFLINE_SERVICE_BASE_URL+pathname:'',
+      apiKey:process.env.SMARTTOKEN_API_KEY,payload:await readJSON(req),preserveStatus:true
+    });
+    if(req.method==='GET'&&pathname.startsWith('/syh-assets/')) {
+      const project=path.resolve(ROOT,'..');
+      const syhRoot=process.env.SMARTTOKEN_SYH_WEB_ROOT||path.resolve(project,'../syh/web');
+      return await serveStatic(req,res,pathname.slice('/syh-assets'.length),syhRoot);
+    }
     if(req.method==='POST'&&pathname==='/api/reports/generate') return await reportRoute(req,res);
     if(req.method==='POST'&&pathname==='/api/plans') return await gatewayML(req,res);
     if(req.method==='POST'&&pathname==='/api/token-predictions') return await gatewayDL(req,res);
     if(req.method==='POST'&&pathname==='/api/executions') return await gatewayExecutor(req,res);
+    if(req.method==='POST'&&pathname==='/api/v1/run') return await forwardService(req,res,{
+      url:process.env.SYH_RUN_SERVICE_URL,apiKey:process.env.SMARTTOKEN_API_KEY,payload:await readJSON(req),timeoutMs:180000
+    });
+    if(req.method==='POST'&&pathname==='/api/v1/routes') return await forwardService(req,res,{
+      url:process.env.SYH_ROUTES_SERVICE_URL,apiKey:process.env.SMARTTOKEN_API_KEY,payload:await readJSON(req),preserveStatus:true
+    });
+    if(req.method==='GET'&&pathname==='/api/v1/offline/catalog') return await forwardService(req,res,{
+      url:process.env.SYH_OFFLINE_SERVICE_BASE_URL?process.env.SYH_OFFLINE_SERVICE_BASE_URL+'/api/v1/offline/catalog':'',
+      apiKey:process.env.SMARTTOKEN_API_KEY,method:'GET',preserveStatus:true
+    });
+    if(req.method==='POST'&&pathname==='/api/v1/offline/routes') return await forwardService(req,res,{
+      url:process.env.SYH_OFFLINE_SERVICE_BASE_URL?process.env.SYH_OFFLINE_SERVICE_BASE_URL+'/api/v1/offline/routes':'',
+      apiKey:process.env.SMARTTOKEN_API_KEY,payload:await readJSON(req),preserveStatus:true
+    });
     if(req.method==='GET'&&pathname==='/api/model-pool') {
       if(!process.env.DL_MODEL_POOL_SERVICE_URL)
         return sendJSON(res,200,{source:'local_ollama',models:MODEL?[{model_id:MODEL}]:[]});

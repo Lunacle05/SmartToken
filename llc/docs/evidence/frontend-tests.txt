@@ -1,0 +1,16 @@
+TEST smoke.mjs EXIT 0
+✓ Provided task_plans.json v1.0 fixture validates
+✓ Demo keeps the complete input and does not invent subtasks
+✓ Cyclic dependency and invalid dimensions are rejected
+✓ Proposed DL prediction envelope validates and checks prompt_id linkage
+✓ Report includes plan/prediction annex without inventing actual token usage
+SmartSpace ML/DL integration smoke tests passed.
+
+TEST local-qwen.mjs EXIT 0
+Chat/report/execution and live ML gateway client contracts passed (mock HTTP responses).
+
+TEST local-executor.mjs EXIT 0
+Local Qwen executor validates plans and records provider usage.
+
+TEST ollama-backend.mjs EXIT 0
+Ollama-compatible backend chat, report and execution routes passed.

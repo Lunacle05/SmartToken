@@ -8,6 +8,7 @@ from syh.src.contracts import ContractError, require, validate_request, validate
 from syh.src.optimizer.costs import CostPolicy, validate_policy, overhead_feasible, usd
 from syh.src.optimizer.solver import assign_models, conservative_feasible
 from syh.src.optimizer.plan_selector import choose_execution_plan
+from syh.src.optimizer.routes import rank_routes
 from syh.src.workflow_runner.runner import execute_plan
 from syh.src.run_store import MemoryRunStore
 
@@ -32,6 +33,20 @@ class RunService:
             path.parent.mkdir(parents=True, exist_ok=True)
             with self.lock, path.open('a', encoding='utf-8') as f:
                 f.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + '\n')
+
+    def preview_routes(self, request):
+        """Read-only local ML/DL preview. Never starts a paid planner or runner."""
+        validate_request(request)
+        request, models, policy = deepcopy(request), deepcopy(self.models), deepcopy(self.policy)
+        validate_models(models)
+        validate_policy(policy, models)
+        require(policy.planner is None, 'Paid planner requires audited run; preview is disabled',
+                'PREVIEW_REQUIRES_LOCAL_PLANNER')
+        plan = self.analyze(deepcopy(request))
+        candidates = self.filter_candidates(deepcopy(plan))
+        predictions = self.predict_tokens(deepcopy(plan), deepcopy(candidates), deepcopy(request['generation']))
+        return rank_routes(request, plan, candidates, predictions, models,
+                           policy=policy, is_feasible=self.is_feasible)
 
     def run(self, request):
         try:

@@ -1,6 +1,12 @@
 # SmartToken · SYH 模块
 
-最终 DDL：**2026-11-25**。当前状态：**READY_FOR_REVIEW（本地 Mock）**。
+最终 DDL：**2026-11-25**。当前交付目标：**在原 SmartSpace 前端展示 IDEA、算法与商业价值的交互 Demo，真实 API 执行预留**。
+
+11/21 更新：原网页支持自由输入、三类各最多三条路径、选择任一备选后模拟完成、节省依据、费用对照图和数据下载。新增主体代码在本目录，详见 [本次 UPDATE](UPDATE_2026-11-21.md)。
+
+11/20 后续：已实现省钱、质量/完整费用、质量优先三种目标，并提供五模型零 API 离线选路及明确标记的 Split 模拟。网页默认离线评估，三张策略卡片显示模型功能、质量代理、费用和重合提示。说明与真实数据结果见 [离线取舍策略](docs/OFFLINE_TRADEOFF.md)。
+
+11/20 新增前三条可行模型路径的精确排名和前端展示，每步包含具体模型、功能、能力标签、依赖与费用。入口为网页“任务与 Token 分析”中的“查看最优模型路径”；当前真实可调用模型数量限制仍适用。详见 [三条路径与优化边界](docs/TOP_THREE_ROUTES.md)。以下带日期的记录按当时状态保留。
 
 已实现优化器、Direct/Split 选择、Workflow Runner、依赖注入和 FastAPI 入口。
 规范和原始 Mock 来自本机 V1.7 文件及原交付 ZIP，不从旧对话占位引用推测字段。
@@ -59,6 +65,9 @@ Mock API 默认将运行账本存入 `syh/logs/mock_runs.sqlite3`，相同 reque
 ## 文件与接入
 
 - `src/contracts.py`：V1.0 结构、DAG、预测覆盖及 LLC 结果校验。
+- `src/llc_handoff.py`：LLC 原生预测结果经 YJR Catalog 和完整输入计数适配后，调用现有优化器。[11/18 接入记录](docs/LLC_HANDOFF_2026_11_18.md)。
+- `server.py`：服务器环境检查、API 启动及单条请求执行和对账。[AutoDL 准备说明](docs/AUTODL_PREPARATION.md)。
+- `team_integration.py`：服务器真实 ML/DL、LLC Adapter 与 YJR/SYH 的装配。[服务器合并记录](docs/SERVER_INTEGRATION_2026_11_18.md)。
 - `src/optimizer/`：完整美元成本、约束、唯一精确求解器（可分离求解/分支定界）及最终选择。
 - `src/workflow_runner/runner.py`：拓扑执行、上下文传递、预算预检、显式重试及账本。
 - `src/service.py`：LY → YJR → LLC → SYH 主链路和 JSONL。

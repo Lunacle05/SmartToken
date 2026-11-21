@@ -1,0 +1,8 @@
+{
+  "status": "blocked",
+  "request_id": "routes-strict-live-20261120-review",
+  "error": {
+    "code": "REVIEW_REQUIRED",
+    "message": "ML plan needs review"
+  }
+}

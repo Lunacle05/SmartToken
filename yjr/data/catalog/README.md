@@ -1,5 +1,7 @@
 # 2026-11-05 目录数据
 
+- qwen3_dataset_quality.json：11/18 从 DL 同源数据恢复的 Qwen3-8B 历史评分，包含逐基准/划分样本量、原文件哈希和缺失维度。尺度为 0..1 的历史二元成功比例，说明见 ../../docs/QWEN_DATASET_QUALITY.md。
+
 - lmspeed.snapshot.json：八个分类页直接读取后的所选型号摘要；含评级、评分日期、来源和原始 HTML 哈希，不包含全站复制品。
 - TaskPlan.user_request.json：本次用户真实任务原文，人工 DIRECT 标签，只用来演示契约消费，不声称是 LY 模型输出。
 - CandidateMatrix.json：7 个真实型号的可执行筛选结果；调用未验证，所以全部明确排除。

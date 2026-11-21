@@ -1,0 +1,308 @@
+{
+  "routing_view_version": "1.0",
+  "request_id": "demo-001",
+  "status": "ready",
+  "requested_routes": 3,
+  "routes": [
+    {
+      "rank": 1,
+      "label": "最低预计费用",
+      "plan_type": "split",
+      "steps": [
+        {
+          "subtask_id": "T1",
+          "model_id": "demo-model-a",
+          "provider": "mock",
+          "function": "编写Python代码计算季度增长率",
+          "dimensions": [
+            "coding",
+            "math"
+          ],
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 110,
+          "output_tokens_est": 240,
+          "base_task_cost_est_usd": 0.000535,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "coding",
+              "score": null,
+              "minimum": null,
+              "source": null,
+              "configured_evidence_complete": false
+            },
+            {
+              "dimension": "math",
+              "score": null,
+              "minimum": null,
+              "source": null,
+              "configured_evidence_complete": false
+            }
+          ]
+        },
+        {
+          "subtask_id": "T2",
+          "model_id": "demo-model-a",
+          "provider": "mock",
+          "function": "根据T1结果，用中文解释并总结",
+          "dimensions": [
+            "reasoning",
+            "multilingual",
+            "instruction_following"
+          ],
+          "depends_on": [
+            "T1"
+          ],
+          "input_refs": [
+            "original_prompt",
+            "T1.output"
+          ],
+          "input_tokens_est": 395,
+          "output_tokens_est": 600,
+          "base_task_cost_est_usd": 0.0013975,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "reasoning",
+              "score": null,
+              "minimum": null,
+              "source": null,
+              "configured_evidence_complete": false
+            },
+            {
+              "dimension": "multilingual",
+              "score": null,
+              "minimum": null,
+              "source": null,
+              "configured_evidence_complete": false
+            },
+            {
+              "dimension": "instruction_following",
+              "score": null,
+              "minimum": null,
+              "source": null,
+              "configured_evidence_complete": false
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 0.0019325,
+      "overhead_cost_est_usd": 0.0,
+      "quality_evidence_status": "incomplete",
+      "answer_quality_verified": false
+    },
+    {
+      "rank": 2,
+      "label": "费用备选 2",
+      "plan_type": "split",
+      "steps": [
+        {
+          "subtask_id": "T1",
+          "model_id": "demo-model-b",
+          "provider": "mock",
+          "function": "编写Python代码计算季度增长率",
+          "dimensions": [
+            "coding",
+            "math"
+          ],
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 114,
+          "output_tokens_est": 220,
+          "base_task_cost_est_usd": 0.000994,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "coding",
+              "score": null,
+              "minimum": null,
+              "source": null,
+              "configured_evidence_complete": false
+            },
+            {
+              "dimension": "math",
+              "score": null,
+              "minimum": null,
+              "source": null,
+              "configured_evidence_complete": false
+            }
+          ]
+        },
+        {
+          "subtask_id": "T2",
+          "model_id": "demo-model-a",
+          "provider": "mock",
+          "function": "根据T1结果，用中文解释并总结",
+          "dimensions": [
+            "reasoning",
+            "multilingual",
+            "instruction_following"
+          ],
+          "depends_on": [
+            "T1"
+          ],
+          "input_refs": [
+            "original_prompt",
+            "T1.output"
+          ],
+          "input_tokens_est": 395,
+          "output_tokens_est": 600,
+          "base_task_cost_est_usd": 0.0013975,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "reasoning",
+              "score": null,
+              "minimum": null,
+              "source": null,
+              "configured_evidence_complete": false
+            },
+            {
+              "dimension": "multilingual",
+              "score": null,
+              "minimum": null,
+              "source": null,
+              "configured_evidence_complete": false
+            },
+            {
+              "dimension": "instruction_following",
+              "score": null,
+              "minimum": null,
+              "source": null,
+              "configured_evidence_complete": false
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 0.0023915,
+      "overhead_cost_est_usd": 0.0,
+      "quality_evidence_status": "incomplete",
+      "answer_quality_verified": false
+    },
+    {
+      "rank": 3,
+      "label": "费用备选 3",
+      "plan_type": "split",
+      "steps": [
+        {
+          "subtask_id": "T1",
+          "model_id": "demo-model-a",
+          "provider": "mock",
+          "function": "编写Python代码计算季度增长率",
+          "dimensions": [
+            "coding",
+            "math"
+          ],
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 110,
+          "output_tokens_est": 240,
+          "base_task_cost_est_usd": 0.000535,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "coding",
+              "score": null,
+              "minimum": null,
+              "source": null,
+              "configured_evidence_complete": false
+            },
+            {
+              "dimension": "math",
+              "score": null,
+              "minimum": null,
+              "source": null,
+              "configured_evidence_complete": false
+            }
+          ]
+        },
+        {
+          "subtask_id": "T2",
+          "model_id": "demo-model-b",
+          "provider": "mock",
+          "function": "根据T1结果，用中文解释并总结",
+          "dimensions": [
+            "reasoning",
+            "multilingual",
+            "instruction_following"
+          ],
+          "depends_on": [
+            "T1"
+          ],
+          "input_refs": [
+            "original_prompt",
+            "T1.output"
+          ],
+          "input_tokens_est": 410,
+          "output_tokens_est": 600,
+          "base_task_cost_est_usd": 0.00281,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "reasoning",
+              "score": null,
+              "minimum": null,
+              "source": null,
+              "configured_evidence_complete": false
+            },
+            {
+              "dimension": "multilingual",
+              "score": null,
+              "minimum": null,
+              "source": null,
+              "configured_evidence_complete": false
+            },
+            {
+              "dimension": "instruction_following",
+              "score": null,
+              "minimum": null,
+              "source": null,
+              "configured_evidence_complete": false
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 0.003345,
+      "overhead_cost_est_usd": 0.0,
+      "quality_evidence_status": "incomplete",
+      "answer_quality_verified": false
+    }
+  ],
+  "missing_routes": 0,
+  "ranking": "full_predicted_usd_then_direct_then_model_ids",
+  "scope": "given_task_plan_and_callable_candidates",
+  "quality_priority": "balanced",
+  "quality_priority_differentiated": false,
+  "callable_model_count": 2,
+  "data_mode": "mock",
+  "predictor_version": "mlp-v1-mock",
+  "candidate_rejections": [],
+  "rejections": [
+    {
+      "plan_type": "direct",
+      "reasons": []
+    },
+    {
+      "plan_type": "split",
+      "reasons": []
+    }
+  ],
+  "notes": [
+    "仅比较上游提供的 Direct 和 Split 拆分及候选模型；费用包含配置的规划、汇总、上下文和重试。",
+    "路径按同一质量约束内的预计费用排名；三种质量偏好当前使用同一策略。",
+    "能力分数为历史参考；路径通过约束不代表本次回答已经验证正确。",
+    "本地零 Token 单价不含 GPU 租金；同价时优先 Direct。",
+    "费用是预测值；执行前按实际输入和输出上限预留预算，届时仍可能因预算不足而停止。",
+    "不足三条时显示实际可行数量；depends_on 表示依赖，列表顺序不表示独立任务必须串联。"
+  ]
+}

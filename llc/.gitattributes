@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# Hash-verified training assets must keep their original bytes.
+artifacts/** -text
+*.pt binary
+*.joblib binary
+*.png binary
+*.jpg binary

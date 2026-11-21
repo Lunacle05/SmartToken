@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "request_id": "handoff-prime-001",
+  "original_prompt": "Write a Python function to check whether an integer is prime.",
+  "constraints": {
+    "budget_usd": 0.0,
+    "quality_priority": "balanced",
+    "max_subtasks": 4,
+    "allow_split": true
+  },
+  "generation": {"temperature": 0.2, "max_output_tokens": 1024}
+}

@@ -91,6 +91,14 @@ class ConstrainedOracleTests(unittest.TestCase):
                     self.assertEqual({a['subtask_id']:a['model_id'] for a in decision['assignments']}, expected[3])
                     self.assertAlmostEqual(decision['estimated_total_cost_usd'], float(expected[0]), places=12)
                     self.assertAlmostEqual(decision['overhead_cost_est_usd'], float(expected[4]), places=12)
+                # Independently enumerate all feasible allocations, then compare
+                # the complete top-three ordering, not only the first winner.
+                ranked_allocations = assign_models(plan, candidates, predictions,
+                    request['constraints'], catalog, request=request, policy=policy, top_k=3)
+                actual = sorted((b['total'], a['plan_type'] != 'direct', b['key'][1], b['assignment'])
+                                for a in ranked_allocations for b in a.get('ranked', []))[:3]
+                expected_top = sorted(eligible, key=lambda x: x[:3])[:3]
+                self.assertEqual(actual, [x[:4] for x in expected_top])
 
 
 if __name__ == '__main__':

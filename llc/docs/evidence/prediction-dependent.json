@@ -1,0 +1,2097 @@
+{
+  "schema_version": "1.0",
+  "request_id": "acceptance-dependent",
+  "status": "needs_review",
+  "run_request": {
+    "schema_version": "1.0",
+    "request_id": "acceptance-dependent",
+    "original_prompt": "首先计算100到120的增长率，然后根据第一步结果解释变化。",
+    "constraints": {
+      "budget_usd": 0.0,
+      "quality_priority": "balanced",
+      "max_subtasks": 4,
+      "allow_split": true
+    },
+    "generation": {
+      "temperature": 0.2,
+      "max_output_tokens": 1024
+    }
+  },
+  "task_plan": {
+    "schema_version": "1.0",
+    "request_id": "acceptance-dependent",
+    "subtasks": [
+      {
+        "subtask_id": "T1",
+        "instruction": "首先计算100到120的增长率",
+        "depends_on": [],
+        "input_refs": [
+          "original_prompt"
+        ],
+        "output_type": "text",
+        "dimensions": [
+          "math"
+        ],
+        "dimension_confidence": {
+          "math": 0.9375342102844402
+        }
+      },
+      {
+        "subtask_id": "T2",
+        "instruction": "然后根据第一步结果解释变化",
+        "depends_on": [
+          "T1"
+        ],
+        "input_refs": [
+          "original_prompt",
+          "T1.output"
+        ],
+        "output_type": "text",
+        "dimensions": [
+          "instruction_following"
+        ],
+        "dimension_confidence": {
+          "instruction_following": 0.9613421489454662
+        }
+      }
+    ],
+    "direct_task": {
+      "subtask_id": "DIRECT",
+      "instruction": "首先计算100到120的增长率，然后根据第一步结果解释变化。",
+      "depends_on": [],
+      "input_refs": [
+        "original_prompt"
+      ],
+      "output_type": "text",
+      "dimensions": [
+        "math"
+      ],
+      "dimension_confidence": {
+        "math": 0.8657099012007657
+      }
+    }
+  },
+  "planning_audit": {
+    "mode": "ml",
+    "research_only": true,
+    "status": "needs_review",
+    "reasons": [
+      "scope_or_reference_requires_review",
+      "uncertain_labels"
+    ],
+    "scores": {
+      "DIRECT": {
+        "agents": 0.013585698753448694,
+        "coding": 2.8694760431222074e-07,
+        "reasoning": 0.0373311946045321,
+        "knowledge": 0.11522080940699964,
+        "math": 0.8657099012007657,
+        "multilingual": 2.6722371352788478e-45,
+        "multimodal": 0.017733318083126174,
+        "instruction_following": 0.11268633780276134
+      },
+      "T1": {
+        "agents": 0.025697275203135864,
+        "coding": 2.8144883829364434e-07,
+        "reasoning": 0.03949663248555707,
+        "knowledge": 0.06063663582668006,
+        "math": 0.9375342102844402,
+        "multilingual": 1.3776450488489943e-44,
+        "multimodal": 0.016783130275809625,
+        "instruction_following": 0.0034813818006538084
+      },
+      "T2": {
+        "agents": 0.014417248880965081,
+        "coding": 1.510733052211649e-07,
+        "reasoning": 0.015797865445943752,
+        "knowledge": 0.28554775676264166,
+        "math": 0.12703180492330823,
+        "multilingual": 3.943902018208959e-33,
+        "multimodal": 0.030756875956455224,
+        "instruction_following": 0.9613421489454662
+      }
+    },
+    "classification_inputs": {
+      "DIRECT": {
+        "text": "首先计算100到120的增长率，然后根据第一步结果解释变化。",
+        "context": ""
+      },
+      "T1": {
+        "text": "首先计算100到120的增长率",
+        "context": "首先计算100到120的增长率"
+      },
+      "T2": {
+        "text": "然后根据第一步结果解释变化",
+        "context": "然后根据第一步结果解释变化"
+      }
+    },
+    "llm_calls": [],
+    "confidence_source": "ml_model_score",
+    "semantic_quality_verified": false,
+    "config": {
+      "uncertainty_margin": 0.08,
+      "max_llm_calls": 2
+    },
+    "model_metadata": {
+      "artifact_version": 1,
+      "boundary_threshold": 0.5,
+      "calibration": {
+        "agents": {
+          "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+          "status": "sigmoid_validation",
+          "threshold_source": "validation_f1",
+          "training_support": {
+            "negative": 98,
+            "positive": 2,
+            "total": 100
+          },
+          "validation_support": {
+            "negative": 20,
+            "positive": 6,
+            "total": 26
+          }
+        },
+        "boundary": {
+          "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+          "status": "sigmoid_validation",
+          "threshold_source": "validation_f1",
+          "training_support": {
+            "negative": 33,
+            "positive": 24,
+            "total": 57
+          },
+          "validation_support": {
+            "negative": 13,
+            "positive": 4,
+            "total": 17
+          }
+        },
+        "coding": {
+          "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+          "status": "sigmoid_validation",
+          "threshold_source": "validation_f1",
+          "training_support": {
+            "negative": 90,
+            "positive": 10,
+            "total": 100
+          },
+          "validation_support": {
+            "negative": 24,
+            "positive": 2,
+            "total": 26
+          }
+        },
+        "instruction_following": {
+          "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+          "status": "sigmoid_validation",
+          "threshold_source": "validation_f1",
+          "training_support": {
+            "negative": 51,
+            "positive": 49,
+            "total": 100
+          },
+          "validation_support": {
+            "negative": 5,
+            "positive": 21,
+            "total": 26
+          }
+        },
+        "knowledge": {
+          "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+          "status": "sigmoid_validation",
+          "threshold_source": "validation_f1",
+          "training_support": {
+            "negative": 75,
+            "positive": 25,
+            "total": 100
+          },
+          "validation_support": {
+            "negative": 15,
+            "positive": 11,
+            "total": 26
+          }
+        },
+        "math": {
+          "status": "unavailable_validation_classes",
+          "threshold_source": "default_0.5",
+          "training_support": {
+            "negative": 61,
+            "positive": 39,
+            "total": 100
+          },
+          "validation_support": {
+            "negative": 26,
+            "positive": 0,
+            "total": 26
+          }
+        },
+        "multilingual": {
+          "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+          "status": "sigmoid_validation",
+          "threshold_source": "validation_f1",
+          "training_support": {
+            "negative": 92,
+            "positive": 8,
+            "total": 100
+          },
+          "validation_support": {
+            "negative": 22,
+            "positive": 4,
+            "total": 26
+          }
+        },
+        "multimodal": {
+          "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+          "status": "sigmoid_validation",
+          "threshold_source": "validation_f1",
+          "training_support": {
+            "negative": 96,
+            "positive": 4,
+            "total": 100
+          },
+          "validation_support": {
+            "negative": 24,
+            "positive": 2,
+            "total": 26
+          }
+        },
+        "reasoning": {
+          "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+          "status": "sigmoid_validation",
+          "threshold_source": "validation_f1",
+          "training_support": {
+            "negative": 93,
+            "positive": 7,
+            "total": 100
+          },
+          "validation_support": {
+            "negative": 24,
+            "positive": 2,
+            "total": 26
+          }
+        },
+        "split": {
+          "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+          "status": "sigmoid_validation",
+          "threshold_source": "validation_f1",
+          "training_support": {
+            "negative": 20,
+            "positive": 17,
+            "total": 37
+          },
+          "validation_support": {
+            "negative": 7,
+            "positive": 4,
+            "total": 11
+          }
+        }
+      },
+      "created_at": "2026-11-17T13:19:26.255020+00:00",
+      "data": {
+        "independence_caution": "group and exact-normalization checks do not establish full historical independence",
+        "leakage_checks": [
+          "request_id",
+          "group",
+          "normalized_prompt",
+          "normalized_task_context",
+          "normalized_boundary"
+        ],
+        "sha256": "0a079934cd6495c01709d0f30ae99c7c47a35f5df7492ad8be4bff2a3cc5954e",
+        "sources": [
+          {
+            "group_id": "churn_definition",
+            "normalized_prompt_sha256": "18aa730ceffad239c03bb37dec3fa4e45d1c5e6868ca46bda8201ac0fb7a5c9f",
+            "normalized_task_context_sha256": [
+              "250388ebddd158a3a947627d547c26d0e96662dc6998038677f92e61e4d8e707",
+              "250388ebddd158a3a947627d547c26d0e96662dc6998038677f92e61e4d8e707"
+            ],
+            "prompt_sha256": "18aa730ceffad239c03bb37dec3fa4e45d1c5e6868ca46bda8201ac0fb7a5c9f",
+            "record_sha256": "78f7afc1f16714491408c76a19a461b2400b4b2936b07bd2ab59ad693e3d9b1c",
+            "request_id": "LY-REVIEW-001",
+            "split": "train"
+          },
+          {
+            "group_id": "churn_definition",
+            "normalized_prompt_sha256": "5a00b35d0da1f45514ba9351f183957aee99dd8ae060b560376554588749bfe1",
+            "normalized_task_context_sha256": [
+              "768caabff2dcae792f9ce908d4f5fbf2f2ebca69903b2ae8152f30de253eb0a5",
+              "768caabff2dcae792f9ce908d4f5fbf2f2ebca69903b2ae8152f30de253eb0a5"
+            ],
+            "prompt_sha256": "244973607f05036ac3c462dd670839a4b97f762399f2314b0ceb677f6d18e52b",
+            "record_sha256": "e423d559faf58c31357a517b320972efe7be2a1f14fc523918280a3b81ce1cfc",
+            "request_id": "LY-REVIEW-002",
+            "split": "train"
+          },
+          {
+            "group_id": "prime_function",
+            "normalized_prompt_sha256": "d392b0d5fd60711253dee8d21067e30f00a2e98ab2689635dc154181ce9deeab",
+            "normalized_task_context_sha256": [
+              "090e41212b4aed289e1367d1249bc0ef4225610307fe745917d14cb2839d9fc6",
+              "090e41212b4aed289e1367d1249bc0ef4225610307fe745917d14cb2839d9fc6"
+            ],
+            "prompt_sha256": "1d05de833729c6bcc649740beb92cb0b01ae9a8b1425819de29ae2bede24f8a9",
+            "record_sha256": "4efed333d879472ef7add1138581882684f0e7af2ec0e526545f3f13743c9813",
+            "request_id": "LY-REVIEW-003",
+            "split": "train"
+          },
+          {
+            "group_id": "prime_function",
+            "normalized_prompt_sha256": "c30879d553578b076e4c063bfcbab349bb641f6764212283938e9e16743b700c",
+            "normalized_task_context_sha256": [
+              "8e31bce56cc205076bebb099dc1e77c5446ce1199c063eb0aa641bbfbe5b5471",
+              "8e31bce56cc205076bebb099dc1e77c5446ce1199c063eb0aa641bbfbe5b5471"
+            ],
+            "prompt_sha256": "e532d89de366025fb589c50c111a7d0bb0b5ea4913be6e5d42014e4637e3b151",
+            "record_sha256": "d54773c89d2633999b3b6cd9e34de8a62abf216439defd10dbe28b6ae3032134",
+            "request_id": "LY-REVIEW-004",
+            "split": "train"
+          },
+          {
+            "group_id": "fx_guide_vs_action",
+            "normalized_prompt_sha256": "9b377ba815588d8d2077350eca91505b39f72a1da02107090255fc68b072e8ea",
+            "normalized_task_context_sha256": [
+              "83f8b875cb692c1c70374d39503744bca1bb3c7d8f073349079f9a1b9b382b8c",
+              "83f8b875cb692c1c70374d39503744bca1bb3c7d8f073349079f9a1b9b382b8c"
+            ],
+            "prompt_sha256": "9b377ba815588d8d2077350eca91505b39f72a1da02107090255fc68b072e8ea",
+            "record_sha256": "009917c48e510826cbf9c02cd1104688353f0b8c21cd0e7e7fa2cf3aa7bae01e",
+            "request_id": "LY-REVIEW-005",
+            "split": "validation"
+          },
+          {
+            "group_id": "fx_guide_vs_action",
+            "normalized_prompt_sha256": "19d983d2e1c8638e2b7262fe747c8fdf919511954874e61b642eaadc0903b969",
+            "normalized_task_context_sha256": [
+              "431f5b61ea3d5d03bfd0e0bc79b66240f86185da2939cd85db20063b08314868",
+              "431f5b61ea3d5d03bfd0e0bc79b66240f86185da2939cd85db20063b08314868"
+            ],
+            "prompt_sha256": "96c0a91b28b3cbe26fde26bbda3c9a6bd78bca26cb18e2e2ea26fdef0cf21efd",
+            "record_sha256": "833812e8156b82f1000c9fe837dced6a46a5c6a79008ea88853b85ba1502f8f1",
+            "request_id": "LY-REVIEW-006",
+            "split": "validation"
+          },
+          {
+            "group_id": "weather_code_vs_action",
+            "normalized_prompt_sha256": "87f313bfbc879146b991a32cb2fa3cad2eae614cea5887b5cd2627fea2136700",
+            "normalized_task_context_sha256": [
+              "ff8346acd8f42c64dbb61199dfc68aae051e1ea4de34f06ecd9730875a99f5a6",
+              "ff8346acd8f42c64dbb61199dfc68aae051e1ea4de34f06ecd9730875a99f5a6"
+            ],
+            "prompt_sha256": "48419c4a7c6611dba1112326d20a89497446a1741e76143844c2da309eb8d8a0",
+            "record_sha256": "acba00313dfd44df91391caedc922fcd4671d2a01d3c19952ae63025c585aac7",
+            "request_id": "LY-REVIEW-007",
+            "split": "validation"
+          },
+          {
+            "group_id": "weather_code_vs_action",
+            "normalized_prompt_sha256": "fdfdb2d7850276acf12a2163e042e9942bdcabe9c3a0b08c693949ca51e9596a",
+            "normalized_task_context_sha256": [
+              "7bab40d3b6bca7532295cb85db1e434754c2b563553619e35c58ef09910edf5b",
+              "7bab40d3b6bca7532295cb85db1e434754c2b563553619e35c58ef09910edf5b"
+            ],
+            "prompt_sha256": "def2eff55436345c9e053561955c19c38151c5b9bd61c469b58e39b5c312ac25",
+            "record_sha256": "46d987d5c39b3901ee9d6729240c5dc01338e5fe1a9e0b4288463e03dd0b5de6",
+            "request_id": "LY-REVIEW-008",
+            "split": "validation"
+          },
+          {
+            "group_id": "names_count_translate",
+            "normalized_prompt_sha256": "468596ade39c326a34f4de5d488f535ef611514b2fe0db5c15bdd8d5e7b9e741",
+            "normalized_task_context_sha256": [
+              "f992b3e2e7117a7524d0d85acf4f06cf54f006520f284b9c00d11e23990adfb6",
+              "9207356b1faab75be1791529cc20e0616ae3765d108cb3153ccfb874abb67fa6",
+              "a9e2e06ce4c17a798c9f27bcc505670506525fad41730b25360f4636fe83f5d6",
+              "d4c1c697d5f62a879f7691f6ec1d483b15a629cd54e2b37334f6746f1cfe29ff"
+            ],
+            "prompt_sha256": "eb820ffed47438cdc5e12c610ffc3b26a87d8dd3ad4dc98eff5e9ac093c62001",
+            "record_sha256": "0838dde050c46ca9bbe93898b3c7383fb3ecc0ac1071da76c8a6849844662377",
+            "request_id": "LY-REVIEW-009",
+            "split": "train"
+          },
+          {
+            "group_id": "names_count_translate",
+            "normalized_prompt_sha256": "bca056944190a59cf1fe63e8c1d678ff5547c066054e30b9bed77c8c1b3c397b",
+            "normalized_task_context_sha256": [
+              "ba958495a90ffa4797cca6c676c3bb11eb83b24ff59ab8389b4a06d4254504d2",
+              "334a48ecdacbbab2968cb35217af7acf2316fbe534ba722e40f360f4593617fd",
+              "01265e0f20b694afff40ebf9cbf95c23a591a5aac07169c692d350d4901fcf1f",
+              "725d9223b0a0b7bcec5a692e02e8dd283bf7fa10c539d9c2699f83f0c64d0610"
+            ],
+            "prompt_sha256": "796baa62984db450f0647cabcc2109e8304c08e348013a02a9b0b551f01cd89e",
+            "record_sha256": "f4ab9b6edc084aeb326039a781d1774604d42738d8a4e60834869877975057f3",
+            "request_id": "LY-REVIEW-010",
+            "split": "train"
+          },
+          {
+            "group_id": "translation_scopes",
+            "normalized_prompt_sha256": "e96e311907095a33d9f295fd1736c7c59748f58d79f2be9699de59664c54db8a",
+            "normalized_task_context_sha256": [
+              "fc0830205f9134947478e4384c95607a87a851c650c722085183928aef34e370",
+              "3b748862ef52a5c90a6cc6c4debfa8b164c5d000a6da6cb88aa18a759ca0f653",
+              "9b49c675fe6eafe13cf5df319de512c9133c3622fbe836fa508901c2fab6a864"
+            ],
+            "prompt_sha256": "3ac30365f25f87a994a0351b9c796894bafe1719eba868e89e984bf0c47487a3",
+            "record_sha256": "fa853dd5894842aa73b390f0f41bd88d175f845fdb19c651361b0058e2af3482",
+            "request_id": "LY-REVIEW-011",
+            "split": "validation"
+          },
+          {
+            "group_id": "translation_scopes",
+            "normalized_prompt_sha256": "6fdb9e8a28e5eacf0f6885c9621ad9eea06c32e8a28519cf63169ba77ae6d354",
+            "normalized_task_context_sha256": [
+              "1d4ebb081588d468abe29ba5d7aff357dcd154cbd64312f1ada2aef97b0dbfa1",
+              "be798f9ddb5640a01fac2b5c250c357fca2898fc681fd225e32fc95594d9e9fc",
+              "3d76e097b38d47d6abea09023e79ffc401d9023690eeab4ecfac50a34a3cdd06"
+            ],
+            "prompt_sha256": "b35c119cae953fb7858b34652bc12abb319fdf578273defdd48435655b8d330b",
+            "record_sha256": "14c3420fca2cc7ef0c1b5364834934911b146e5c6a91877650016cd8c9db84af",
+            "request_id": "LY-REVIEW-012",
+            "split": "validation"
+          },
+          {
+            "group_id": "parallel_arithmetic",
+            "normalized_prompt_sha256": "0905595a07f1a9beebdea13074f9b679b41d579cbc1e16cb5af0911166c4aad5",
+            "normalized_task_context_sha256": [
+              "6840de1b56975fa88010c7269b0292b57891acea13347b54345e4cbee140e1c1",
+              "1fb8917a4b275b094a381fe4840e6069b28bd763729c36c01f36d408463f6acb",
+              "42127e49980ca68c4ce675eba85cec483fcba95a797f19d0b5255ed516f363d2",
+              "b00cf863bbc3c2da4cd90602828fd6dbe963a08e702156cfdddc06f738d3020c"
+            ],
+            "prompt_sha256": "9d06438e12dccbc129369795432eaf4c2f594e9cb8f3dd5861c40181951b56b8",
+            "record_sha256": "64c36baf493b76260cd8968403dc9d301033f0223e081a9af416fa418d250988",
+            "request_id": "LY-REVIEW-013",
+            "split": "train"
+          },
+          {
+            "group_id": "parallel_arithmetic",
+            "normalized_prompt_sha256": "038a2b919055489df3e0ef3cb137ca648b705567e23a63c71776fb0b571e88e1",
+            "normalized_task_context_sha256": [
+              "63d03bcd630c9baf92cc90a79bb8d843d22e65f1d43484f4b18520a0116cfaf2",
+              "16924c906aec5a16e35261ba70254619924d1b2b2ce1a9889ac5c45bc421779c",
+              "e0abe6161e0a2527bb725091e2f0431f4e3e7f73d753def2e9a17641066baeb2",
+              "c14a0cc1c67139138b3fa70531300c17a3f24075f8a33d5fc51ab19a9f0f2dac"
+            ],
+            "prompt_sha256": "0be6e318fa6d3beeaf086f14e0299540744f6ca429d9eb836c119790c8c4ff4b",
+            "record_sha256": "4eb377569643fa4fb422bb29f9bee943a6b9516be110ecef3768cf565d417a77",
+            "request_id": "LY-REVIEW-014",
+            "split": "train"
+          },
+          {
+            "group_id": "shared_sales_inputs",
+            "normalized_prompt_sha256": "b0af3c55846043b9667cf3e7fd9cd9e39b8f22c8429d6b9caf55d6677446d692",
+            "normalized_task_context_sha256": [
+              "63c075a5228d957f112193cdb35f4c93e9e0308e4b4d1d92530832bd80299315",
+              "13c8f910c426aa168b815d6e197612f385811e570bece1b01c4c52fe77bedf30",
+              "cf22aea3c7a9772623ab0c8e263f70094b3f7c8f0d30657d479f3a1540584d7c",
+              "4417af8755eb831eb1362928a4621cc966b41d5282bed9e549d7bdb1bd82b2d6"
+            ],
+            "prompt_sha256": "dc17686feb73f7430fc266390b7f2bfe20f0d4637de2370e615f69fd058a984c",
+            "record_sha256": "082a1cc9d8a702abcb6b9a441c0c8f80cb90127e5022a43907f9471ba4d36c25",
+            "request_id": "LY-REVIEW-015",
+            "split": "train"
+          },
+          {
+            "group_id": "shared_price_inputs",
+            "normalized_prompt_sha256": "8a460e0c9a0f9221ab13c37384f55c3913a636bca635eeb5d0abc92221a9d433",
+            "normalized_task_context_sha256": [
+              "ea17345f749c73505ed7a3bd35f4176a26309610c714cbf3905158112c37fb7d",
+              "18accadcf27cd49d361ca502fb0331feaccbd00f41d1e159b87356d4d1b1acde",
+              "f123562dc7aec6cba0863583a257168366046e9512c6cd1b30dc435701ed6705",
+              "84ddf914b53bcdb90ff301457e7d9dac3302c45914a0152bdf48e2834ced1a2c"
+            ],
+            "prompt_sha256": "e2ee650654fb72945821464511ebd1615dd2e375505c66ca76cbb00dc09c9cb3",
+            "record_sha256": "ef3cf6a8b4dc13c3c14e9632a1b9a8a7fd3e67203b6e9ce761818b274d99203b",
+            "request_id": "LY-REVIEW-016",
+            "split": "train"
+          },
+          {
+            "group_id": "sequential_arithmetic",
+            "normalized_prompt_sha256": "59dcbd057404e911fe9966cb9a4ec6322bcf9e118313adac736a4e3299a55639",
+            "normalized_task_context_sha256": [
+              "53e7f5e2c151173f271a41a73e4d249e47d6bf966ef019c1410a86e1edd2ebdb",
+              "7d138e2b0768f42bb9308e521fd02348e203daf513947a7362f92172a5d3c566",
+              "29d6f10ce4a424cbee9064826596c930bc405f81dd98c654051b9bf745fa37cf"
+            ],
+            "prompt_sha256": "f300750544ed698688736f714e977c6462c56fd2131af2691613c70c628a349a",
+            "record_sha256": "a23c4de29bfe2ed2a7b3c6799faa8d766fd81af278671131e61f4bf8f2465571",
+            "request_id": "LY-REVIEW-017",
+            "split": "train"
+          },
+          {
+            "group_id": "sequential_arithmetic",
+            "normalized_prompt_sha256": "3143b214aaac181f4c61d7e0055c96ecc5e1a3a413e8009c7e29f0991a100e56",
+            "normalized_task_context_sha256": [
+              "5bd2927d90a9320a811a62ed728509c42efbb64c40bb8518750922f9e3c94d09",
+              "0aa8471e5afbb4a37d7adb2df804cea3ae204cb420999b08257cb9c029796eb1",
+              "3f12d2416ed1523fe0f7cc08005e2d14bff847bf4897ec11685d3f9888be5ff7"
+            ],
+            "prompt_sha256": "ae150cd2d713ded6c8914e0fabf51db42e180e221fda49eea015fd4ab57ed9bd",
+            "record_sha256": "f3e69e365dcca2b07dba4758956cc68ca56ef19f31239b68f2234bab71ea7509",
+            "request_id": "LY-REVIEW-018",
+            "split": "train"
+          },
+          {
+            "group_id": "quoted_actions",
+            "normalized_prompt_sha256": "6662fb4c950c797ad7e985a34e53cf35ba932153dfb289cf095f641f4854f20c",
+            "normalized_task_context_sha256": [
+              "c3230d7769ed255d10e1a24d27717eaa0dcefa05d286444d604bf41893607b19",
+              "c3230d7769ed255d10e1a24d27717eaa0dcefa05d286444d604bf41893607b19"
+            ],
+            "prompt_sha256": "79ad7320891a5c90f5f8c8d47b45156dea482fb0ec5c4d0ab0f547ce04ce981c",
+            "record_sha256": "3d524e4e211bdfe8bc6f726a337a67449cb67f307ca996c3892e3239f0a00434",
+            "request_id": "LY-REVIEW-019",
+            "split": "train"
+          },
+          {
+            "group_id": "quoted_actions",
+            "normalized_prompt_sha256": "f810dd2fbf98ae15665b506d09a95f4b02deb4125c59e2921ea97e9dd6b7b6d2",
+            "normalized_task_context_sha256": [
+              "5e758f704c138c7078e44028d3eb598540694507e30bc36ff3f5490fd81f4c83",
+              "5e758f704c138c7078e44028d3eb598540694507e30bc36ff3f5490fd81f4c83"
+            ],
+            "prompt_sha256": "b6863528a59a89a89ac2dcebe65c18264fc98421a76d5bbe0eea0c1d2243c28f",
+            "record_sha256": "08df7f82a61ab617a416b4a7584f3d5ecc545642070bbc1840da643da65510ae",
+            "request_id": "LY-REVIEW-020",
+            "split": "train"
+          },
+          {
+            "group_id": "python_definition",
+            "normalized_prompt_sha256": "6b6fb0fd08b319a1b769de52ee3ae204e22eb37746c31f8dbb0c79dfbd32dfc1",
+            "normalized_task_context_sha256": [
+              "936eb15c5e080c2d4d014c577605469f182b7138845a6432e26f66fe630bc328",
+              "936eb15c5e080c2d4d014c577605469f182b7138845a6432e26f66fe630bc328"
+            ],
+            "prompt_sha256": "12c03ac3739455ebee66b6368d39c7647c9c8ce70f9751f107f0f3374535beb1",
+            "record_sha256": "c16978b070b8f5b557c44b7564515285b4f42ff175e704f04593cf7fc41f58b5",
+            "request_id": "LY-REVIEW-021",
+            "split": "train"
+          },
+          {
+            "group_id": "growth_numbers",
+            "normalized_prompt_sha256": "c4a66839af55be76c92cc0b6d8e184aafd2e66f9434508e766e4a445b2d74596",
+            "normalized_task_context_sha256": [
+              "cbe207dad4bccdf630c076e860376a4fd53d77b3887b023b91bc2f556dcfc066",
+              "cbe207dad4bccdf630c076e860376a4fd53d77b3887b023b91bc2f556dcfc066"
+            ],
+            "prompt_sha256": "31dad0d3c78d56fb9f5f772150cd531a2fe35ddc856741c0d06565a662ca61d7",
+            "record_sha256": "b6aa1617076378a2ba06b72d0e013f7677ad95b770d4532276df346ec1239aca",
+            "request_id": "LY-REVIEW-022",
+            "split": "train"
+          },
+          {
+            "group_id": "missing_documents",
+            "normalized_prompt_sha256": "186a6fdb98ea34b1fa529af59f4a126dd2e7e782c534b04c3d185a046884bffd",
+            "normalized_task_context_sha256": [
+              "54003194f875359f76f44a5641524c08890c3da6d957997cf09a156469db367a",
+              "54003194f875359f76f44a5641524c08890c3da6d957997cf09a156469db367a"
+            ],
+            "prompt_sha256": "0f8a0e06817695a3aadb18ac038e26aac869fb01b361631377bf2890a04f860f",
+            "record_sha256": "de311a87ba08350a1c49150d42fcdfcdd5e82ff67f71c68cfd2bb1138ecb82a1",
+            "request_id": "LY-REVIEW-023",
+            "split": "validation"
+          },
+          {
+            "group_id": "missing_documents",
+            "normalized_prompt_sha256": "3dc0ceed3cf55b0a4742ed55331d8320600dbad74d7408c135ca55ed90f0f379",
+            "normalized_task_context_sha256": [
+              "230bd5a4ca815314dff39f033794f09ed40680198ef8b75f19225a80a2890a53",
+              "230bd5a4ca815314dff39f033794f09ed40680198ef8b75f19225a80a2890a53"
+            ],
+            "prompt_sha256": "cf39a4d7c65837dc987ffd6963da99384046834ae003ba719558bca3900f1b38",
+            "record_sha256": "5f9056c853b8653dda7531a32d4379f4d029e6dd3e387b7be6e5b9bd70f909c8",
+            "request_id": "LY-REVIEW-024",
+            "split": "validation"
+          },
+          {
+            "group_id": "json_data_vs_code",
+            "normalized_prompt_sha256": "959872ce5f7887365b297e559e1d8e51e0a299e1e6cc226d1282fbbbe756820c",
+            "normalized_task_context_sha256": [
+              "59f20dfda0d1149dcb333a6b1c5c1318ca2775d1a2cebd8b311a562e91281c37",
+              "59f20dfda0d1149dcb333a6b1c5c1318ca2775d1a2cebd8b311a562e91281c37"
+            ],
+            "prompt_sha256": "c7d3ca4918efa965e88d212a693c1d78f3d097912dd8ae353179ecb73b8b86fd",
+            "record_sha256": "1447a656e963da30f2aef40f15f5c052c08f952dfde8f63bd61a1c151606c84d",
+            "request_id": "LY-REVIEW-025",
+            "split": "train"
+          },
+          {
+            "group_id": "json_data_vs_code",
+            "normalized_prompt_sha256": "307928f1d5fa93af65f07a6a171f5b688769b9cb2d2dd12ef25fc56b6b60f866",
+            "normalized_task_context_sha256": [
+              "2602170aa7fa46e552e682f2fe4edbf5d066e2a25cd1970d3569dbd8aaaa7333",
+              "2602170aa7fa46e552e682f2fe4edbf5d066e2a25cd1970d3569dbd8aaaa7333"
+            ],
+            "prompt_sha256": "9a93bd423f40f6dc25040ca7aebc775da09037ab2313846ba6805bb427697a89",
+            "record_sha256": "152077783673feb26dcfd3bfbf36eedc2be77c55d72b4e1de539928ef72eab03",
+            "request_id": "LY-REVIEW-026",
+            "split": "train"
+          },
+          {
+            "group_id": "search_concepts",
+            "normalized_prompt_sha256": "073681c8cdf4245646e2e1958b5a020e245c3ee74ab97c9677a291a7170c8820",
+            "normalized_task_context_sha256": [
+              "81e1a9334a3ac11a4ab2e9cc11e3f4db64f579bd776b7fd4fd0314404ed16a16",
+              "81e1a9334a3ac11a4ab2e9cc11e3f4db64f579bd776b7fd4fd0314404ed16a16"
+            ],
+            "prompt_sha256": "787b604299ff8373ff35eaab6e0fa2cba41984a0c536f7a9ab59c6f1b89b04f1",
+            "record_sha256": "0a4941bf76721ffb43c6c07d7ea53ba3e60cc975aaf32dcf541bbe29402d97d8",
+            "request_id": "LY-REVIEW-027",
+            "split": "train"
+          },
+          {
+            "group_id": "live_report_search",
+            "normalized_prompt_sha256": "8f5a423eb5a5391639264803fc1d7c45fa621aeb674ca6c614cadc01c6bdc1f5",
+            "normalized_task_context_sha256": [
+              "dec32266ee55362497a14d4af60d3d41360007361646123b7b3cdda309baba46",
+              "33b0306e4a2e4fdbdc2a555cd38c471368da4d8cad6d85dddc620914864e7f36",
+              "1ed0c34ecdcc22e08ef2c12431b83831a8c315c430f355252472f4833dcb949d"
+            ],
+            "prompt_sha256": "ac298951ff4e3451f609f075bef6b195d8de2a12f4c63c4ce002ead63aa73e2f",
+            "record_sha256": "b2473d277f51bab207edecd247d7a6ca8c68da93a1d027fc20c82e31980d1445",
+            "request_id": "LY-REVIEW-028",
+            "split": "validation"
+          },
+          {
+            "group_id": "growth_numbers",
+            "normalized_prompt_sha256": "52bdae6ae299125fbbf75090cf972863ce896aba8e9c4ce3ae0811f9f08594b5",
+            "normalized_task_context_sha256": [
+              "13133c091184258589a39dc45e26e00a8824bc42ec3c968d1827592baff57cea",
+              "12e5372dca41f5410919b2edd90e4bcfa7d728c0945977abbd5429152f6db92d",
+              "10cab04f27117f79ed296d99c5e0bfccf12d6db3bba4f6c25c8219794464c430",
+              "83c3c27928d56dace09800f0136972032109eaefd9c602b9426594084599d011"
+            ],
+            "prompt_sha256": "357bede5227828a4df9edf295a59dee800abee8e48e232ad3f40c4583a82b882",
+            "record_sha256": "712daff24ad44e95b6d7748969285401c8e08e711e65b93aaa187479a2f499dc",
+            "request_id": "LY-REVIEW-029",
+            "split": "train"
+          },
+          {
+            "group_id": "comments_sentiment_actions",
+            "normalized_prompt_sha256": "e7c9515bc8b300553212c665ace2a573b26c79019443fd20d3eb1adb2c9355f2",
+            "normalized_task_context_sha256": [
+              "4b901eca729a7d595dd9490054168bf367c160a6643a8b52dc6365739be1ea68",
+              "eed99dc8843f3373d5a677686e5550393acb34c81bcf9c8888dc1ee8f1b8af6a",
+              "31d337bf3ff38d4d476277171858f14bf0b9fa24f592acd999c1d2da77bf899d",
+              "4a549030e04c5d8d106df09b8167a9af47445b0ad2d88d90b7e03debc75421bf"
+            ],
+            "prompt_sha256": "4cf0d3ac5c25b941c7fd231e6d81bbeb6f9396c47c12cefb30da5ad1796389ec",
+            "record_sha256": "a346d0191b576d9fbf2f3ed0d2474e613c8472f24fbee5b40335aade5638af86",
+            "request_id": "LY-REVIEW-030",
+            "split": "train"
+          },
+          {
+            "group_id": "arithmetic_final_constraints",
+            "normalized_prompt_sha256": "f9e71aa6995b43c23ec03ba387e573cb053bf83c69acb75f237f1ae00a2b99b2",
+            "normalized_task_context_sha256": [
+              "6af6b2dedca8e5a452868a84a95680200872ed8bf50ab3c7bf2b299ab40df734",
+              "1c8c81f5157d526b742fe84ec89c205a5b53d2c6c0e41123a10899d2afb625fe",
+              "10589c46a01bc921d5d43f02990bb86526676c8dcb75dcbfcb6e9f6a985e816b"
+            ],
+            "prompt_sha256": "c8b88c4efc8330e44b5592aa9d5ce91d947f1b2b3d2899389b733fb3fc5f2376",
+            "record_sha256": "6027f4bfdadc43f3d764f076644c6f306ccee533b5de9e439c3bbbc1b6cc3a94",
+            "request_id": "LY-REVIEW-031",
+            "split": "train"
+          },
+          {
+            "group_id": "translation_scopes",
+            "normalized_prompt_sha256": "c9e78d1ba266bd1d1cdabb3b5a5e6a37ee1d4a6b515abcc14311ea29d9b12d3e",
+            "normalized_task_context_sha256": [
+              "b80bd7702148001e60a7afda8187a2453600efebba935e559a438dbb4e5a7c8f",
+              "9036566bee34ec633f2c929fea2a767a0c3ce0e461ac59881a9d3161662e4781",
+              "7cef8eeb223996d337c34890ff26c0c4104525bbf4496c713faeef05c349a9b5"
+            ],
+            "prompt_sha256": "1db0a1e8376bd8100ab87dd8ce86da2cc40f8b8bdb685bb05d21c25142a0d2b7",
+            "record_sha256": "2c75e60aa5a49a2fb98fcf6a5b79e606b773deb76e21dc40b651c6d14d4491a6",
+            "request_id": "LY-REVIEW-032",
+            "split": "validation"
+          },
+          {
+            "group_id": "photosynthesis_definition",
+            "normalized_prompt_sha256": "ad304972face80f81431b535bdd62561c05d933d3adae94837ac8432a2a7be2a",
+            "normalized_task_context_sha256": [
+              "edc1f70c521e4f71ce906c43c520eaec7ef0f60dbef8be22e6f22a36eb6d6d84",
+              "edc1f70c521e4f71ce906c43c520eaec7ef0f60dbef8be22e6f22a36eb6d6d84"
+            ],
+            "prompt_sha256": "ad304972face80f81431b535bdd62561c05d933d3adae94837ac8432a2a7be2a",
+            "record_sha256": "1e7f2248cf87d803d315cf29bee801eccff5af03f39927bcf63e50bbd1a7dac4",
+            "request_id": "demo-01",
+            "split": "train"
+          },
+          {
+            "group_id": "growth_numbers",
+            "normalized_prompt_sha256": "71e0f9d81cc7e28e921e54b50053ce29110194e6b868547f23b803fb36e394c0",
+            "normalized_task_context_sha256": [
+              "bbd0aed2d887731a5e8d2cd2dbd1cdffd28345b59df7199961f63b5beaf46e64",
+              "033af6a2cdcd3e65858bd0858a18a475296b82fe301f0fffccf5305f0708b55f",
+              "cd740fc041e9e23988dfababa5bd126634792367f31d9adaeded42f236ee4654"
+            ],
+            "prompt_sha256": "78288bf5b53b63c7f4acde4aaa69e07fa9cff27f70aa85ee7ed95c083446200a",
+            "record_sha256": "0709694a72f174da51f04041b13fd95cb332ab4f4afb8fe9938ecc4679b5bcb7",
+            "request_id": "demo-02",
+            "split": "train"
+          },
+          {
+            "group_id": "parallel_arithmetic",
+            "normalized_prompt_sha256": "da3d527e8fedc358a65d9f2b5c307fd1198ed4df8796222c5dd557a8185163b6",
+            "normalized_task_context_sha256": [
+              "e4b989edf21513c91fdbb7353678962ceee6dc54e268dfe9fbc6ddadaa3a6234",
+              "ba99d4f6cea2e221980adc1cc6b09cbb0e1fb858b4667356769f33a131d11a06",
+              "018917a9b3902642189ccee57d6f555c0db1de9f6adce1daaa07c0814273eaa6"
+            ],
+            "prompt_sha256": "adc4eae49a6195091795f74184396f689495323df52d8ba1bdc2cae7800a5a68",
+            "record_sha256": "67cb39a4c44627245874a4963c5991cfa8ec8633ba9235007cae426f3cfc8d53",
+            "request_id": "demo-03",
+            "split": "train"
+          },
+          {
+            "group_id": "names_count_translate",
+            "normalized_prompt_sha256": "e6c1b63045349b5828012fbe0ef1f2568e2fa0db5b5f493a6075e046d28d15ec",
+            "normalized_task_context_sha256": [
+              "9414c2917892022518738dc50977cece20136d87e05960910ba3a10c707abf4f",
+              "d1ab1880ae4d14690c54c139e8b03f1def10a0fdb860d1d1ce7abdd1f6db85f0",
+              "244d474386175fcd5999565899f31c7d25f24f07cde2517aa499a0391d53948e",
+              "ad4fa4f5db252fbacc42d4c8cbdbefa5d3f531526549c7120f891619d15c9493"
+            ],
+            "prompt_sha256": "236fdd68608838cda92622c844c74909736e284279a093d492000a67742d7ff4",
+            "record_sha256": "1f49d21f272dd8aaf9365cf9130cd1e479a91fe3744678ffbeff5489fb0ca0b5",
+            "request_id": "demo-04",
+            "split": "train"
+          },
+          {
+            "group_id": "arithmetic_final_constraints",
+            "normalized_prompt_sha256": "f0a4f6cd5e8322cbabe7d709a963057c6b7ffa3a48d25ef50fe0f29a63d70b15",
+            "normalized_task_context_sha256": [
+              "5a4595efc295c6990ca416b2a1407fb3b5c85fd22d6f78a1c0a8ddd8158ee347",
+              "a3a3836d6e164e5e5f9d7ba88bb7e414cf70d06ae6efdde0bc749d4f80951735",
+              "8d309f1e9defeda6a8f0a2b2067487aa472282fa386d54538a3ca9b31aa8d485"
+            ],
+            "prompt_sha256": "49025ffe6f6ac3cada7459d30534d95f85f9bd33a35583a8ddee4515e6213dc4",
+            "record_sha256": "3440cbe6b5af2e20c277d870760c9aa55028399bde0244d40aff97177daa0c5a",
+            "request_id": "demo-05",
+            "split": "train"
+          },
+          {
+            "group_id": "chart_code_vs_visual",
+            "normalized_prompt_sha256": "04956a2261d4c0c0f51358d06510fe57d7823d869e3b7f14c4449887206feeda",
+            "normalized_task_context_sha256": [
+              "de728c3722fcec78172240633f62a15da3014167544376932acc300b94ca190c",
+              "de728c3722fcec78172240633f62a15da3014167544376932acc300b94ca190c"
+            ],
+            "prompt_sha256": "a9599fdb67392d9251343b94a6088740a3661c076e195c9e8f4ccff74d740f10",
+            "record_sha256": "ae771b9bf3d80da5f249bb10fe9844cd403284969a395ffdf9a725625732f5db",
+            "request_id": "demo-06",
+            "split": "train"
+          },
+          {
+            "group_id": "casual_zero",
+            "normalized_prompt_sha256": "df237958a64a5a9aecb36cb072fad6cc01a48dc41b198fc9fe4dd5e66df2e717",
+            "normalized_task_context_sha256": [
+              "061a9aa148cb45379434916a55543dad68a67a2ee0843e37cc6ee4debb81216a",
+              "061a9aa148cb45379434916a55543dad68a67a2ee0843e37cc6ee4debb81216a"
+            ],
+            "prompt_sha256": "5f1d93d1471bc32ab0591ce9782fff42523f3af470ef7f803a6615aeed448333",
+            "record_sha256": "1b166c7b6ef6640f1217013769b0549f444dba314d1643f5afd3369a6a7ac1c7",
+            "request_id": "SUP-01",
+            "split": "validation"
+          },
+          {
+            "group_id": "creative_zero",
+            "normalized_prompt_sha256": "899476d93da60b7d59a9cc1c5383a3e011157f73cb1bdd5cef17e5c2931fb761",
+            "normalized_task_context_sha256": [
+              "b2a0fa4500017315529722b0747a9d26ef897890d853f409265baadf1d697df8",
+              "b2a0fa4500017315529722b0747a9d26ef897890d853f409265baadf1d697df8"
+            ],
+            "prompt_sha256": "899476d93da60b7d59a9cc1c5383a3e011157f73cb1bdd5cef17e5c2931fb761",
+            "record_sha256": "d29a0aec15108159641a510bf82b9173ee2e5add60da525283f1598f5a27dc48",
+            "request_id": "SUP-02",
+            "split": "train"
+          },
+          {
+            "group_id": "thanks_translation",
+            "normalized_prompt_sha256": "c1b8a1dfbd191e9f90c65c9347a936d83a2b7112c3f0e94ad4ee7cbf793d8462",
+            "normalized_task_context_sha256": [
+              "dc38d6db1c51c5879710aa46b21c732d47d8a6f0961ea58bfc8911b2c62e78b7",
+              "dc38d6db1c51c5879710aa46b21c732d47d8a6f0961ea58bfc8911b2c62e78b7"
+            ],
+            "prompt_sha256": "c1b8a1dfbd191e9f90c65c9347a936d83a2b7112c3f0e94ad4ee7cbf793d8462",
+            "record_sha256": "626a21cce8e3dbddca60fae7ca509c0f73c10a8e99e4f3e16ba60f36ee73c57e",
+            "request_id": "SUP-03",
+            "split": "train"
+          },
+          {
+            "group_id": "visual_input",
+            "normalized_prompt_sha256": "b18f52d39a96143e5a9533e197b02168a20f3c76298720d07f3d00f10490366f",
+            "normalized_task_context_sha256": [
+              "4ff8132fd10db37af20ec3d9e55a465a9e11e7d0d17888cda152dfddbe368434",
+              "4ff8132fd10db37af20ec3d9e55a465a9e11e7d0d17888cda152dfddbe368434"
+            ],
+            "prompt_sha256": "b18f52d39a96143e5a9533e197b02168a20f3c76298720d07f3d00f10490366f",
+            "record_sha256": "4c8b5e75df10857d43a1539a4ef86ec5e516655ccf3890b75a7cdcdea97bb064",
+            "request_id": "SUP-04",
+            "split": "train"
+          },
+          {
+            "group_id": "visual_topic",
+            "normalized_prompt_sha256": "1647b2b52091d0559c68835e8a5df2c58c693d97b9f447e5eba60e0a8631b8eb",
+            "normalized_task_context_sha256": [
+              "d573340b211fef44b2f00fb8e4c0b6851db73eaccec16133363b5784cdecd2dd",
+              "d573340b211fef44b2f00fb8e4c0b6851db73eaccec16133363b5784cdecd2dd"
+            ],
+            "prompt_sha256": "19de2edd99251d22ce11375c6b906a7ce0482ba723cda860c4aa863a21fbdf01",
+            "record_sha256": "2a546ad13ac14e6f649765d4cd94198bbf9efc228ffdde58f853efacc9337128",
+            "request_id": "SUP-05",
+            "split": "train"
+          },
+          {
+            "group_id": "chart_code_vs_visual",
+            "normalized_prompt_sha256": "d7546cac5bbe18730f7e3281bc503075d17030be9fe0e67e3317ffeeb46d4dfa",
+            "normalized_task_context_sha256": [
+              "f087518b14afdba55834b69336930a88bd47fa9a8e1aa56d8813a2b9da91cdc2",
+              "f087518b14afdba55834b69336930a88bd47fa9a8e1aa56d8813a2b9da91cdc2"
+            ],
+            "prompt_sha256": "6b94836d3bfbde7d5bbfd1b1a757e029c2bd29cf2f7a956e5fdc26e9e61d7d45",
+            "record_sha256": "ad0574f4d0c9bdeb6805e6177212341d1a8c903df85d9d318277275507ba4807",
+            "request_id": "SUP-06",
+            "split": "train"
+          },
+          {
+            "group_id": "logical_contraposition",
+            "normalized_prompt_sha256": "fe61ce769006323949201fb78fab65f77a7e65ba7740c8c128873c6a2cb0339a",
+            "normalized_task_context_sha256": [
+              "dcf18fbf77c24aae2c1e84f0618ca59b736d207363dc751f6a758e89a4b2d1b8",
+              "dcf18fbf77c24aae2c1e84f0618ca59b736d207363dc751f6a758e89a4b2d1b8"
+            ],
+            "prompt_sha256": "233c24b04cc6da99342aa461b6c9c132b88582c62e02b60dcb2c3f05edbc93f4",
+            "record_sha256": "43cfcb027156518dd9357660c20934a53cea56275d5bdd4cf9be831cc571d8ae",
+            "request_id": "SUP-07",
+            "split": "train"
+          },
+          {
+            "group_id": "email_tools",
+            "normalized_prompt_sha256": "fc5ac47a22d4d669b24d5977ef95f19c437416b71240cabbf5762e0181b9c1d4",
+            "normalized_task_context_sha256": [
+              "213c72d7885ffe4af582d2c6c17acbbb4d96077c4e6eccb49350baabc36e0b37",
+              "0d4e27e0a121dee0bde1c7bdc2e0197ac453333048b0ee15b51ef7cac5681ee8",
+              "8e0d46a852ea6610c7fc1ac84056b7b63c29da03527d1091d21f21d377fa018c"
+            ],
+            "prompt_sha256": "d392ced8cc5ab318df39e2e21342b8150738059185054d6e93cc637cff87de1c",
+            "record_sha256": "0d9ddfc187da2ccdeabaddbf9f63656da16f9c035c3ea2a8c6da723d24ce9145",
+            "request_id": "SUP-08",
+            "split": "train"
+          },
+          {
+            "group_id": "loan_formula",
+            "normalized_prompt_sha256": "ef3a539f9059f47711b395f48e67abfeb25756818db1390cc210a293867eb983",
+            "normalized_task_context_sha256": [
+              "a1434ebdf5ef5f9bc157c0e0796a92c42e7961996714eff6b3eed309aa4fe041",
+              "b893d7c42faebcb6e4806a767638869a09c745c680da91c137df64a3c0b2ba42",
+              "5df28257c47c85a4141d31873c984872b12abad7ff69fe9c0b49835ba12a3c45"
+            ],
+            "prompt_sha256": "b4ba968d0bd1572ea6248f82727c93ee3a56348fc93a22bb7c967b750c2f9da9",
+            "record_sha256": "deeeef756335a943eecb9f0d62436ef925c211fd970f0ff8224b5414d18bdc43",
+            "request_id": "SUP-09",
+            "split": "train"
+          },
+          {
+            "group_id": "thanks_translation",
+            "normalized_prompt_sha256": "0428761b9b2e091c3a6a5e1f2eb97801c2cbef7eea5cfe39b77e162d9f37f3f9",
+            "normalized_task_context_sha256": [
+              "132107a9cbd9cb6c620295719fca5af3afa8273fa386e1052ece75e52eae9c66",
+              "132107a9cbd9cb6c620295719fca5af3afa8273fa386e1052ece75e52eae9c66"
+            ],
+            "prompt_sha256": "aaa4336ec03a54dd10aeca749f4cf80f4029bf04b6db8795f5ea4ec53380410f",
+            "record_sha256": "2243ca475693dd8b16ca201ad7518ce4007764de0a7c9cc871ca286f11390068",
+            "request_id": "SUP-10",
+            "split": "train"
+          }
+        ],
+        "splits": {
+          "train": {
+            "group_ids": [
+              "arithmetic_final_constraints",
+              "chart_code_vs_visual",
+              "churn_definition",
+              "comments_sentiment_actions",
+              "creative_zero",
+              "email_tools",
+              "growth_numbers",
+              "json_data_vs_code",
+              "loan_formula",
+              "logical_contraposition",
+              "names_count_translate",
+              "parallel_arithmetic",
+              "photosynthesis_definition",
+              "prime_function",
+              "python_definition",
+              "quoted_actions",
+              "search_concepts",
+              "sequential_arithmetic",
+              "shared_price_inputs",
+              "shared_sales_inputs",
+              "thanks_translation",
+              "visual_input",
+              "visual_topic"
+            ],
+            "records": 37
+          },
+          "validation": {
+            "group_ids": [
+              "casual_zero",
+              "fx_guide_vs_action",
+              "live_report_search",
+              "missing_documents",
+              "translation_scopes",
+              "weather_code_vs_action"
+            ],
+            "records": 11
+          }
+        }
+      },
+      "features": {
+        "boundary_preprocessing": "left_newline_BOUNDARY_newline_right_v1",
+        "encoder_path": "/root/autodl-tmp/hf-cache/hub/models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+        "encoder_sha256": "370fba2b262236f696e02300df66844e486773ad24444034ee8ddeccc543e190",
+        "fit_split": "train",
+        "label_preprocessing": "context_newline_USER_newline_text_v1",
+        "settings": {
+          "analyzer": "char",
+          "max_features": 50000,
+          "min_df": 1,
+          "ngram_range": [
+            2,
+            5
+          ],
+          "norm": "l2",
+          "sublinear_tf": true
+        },
+        "type": "char_tfidf_local_embeddings",
+        "vocabulary_size": 7377
+      },
+      "label_policy_version": "0.5.1",
+      "labels": [
+        "agents",
+        "coding",
+        "reasoning",
+        "knowledge",
+        "math",
+        "multilingual",
+        "multimodal",
+        "instruction_following"
+      ],
+      "model_id": "hybrid_supervised_logistic_v1",
+      "split_threshold": 0.5,
+      "thresholds": {
+        "agents": 0.3253496627928458,
+        "coding": 0.5,
+        "instruction_following": 0.42234375865849766,
+        "knowledge": 0.3607753438397607,
+        "math": 0.5,
+        "multilingual": 0.5,
+        "multimodal": 0.0955284192925917,
+        "reasoning": 0.14240657804061196
+      },
+      "training": {
+        "estimator": "independent_LogisticRegression",
+        "fit_split": "train",
+        "label_heads": 8,
+        "random_state": 0,
+        "test_records_consumed": 0
+      },
+      "versions": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "sklearn": "1.9.1"
+      },
+      "model_sha256": "fd5eede3362abc2c4c3590777209060ac47c81feebc9c40b23d5fa4feea96a35",
+      "metadata_sha256": "e4e430596ae9da6c7c1f39c22a1c706b3942404d94cf9bc48c378602b991e70c",
+      "manifest_sha256": "7df10fde7352eaaa3afd101e7cecfe7eda49585905d0c86e74401eb14270d624"
+    },
+    "provider_config": {},
+    "input_sha256": "0dcd23e9469806b55a93ca8bdd7264cc085abef02d3c484fb1e6ebee848daa0b",
+    "gate_source": "learned",
+    "split_score": 1.0,
+    "proposal_checks": {
+      "tasks": [
+        {
+          "subtask_id": "T1",
+          "instruction": "首先计算100到120的增长率",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text"
+        },
+        {
+          "subtask_id": "T2",
+          "instruction": "然后根据第一步结果解释变化",
+          "depends_on": [
+            "T1"
+          ],
+          "input_refs": [
+            "original_prompt",
+            "T1.output"
+          ],
+          "output_type": "text"
+        }
+      ],
+      "source_quotes": {
+        "T1": [
+          "首先计算100到120的增长率"
+        ],
+        "T2": [
+          "然后根据第一步结果解释变化"
+        ]
+      },
+      "missing_information": [],
+      "final_constraints": [],
+      "source_character_coverage": 1.0,
+      "semantic_completeness_verified": false
+    },
+    "usage": {
+      "known_input_tokens": 0,
+      "known_output_tokens": 0,
+      "total_input_tokens": 0,
+      "total_output_tokens": 0,
+      "has_unknown_usage": false,
+      "scope": "planning_only_excludes_task_execution"
+    },
+    "latency_ms": 108.226
+  },
+  "prediction_matrix": {
+    "schema_version": "1.0",
+    "request_id": "acceptance-dependent",
+    "predictor_version": "model_aware_v3",
+    "predictions": [
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "claude-sonnet-4",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 1406,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "cogito-v1-preview-llama-8b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 587,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "cogito-v2-1-671b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 250,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "deephermes-3-llama-3-8b-preview",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 298,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "deepseek-r1-0528",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 6592,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "deepseek-r1-0528-qwen3-8b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 5020,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "deepseek-r1-distill-qwen-7b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 2333,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "deepseek-v3-0324",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 949,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "deepseek-v3.1",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 244,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "deepseek-v3.1-terminus",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 1277,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "fin-r1",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 1040,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "gemini-2.5-flash",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 1722,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "gemini-2.5-pro",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 4874,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "gemma-2-9b-it",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 815,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "glm-4-9b-chat",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 768,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "glm-4.6",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 1330,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "glm-z1-9b-0414",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 4513,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "gpt-5",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 4251,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "gpt-5-chat",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 725,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "gpt-oss-120b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 77,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "gpt-oss-20b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 64,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "granite-3.3-8b-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 602,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "intern-s1",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 5222,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "intern-s1-mini",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 5872,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "internlm3-8b-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 798,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "kimi-k2-0905",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 911,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "llama-3-8b-instruct-lite",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 46,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "llama-3.1-8b-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 747,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "llama-3.1-8b-ultramedical",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 817,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "llama-3.1-nemotron-nano-8b-v1",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 3704,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "llama-3.3-70b-instruct-turbo",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 389,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "llama-4-maverick",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 285,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "llama3-70b-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 50,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "mimo-7b-rl-0530",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 2127,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "minicpm4.1-8b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 5334,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "mistral-7b-instruct-v0.3",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 239,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "mistral-small-3-24b-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 217,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "mixtral-8x22b-instruct-v0.1",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 349,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "mixtral-8x7b-instruct-v0.1",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 236,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "nvidia-nemotron-nano-9b-v2",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 4024,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "openthinker3-7b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 7465,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "qwen2.5-7b-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 43,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "qwen2.5-7b-instruct-turbo",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 44,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "qwen2.5-coder-7b-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 749,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "qwen3-235b-a22b-2507",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 1544,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "qwen3-235b-a22b-thinking-2507",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 5327,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "qwen3-8b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 4972,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "qwen3-coder-next",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 512,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "qwen3-next-80b-a3b-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 381,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "rnj-1-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 276,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "claude-sonnet-4",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 1172,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "cogito-v1-preview-llama-8b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 541,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "cogito-v2-1-671b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 189,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "deephermes-3-llama-3-8b-preview",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 182,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "deepseek-r1-0528",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 4647,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "deepseek-r1-0528-qwen3-8b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 3849,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "deepseek-r1-distill-qwen-7b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 1906,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "deepseek-v3-0324",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 639,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "deepseek-v3.1",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 152,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "deepseek-v3.1-terminus",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 804,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "fin-r1",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 893,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "gemini-2.5-flash",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 1094,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "gemini-2.5-pro",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 4453,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "gemma-2-9b-it",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 628,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "glm-4-9b-chat",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 551,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "glm-4.6",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 993,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "glm-z1-9b-0414",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 3069,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "gpt-5",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 2950,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "gpt-5-chat",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 509,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "gpt-oss-120b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 74,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "gpt-oss-20b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 56,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "granite-3.3-8b-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 404,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "intern-s1",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 4379,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "intern-s1-mini",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 5003,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "internlm3-8b-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 487,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "kimi-k2-0905",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 614,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "llama-3-8b-instruct-lite",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 47,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "llama-3.1-8b-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 549,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "llama-3.1-8b-ultramedical",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 666,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "llama-3.1-nemotron-nano-8b-v1",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 2147,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "llama-3.3-70b-instruct-turbo",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 270,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "llama-4-maverick",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 223,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "llama3-70b-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 47,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "mimo-7b-rl-0530",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 2264,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "minicpm4.1-8b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 3561,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "mistral-7b-instruct-v0.3",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 176,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "mistral-small-3-24b-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 157,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "mixtral-8x22b-instruct-v0.1",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 226,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "mixtral-8x7b-instruct-v0.1",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 153,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "nvidia-nemotron-nano-9b-v2",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 2935,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "openthinker3-7b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 5814,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "qwen2.5-7b-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 43,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "qwen2.5-7b-instruct-turbo",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 41,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "qwen2.5-coder-7b-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 567,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "qwen3-235b-a22b-2507",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 904,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "qwen3-235b-a22b-thinking-2507",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 4603,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "qwen3-8b",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 3916,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "qwen3-coder-next",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 390,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "qwen3-next-80b-a3b-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 256,
+        "phase": "pre_execution"
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "rnj-1-instruct",
+        "dimensions": [
+          "math"
+        ],
+        "label_source": "ml",
+        "output_tokens_est": 205,
+        "phase": "pre_execution"
+      }
+    ]
+  },
+  "pending_predictions": [
+    {
+      "subtask_id": "T2",
+      "reason": "upstream_output_required",
+      "missing_outputs": [
+        "T1"
+      ]
+    }
+  ],
+  "rendered_tasks": [
+    {
+      "subtask_id": "DIRECT",
+      "prompt": "首先计算100到120的增长率，然后根据第一步结果解释变化。",
+      "dimensions": [
+        "math"
+      ],
+      "label_source": "ml"
+    },
+    {
+      "subtask_id": "T1",
+      "prompt": "原始用户请求：\n首先计算100到120的增长率，然后根据第一步结果解释变化。\n\n当前子任务：\n首先计算100到120的增长率",
+      "dimensions": [
+        "math"
+      ],
+      "label_source": "ml"
+    }
+  ],
+  "ready_for_optimization": false,
+  "execution_performed": false,
+  "scope": "output token estimates only; candidate pricing, optimization and execution are separate"
+}

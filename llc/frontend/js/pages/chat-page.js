@@ -1,31 +1,29 @@
 /* SmartSpace conversation page — index.html */
-import { CONFIG } from '../config.js';
 import { icon } from '../core/icons.js';
 import { getSearchParams } from '../core/utils.js';
 import { safeInlineMarkdown } from '../core/markdown.js';
 import {
   getActiveSession, getSession, getReportForSession, setActiveSession,
-  createSession, appendMessage, upsertReport
+  createSession, appendMessage, getWorkflow, updateWorkflow
 } from '../core/store.js';
-import { requestAssistantReply } from '../services/chat-service.js';
-import { generateReport } from '../services/report-service.js';
+import { requestDemoPlan, mountDemoWorkbench, downloadDemo } from '/syh-assets/demo-workbench.js';
 import { headerActions, showToast, renderSidebarHistory } from '../components/shell.js';
 
 const QUICK_STARTS = [
   {
     title:'优化客服回答',
     subtitle:'缩短回复，同时保留解决问题的能力',
-    prompt:'我们有一个 AI 客服机器人，回复太长导致 token 成本很高。请在满意度不下降的前提下，给出可实施的优化建议。'
+    prompt:'请制定一个客服回答优化方案，并整理成可交付的报告。'
   },
   {
-    title:'分析模型成本',
-    subtitle:'从输入、输出和上下文寻找优化空间',
-    prompt:'请帮我制定一个 LLM token 成本诊断方案，包含需要采集的数据、评估口径以及降本优先级。'
+    title:'编程与复利计算',
+    subtitle:'观察不同模型如何分工',
+    prompt:'请用 Python 编写复利程序，再计算本金100、利率10%、2期后的金额。'
   },
   {
-    title:'整理交付报告',
-    subtitle:'把方案整理成可以交给客户的报告',
-    prompt:'请帮我规划一份面向企业客户的 LLM token 优化交付报告，需要覆盖回答质量、成本指标和实施计划。'
+    title:'销售增长分析',
+    subtitle:'比较预计费用、质量与节省依据',
+    prompt:'计算销售额从100增长到120的增长率，并解释结果。'
   }
 ];
 
@@ -52,15 +50,24 @@ function buildMessage(message) {
       <div class="assistant-controls">
         <button class="btn copy-reply" type="button">${icon('copy',{size:'small'})} 复制内容</button>
         <a class="btn cta-inline" href="./pipeline.html?chat=${encodeURIComponent(activeId)}">${icon('chart',{size:'small'})} 任务与 Token 分析</a>
-        <button class="btn cta-inline create-report-inline" type="button">${icon('report',{size:'small'})} 生成优化报告</button>
+        <button class="btn cta-inline create-report-inline" type="button">${icon('report',{size:'small'})} 下载任务数据</button>
       </div>
     </div>`;
-  row.querySelector('.assistant-text').innerHTML=safeInlineMarkdown(message.content);
+  row.querySelector('.assistant-text').innerHTML=safeInlineMarkdown(message.content.replace('在每类最多三条路径中选择一条进行模拟。','在每类最多三条路径中选择一条查看结果。'));
   row.querySelector('.copy-reply').addEventListener('click',async () => {
     try { await navigator.clipboard.writeText(message.content); showToast('内容已复制'); }
     catch { showToast('复制失败，请手动选中内容'); }
   });
   row.querySelector('.create-report-inline').addEventListener('click',onCreateReport);
+  const demoTurn=getWorkflow(activeId)?.demoTurns?.[message.id];
+  if(demoTurn){
+    const panel=document.createElement('div');row.querySelector('.assistant-content').append(panel);
+    const owner=activeId;
+    mountDemoWorkbench(panel,demoTurn.plan,{result:demoTurn.result,onResult:result=>{
+      const wf=getWorkflow(owner)||{};
+      updateWorkflow(owner,{demoTurns:{...wf.demoTurns,[message.id]:{...demoTurn,result}}});
+    }});
+  }
   return row;
 }
 
@@ -127,9 +134,12 @@ async function onSend(prompt) {
   setComposerState();
   renderChat();
   try {
-    const session=getSession(activeId);
-    const answer=await requestAssistantReply(session,{signal:controller.signal});
-    appendMessage(activeId,'assistant',answer);
+    const owner=activeId;
+    const plan=await requestDemoPlan(content,{signal:controller.signal,
+      budget:Number(document.getElementById('demo-budget').value),floor:Number(document.getElementById('demo-floor').value)});
+    const message=appendMessage(owner,'assistant','已根据你的任务计算三类推荐。可以切换省钱、均衡、质量方向，在每类最多三条路径中选择一条查看结果。');
+    const wf=getWorkflow(owner)||{};
+    updateWorkflow(owner,{originalPrompt:content,demoTurns:{...wf.demoTurns,[message.id]:{plan,result:null}}});
   } catch(error) {
     if(error.name==='AbortError') showToast('已停止生成');
     else {
@@ -145,23 +155,9 @@ async function onSend(prompt) {
 }
 
 async function onCreateReport() {
-  if(busy) { showToast('请先完成当前回复'); return; }
-  const session=getSession(activeId);
-  if(!session?.messages.length) { showToast('请先进行对话'); return; }
-  const btn=document.getElementById('generate-report');
-  btn.disabled=true;
-  btn.innerHTML=`${icon('refresh',{size:'small'})} 正在整理…`;
-  try {
-    const report=await generateReport(session);
-    upsertReport(report);
-    showToast('已生成报告');
-    window.location.href=`./report.html?id=${encodeURIComponent(report.id)}`;
-  } catch(error) {
-    console.error(error);
-    showToast(error.message || '报告生成失败');
-    btn.disabled=false;
-    btn.innerHTML=`${icon('report',{size:'small'})} 生成优化报告`;
-  }
+  const turns=Object.values(getWorkflow(activeId)?.demoTurns||{});
+  if(turns.length){downloadDemo(turns[turns.length-1]);showToast('已下载当前任务的方案与结果数据');return;}
+  showToast('先在输入框发送一个任务，再下载任务数据');return;
 }
 
 export function initChatPage() {
@@ -171,9 +167,9 @@ export function initChatPage() {
   if(!session) session=createSession();
   activeId=session.id;
   headerActions(`
-    <span class="badge">${CONFIG.LLM_DEMO_MODE?'演示模式':'本地 Qwen3'}</span>
+    <span class="badge">SmartToken</span>
     <a class="btn" href="./pipeline.html?chat=${encodeURIComponent(activeId)}">${icon('chart',{size:'small'})} <span class="optional-label">任务分析</span></a>
-    <button id="generate-report" class="btn btn-primary" type="button">${icon('report',{size:'small'})} <span class="optional-label">生成优化报告</span></button>
+    <button id="generate-report" class="btn btn-primary" type="button">${icon('report',{size:'small'})} <span class="optional-label">下载任务数据</span></button>
   `);
   const view=document.getElementById('page-view');
   view.innerHTML=`
@@ -183,11 +179,11 @@ export function initChatPage() {
           <div class="welcome-mark"><img src="./assets/smartspace-mark.png" alt="SmartSpace" /></div>
           <div class="eyebrow" style="margin-bottom:16px">QUALITY FIRST · TOKEN SMART</div>
           <h1><span class="intro-line">让每一次好回答，</span><span class="intro-line">都更高效。</span></h1>
-          <p>对话理解需求，模型分析成本与质量。SmartSpace 将复杂的优化策略整理为可执行、可下载的报告。</p>
+          <p>输入任务，比较省钱、均衡、质量三类推荐，每类最多三条模型路径。选择路径后查看任务结果与费用对比。</p>
           <div class="suggestions" id="suggestions"></div>
         </section>
         <section class="chat-thread" id="chat-thread" hidden>
-          <div class="thread-heading"><div><h2 id="thread-title">当前会话</h2><p>在这里明确问题，生成报告后可进一步下载交付。</p></div></div>
+          <div class="thread-heading"><div><h2 id="thread-title">当前会话</h2><p>比较模型分工、费用和质量，选择适合你的任务路径。</p></div></div>
           <div id="messages" aria-live="polite"></div>
           <div class="report-ready-inline" id="prior-report" hidden>
             <div><strong>该会话已有可查看的优化报告</strong><p>包括建议清单、行动路径与 MD / PDF 下载。</p></div>
@@ -198,13 +194,14 @@ export function initChatPage() {
       <div class="composer-region">
         <div class="composer">
           <label class="sr-only" for="chat-input">输入你的问题</label>
-          <textarea id="chat-input" rows="2" placeholder="描述你的模型场景、回答质量要求，或需要优化的 token 成本…"></textarea>
+          <textarea id="chat-input" rows="2" placeholder="输入任务，例如：写 Python 复利程序，再计算本金100、利率10%、2期后的金额…"></textarea>
+          <div style="display:flex;gap:14px;font-size:11px;margin:8px 5px"><label>预算 USD <input id="demo-budget" type="number" min="0" step="0.001" value="0.05" style="width:85px" /></label><label>质量门槛 <input id="demo-floor" type="number" min="0" max="1" step="0.05" value="0.5" style="width:65px" /></label></div>
           <div class="composer-meta">
-            <small>● &nbsp; ${CONFIG.LLM_DEMO_MODE?'演示回复 · 尚未接入真实模型':'已连接本地 Qwen3'}</small>
+            <small>● &nbsp; 智能任务路由</small>
             <div class="composer-actions"><small>Enter 发送 · Shift + Enter 换行</small><button type="button" class="send-button" id="send-btn" aria-label="发送消息" disabled>${icon('arrowUp')}</button></div>
           </div>
         </div>
-        <p class="composer-note">SmartSpace 的演示建议不代表真实效果。请结合模型 usage 与质量评测数据验证。</p>
+        <p class="composer-note">选择适合你的任务路径。</p>
       </div>
     </div>`;
 

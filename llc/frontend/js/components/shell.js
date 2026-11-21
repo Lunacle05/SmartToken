@@ -34,7 +34,7 @@ export function renderShell(page) {
       </div>
       <div class="sidebar-bottom">
         <div class="workspace-name">SmartSpace Workspace</div>
-        <div class="workspace-sub"><span class="tiny-dot"></span> 产品原型 · Demo</div>
+        <div class="workspace-sub"><span class="tiny-dot"></span> 智能模型工作台</div>
       </div>
     </aside>
     <button class="mobile-overlay" id="mobile-overlay" aria-label="关闭侧栏" type="button"></button>

@@ -27,7 +27,7 @@ def stop(process):
             process.wait(timeout=5)
 
 
-def verify():
+def verify(*, server_cli=False):
     root = Path(__file__).resolve().parent.parent
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     with tempfile.TemporaryDirectory(prefix='smarttoken-http-') as tmp:
@@ -39,8 +39,9 @@ def verify():
         url = f'http://127.0.0.1:{port}'
 
         def start():
-            process = subprocess.Popen([sys.executable, '-m', 'uvicorn', 'syh.app.runtime_api:create_application',
-                '--factory', '--host', '127.0.0.1', '--port', str(port)], cwd=root, env=env,
+            command = ([sys.executable, '-m', 'syh.server', 'serve', '--mock'] if server_cli else
+                       [sys.executable, '-m', 'uvicorn', 'syh.app.runtime_api:create_application', '--factory'])
+            process = subprocess.Popen(command + ['--host', '127.0.0.1', '--port', str(port)], cwd=root, env=env,
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
             try:
@@ -99,7 +100,7 @@ def verify():
         accounting = reconcile(row['result'], catalog, events=row['events'])
         if accounting['recorded_attempts'] != 2:
             raise RuntimeError('Unexpected Mock call count after duplicate and restart')
-        return dict(mock_only=True, python=platform.python_version(), live_http=True,
+        return dict(mock_only=True, python=platform.python_version(), live_http=True, server_cli=server_cli,
                     completed_status=status, duplicate_cached=True, conflicting_payload_http=409,
                     invalid_request_http=422, zero_budget_calls=0, restart_cached=True,
                     total_mock_calls=2, accounting=accounting, server_stopped=True)
@@ -108,9 +109,10 @@ def verify():
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, default=Path('syh/logs/live-http.json'))
+    parser.add_argument('--server-cli', action='store_true', help='verify the deployment CLI entry point')
     args = parser.parse_args(argv)
     try:
-        report = dict(passed=True, **verify())
+        report = dict(passed=True, **verify(server_cli=args.server_cli))
     except Exception as exc:
         report = dict(passed=False, mock_only=True, error=f'{type(exc).__name__}: {exc}')
     args.output.parent.mkdir(parents=True, exist_ok=True)

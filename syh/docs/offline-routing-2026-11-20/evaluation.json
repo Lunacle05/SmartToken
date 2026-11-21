@@ -1,0 +1,904 @@
+{
+  "mode": "offline_historical_routing_evaluation",
+  "inference_api_calls": 0,
+  "quality_reference_split": "train",
+  "evaluation_split": "held-out project test display sample",
+  "aggregates": {
+    "cost_first": {
+      "samples": 32,
+      "selected": 32,
+      "historical_score_mean": 0.6875,
+      "historical_cost_total_usd": 0.00740811,
+      "forecast_cost_total_usd": 0.008064490000000004
+    },
+    "balanced": {
+      "samples": 32,
+      "selected": 32,
+      "historical_score_mean": 0.6875,
+      "historical_cost_total_usd": 0.00740811,
+      "forecast_cost_total_usd": 0.008064490000000004
+    },
+    "quality_first": {
+      "samples": 32,
+      "selected": 32,
+      "historical_score_mean": 0.84375,
+      "historical_cost_total_usd": 0.017146192,
+      "forecast_cost_total_usd": 0.014652757999999997
+    }
+  },
+  "records": [
+    {
+      "sample_id": "humaneval:15ec040bbe29004ae35bd62c1138bc88fc1d03e07a71befc800250aee99100f4",
+      "dataset": "humaneval",
+      "preference": "cost_first",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 1.0305000000000014e-05,
+      "historical_score": 0.0,
+      "historical_cost_usd": 9.630000000000001e-06
+    },
+    {
+      "sample_id": "humaneval:15ec040bbe29004ae35bd62c1138bc88fc1d03e07a71befc800250aee99100f4",
+      "dataset": "humaneval",
+      "preference": "balanced",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 1.0305000000000014e-05,
+      "historical_score": 0.0,
+      "historical_cost_usd": 9.630000000000001e-06
+    },
+    {
+      "sample_id": "humaneval:15ec040bbe29004ae35bd62c1138bc88fc1d03e07a71befc800250aee99100f4",
+      "dataset": "humaneval",
+      "preference": "quality_first",
+      "model_id": "gemma-2-9b-it",
+      "predicted_cost_usd": 2.3152000000000005e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 1.908e-05
+    },
+    {
+      "sample_id": "mbpp:007b833f2186d7fd4e827a10a443aed47b3ab3efc9fccdf27e8103633f497809",
+      "dataset": "mbpp",
+      "preference": "cost_first",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 8.275000000000006e-06,
+      "historical_score": 1.0,
+      "historical_cost_usd": 1.1115e-05
+    },
+    {
+      "sample_id": "mbpp:007b833f2186d7fd4e827a10a443aed47b3ab3efc9fccdf27e8103633f497809",
+      "dataset": "mbpp",
+      "preference": "balanced",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 8.275000000000006e-06,
+      "historical_score": 1.0,
+      "historical_cost_usd": 1.1115e-05
+    },
+    {
+      "sample_id": "mbpp:007b833f2186d7fd4e827a10a443aed47b3ab3efc9fccdf27e8103633f497809",
+      "dataset": "mbpp",
+      "preference": "quality_first",
+      "model_id": "gemma-2-9b-it",
+      "predicted_cost_usd": 2.1568000000000004e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 1.8288e-05
+    },
+    {
+      "sample_id": "math500:0280fc1b1577a9e55517a7f0b678d00c81d0252212c2067eeb985e94d307ee24",
+      "dataset": "math500",
+      "preference": "cost_first",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 6.494000000000026e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 6.0060000000000004e-05
+    },
+    {
+      "sample_id": "math500:0280fc1b1577a9e55517a7f0b678d00c81d0252212c2067eeb985e94d307ee24",
+      "dataset": "math500",
+      "preference": "balanced",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 6.494000000000026e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 6.0060000000000004e-05
+    },
+    {
+      "sample_id": "math500:0280fc1b1577a9e55517a7f0b678d00c81d0252212c2067eeb985e94d307ee24",
+      "dataset": "math500",
+      "preference": "quality_first",
+      "model_id": "qwen3-8b",
+      "predicted_cost_usd": 0.00015758600000000014,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00018624500000000003
+    },
+    {
+      "sample_id": "aime:3d45c2c747ce59ccb90b106fffba4bed6e697f87b86a0af85d4c40b95bcc2726",
+      "dataset": "aime",
+      "preference": "cost_first",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.0020095199999999994,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00057094
+    },
+    {
+      "sample_id": "aime:3d45c2c747ce59ccb90b106fffba4bed6e697f87b86a0af85d4c40b95bcc2726",
+      "dataset": "aime",
+      "preference": "balanced",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.0020095199999999994,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00057094
+    },
+    {
+      "sample_id": "aime:3d45c2c747ce59ccb90b106fffba4bed6e697f87b86a0af85d4c40b95bcc2726",
+      "dataset": "aime",
+      "preference": "quality_first",
+      "model_id": "qwen3-8b",
+      "predicted_cost_usd": 0.0031069179999999984,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.0029761830000000003
+    },
+    {
+      "sample_id": "humaneval:4301ef12928de6df9687debfd1374a504df03f3bb13cd3697ed162457d786e2a",
+      "dataset": "humaneval",
+      "preference": "cost_first",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 9.865000000000013e-06,
+      "historical_score": 1.0,
+      "historical_cost_usd": 8.035e-06
+    },
+    {
+      "sample_id": "humaneval:4301ef12928de6df9687debfd1374a504df03f3bb13cd3697ed162457d786e2a",
+      "dataset": "humaneval",
+      "preference": "balanced",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 9.865000000000013e-06,
+      "historical_score": 1.0,
+      "historical_cost_usd": 8.035e-06
+    },
+    {
+      "sample_id": "humaneval:4301ef12928de6df9687debfd1374a504df03f3bb13cd3697ed162457d786e2a",
+      "dataset": "humaneval",
+      "preference": "quality_first",
+      "model_id": "gemma-2-9b-it",
+      "predicted_cost_usd": 2.2144000000000003e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 1.4312000000000001e-05
+    },
+    {
+      "sample_id": "mbpp:00d80237a529a2207be281de20f07ebbbb01ef4cb0b7358136ed882ad3ecdee5",
+      "dataset": "mbpp",
+      "preference": "cost_first",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 1.117000000000001e-05,
+      "historical_score": 0.0,
+      "historical_cost_usd": 8.75e-06
+    },
+    {
+      "sample_id": "mbpp:00d80237a529a2207be281de20f07ebbbb01ef4cb0b7358136ed882ad3ecdee5",
+      "dataset": "mbpp",
+      "preference": "balanced",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 1.117000000000001e-05,
+      "historical_score": 0.0,
+      "historical_cost_usd": 8.75e-06
+    },
+    {
+      "sample_id": "mbpp:00d80237a529a2207be281de20f07ebbbb01ef4cb0b7358136ed882ad3ecdee5",
+      "dataset": "mbpp",
+      "preference": "quality_first",
+      "model_id": "gemma-2-9b-it",
+      "predicted_cost_usd": 2.3744000000000005e-05,
+      "historical_score": 0.0,
+      "historical_cost_usd": 2.3944e-05
+    },
+    {
+      "sample_id": "math500:03b94620fd670d25d6a9041accbb08e086544b018b58f4b13d59cee700d6ba01",
+      "dataset": "math500",
+      "preference": "cost_first",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.00015160000000000024,
+      "historical_score": 1.0,
+      "historical_cost_usd": 5.6240000000000004e-05
+    },
+    {
+      "sample_id": "math500:03b94620fd670d25d6a9041accbb08e086544b018b58f4b13d59cee700d6ba01",
+      "dataset": "math500",
+      "preference": "balanced",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.00015160000000000024,
+      "historical_score": 1.0,
+      "historical_cost_usd": 5.6240000000000004e-05
+    },
+    {
+      "sample_id": "math500:03b94620fd670d25d6a9041accbb08e086544b018b58f4b13d59cee700d6ba01",
+      "dataset": "math500",
+      "preference": "quality_first",
+      "model_id": "qwen3-8b",
+      "predicted_cost_usd": 0.00031646300000000006,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00029675200000000006
+    },
+    {
+      "sample_id": "aime:41a4cf91ca8df560fefb349ed633d182884a101ffeaa8a1bd0e6492c1e3ced6f",
+      "dataset": "aime",
+      "preference": "cost_first",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 7.544000000000039e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00031852000000000003
+    },
+    {
+      "sample_id": "aime:41a4cf91ca8df560fefb349ed633d182884a101ffeaa8a1bd0e6492c1e3ced6f",
+      "dataset": "aime",
+      "preference": "balanced",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 7.544000000000039e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00031852000000000003
+    },
+    {
+      "sample_id": "aime:41a4cf91ca8df560fefb349ed633d182884a101ffeaa8a1bd0e6492c1e3ced6f",
+      "dataset": "aime",
+      "preference": "quality_first",
+      "model_id": "qwen3-8b",
+      "predicted_cost_usd": 0.00019256300000000022,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.000704723
+    },
+    {
+      "sample_id": "humaneval:52dd126a33c0cf89a5681769c5f0b3bd2ee7f6facb7126d1e2c8e0fe737d2d99",
+      "dataset": "humaneval",
+      "preference": "cost_first",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 1.3215000000000025e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 1.5295000000000002e-05
+    },
+    {
+      "sample_id": "humaneval:52dd126a33c0cf89a5681769c5f0b3bd2ee7f6facb7126d1e2c8e0fe737d2d99",
+      "dataset": "humaneval",
+      "preference": "balanced",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 1.3215000000000025e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 1.5295000000000002e-05
+    },
+    {
+      "sample_id": "humaneval:52dd126a33c0cf89a5681769c5f0b3bd2ee7f6facb7126d1e2c8e0fe737d2d99",
+      "dataset": "humaneval",
+      "preference": "quality_first",
+      "model_id": "gemma-2-9b-it",
+      "predicted_cost_usd": 2.7532000000000003e-05,
+      "historical_score": 0.0,
+      "historical_cost_usd": 3.4223999999999996e-05
+    },
+    {
+      "sample_id": "mbpp:04a33362c1ead1f5955da667d636c8b1a3cfc29100278a2bed071b7827211032",
+      "dataset": "mbpp",
+      "preference": "cost_first",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 7.25000000000001e-06,
+      "historical_score": 1.0,
+      "historical_cost_usd": 9.33e-06
+    },
+    {
+      "sample_id": "mbpp:04a33362c1ead1f5955da667d636c8b1a3cfc29100278a2bed071b7827211032",
+      "dataset": "mbpp",
+      "preference": "balanced",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 7.25000000000001e-06,
+      "historical_score": 1.0,
+      "historical_cost_usd": 9.33e-06
+    },
+    {
+      "sample_id": "mbpp:04a33362c1ead1f5955da667d636c8b1a3cfc29100278a2bed071b7827211032",
+      "dataset": "mbpp",
+      "preference": "quality_first",
+      "model_id": "gemma-2-9b-it",
+      "predicted_cost_usd": 1.6440000000000002e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 2.0412e-05
+    },
+    {
+      "sample_id": "math500:0662ac62e7da0aae10222bbd1193c86ed015d6cbc5fc1ef613d0e69befaf4362",
+      "dataset": "math500",
+      "preference": "cost_first",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.00016772000000000046,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00013502000000000002
+    },
+    {
+      "sample_id": "math500:0662ac62e7da0aae10222bbd1193c86ed015d6cbc5fc1ef613d0e69befaf4362",
+      "dataset": "math500",
+      "preference": "balanced",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.00016772000000000046,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00013502000000000002
+    },
+    {
+      "sample_id": "math500:0662ac62e7da0aae10222bbd1193c86ed015d6cbc5fc1ef613d0e69befaf4362",
+      "dataset": "math500",
+      "preference": "quality_first",
+      "model_id": "qwen3-8b",
+      "predicted_cost_usd": 0.0003671220000000002,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.000413977
+    },
+    {
+      "sample_id": "aime:63d3407b7719d79261727a5850dd874268672d86dc0d0ba4c417a4788bb5d5e1",
+      "dataset": "aime",
+      "preference": "cost_first",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.00023746000000000024,
+      "historical_score": 0.0,
+      "historical_cost_usd": 0.00114988
+    },
+    {
+      "sample_id": "aime:63d3407b7719d79261727a5850dd874268672d86dc0d0ba4c417a4788bb5d5e1",
+      "dataset": "aime",
+      "preference": "balanced",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.00023746000000000024,
+      "historical_score": 0.0,
+      "historical_cost_usd": 0.00114988
+    },
+    {
+      "sample_id": "aime:63d3407b7719d79261727a5850dd874268672d86dc0d0ba4c417a4788bb5d5e1",
+      "dataset": "aime",
+      "preference": "quality_first",
+      "model_id": "qwen3-8b",
+      "predicted_cost_usd": 0.000496149,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00102333
+    },
+    {
+      "sample_id": "humaneval:719f8dc814e035a101440b3839e0388d4256c3c63e0b8cb637f70bab568e284a",
+      "dataset": "humaneval",
+      "preference": "cost_first",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 1.1660000000000029e-05,
+      "historical_score": 0.0,
+      "historical_cost_usd": 1.1840000000000002e-05
+    },
+    {
+      "sample_id": "humaneval:719f8dc814e035a101440b3839e0388d4256c3c63e0b8cb637f70bab568e284a",
+      "dataset": "humaneval",
+      "preference": "balanced",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 1.1660000000000029e-05,
+      "historical_score": 0.0,
+      "historical_cost_usd": 1.1840000000000002e-05
+    },
+    {
+      "sample_id": "humaneval:719f8dc814e035a101440b3839e0388d4256c3c63e0b8cb637f70bab568e284a",
+      "dataset": "humaneval",
+      "preference": "quality_first",
+      "model_id": "gemma-2-9b-it",
+      "predicted_cost_usd": 2.4532e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 3.4139999999999995e-05
+    },
+    {
+      "sample_id": "mbpp:051d47a3b414a54f1e46293b9819bad3bc4a86e7463f041fa94cbab3028bea89",
+      "dataset": "mbpp",
+      "preference": "cost_first",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 9.700000000000007e-06,
+      "historical_score": 0.0,
+      "historical_cost_usd": 7.795e-06
+    },
+    {
+      "sample_id": "mbpp:051d47a3b414a54f1e46293b9819bad3bc4a86e7463f041fa94cbab3028bea89",
+      "dataset": "mbpp",
+      "preference": "balanced",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 9.700000000000007e-06,
+      "historical_score": 0.0,
+      "historical_cost_usd": 7.795e-06
+    },
+    {
+      "sample_id": "mbpp:051d47a3b414a54f1e46293b9819bad3bc4a86e7463f041fa94cbab3028bea89",
+      "dataset": "mbpp",
+      "preference": "quality_first",
+      "model_id": "gemma-2-9b-it",
+      "predicted_cost_usd": 2.0336000000000003e-05,
+      "historical_score": 0.0,
+      "historical_cost_usd": 1.9916e-05
+    },
+    {
+      "sample_id": "math500:0ae4c685aa47cd149e29e45c54df627240aa0ae5a382d6d337188a87581d09d5",
+      "dataset": "math500",
+      "preference": "cost_first",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 6.300000000000023e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 5.294000000000001e-05
+    },
+    {
+      "sample_id": "math500:0ae4c685aa47cd149e29e45c54df627240aa0ae5a382d6d337188a87581d09d5",
+      "dataset": "math500",
+      "preference": "balanced",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 6.300000000000023e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 5.294000000000001e-05
+    },
+    {
+      "sample_id": "math500:0ae4c685aa47cd149e29e45c54df627240aa0ae5a382d6d337188a87581d09d5",
+      "dataset": "math500",
+      "preference": "quality_first",
+      "model_id": "qwen3-8b",
+      "predicted_cost_usd": 0.0001540270000000001,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00025520400000000003
+    },
+    {
+      "sample_id": "aime:7161467dc646fd29aa49f89e4f64b5e2493cbb492f691a9d5d15deb00906a6f1",
+      "dataset": "aime",
+      "preference": "cost_first",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.00089834,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00023287999999999998
+    },
+    {
+      "sample_id": "aime:7161467dc646fd29aa49f89e4f64b5e2493cbb492f691a9d5d15deb00906a6f1",
+      "dataset": "aime",
+      "preference": "balanced",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.00089834,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00023287999999999998
+    },
+    {
+      "sample_id": "aime:7161467dc646fd29aa49f89e4f64b5e2493cbb492f691a9d5d15deb00906a6f1",
+      "dataset": "aime",
+      "preference": "quality_first",
+      "model_id": "qwen3-8b",
+      "predicted_cost_usd": 0.0015528679999999993,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.0009525290000000001
+    },
+    {
+      "sample_id": "humaneval:75a60ab8721e9ca6dd1c88b03387cf5aff9c44bcf040bbfaa54d7585ea3cb73a",
+      "dataset": "humaneval",
+      "preference": "cost_first",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 1.325500000000003e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 1.0019999999999999e-05
+    },
+    {
+      "sample_id": "humaneval:75a60ab8721e9ca6dd1c88b03387cf5aff9c44bcf040bbfaa54d7585ea3cb73a",
+      "dataset": "humaneval",
+      "preference": "balanced",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 1.325500000000003e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 1.0019999999999999e-05
+    },
+    {
+      "sample_id": "humaneval:75a60ab8721e9ca6dd1c88b03387cf5aff9c44bcf040bbfaa54d7585ea3cb73a",
+      "dataset": "humaneval",
+      "preference": "quality_first",
+      "model_id": "gemma-2-9b-it",
+      "predicted_cost_usd": 2.4248000000000002e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 3.1512e-05
+    },
+    {
+      "sample_id": "mbpp:06bd4a15971f96c6741dc5b3f49cf370663da04ca9bcd9e090436bdc0dcb2980",
+      "dataset": "mbpp",
+      "preference": "cost_first",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 7.710000000000011e-06,
+      "historical_score": 1.0,
+      "historical_cost_usd": 9.785e-06
+    },
+    {
+      "sample_id": "mbpp:06bd4a15971f96c6741dc5b3f49cf370663da04ca9bcd9e090436bdc0dcb2980",
+      "dataset": "mbpp",
+      "preference": "balanced",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 7.710000000000011e-06,
+      "historical_score": 1.0,
+      "historical_cost_usd": 9.785e-06
+    },
+    {
+      "sample_id": "mbpp:06bd4a15971f96c6741dc5b3f49cf370663da04ca9bcd9e090436bdc0dcb2980",
+      "dataset": "mbpp",
+      "preference": "quality_first",
+      "model_id": "gemma-2-9b-it",
+      "predicted_cost_usd": 1.8400000000000003e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 2.2444e-05
+    },
+    {
+      "sample_id": "math500:0d86cf55a8857f80661ec7ab056c25a507118fd5f6daa752bad3d162fb76aae3",
+      "dataset": "math500",
+      "preference": "cost_first",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 8.688000000000039e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 7.564e-05
+    },
+    {
+      "sample_id": "math500:0d86cf55a8857f80661ec7ab056c25a507118fd5f6daa752bad3d162fb76aae3",
+      "dataset": "math500",
+      "preference": "balanced",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 8.688000000000039e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 7.564e-05
+    },
+    {
+      "sample_id": "math500:0d86cf55a8857f80661ec7ab056c25a507118fd5f6daa752bad3d162fb76aae3",
+      "dataset": "math500",
+      "preference": "quality_first",
+      "model_id": "qwen3-8b",
+      "predicted_cost_usd": 0.00027867500000000015,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00022590400000000002
+    },
+    {
+      "sample_id": "aime:7c172ecb6eaf5a4655cbe46bec91377703fa831b0b76e4bfc241cc8d931156f0",
+      "dataset": "aime",
+      "preference": "cost_first",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.0004784000000000003,
+      "historical_score": 0.0,
+      "historical_cost_usd": 0.0008437399999999999
+    },
+    {
+      "sample_id": "aime:7c172ecb6eaf5a4655cbe46bec91377703fa831b0b76e4bfc241cc8d931156f0",
+      "dataset": "aime",
+      "preference": "balanced",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.0004784000000000003,
+      "historical_score": 0.0,
+      "historical_cost_usd": 0.0008437399999999999
+    },
+    {
+      "sample_id": "aime:7c172ecb6eaf5a4655cbe46bec91377703fa831b0b76e4bfc241cc8d931156f0",
+      "dataset": "aime",
+      "preference": "quality_first",
+      "model_id": "qwen3-8b",
+      "predicted_cost_usd": 0.0009374079999999998,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.001849201
+    },
+    {
+      "sample_id": "humaneval:97ed038d0033513f522e9a235cc0a336474150850ab65138d6c2622dd45e0820",
+      "dataset": "humaneval",
+      "preference": "cost_first",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 1.2645000000000025e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 1.3035e-05
+    },
+    {
+      "sample_id": "humaneval:97ed038d0033513f522e9a235cc0a336474150850ab65138d6c2622dd45e0820",
+      "dataset": "humaneval",
+      "preference": "balanced",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 1.2645000000000025e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 1.3035e-05
+    },
+    {
+      "sample_id": "humaneval:97ed038d0033513f522e9a235cc0a336474150850ab65138d6c2622dd45e0820",
+      "dataset": "humaneval",
+      "preference": "quality_first",
+      "model_id": "gemma-2-9b-it",
+      "predicted_cost_usd": 2.9056000000000004e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 2.5668e-05
+    },
+    {
+      "sample_id": "mbpp:0d265427fe9c398e6fbac24e6a0205d62d595c703dda7845843f4c15d2d88ee8",
+      "dataset": "mbpp",
+      "preference": "cost_first",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 7.325000000000009e-06,
+      "historical_score": 1.0,
+      "historical_cost_usd": 8.21e-06
+    },
+    {
+      "sample_id": "mbpp:0d265427fe9c398e6fbac24e6a0205d62d595c703dda7845843f4c15d2d88ee8",
+      "dataset": "mbpp",
+      "preference": "balanced",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 7.325000000000009e-06,
+      "historical_score": 1.0,
+      "historical_cost_usd": 8.21e-06
+    },
+    {
+      "sample_id": "mbpp:0d265427fe9c398e6fbac24e6a0205d62d595c703dda7845843f4c15d2d88ee8",
+      "dataset": "mbpp",
+      "preference": "quality_first",
+      "model_id": "gemma-2-9b-it",
+      "predicted_cost_usd": 1.6336000000000004e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 1.9059999999999997e-05
+    },
+    {
+      "sample_id": "math500:0f5b0cbb5fe9eff2331bb7ff641498b9b4291a9cb4b1fac41a40c2e88dfc9b63",
+      "dataset": "math500",
+      "preference": "cost_first",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.0001338400000000003,
+      "historical_score": 1.0,
+      "historical_cost_usd": 5.898e-05
+    },
+    {
+      "sample_id": "math500:0f5b0cbb5fe9eff2331bb7ff641498b9b4291a9cb4b1fac41a40c2e88dfc9b63",
+      "dataset": "math500",
+      "preference": "balanced",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.0001338400000000003,
+      "historical_score": 1.0,
+      "historical_cost_usd": 5.898e-05
+    },
+    {
+      "sample_id": "math500:0f5b0cbb5fe9eff2331bb7ff641498b9b4291a9cb4b1fac41a40c2e88dfc9b63",
+      "dataset": "math500",
+      "preference": "quality_first",
+      "model_id": "qwen3-8b",
+      "predicted_cost_usd": 0.0003215480000000001,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00023265400000000003
+    },
+    {
+      "sample_id": "aime:8fa0cacb0561ccdd2ee92b9726806abdb671ff2ea65d9f56f7061997aba54daa",
+      "dataset": "aime",
+      "preference": "cost_first",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.0015203400000000002,
+      "historical_score": 0.0,
+      "historical_cost_usd": 0.00161326
+    },
+    {
+      "sample_id": "aime:8fa0cacb0561ccdd2ee92b9726806abdb671ff2ea65d9f56f7061997aba54daa",
+      "dataset": "aime",
+      "preference": "balanced",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.0015203400000000002,
+      "historical_score": 0.0,
+      "historical_cost_usd": 0.00161326
+    },
+    {
+      "sample_id": "aime:8fa0cacb0561ccdd2ee92b9726806abdb671ff2ea65d9f56f7061997aba54daa",
+      "dataset": "aime",
+      "preference": "quality_first",
+      "model_id": "qwen3-8b",
+      "predicted_cost_usd": 0.002621705999999999,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.002111404
+    },
+    {
+      "sample_id": "humaneval:9e4f247ece2a9e447612a6255bbaf621e882c66b6f0b0bd7c76b303d579cc547",
+      "dataset": "humaneval",
+      "preference": "cost_first",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 9.990000000000016e-06,
+      "historical_score": 1.0,
+      "historical_cost_usd": 9.35e-06
+    },
+    {
+      "sample_id": "humaneval:9e4f247ece2a9e447612a6255bbaf621e882c66b6f0b0bd7c76b303d579cc547",
+      "dataset": "humaneval",
+      "preference": "balanced",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 9.990000000000016e-06,
+      "historical_score": 1.0,
+      "historical_cost_usd": 9.35e-06
+    },
+    {
+      "sample_id": "humaneval:9e4f247ece2a9e447612a6255bbaf621e882c66b6f0b0bd7c76b303d579cc547",
+      "dataset": "humaneval",
+      "preference": "quality_first",
+      "model_id": "gemma-2-9b-it",
+      "predicted_cost_usd": 2.3044000000000005e-05,
+      "historical_score": 0.0,
+      "historical_cost_usd": 2.336e-05
+    },
+    {
+      "sample_id": "mbpp:0dc819a22e7bd74ed88ee468832ae1174c9e21a1a0e485a4703d497989d9e5d1",
+      "dataset": "mbpp",
+      "preference": "cost_first",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 7.700000000000011e-06,
+      "historical_score": 0.0,
+      "historical_cost_usd": 7.015000000000001e-06
+    },
+    {
+      "sample_id": "mbpp:0dc819a22e7bd74ed88ee468832ae1174c9e21a1a0e485a4703d497989d9e5d1",
+      "dataset": "mbpp",
+      "preference": "balanced",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 7.700000000000011e-06,
+      "historical_score": 0.0,
+      "historical_cost_usd": 7.015000000000001e-06
+    },
+    {
+      "sample_id": "mbpp:0dc819a22e7bd74ed88ee468832ae1174c9e21a1a0e485a4703d497989d9e5d1",
+      "dataset": "mbpp",
+      "preference": "quality_first",
+      "model_id": "gemma-2-9b-it",
+      "predicted_cost_usd": 1.6916000000000002e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 2.0416e-05
+    },
+    {
+      "sample_id": "math500:10da27679a87f5ca26399f8ddeab404f98daea484cda6f48c9cb1df1335552bc",
+      "dataset": "math500",
+      "preference": "cost_first",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 6.868000000000023e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 5.8660000000000004e-05
+    },
+    {
+      "sample_id": "math500:10da27679a87f5ca26399f8ddeab404f98daea484cda6f48c9cb1df1335552bc",
+      "dataset": "math500",
+      "preference": "balanced",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 6.868000000000023e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 5.8660000000000004e-05
+    },
+    {
+      "sample_id": "math500:10da27679a87f5ca26399f8ddeab404f98daea484cda6f48c9cb1df1335552bc",
+      "dataset": "math500",
+      "preference": "quality_first",
+      "model_id": "qwen3-8b",
+      "predicted_cost_usd": 0.0001728280000000001,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.000127107
+    },
+    {
+      "sample_id": "aime:ecb428dc367852f8376e214efe906735c72097fff7ccd8610f02501d8f4618a5",
+      "dataset": "aime",
+      "preference": "cost_first",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.00029200000000000054,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00031246
+    },
+    {
+      "sample_id": "aime:ecb428dc367852f8376e214efe906735c72097fff7ccd8610f02501d8f4618a5",
+      "dataset": "aime",
+      "preference": "balanced",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.00029200000000000054,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00031246
+    },
+    {
+      "sample_id": "aime:ecb428dc367852f8376e214efe906735c72097fff7ccd8610f02501d8f4618a5",
+      "dataset": "aime",
+      "preference": "quality_first",
+      "model_id": "qwen3-8b",
+      "predicted_cost_usd": 0.0006446640000000001,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.001219215
+    },
+    {
+      "sample_id": "humaneval:a23af61087c17eb92e870324d63aa60b7242205b2e13697deeb33ced0d7c36f0",
+      "dataset": "humaneval",
+      "preference": "cost_first",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 9.690000000000016e-06,
+      "historical_score": 0.0,
+      "historical_cost_usd": 9.915e-06
+    },
+    {
+      "sample_id": "humaneval:a23af61087c17eb92e870324d63aa60b7242205b2e13697deeb33ced0d7c36f0",
+      "dataset": "humaneval",
+      "preference": "balanced",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 9.690000000000016e-06,
+      "historical_score": 0.0,
+      "historical_cost_usd": 9.915e-06
+    },
+    {
+      "sample_id": "humaneval:a23af61087c17eb92e870324d63aa60b7242205b2e13697deeb33ced0d7c36f0",
+      "dataset": "humaneval",
+      "preference": "quality_first",
+      "model_id": "gemma-2-9b-it",
+      "predicted_cost_usd": 2.1560000000000004e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 2.2771999999999998e-05
+    },
+    {
+      "sample_id": "mbpp:0de17f2992ce233e86aff4397bd0555c715c79b1f254c2394425e97c7e59f8b5",
+      "dataset": "mbpp",
+      "preference": "cost_first",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 1.0755000000000008e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 1.1269999999999999e-05
+    },
+    {
+      "sample_id": "mbpp:0de17f2992ce233e86aff4397bd0555c715c79b1f254c2394425e97c7e59f8b5",
+      "dataset": "mbpp",
+      "preference": "balanced",
+      "model_id": "llama-3.1-8b-instruct",
+      "predicted_cost_usd": 1.0755000000000008e-05,
+      "historical_score": 1.0,
+      "historical_cost_usd": 1.1269999999999999e-05
+    },
+    {
+      "sample_id": "mbpp:0de17f2992ce233e86aff4397bd0555c715c79b1f254c2394425e97c7e59f8b5",
+      "dataset": "mbpp",
+      "preference": "quality_first",
+      "model_id": "gemma-2-9b-it",
+      "predicted_cost_usd": 2.0092000000000003e-05,
+      "historical_score": 0.0,
+      "historical_cost_usd": 2.736e-05
+    },
+    {
+      "sample_id": "math500:14c07daab6ff460350b35a3c5ca1e34e58312256158b54f9c50b7352ab44ea09",
+      "dataset": "math500",
+      "preference": "cost_first",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.0001136400000000003,
+      "historical_score": 1.0,
+      "historical_cost_usd": 8.840000000000001e-05
+    },
+    {
+      "sample_id": "math500:14c07daab6ff460350b35a3c5ca1e34e58312256158b54f9c50b7352ab44ea09",
+      "dataset": "math500",
+      "preference": "balanced",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.0001136400000000003,
+      "historical_score": 1.0,
+      "historical_cost_usd": 8.840000000000001e-05
+    },
+    {
+      "sample_id": "math500:14c07daab6ff460350b35a3c5ca1e34e58312256158b54f9c50b7352ab44ea09",
+      "dataset": "math500",
+      "preference": "quality_first",
+      "model_id": "qwen3-8b",
+      "predicted_cost_usd": 0.0002813160000000001,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.00034795200000000006
+    },
+    {
+      "sample_id": "aime:f049e2c484ae568aaddbb0ba648ac3e6a13fff5120dd5892583719eb999535c1",
+      "dataset": "aime",
+      "preference": "cost_first",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.00154218,
+      "historical_score": 0.0,
+      "historical_cost_usd": 0.0016201
+    },
+    {
+      "sample_id": "aime:f049e2c484ae568aaddbb0ba648ac3e6a13fff5120dd5892583719eb999535c1",
+      "dataset": "aime",
+      "preference": "balanced",
+      "model_id": "deepseek-r1-distill-qwen-7b",
+      "predicted_cost_usd": 0.00154218,
+      "historical_score": 0.0,
+      "historical_cost_usd": 0.0016201
+    },
+    {
+      "sample_id": "aime:f049e2c484ae568aaddbb0ba648ac3e6a13fff5120dd5892583719eb999535c1",
+      "dataset": "aime",
+      "preference": "quality_first",
+      "model_id": "qwen3-8b",
+      "predicted_cost_usd": 0.0027018169999999987,
+      "historical_score": 1.0,
+      "historical_cost_usd": 0.0038469040000000004
+    }
+  ],
+  "limitations": [
+    "Original benchmark generation settings may differ from UI simulation constraints.",
+    "Only Direct has matching historical outcomes. New Split outputs are not replayed.",
+    "Quality uses training data only; held-out actual scores are used after selection.",
+    "Shared original question coverage is required across all models.",
+    "Selected test sample is a bounded display evaluation, not a full benchmark."
+  ],
+  "split_end_to_end_quality": null,
+  "split_quality_reason": "No matching multi-step historical execution records"
+}

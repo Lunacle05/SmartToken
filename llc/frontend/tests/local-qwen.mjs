@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {requestAssistantReply} from '../js/services/chat-service.js';
-import {requestTaskPlans} from '../js/services/ml-plan-service.js';
+import {requestTaskPlans,createDemoTaskPlans} from '../js/services/ml-plan-service.js';
 
 const calls=[];
 const storage=new Map();
@@ -13,6 +13,10 @@ globalThis.fetch=async (url,options)=>{
   calls.push({url,options});
   return {ok:true,json:async()=>{
     if(url==='/api/chat')return {reply:'来自本地 Qwen3 的回复'};
+    if(url==='/api/plans') {
+      const body=JSON.parse(options.body);
+      return createDemoTaskPlans(body.original_prompt,body.prompt_id);
+    }
     if(url==='/api/executions')return {run_id:'run-local',status:'queued'};
     if(url==='/api/executions/run-local')return {run_id:'run-local',status:'completed',source:'backend'};
     return {report:{summary:'本地 Qwen3 生成的报告',recommendations:[],metrics:{baselineTokens:null}}};
@@ -27,19 +31,21 @@ assert.equal(JSON.parse(calls[0].options.body).messages[0].content,'请用一句
 
 const plan=await requestTaskPlans({promptId:'P1',originalPrompt:'请用一句话回答'});
 assert.equal(plan.plans[0].prompt_id,'P1');
-assert.equal(calls.length,1,'ML 规划仍应使用本地演示，不调用尚未配置的接口');
+assert.equal(calls.length,2,'关闭演示后 ML 规划必须调用真实网关');
+assert.equal(calls[1].url,'/api/plans');
+assert.equal(JSON.parse(calls[1].options.body).original_prompt,'请用一句话回答');
 
 const {generateReport}=await import('../js/services/report-service.js');
 const report=await generateReport(session);
 assert.equal(report.summary,'本地 Qwen3 生成的报告');
-assert.equal(calls[1].url,'/api/reports/generate');
+assert.equal(calls[2].url,'/api/reports/generate');
 assert.equal(report.metrics.baselineTokens,null);
 
 const {beginExecution,getExecution}=await import('../js/services/execution-service.js');
 const started=await beginExecution(plan,null);
 assert.equal(started.run_id,'run-local');
 assert.equal((await getExecution(started.run_id)).status,'completed');
-assert.equal(calls[2].url,'/api/executions');
-assert.equal(JSON.parse(calls[2].options.body).task_plans.plans[0].prompt_id,'P1');
+assert.equal(calls[3].url,'/api/executions');
+assert.equal(JSON.parse(calls[3].options.body).task_plans.plans[0].prompt_id,'P1');
 
-console.log('Local Qwen chat/report/execution and independent ML demo mode passed.');
+console.log('Chat/report/execution and live ML gateway client contracts passed (mock HTTP responses).');
