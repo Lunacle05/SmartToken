@@ -2,12 +2,13 @@
 from decimal import Decimal
 from fractions import Fraction
 from math import isfinite
+from syh.src.optimizer.dimension_policy import quality_dimensions
 
 
 def task_quality(task, model, policy):
     if not policy.quality_mode or model.get('quality_source') != policy.quality_source:
         return None
-    values = [model['quality_scores'].get(d) for d in task['dimensions']]
+    values = [model['quality_scores'].get(d) for d in quality_dimensions(task)]
     if not values or any(v is None or not 0 <= v <= 1 for v in values):
         return None
     return min(Decimal(str(v)) for v in values)

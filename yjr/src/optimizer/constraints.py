@@ -1,6 +1,7 @@
 """SYH-compatible conservative quality callback, not a solver."""
 from syh.src.contracts import DIMENSIONS, number, require
 from syh.src.optimizer.solver import required_capabilities
+from syh.src.optimizer.dimension_policy import quality_dimensions
 
 
 def is_feasible(subtask, model, constraints):
@@ -12,7 +13,7 @@ def is_feasible(subtask, model, constraints):
     require(type(allow) is bool and isinstance(minimum, dict) and set(minimum) <= DIMENSIONS
             and all(number(v) for v in minimum.values()), 'invalid quality policy')
     unknown = False
-    for dim in subtask['dimensions']:
+    for dim in quality_dimensions(subtask):
         score, threshold = model['quality_scores'].get(dim), minimum.get(dim)
         if score is None or not model.get('quality_source') or threshold is None:
             unknown = True

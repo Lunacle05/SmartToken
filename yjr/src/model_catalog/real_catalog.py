@@ -7,6 +7,7 @@ from pathlib import Path
 from decimal import Decimal
 from syh.src.contracts import require
 from syh.src.optimizer.costs import CostPolicy
+from syh.src.optimizer.dimension_policy import quality_dimensions
 from yjr.src.model_catalog.catalog import Catalog
 from yjr.src.optimizer.constraints import is_feasible as base_feasible
 from yjr.src.plan_validation import validate_plan
@@ -19,6 +20,8 @@ class RealCatalog(Catalog):
         root = Path(root)
         self.rules = json.loads((root/'configs/quality_policy.json').read_text(encoding='utf-8'))
         self.sources = json.loads((root/'configs/model_sources.json').read_text(encoding='utf-8'))
+        require(self.rules.get('routing_nonblocking_dimensions') == ['instruction_following'],
+                'nonblocking routing policy must match shared quality dimension policy')
         raw_snapshot = (root/'data/catalog/lmspeed.snapshot.json').read_bytes()
         require(hashlib.sha256(raw_snapshot).hexdigest() == self.rules['evidence_snapshot_sha256'], 'quality snapshot hash mismatch')
         models = json.loads((root/'configs/models.json').read_text(encoding='utf-8'))
@@ -50,7 +53,7 @@ class RealCatalog(Catalog):
         return base_feasible(subtask, model, dict(constraints, **self.policy))
 
     def _quality_issues(self, task, model):
-        for dimension in task['dimensions']:
+        for dimension in quality_dimensions(task):
             score = model['quality_scores'].get(dimension)
             threshold = self.policy['minimum_quality'].get(dimension)
             if score is None or threshold is None:

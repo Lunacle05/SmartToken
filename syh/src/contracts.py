@@ -101,7 +101,8 @@ def _validate_inputs(request, plan, candidates, predictions, models):
     require(plan['direct_task']['subtask_id'] == 'DIRECT', 'DIRECT missing')
     for task in tasks + [plan['direct_task']]:
         require(isinstance(task['instruction'], str) and bool(task['instruction']), 'missing instruction')
-        require(isinstance(task['dimensions'], list) and bool(task['dimensions']) and set(task['dimensions']) <= DIMENSIONS, 'invalid dimensions')
+        # [] is valid: an unclassified general-text task is still executable.
+        require(isinstance(task['dimensions'], list) and all(isinstance(d, str) for d in task['dimensions']) and len(task['dimensions']) == len(set(task['dimensions'])) and set(task['dimensions']) <= DIMENSIONS, 'invalid dimensions')
         require(task['output_type'] == 'text', 'V1 runner supports text outputs only')
         confidence = task.get('dimension_confidence', {})
         require(isinstance(confidence, dict) and set(confidence) <= set(task['dimensions']) and all(number(x) and x <= 1 for x in confidence.values()), 'invalid confidence')

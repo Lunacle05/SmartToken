@@ -1,0 +1,33 @@
+{
+  "version": "V3 IF auxiliary + Reasoning opt-in",
+  "base": "SmartToken_4Backend_8Head_MLFirst_FULL.zip",
+  "base_sha256": "e680e74a4f21e3aef334f3c323de18bc5ec010d74a674b184da31d00c5f7bb77",
+  "changed_existing_files": [
+    "SmartToken-main/HOTFIX_48H_README.md",
+    "SmartToken-main/llc/frontend/js/components/route-workbench.js",
+    "SmartToken-main/llc/frontend/js/pages/pipeline-page.js",
+    "SmartToken-main/ly/src/task_decomposer/research_backends.py",
+    "SmartToken-main/syh/src/optimizer/objectives.py",
+    "SmartToken-main/syh/src/optimizer/routes.py",
+    "SmartToken-main/syh/src/optimizer/solver.py",
+    "SmartToken-main/yjr/configs/quality_policy.json",
+    "SmartToken-main/yjr/src/model_catalog/real_catalog.py",
+    "SmartToken-main/yjr/src/optimizer/constraints.py"
+  ],
+  "new_files": [
+    "SmartToken-main/HOTFIX_IF_REASONING_V3.md",
+    "SmartToken-main/ly/configs/reasoning_calibration_v051.json",
+    "SmartToken-main/ly/docs/REASONING_IF_RELEASE_POLICY.md",
+    "SmartToken-main/ly/release_evidence/IF_REASONING_V3_QA.md",
+    "SmartToken-main/ly/scripts/audit_reasoning_release.py",
+    "SmartToken-main/ly/src/task_decomposer/reasoning_policy.py",
+    "SmartToken-main/ly/tests/test_reasoning_release_policy.py",
+    "SmartToken-main/syh/src/optimizer/dimension_policy.py",
+    "SmartToken-main/syh/tests/test_instruction_following_auxiliary.py"
+  ],
+  "current_default_reasoning_threshold": "frozen head (unchanged)",
+  "opt_in_reasoning_threshold": "SMARTTOKEN_REASONING_CALIBRATION=v051",
+  "opt_in_negative_guard": "SMARTTOKEN_REASONING_GUARD=on",
+  "note": "IF is auxiliary ONLY for routing quality, not removed from eight-label output.",
+  "known_baseline_failures": "2 LY source/weight hash issues, 11 SYH/YJR quality snapshot hash errors; no source hashes modified"
+}

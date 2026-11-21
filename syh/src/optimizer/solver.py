@@ -5,6 +5,7 @@ from heapq import heappop, heappush
 from syh.src.contracts import validate_inputs, require, topological
 from syh.src.optimizer.costs import CostPolicy, estimate_workflow, validate_policy, overhead_feasible, usd
 from syh.src.optimizer.objectives import task_quality, objective_prefix
+from syh.src.optimizer.dimension_policy import quality_dimensions
 
 
 def required_capabilities(subtask, model):
@@ -23,7 +24,7 @@ def conservative_feasible(subtask, model, constraints):
     ok, why = required_capabilities(subtask, model)
     if not ok:
         return ok, why
-    for dim in subtask['dimensions']:
+    for dim in quality_dimensions(subtask):
         score = model['quality_scores'].get(dim)
         threshold = constraints['minimum_quality'].get(dim)
         if score is None or not model.get('quality_source') or threshold is None:
@@ -50,6 +51,13 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
         diagnostics.clear()
     models = {m['model_id']: m for m in costs}
     preds = {(p['subtask_id'], p['model_id']): p for p in predictions['predictions']}
+    # When any required task has no positive 8D labels, no comparable
+    # bottleneck-quality score exists across Direct and Split.  Rank BOTH
+    # alternatives by estimated cost, without fabricating a quality score.
+    # Hard callability, tool/modality, context and budget rules still apply.
+    quality_mode_active = bool(policy.quality_mode) and all(
+        quality_dimensions(t) for t in [task_plan['direct_task'], *task_plan['subtasks']]
+    )
     allocations = []
     for plan_type, tasks in [('direct', [task_plan['direct_task']]), ('split', task_plan['subtasks'])]:
         tasks = sorted(tasks, key=lambda t: t['subtask_id'])
@@ -73,7 +81,7 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
                     ok, why = is_feasible(deepcopy(task), deepcopy(models[mid]), deepcopy(dict(constraints, minimum_quality=policy.minimum_quality, allow_unknown_quality=policy.allow_unknown_quality)))
                     require(type(ok) is bool and isinstance(why, str), 'is_feasible must return (bool, reason)')
                 p = preds[sid, mid]
-                if policy.quality_mode:
+                if quality_mode_active:
                     qualities[sid, mid] = task_quality(task, models[mid], policy)
                     if qualities[sid, mid] is None:
                         ok, why = False, 'QUALITY_OBJECTIVE_EVIDENCE_UNAVAILABLE'
@@ -100,7 +108,7 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
                 reasons.add('BUDGET_EXCEEDED')
                 return False
             key = total, tuple(assignment[t['subtask_id']] for t in tasks)
-            quality = min(qualities[sid, mid] for sid, mid in assignment.items()) if policy.quality_mode else None
+            quality = min(qualities[sid, mid] for sid, mid in assignment.items()) if quality_mode_active else None
             prefix = objective_prefix(total, quality, constraints['quality_priority'])
             if prefix is None:
                 reasons.add('EFFICIENCY_UNDEFINED_ZERO_COST_ZERO_QUALITY')
@@ -114,7 +122,7 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
             return True
 
         if stats['cartesian_combinations']:
-            if policy.input_includes_context and not policy.quality_mode:
+            if policy.input_includes_context and not quality_mode_active:
                 # Fixed overhead and a common positive retry multiplier leave
                 # no cross-task term: individual minima are globally optimal.
                 stats['algorithm'] = 'separable_exact'
@@ -138,7 +146,7 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
                                 seen.add(neighbor)
                                 heappush(heap, state(neighbor))
             else:
-                stats['algorithm'] = 'branch_and_bound_objective_exact' if policy.quality_mode else 'branch_and_bound_exact'
+                stats['algorithm'] = 'branch_and_bound_objective_exact' if quality_mode_active else 'branch_and_bound_exact'
                 ordered = topological(tasks)
                 suffix = [Decimal(0)] * (len(ordered) + 1)
                 for i in range(len(ordered) - 1, -1, -1):
@@ -174,7 +182,7 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
                         reasons.add('BUDGET_EXCEEDED')
                         return
                     boundary = ranked[-1] if len(ranked) == top_k else None
-                    if policy.quality_mode and boundary is not None:
+                    if quality_mode_active and boundary is not None:
                         # Independent upper bounds on future quality and lower
                         # bounds on cost remain optimistic even when coupled.
                         q_upper = min([qualities[sid, mid] for sid, mid in assignment.items()] +
@@ -184,10 +192,10 @@ def assign_models(task_plan, candidates, predictions, constraints, costs,
                         if prefix is not None and (*prefix, optimistic_ids) >= boundary['rank_key']:
                             stats['pruned_bound'] += 1
                             return
-                    if not policy.quality_mode and boundary is not None and lower > boundary['total']:
+                    if not quality_mode_active and boundary is not None and lower > boundary['total']:
                         stats['pruned_bound'] += 1
                         return
-                    if not policy.quality_mode and boundary is not None and lower == boundary['total']:
+                    if not quality_mode_active and boundary is not None and lower == boundary['total']:
                         optimistic_ids = tuple(assignment.get(t['subtask_id'], minimum_ids[t['subtask_id']]) for t in tasks)
                         if optimistic_ids >= boundary['key'][1]:
                             stats['pruned_tie'] += 1

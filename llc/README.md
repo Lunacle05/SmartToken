@@ -134,10 +134,14 @@ python pipeline.py --previous-result outputs/first-result.json \
 Linux / 服务器开两个终端：
 
 ```bash
-# 终端 1：真实 ML/DL API，仅监听本机 8100
+# 终端 1：LLC Token/DL API，仅监听本机 8100
 bash scripts/start-api.sh
 
-# 终端 2：网页与 Node 网关，默认 6006
+# 终端 2：从项目根目录启动 LY 真正的 V5 + Data B ML 服务 8101
+# （先安装你们本地的原始 Encoder 权重；终端需设置相同 SMARTTOKEN_API_KEY）
+bash scripts/start-ly-ml.sh
+
+# 终端 3：网页与 Node 网关，默认 6006
 bash scripts/start-web.sh
 ```
 
@@ -151,7 +155,7 @@ python service.py --port 8100
 # 终端 2
 $env:SMARTTOKEN_API_KEY='与终端1相同'
 $env:SMARTSPACE_ACCESS_PASSWORD='另一个随机网页密码'
-$env:ML_PLAN_SERVICE_URL='http://127.0.0.1:8100/plans'
+$env:ML_PLAN_SERVICE_URL='http://127.0.0.1:8101/plans'
 $env:DL_TOKEN_SERVICE_URL='http://127.0.0.1:8100/token-predictions'
 $env:DL_MODEL_POOL_SERVICE_URL='http://127.0.0.1:8100/models'
 $env:ML_SERVICE_API_KEY=$env:SMARTTOKEN_API_KEY

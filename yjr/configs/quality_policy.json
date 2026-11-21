@@ -16,5 +16,9 @@
   "threshold_basis": "50 is the neutral V3 cohort reference (50+15*mu); an engineering reference rule, not validated task accuracy",
   "evidence_snapshot_sha256": "ef9e4f56da71d0e0c97d426187bfbb477543e2663d34056343fb8feb9855981f",
   "unknown_policy": "reject; estimated, provisional, absent, unmatched version and missing intervals remain null",
-  "no_cross_source_blending": true
+  "no_cross_source_blending": true,
+  "routing_nonblocking_dimensions": [
+    "instruction_following"
+  ],
+  "routing_nonblocking_reason": "Classifier reliability insufficient for use as a hard routing quality gate; constraint text remains preserved."
 }
