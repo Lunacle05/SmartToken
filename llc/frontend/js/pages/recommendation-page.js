@@ -4,7 +4,7 @@ import {headerActions} from '../components/shell.js';
 import {mountRouteWorkbench} from '../components/route-workbench.js';
 
 export function initRecommendationPage() {
-  headerActions('<span class="badge">ML + DL · 执行前预测</span>');
+  headerActions('<span class="badge">ML + DL · 执行前预测</span> <a class="btn" href="./real.html">四人 Real 执行</a>');
   document.getElementById('page-view').innerHTML=`
     <div class="pipeline-page"><div class="pipeline-container">
       <section class="pipeline-hero"><div>

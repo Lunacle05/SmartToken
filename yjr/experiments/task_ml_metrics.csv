@@ -1,3 +1,0 @@
-data_kind,split,selected_trial,n,macro_f1,micro_f1,empty_predictions
-synthetic,val,0,16,1.0,1.0,0
-synthetic,test,0,16,1.0,1.0,0

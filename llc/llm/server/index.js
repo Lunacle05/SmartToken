@@ -296,6 +296,13 @@ createServer(async(req,res)=>{
        ['/api/chat','/api/reports/generate','/api/executions','/api/v1/run'].includes(pathname)){
       return sendJSON(res,405,{error:{code:'EXECUTION_DISABLED',message:'当前部署仅提供方案推荐，不执行模型任务。'}});
     }
+    if(req.method==='GET'&&pathname==='/api/integration/status') return sendJSON(res,200,{
+      mode:process.env.SMARTTOKEN_PLAN_ONLY==='1'?'reference_forecast':'integrated',
+      real_configured:process.env.SMARTTOKEN_PLAN_ONLY!=='1'&&
+        Boolean(process.env.SYH_RUN_SERVICE_URL&&process.env.SYH_ROUTES_SERVICE_URL),
+      demo_configured:Boolean(process.env.SYH_OFFLINE_SERVICE_BASE_URL),
+      usage_policy:'only provider returned Usage is actual'
+    });
     if(req.method==='POST'&&pathname==='/api/chat') return await chatRoute(req,res);
     if(req.method==='POST'&&['/api/v1/demo/plan','/api/v1/demo/simulate'].includes(pathname)) return await forwardService(req,res,{
       url:process.env.SYH_OFFLINE_SERVICE_BASE_URL?process.env.SYH_OFFLINE_SERVICE_BASE_URL+pathname:'',
@@ -310,6 +317,16 @@ createServer(async(req,res)=>{
     if(req.method==='POST'&&pathname==='/api/plans') return await gatewayML(req,res);
     if(req.method==='POST'&&pathname==='/api/token-predictions') return await gatewayDL(req,res);
     if(req.method==='POST'&&pathname==='/api/executions') return await gatewayExecutor(req,res);
+    if(req.method==='GET'&&pathname.startsWith('/api/v1/runs/')&&pathname.endsWith('/view')) {
+      const match=/^\/api\/v1\/runs\/([A-Za-z0-9][A-Za-z0-9._-]{0,95})\/view$/.exec(pathname);
+      if(!match)return sendJSON(res,400,{error:'非法请求 ID'});
+      const configured=process.env.SYH_RUN_SERVICE_URL||'';
+      const base=configured.endsWith('/api/v1/run')?configured.slice(0,-'/api/v1/run'.length):'';
+      return await forwardService(req,res,{
+        url:base?base+'/api/v1/runs/'+encodeURIComponent(match[1])+'/view':'',
+        apiKey:process.env.SMARTTOKEN_API_KEY,method:'GET',preserveStatus:true
+      });
+    }
     if(req.method==='POST'&&pathname==='/api/v1/run') return await forwardService(req,res,{
       url:process.env.SYH_RUN_SERVICE_URL,apiKey:process.env.SMARTTOKEN_API_KEY,payload:await readJSON(req),timeoutMs:180000
     });

@@ -168,6 +168,7 @@ export function initChatPage() {
   activeId=session.id;
   headerActions(`
     <span class="badge">SmartToken</span>
+    <a class="btn" href="./real.html">四人 Real 执行</a>
     <a class="btn" href="./pipeline.html?chat=${encodeURIComponent(activeId)}">${icon('chart',{size:'small'})} <span class="optional-label">任务分析</span></a>
     <button id="generate-report" class="btn btn-primary" type="button">${icon('report',{size:'small'})} <span class="optional-label">下载任务数据</span></button>
   `);
