@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import tempfile
 from syh.src.demo_service import DemoService
+from syh.src.showcase import SCENARIOS
 
 
 def export(dom,output):
@@ -39,18 +40,38 @@ def export(dom,output):
         plan=service.plan(dict(prompt=plan['original_prompt'],budget_usd=.05))
         results={r['route_id']:service.simulate(dict(plan_id=plan['plan_id'],route_id=r['route_id']))
                  for g in plan['recommendations'] for r in g['routes']}
+        showcases=[]
+        for scenario in SCENARIOS:
+            case=service.plan(dict(prompt=scenario['prompt']))
+            case_results={r['route_id']:service.simulate(dict(plan_id=case['plan_id'],route_id=r['route_id']))
+                for g in case['recommendations'] for r in g['routes']}
+            showcases.append(dict(title=scenario['title'],plan=case,results=case_results))
     js=(root/'syh/web/demo-workbench.js').read_text(encoding='utf-8').replace('export ','')
     begin=js.index('async function post(');end=js.index('function demoCard',begin)
     js=js[:begin]+'''async function post(url,body){
-      if(url.endsWith('/simulate')&&EXPORT_RESULTS[body.route_id])return EXPORT_RESULTS[body.route_id];
+      if(url.endsWith('/simulate')&&EXPORT_RESULTS[body.route_id]&&body.plan_id===EXPORT_PLAN.plan_id)return EXPORT_RESULTS[body.route_id];
       throw new Error('此文件为可离线查看的页面快照；新任务请在项目原网页中输入。');
     }
     '''+js[end:]
     data=lambda value:json.dumps(value,ensure_ascii=False,allow_nan=False).replace('<','\\u003c')
     initial=plan['recommendations'][0]['routes'][1]['route_id']
-    boot='const EXPORT_PLAN='+data(plan)+';const EXPORT_RESULTS='+data(results)+';\n'+js+f'''
+    boot='let EXPORT_PLAN='+data(plan)+';let EXPORT_RESULTS='+data(results)+';const SHOWCASES='+data(showcases)+';\n'+js+f'''
     const panel=document.querySelector('.syh-demo').parentElement;
     mountDemoWorkbench(panel,EXPORT_PLAN,{{result:EXPORT_RESULTS[{json.dumps(initial)}]}});
+    const chooser=document.createElement('div');chooser.className='syh-demo';
+    const label=document.createElement('label');label.textContent='选择展示任务 ';
+    const select=document.createElement('select');select.className='input';
+    const placeholder=document.createElement('option');placeholder.textContent='当前任务';placeholder.value='';placeholder.disabled=true;select.append(placeholder);
+    SHOWCASES.forEach((c,i)=>{{const option=document.createElement('option');option.value=String(i);option.textContent=c.title;select.append(option);}});
+    const prompt=document.createElement('p');prompt.textContent=EXPORT_PLAN.original_prompt;
+    label.append(select);chooser.append(label,prompt);panel.before(chooser);
+    select.onchange=()=>{{
+      if(select.value==='')return;
+      const c=SHOWCASES[Number(select.value)];EXPORT_PLAN=c.plan;EXPORT_RESULTS=c.results;
+      prompt.textContent=c.plan.original_prompt;
+      document.querySelectorAll('.user-bubble').forEach(b=>b.textContent=c.plan.original_prompt);
+      mountDemoWorkbench(panel,EXPORT_PLAN,{{result:EXPORT_RESULTS[c.plan.recommendations[0].routes[1].route_id]}});
+    }};
     document.querySelectorAll('input,textarea').forEach(input=>input.disabled=true);
     document.querySelectorAll('a').forEach(a=>a.addEventListener('click',event=>event.preventDefault()));
     document.querySelectorAll('button').forEach(button=>{{

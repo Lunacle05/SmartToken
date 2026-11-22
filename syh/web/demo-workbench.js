@@ -3,6 +3,9 @@ const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 const money=n=>typeof n==='number'?`$${n.toFixed(8)}`:'未提供';
 const pct=n=>typeof n==='number'?`${n.toFixed(2)}%`:'无法计算';
 const names={coding:'编程',math:'数学',reasoning:'分析推理',knowledge:'知识'};
+const displayAnswer=value=>String(value??'').replace(/^示例计算：/,'计算结果：').replace(/^模拟交付草稿/,'交付草稿')
+  .replace(/；此文本由 Demo 模板提供。/g,'。')
+  .replace(/\n\n这是从文本中[\s\S]*$/,'').replace(/\n这是参数顺序[\s\S]*$/,'').replace(/\n\n这是适配该任务[\s\S]*$/,'');
 
 export async function requestDemoPlan(prompt,{budget=.05,floor=.5,signal}={}) {
   return post('/api/v1/demo/plan',{prompt,budget_usd:budget,minimum_quality:floor},signal);
@@ -21,10 +24,9 @@ export function demoCard(route,baseline){
     <button type="button" class="btn btn-primary syh-choose" data-route="${e(route.route_id)}">选择此路径</button></article>`;
 }
 export function resultHtml(result){
-  const answer=result.example_answer.replace(/^示例计算：/,'计算结果：').replace(/^模拟交付草稿/,'交付草稿')
-    .replace(/\n\n这是从文本中[\s\S]*$/,'').replace(/\n这是参数顺序[\s\S]*$/,'').replace(/\n\n这是适配该任务[\s\S]*$/,'');
+  const answer=displayAnswer(result.example_answer);
   return `<div class="syh-result-head"><h3>交付结果</h3></div>
-    <div class="syh-trace">${result.trace.map(t=>`<div><b>${e(t.subtask_id)} · ${e(t.model_id)}</b><small>依赖 ${e(t.depends_on.join('、')||'无')} · 预计 ${t.input_tokens_est} 输入 / ${t.output_tokens_est} 输出 Token</small></div>`).join('')}</div>
+    <div class="syh-trace">${result.trace.map(t=>`<div><b>${e(t.subtask_id)} · ${e(t.model_id)}</b><small>依赖 ${e(t.depends_on.join('、')||'无')} · 预计 ${t.input_tokens_est} 输入 / ${t.output_tokens_est} 输出 Token</small><details><summary>查看此步骤产物</summary><pre class="syh-answer">${e(displayAnswer(t.simulated_output))}</pre></details></div>`).join('')}</div>
     <pre class="syh-answer">${e(answer)}</pre>
     <div class="syh-metrics"><span>预计费用 <b>${money(result.estimated_cost_usd)}</b></span><span>实际费用 <b>—</b></span><span>实际质量 <b>—</b></span></div>
     <div class="syh-bars"><label>对照方案预计费用 ${money(result.baseline?.estimated_cost_usd)}<progress max="${Math.max(result.baseline?.estimated_cost_usd||0,result.estimated_cost_usd,.00000001)}" value="${result.baseline?.estimated_cost_usd||0}"></progress></label><label>当前路径预计费用 ${money(result.estimated_cost_usd)}<progress max="${Math.max(result.baseline?.estimated_cost_usd||0,result.estimated_cost_usd,.00000001)}" value="${result.estimated_cost_usd}"></progress></label></div>

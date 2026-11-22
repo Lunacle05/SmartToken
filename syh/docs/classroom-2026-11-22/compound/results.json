@@ -1,0 +1,582 @@
+{
+  "f41c4125c3a89a3f": {
+    "demo_version": "1.0",
+    "plan_id": "demo-ecf686ad9a5bec8c408cd75f",
+    "route_id": "f41c4125c3a89a3f",
+    "status": "simulated",
+    "execution_mode": "simulation_only",
+    "original_prompt": "请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+    "selected_route": {
+      "rank": 1,
+      "label": "当前偏好推荐",
+      "plan_type": "direct",
+      "steps": [
+        {
+          "subtask_id": "DIRECT",
+          "model_id": "deepseek-r1-distill-qwen-7b",
+          "provider": "offline_history_only",
+          "function": "请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+          "dimensions": [
+            "coding",
+            "math"
+          ],
+          "quality_unscored": false,
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 14,
+          "output_tokens_est": 1157,
+          "base_task_cost_est_usd": 0.00011625999999999997,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "coding",
+              "score": 0.5258511979823455,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            },
+            {
+              "dimension": "math",
+              "score": 0.8320610687022901,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 0.00011625999999999997,
+      "overhead_cost_est_usd": 0.0,
+      "estimated_quality": 0.5258511979823455,
+      "quality_definition": "bottleneck_0_1",
+      "quality_per_usd": 4523.062084830084,
+      "efficiency_status": "finite",
+      "quality_evidence_status": "configured",
+      "answer_quality_verified": false,
+      "route_id": "f41c4125c3a89a3f",
+      "comparison": {
+        "estimated_saving_usd": 9.178199999999993e-05,
+        "estimated_saving_percent": 44.11705328731697,
+        "quality_proxy_difference": -0.02522068095838592
+      }
+    },
+    "trace": [
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "deepseek-r1-distill-qwen-7b",
+        "function": "请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+        "depends_on": [],
+        "status": "simulated",
+        "input_tokens_est": 14,
+        "output_tokens_est": 1157,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "复利计算程序\n\ndef compound(principal, rate_percent, periods):\n    \"\"\"rate_percent=5 表示每期 5%；按期复利，不含追加投入。\"\"\"\n    return principal * (1 + rate_percent / 100) ** periods\n\nprint(f\"{compound(2000, 5, 3):.2f}\")\n\n计算检查\n第 0 期：2000.00\n第 1 期：2100.00\n第 2 期：2205.00\n第 3 期：2315.25\n终值：2315.25；累计增加：315.25。\n\n计算口径：每期利率 5%，共 3 期，不含追加本金和手续费。",
+        "simulated_context": {}
+      }
+    ],
+    "example_answer": "复利计算程序\n\ndef compound(principal, rate_percent, periods):\n    \"\"\"rate_percent=5 表示每期 5%；按期复利，不含追加投入。\"\"\"\n    return principal * (1 + rate_percent / 100) ** periods\n\nprint(f\"{compound(2000, 5, 3):.2f}\")\n\n计算检查\n第 0 期：2000.00\n第 1 期：2100.00\n第 2 期：2205.00\n第 3 期：2315.25\n终值：2315.25；累计增加：315.25。\n\n计算口径：每期利率 5%，共 3 期，不含追加本金和手续费。",
+    "answer_source": "deterministic_compound_template",
+    "estimated_cost_usd": 0.00011625999999999997,
+    "comparison": {
+      "estimated_saving_usd": 9.178199999999993e-05,
+      "estimated_saving_percent": 44.11705328731697,
+      "quality_proxy_difference": -0.02522068095838592
+    },
+    "baseline": {
+      "label": "固定较强模型直接完成同一任务（预计）",
+      "model_id": "qwen3-8b",
+      "estimated_cost_usd": 0.0002080419999999999,
+      "quality_proxy": 0.5510718789407314,
+      "selection_basis": "所需能力历史短板分最高的单一模型；费用同一价格/预测口径"
+    },
+    "actual_cost_usd": null,
+    "actual_quality": null,
+    "api_calls": 0,
+    "quality_verified": false,
+    "artifact_provenance": "authored_or_deterministic_example",
+    "artifact_inputs": {
+      "principal": "2000",
+      "rate_percent": "5",
+      "periods": 3
+    },
+    "artifact_version": "classroom-artifacts-v2",
+    "real_execution": {
+      "enabled": false,
+      "adapter": null,
+      "key_configured": false,
+      "note": "真实执行接入口保留；后续通过服务器配置接入，Demo 不读取或使用 API Key。"
+    }
+  },
+  "e85208666c6f5546": {
+    "demo_version": "1.0",
+    "plan_id": "demo-ecf686ad9a5bec8c408cd75f",
+    "route_id": "e85208666c6f5546",
+    "status": "simulated",
+    "execution_mode": "simulation_only",
+    "original_prompt": "请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+    "selected_route": {
+      "rank": 2,
+      "label": "备选 2",
+      "plan_type": "split",
+      "steps": [
+        {
+          "subtask_id": "T1",
+          "model_id": "gemma-2-9b-it",
+          "provider": "offline_history_only",
+          "function": "编写复利程序并明确百分数输入口径：请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+          "dimensions": [
+            "coding"
+          ],
+          "quality_unscored": false,
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 21,
+          "output_tokens_est": 120,
+          "base_task_cost_est_usd": 4.740000000000001e-06,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "coding",
+              "score": 0.6317780580075663,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        },
+        {
+          "subtask_id": "T2",
+          "model_id": "deepseek-r1-distill-qwen-7b",
+          "provider": "offline_history_only",
+          "function": "逐期计算并核对最终金额：请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+          "dimensions": [
+            "math"
+          ],
+          "quality_unscored": false,
+          "depends_on": [
+            "T1"
+          ],
+          "input_refs": [
+            "original_prompt",
+            "T1.output"
+          ],
+          "input_tokens_est": 138,
+          "output_tokens_est": 1157,
+          "base_task_cost_est_usd": 0.00011641999999999999,
+          "context_cost_est_usd": 4.800000000000301e-06,
+          "quality_evidence": [
+            {
+              "dimension": "math",
+              "score": 0.8320610687022901,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 0.0001259600000000003,
+      "overhead_cost_est_usd": 4.800000000000301e-06,
+      "estimated_quality": 0.6317780580075663,
+      "quality_definition": "bottleneck_0_1",
+      "quality_per_usd": 5015.703858427793,
+      "efficiency_status": "finite",
+      "quality_evidence_status": "configured",
+      "answer_quality_verified": false,
+      "route_id": "e85208666c6f5546",
+      "comparison": {
+        "estimated_saving_usd": 8.20819999999996e-05,
+        "estimated_saving_percent": 39.45453321925363,
+        "quality_proxy_difference": 0.08070617906683486
+      }
+    },
+    "trace": [
+      {
+        "subtask_id": "T1",
+        "model_id": "gemma-2-9b-it",
+        "function": "编写复利程序并明确百分数输入口径：请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+        "depends_on": [],
+        "status": "simulated",
+        "input_tokens_est": 21,
+        "output_tokens_est": 120,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "def compound(principal, rate_percent, periods):\n    \"\"\"rate_percent=5 表示每期 5%；按期复利，不含追加投入。\"\"\"\n    return principal * (1 + rate_percent / 100) ** periods\n\nprint(f\"{compound(2000, 5, 3):.2f}\")",
+        "simulated_context": {}
+      },
+      {
+        "subtask_id": "T2",
+        "model_id": "deepseek-r1-distill-qwen-7b",
+        "function": "逐期计算并核对最终金额：请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+        "depends_on": [
+          "T1"
+        ],
+        "status": "simulated",
+        "input_tokens_est": 138,
+        "output_tokens_est": 1157,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "第 0 期：2000.00\n第 1 期：2100.00\n第 2 期：2205.00\n第 3 期：2315.25\n终值：2315.25；累计增加：315.25。",
+        "simulated_context": {
+          "T1": "def compound(principal, rate_percent, periods):\n    \"\"\"rate_percent=5 表示每期 5%；按期复利，不含追加投入。\"\"\"\n    return principal * (1 + rate_percent / 100) ** periods\n\nprint(f\"{compound(2000, 5, 3):.2f}\")"
+        }
+      }
+    ],
+    "example_answer": "复利计算程序\n\ndef compound(principal, rate_percent, periods):\n    \"\"\"rate_percent=5 表示每期 5%；按期复利，不含追加投入。\"\"\"\n    return principal * (1 + rate_percent / 100) ** periods\n\nprint(f\"{compound(2000, 5, 3):.2f}\")\n\n计算检查\n第 0 期：2000.00\n第 1 期：2100.00\n第 2 期：2205.00\n第 3 期：2315.25\n终值：2315.25；累计增加：315.25。\n\n计算口径：每期利率 5%，共 3 期，不含追加本金和手续费。",
+    "answer_source": "deterministic_compound_template",
+    "estimated_cost_usd": 0.0001259600000000003,
+    "comparison": {
+      "estimated_saving_usd": 8.20819999999996e-05,
+      "estimated_saving_percent": 39.45453321925363,
+      "quality_proxy_difference": 0.08070617906683486
+    },
+    "baseline": {
+      "label": "固定较强模型直接完成同一任务（预计）",
+      "model_id": "qwen3-8b",
+      "estimated_cost_usd": 0.0002080419999999999,
+      "quality_proxy": 0.5510718789407314,
+      "selection_basis": "所需能力历史短板分最高的单一模型；费用同一价格/预测口径"
+    },
+    "actual_cost_usd": null,
+    "actual_quality": null,
+    "api_calls": 0,
+    "quality_verified": false,
+    "artifact_provenance": "authored_or_deterministic_example",
+    "artifact_inputs": {
+      "principal": "2000",
+      "rate_percent": "5",
+      "periods": 3
+    },
+    "artifact_version": "classroom-artifacts-v2",
+    "real_execution": {
+      "enabled": false,
+      "adapter": null,
+      "key_configured": false,
+      "note": "真实执行接入口保留；后续通过服务器配置接入，Demo 不读取或使用 API Key。"
+    }
+  },
+  "09e6c8dd204f8a76": {
+    "demo_version": "1.0",
+    "plan_id": "demo-ecf686ad9a5bec8c408cd75f",
+    "route_id": "09e6c8dd204f8a76",
+    "status": "simulated",
+    "execution_mode": "simulation_only",
+    "original_prompt": "请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+    "selected_route": {
+      "rank": 3,
+      "label": "备选 3",
+      "plan_type": "split",
+      "steps": [
+        {
+          "subtask_id": "T1",
+          "model_id": "llama-3.1-8b-instruct",
+          "provider": "offline_history_only",
+          "function": "编写复利程序并明确百分数输入口径：请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+          "dimensions": [
+            "coding"
+          ],
+          "quality_unscored": false,
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 22,
+          "output_tokens_est": 234,
+          "base_task_cost_est_usd": 5.010000000000001e-06,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "coding",
+              "score": 0.6153846153846154,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        },
+        {
+          "subtask_id": "T2",
+          "model_id": "deepseek-r1-distill-qwen-7b",
+          "provider": "offline_history_only",
+          "function": "逐期计算并核对最终金额：请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+          "dimensions": [
+            "math"
+          ],
+          "quality_unscored": false,
+          "depends_on": [
+            "T1"
+          ],
+          "input_refs": [
+            "original_prompt",
+            "T1.output"
+          ],
+          "input_tokens_est": 252,
+          "output_tokens_est": 1157,
+          "base_task_cost_est_usd": 0.00011641999999999999,
+          "context_cost_est_usd": 9.360000000000588e-06,
+          "quality_evidence": [
+            {
+              "dimension": "math",
+              "score": 0.8320610687022901,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 0.00013079000000000058,
+      "overhead_cost_est_usd": 9.360000000000588e-06,
+      "estimated_quality": 0.6153846153846154,
+      "quality_definition": "bottleneck_0_1",
+      "quality_per_usd": 4705.13506678349,
+      "efficiency_status": "finite",
+      "quality_evidence_status": "configured",
+      "answer_quality_verified": false,
+      "route_id": "09e6c8dd204f8a76",
+      "comparison": {
+        "estimated_saving_usd": 7.725199999999932e-05,
+        "estimated_saving_percent": 37.13288662866121,
+        "quality_proxy_difference": 0.06431273644388402
+      }
+    },
+    "trace": [
+      {
+        "subtask_id": "T1",
+        "model_id": "llama-3.1-8b-instruct",
+        "function": "编写复利程序并明确百分数输入口径：请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+        "depends_on": [],
+        "status": "simulated",
+        "input_tokens_est": 22,
+        "output_tokens_est": 234,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "def compound(principal, rate_percent, periods):\n    \"\"\"rate_percent=5 表示每期 5%；按期复利，不含追加投入。\"\"\"\n    return principal * (1 + rate_percent / 100) ** periods\n\nprint(f\"{compound(2000, 5, 3):.2f}\")",
+        "simulated_context": {}
+      },
+      {
+        "subtask_id": "T2",
+        "model_id": "deepseek-r1-distill-qwen-7b",
+        "function": "逐期计算并核对最终金额：请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+        "depends_on": [
+          "T1"
+        ],
+        "status": "simulated",
+        "input_tokens_est": 252,
+        "output_tokens_est": 1157,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "第 0 期：2000.00\n第 1 期：2100.00\n第 2 期：2205.00\n第 3 期：2315.25\n终值：2315.25；累计增加：315.25。",
+        "simulated_context": {
+          "T1": "def compound(principal, rate_percent, periods):\n    \"\"\"rate_percent=5 表示每期 5%；按期复利，不含追加投入。\"\"\"\n    return principal * (1 + rate_percent / 100) ** periods\n\nprint(f\"{compound(2000, 5, 3):.2f}\")"
+        }
+      }
+    ],
+    "example_answer": "复利计算程序\n\ndef compound(principal, rate_percent, periods):\n    \"\"\"rate_percent=5 表示每期 5%；按期复利，不含追加投入。\"\"\"\n    return principal * (1 + rate_percent / 100) ** periods\n\nprint(f\"{compound(2000, 5, 3):.2f}\")\n\n计算检查\n第 0 期：2000.00\n第 1 期：2100.00\n第 2 期：2205.00\n第 3 期：2315.25\n终值：2315.25；累计增加：315.25。\n\n计算口径：每期利率 5%，共 3 期，不含追加本金和手续费。",
+    "answer_source": "deterministic_compound_template",
+    "estimated_cost_usd": 0.00013079000000000058,
+    "comparison": {
+      "estimated_saving_usd": 7.725199999999932e-05,
+      "estimated_saving_percent": 37.13288662866121,
+      "quality_proxy_difference": 0.06431273644388402
+    },
+    "baseline": {
+      "label": "固定较强模型直接完成同一任务（预计）",
+      "model_id": "qwen3-8b",
+      "estimated_cost_usd": 0.0002080419999999999,
+      "quality_proxy": 0.5510718789407314,
+      "selection_basis": "所需能力历史短板分最高的单一模型；费用同一价格/预测口径"
+    },
+    "actual_cost_usd": null,
+    "actual_quality": null,
+    "api_calls": 0,
+    "quality_verified": false,
+    "artifact_provenance": "authored_or_deterministic_example",
+    "artifact_inputs": {
+      "principal": "2000",
+      "rate_percent": "5",
+      "periods": 3
+    },
+    "artifact_version": "classroom-artifacts-v2",
+    "real_execution": {
+      "enabled": false,
+      "adapter": null,
+      "key_configured": false,
+      "note": "真实执行接入口保留；后续通过服务器配置接入，Demo 不读取或使用 API Key。"
+    }
+  },
+  "639a0bbaf4777e7d": {
+    "demo_version": "1.0",
+    "plan_id": "demo-ecf686ad9a5bec8c408cd75f",
+    "route_id": "639a0bbaf4777e7d",
+    "status": "simulated",
+    "execution_mode": "simulation_only",
+    "original_prompt": "请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+    "selected_route": {
+      "rank": 2,
+      "label": "备选 2",
+      "plan_type": "split",
+      "steps": [
+        {
+          "subtask_id": "T1",
+          "model_id": "gemma-2-9b-it",
+          "provider": "offline_history_only",
+          "function": "编写复利程序并明确百分数输入口径：请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+          "dimensions": [
+            "coding"
+          ],
+          "quality_unscored": false,
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 21,
+          "output_tokens_est": 120,
+          "base_task_cost_est_usd": 4.740000000000001e-06,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "coding",
+              "score": 0.6317780580075663,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        },
+        {
+          "subtask_id": "T2",
+          "model_id": "qwen3-8b",
+          "provider": "offline_history_only",
+          "function": "逐期计算并核对最终金额：请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+          "dimensions": [
+            "math"
+          ],
+          "quality_unscored": false,
+          "depends_on": [
+            "T1"
+          ],
+          "input_refs": [
+            "original_prompt",
+            "T1.output"
+          ],
+          "input_tokens_est": 138,
+          "output_tokens_est": 1504,
+          "base_task_cost_est_usd": 0.0002081819999999999,
+          "context_cost_est_usd": 4.2000000000002495e-06,
+          "quality_evidence": [
+            {
+              "dimension": "math",
+              "score": 0.9185750636132316,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 0.00021712200000000015,
+      "overhead_cost_est_usd": 4.2000000000002495e-06,
+      "estimated_quality": 0.6317780580075663,
+      "quality_definition": "bottleneck_0_1",
+      "quality_per_usd": 2909.7837068909,
+      "efficiency_status": "finite",
+      "quality_evidence_status": "configured",
+      "answer_quality_verified": false,
+      "route_id": "639a0bbaf4777e7d",
+      "comparison": {
+        "estimated_saving_usd": -9.08000000000025e-06,
+        "estimated_saving_percent": -4.364503321444831,
+        "quality_proxy_difference": 0.08070617906683486
+      }
+    },
+    "trace": [
+      {
+        "subtask_id": "T1",
+        "model_id": "gemma-2-9b-it",
+        "function": "编写复利程序并明确百分数输入口径：请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+        "depends_on": [],
+        "status": "simulated",
+        "input_tokens_est": 21,
+        "output_tokens_est": 120,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "def compound(principal, rate_percent, periods):\n    \"\"\"rate_percent=5 表示每期 5%；按期复利，不含追加投入。\"\"\"\n    return principal * (1 + rate_percent / 100) ** periods\n\nprint(f\"{compound(2000, 5, 3):.2f}\")",
+        "simulated_context": {}
+      },
+      {
+        "subtask_id": "T2",
+        "model_id": "qwen3-8b",
+        "function": "逐期计算并核对最终金额：请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。",
+        "depends_on": [
+          "T1"
+        ],
+        "status": "simulated",
+        "input_tokens_est": 138,
+        "output_tokens_est": 1504,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "第 0 期：2000.00\n第 1 期：2100.00\n第 2 期：2205.00\n第 3 期：2315.25\n终值：2315.25；累计增加：315.25。",
+        "simulated_context": {
+          "T1": "def compound(principal, rate_percent, periods):\n    \"\"\"rate_percent=5 表示每期 5%；按期复利，不含追加投入。\"\"\"\n    return principal * (1 + rate_percent / 100) ** periods\n\nprint(f\"{compound(2000, 5, 3):.2f}\")"
+        }
+      }
+    ],
+    "example_answer": "复利计算程序\n\ndef compound(principal, rate_percent, periods):\n    \"\"\"rate_percent=5 表示每期 5%；按期复利，不含追加投入。\"\"\"\n    return principal * (1 + rate_percent / 100) ** periods\n\nprint(f\"{compound(2000, 5, 3):.2f}\")\n\n计算检查\n第 0 期：2000.00\n第 1 期：2100.00\n第 2 期：2205.00\n第 3 期：2315.25\n终值：2315.25；累计增加：315.25。\n\n计算口径：每期利率 5%，共 3 期，不含追加本金和手续费。",
+    "answer_source": "deterministic_compound_template",
+    "estimated_cost_usd": 0.00021712200000000015,
+    "comparison": {
+      "estimated_saving_usd": -9.08000000000025e-06,
+      "estimated_saving_percent": -4.364503321444831,
+      "quality_proxy_difference": 0.08070617906683486
+    },
+    "baseline": {
+      "label": "固定较强模型直接完成同一任务（预计）",
+      "model_id": "qwen3-8b",
+      "estimated_cost_usd": 0.0002080419999999999,
+      "quality_proxy": 0.5510718789407314,
+      "selection_basis": "所需能力历史短板分最高的单一模型；费用同一价格/预测口径"
+    },
+    "actual_cost_usd": null,
+    "actual_quality": null,
+    "api_calls": 0,
+    "quality_verified": false,
+    "artifact_provenance": "authored_or_deterministic_example",
+    "artifact_inputs": {
+      "principal": "2000",
+      "rate_percent": "5",
+      "periods": 3
+    },
+    "artifact_version": "classroom-artifacts-v2",
+    "real_execution": {
+      "enabled": false,
+      "adapter": null,
+      "key_configured": false,
+      "note": "真实执行接入口保留；后续通过服务器配置接入，Demo 不读取或使用 API Key。"
+    }
+  }
+}
