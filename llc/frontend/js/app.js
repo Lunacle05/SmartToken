@@ -1,5 +1,5 @@
 /**
- * SmartSpace entry point.
+ * SmartToken entry point.
  * Every page shares shell / CSS / data model; individual page code is isolated.
  */
 import { renderShell } from './components/shell.js';

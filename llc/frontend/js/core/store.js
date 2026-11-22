@@ -12,7 +12,7 @@ const clone = (value) => JSON.parse(JSON.stringify(value));
 
 function persist() {
   try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(cache)); }
-  catch (err) { console.warn('[SmartSpace] localStorage unavailable; using in-memory data.', err); }
+  catch (err) { console.warn('[SmartToken] localStorage unavailable; using in-memory data.', err); }
 }
 function load() {
   if (cache) return cache;
@@ -24,7 +24,7 @@ function load() {
       cache.workflows = cache.workflows || {};
       return cache;
     }
-  } catch (err) { console.warn('[SmartSpace] Could not restore demo data.', err); }
+  } catch (err) { console.warn('[SmartToken] Could not restore demo data.', err); }
   cache = { version: 1, ...createFixtures(), workflows: {} };
   persist();
   return cache;

@@ -1,6 +1,6 @@
 /**
  * Local Node.js server:
- * - serves all SmartSpace HTML/CSS/JS files
+ * - serves all SmartToken HTML/CSS/JS files
  * - POST /api/chat
  * - POST /api/reports/generate
  *
@@ -69,7 +69,7 @@ function requireAccess(req,res) {
   const supplied=Buffer.from(req.headers.authorization||'');
   if(supplied.length===EXPECTED_AUTH.length&&timingSafeEqual(supplied,EXPECTED_AUTH))return true;
   res.writeHead(401,{
-    'WWW-Authenticate':'Basic realm="SmartSpace", charset="UTF-8"',
+    'WWW-Authenticate':'Basic realm="SmartToken", charset="UTF-8"',
     'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'
   });
   res.end('Authentication required');
@@ -360,10 +360,10 @@ createServer(async(req,res)=>{
     if(req.method==='GET') return await serveStatic(req,res,pathname);
     sendJSON(res,405,{error:'Method not allowed'});
   } catch(error) {
-    console.error('[SmartSpace API]',error.message);
+    console.error('[SmartToken API]',error.message);
     sendJSON(res,error.status||500,{error:error.message||'Internal Server Error'});
   }
 }).listen(PORT,HOST,()=>{
-  console.log(`SmartSpace ready: http://${HOST}:${PORT}/`);
+  console.log(`SmartToken ready: http://${HOST}:${PORT}/`);
   console.log(MODEL?`Chat/report model: ${MODEL}`:'Chat/report model is not configured.');
 });

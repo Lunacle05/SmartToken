@@ -16,8 +16,8 @@ export function renderShell(page) {
   document.getElementById('app').innerHTML = `
   <div class="app-shell" id="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="主导航">
-      <a class="logo-link" href="./index.html" aria-label="SmartSpace 首页">
-        <img class="logo-wordmark" src="./assets/smartspace-wordmark.png" alt="SmartSpace" />
+      <a class="logo-link" href="./index.html" aria-label="SmartToken 首页">
+        <img class="logo-wordmark" src="./assets/smarttoken-wordmark.svg" alt="SmartToken" />
       </a>
       <div class="brand-caption">QUALITY FIRST. TOKEN SMART.</div>
 
@@ -35,7 +35,7 @@ export function renderShell(page) {
         <div class="sidebar-history" id="sidebar-history" aria-label="最近会话"></div>`}
       </div>
       <div class="sidebar-bottom">
-        <div class="workspace-name">SmartSpace Workspace</div>
+        <div class="workspace-name">SmartToken Workspace</div>
         <div class="workspace-sub"><span class="tiny-dot"></span> ${recommendationOnly?'方案预测 · 不执行任务':'智能模型工作台'}</div>
       </div>
     </aside>
@@ -44,7 +44,7 @@ export function renderShell(page) {
       <header class="topbar">
         <div class="topbar-left">
           <button class="btn btn-quiet btn-icon mobile-menu" id="mobile-menu" aria-label="打开侧栏">${icon('menu')}</button>
-          <div class="breadcrumbs"><span class="crumb-muted">SmartSpace</span><span class="crumb-slash">/</span><span class="crumb-current">${pageNames[page] || '工作台'}</span></div>
+          <div class="breadcrumbs"><span class="crumb-muted">SmartToken</span><span class="crumb-slash">/</span><span class="crumb-current">${pageNames[page] || '工作台'}</span></div>
         </div>
         <div class="topbar-actions" id="header-actions"></div>
       </header>

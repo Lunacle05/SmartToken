@@ -22,7 +22,7 @@ export function bindReportDownloads(scope, getReport) {
           showToast('PDF 报告已下载');
         }
       } catch (error) {
-        console.error('[SmartSpace] Export failed', error);
+        console.error('[SmartToken] Export failed', error);
         showToast('导出失败，请检查浏览器设置后重试');
       } finally {
         button.disabled = false;

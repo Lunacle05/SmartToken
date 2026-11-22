@@ -19,6 +19,10 @@ def export(dom,output):
         'Demo 模拟 · 不调用 LLM · 不使用 API Key':'智能任务路由',
         'SmartSpace 的演示建议不代表真实效果。请结合模型 usage 与质量评测数据验证。':'选择适合你的任务路径。'
     }.items():html=html.replace(old,new)
+    html=html.replace('SmartSpace','SmartToken').replace('SMARTSPACE','SMARTTOKEN')
+    # Older page snapshots embed the obsolete wordmark as a PNG data URI.
+    html=re.sub(r'(<img\b[^>]*class="logo-wordmark"[^>]*src=")[^"]+("[^>]*>)',
+        r'\1./assets/smarttoken-wordmark.svg\2',html)
     html=re.sub(r'(<div class="syh-overview">.*?</span>)\s*<p>.*?</p>\s*<p>.*?</p>',r'\1',html,flags=re.S)
     html=re.sub(r'<script\b[^>]*>.*?</script>','',html,flags=re.S|re.I)
     def css(match):
@@ -30,8 +34,9 @@ def export(dom,output):
         marker=' id="syh-demo-style"' if href=='/syh-assets/demo.css' else ''
         return '<style'+marker+'>'+path.read_text(encoding='utf-8')+'</style>'
     html=re.sub(r'<link\b[^>]*rel="stylesheet"[^>]*>',css,html)
-    for name in ('smartspace-wordmark.png','smartspace-mark.png'):
-        uri='data:image/png;base64,'+base64.b64encode((frontend/'assets'/name).read_bytes()).decode()
+    for name in ('smarttoken-wordmark.svg','smartspace-mark.png'):
+        mime='image/svg+xml' if name.endswith('.svg') else 'image/png'
+        uri='data:'+mime+';base64,'+base64.b64encode((frontend/'assets'/name).read_bytes()).decode()
         html=html.replace('./assets/'+name,uri)
     bundle=json.loads((root/'syh/data/offline/bundle.json').read_text(encoding='utf-8'))
     plan=json.loads((root/'syh/docs/user-demo-2026-11-21/plan.json').read_text(encoding='utf-8'))

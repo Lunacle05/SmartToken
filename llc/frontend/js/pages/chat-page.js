@@ -1,4 +1,4 @@
-/* SmartSpace conversation page — index.html */
+/* SmartToken conversation page — index.html */
 import { icon } from '../core/icons.js';
 import { getSearchParams } from '../core/utils.js';
 import { safeInlineMarkdown } from '../core/markdown.js';
@@ -55,7 +55,7 @@ function buildMessage(message) {
   row.innerHTML=`
     <div class="assistant-avatar"><img src="./assets/smartspace-mark.png" alt="" /></div>
     <div class="assistant-content">
-      <div class="assistant-name">SmartSpace</div>
+      <div class="assistant-name">SmartToken</div>
       <div class="assistant-text"></div>
       <div class="assistant-controls">
         <button class="btn copy-reply" type="button">${icon('copy',{size:'small'})} 复制内容</button>
@@ -115,7 +115,7 @@ function renderChat() {
   if(busy) {
     const typing=document.createElement('div');
     typing.className='message message-assistant';
-    typing.innerHTML='<div class="assistant-avatar"><img src="./assets/smartspace-mark.png" alt="" /></div><div class="assistant-content"><div class="assistant-name">SmartSpace</div><div class="typing" aria-label="正在生成回复"><span></span><span></span><span></span></div></div>';
+    typing.innerHTML='<div class="assistant-avatar"><img src="./assets/smartspace-mark.png" alt="" /></div><div class="assistant-content"><div class="assistant-name">SmartToken</div><div class="typing" aria-label="正在生成回复"><span></span><span></span><span></span></div></div>';
     messagesNode.append(typing);
   }
   const prior=document.getElementById('prior-report');
@@ -187,7 +187,7 @@ export function initChatPage() {
     <div class="chat-page">
       <div class="chat-scroller" id="chat-scroller">
         <section class="welcome" id="chat-welcome" aria-label="欢迎页面">
-          <div class="welcome-mark"><img src="./assets/smartspace-mark.png" alt="SmartSpace" /></div>
+          <div class="welcome-mark"><img src="./assets/smartspace-mark.png" alt="SmartToken" /></div>
           <div class="eyebrow" style="margin-bottom:16px">QUALITY FIRST · TOKEN SMART</div>
           <h1><span class="intro-line">让每一次好回答，</span><span class="intro-line">都更高效。</span></h1>
           <p>输入任务，比较省钱、均衡、质量三类推荐，每类最多三条模型路径。选择路径后查看任务结果与费用对比。</p>

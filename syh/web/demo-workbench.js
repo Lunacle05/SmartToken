@@ -1,4 +1,4 @@
-/* SYH component embedded in the existing SmartSpace front end. */
+/* SYH component embedded in the existing SmartToken front end. */
 const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>typeof n==='number'?`$${n.toFixed(8)}`:'未提供';
 const pct=n=>typeof n==='number'?`${n.toFixed(2)}%`:'无法计算';
