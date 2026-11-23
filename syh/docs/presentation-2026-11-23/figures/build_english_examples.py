@@ -40,7 +40,7 @@ def architecture(marked=False):
     # Each text region has its own padding; connectors use dedicated gutters.
     f.rect(80,170,1760,125,'#F5F6F4','#D5DAE8',16)
     f.text(104,205,'USER INTERFACE',20,GRAY)
-    centered(960,220,'SmartToken Workbench',34,1160,BLUE)
+    centered(960,220,'SmartToken Workbench',42,1160,BLUE)
     centered(960,266,'Task & budget   /   Compare routes   /   Choose a route   /   View results',25,1480)
 
     f.rect(60,390,1800,420,'#FFFFFF','#D5DAE8',16)
@@ -54,25 +54,25 @@ def architecture(marked=False):
     for x,num,title,owner,lines in cards:
         f.rect(x,460,350,220,'#EDF0F7',BLUE,16)
         f.text(x+24,492,num,21,BLUE)
-        centered(x+175,535,title,28,302,BLUE)
+        centered(x+175,535,title,32,320,BLUE)
         centered(x+175,582,lines[0],22,302)
         centered(x+175,615,lines[1],22,302)
         centered(x+175,655,owner,22,302,BLUE)
     for x,caption in [(430,'Plan'),(900,'Estimates'),(1370,'Route')]:
         f.line([(x,585),(x+120,585)],True,BLUE)
-        centered(x+60,558,caption,20,100)
+        centered(x+60,558,caption,22 if caption=='Estimates' else 24,114)
 
     f.line([(255,295),(255,460)],True,BLUE)
-    f.label(255,353,'Task & budget',22)
+    f.label(255,353,'Task & budget',26)
     f.line([(1195,460),(1195,295)],True,BLUE)
-    f.label(1195,353,'Recommendations',22)
+    f.label(1195,353,'Recommendations',26)
     f.line([(1665,460),(1665,295)],True,BLUE)
     f.line([(1665,295),(1665,460)],True,BLUE)
-    f.label(1665,353,'Selection / results',22)
+    f.label(1665,353,'Selection / results',26)
 
     for x,title,detail in [(285,'COST','Lowest full cost'),(825,'BALANCED','Highest Q / C'),(1365,'QUALITY','Highest Q')]:
         f.rect(x,716,450,69,'#F5F6F4',None,10)
-        centered(x+225,744,title,22,414,BLUE)
+        centered(x+225,744,title,28,414,BLUE)
         centered(x+225,772,detail,21,414)
 
     f.text(84,848,'DATA',22,GRAY)
@@ -83,7 +83,7 @@ def architecture(marked=False):
     for x,title,detail in data:
         f.line([(x+175,810),(x+175,870)],color=BLUE)
         f.rect(x,870,350,100,'#EDF0F7','#BFC7DD',12)
-        centered(x+175,909,title,24,302,BLUE)
+        centered(x+175,909,title,28,320,BLUE)
         centered(x+175,948,detail,21,302)
     f.footer('Q = historical quality reference. C = full estimated cost. See the DFD for detailed data flows.')
     if marked:
