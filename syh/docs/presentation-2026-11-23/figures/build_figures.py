@@ -9,8 +9,9 @@ from reportlab.lib.colors import HexColor
 
 OUT=Path(__file__).parent
 W,H=1920,1080
-pdfmetrics.registerFont(TTFont('CN','C:/Windows/Fonts/msyh.ttc'))
-NAVY='#182d49'; BLUE='#2864a3'; TEAL='#087f8c'; GRAY='#57697e'; LINE='#586b82'
+pdfmetrics.registerFont(TTFont('CN','C:/Windows/Fonts/msyhbd.ttc'))
+# Matched to the supplied blue/white portfolio PPTX, using actual slide colors.
+NAVY='#2F4380'; BLUE='#2F4380'; TEAL='#2F4380'; GRAY='#191919'; LINE='#2F4380'
 
 class Figure:
     def __init__(self,name,title,subtitle):
@@ -27,7 +28,7 @@ class Figure:
     def text(self,x,y,s,size=25,color=NAVY,anchor='start'):
         self.c.setFillColor(HexColor(color));self.c.setFont('CN',size)
         {'start':self.c.drawString,'middle':self.c.drawCentredString,'end':self.c.drawRightString}[anchor](x,H-y,s)
-        self.svg.append(f'<text x="{x}" y="{y}" font-family="Microsoft YaHei, sans-serif" font-size="{size}" fill="{color}" text-anchor="{anchor}">{escape(s)}</text>')
+        self.svg.append(f'<text x="{x}" y="{y}" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="{size}" fill="{color}" text-anchor="{anchor}">{escape(s)}</text>')
     def line(self,pts,arrow=False,color=LINE,dash=False):
         c=self.c;c.setStrokeColor(HexColor(color));c.setLineWidth(2.5);c.setDash([9,6] if dash else [])
         p=c.beginPath();p.moveTo(pts[0][0],H-pts[0][1])
@@ -43,20 +44,20 @@ class Figure:
         self.rect(x-width/2,y-size+1,width,size+10,'#ffffff',None)
         self.text(x,y,s,size,GRAY,'middle')
     def process(self,x,y,num,title,detail,w=250,h=130):
-        self.rect(x,y,w,h,'#f0f6fc',BLUE,18)
+        self.rect(x,y,w,h,'#EDF0F7',BLUE,18)
         self.line([(x,y+38),(x+w,y+38)],color=BLUE)
         self.text(x+w/2,y+28,num,22,BLUE,'middle')
         self.text(x+w/2,y+78,title,29,NAVY,'middle')
         self.text(x+w/2,y+110,detail,20,GRAY,'middle')
     def entity(self,x,y,id,title,w=200,h=100):
-        self.rect(x,y,w,h,'#f7f9fc',NAVY)
+        self.rect(x,y,w,h,'#F5F6F4',NAVY)
         self.text(x+w/2,y+36,id,22,GRAY,'middle');self.text(x+w/2,y+76,title,27,NAVY,'middle')
     def store(self,x,y,id,title,w=360,h=70):
         self.line([(x+w,y),(x,y),(x,y+h),(x+w,y+h)],color=TEAL)
         self.line([(x+58,y),(x+58,y+h)],color=TEAL)
         self.text(x+29,y+44,id,22,TEAL,'middle');self.text(x+75,y+44,title,24,TEAL)
     def footer(self,s):
-        self.line([(70,1005),(1850,1005)],color='#dce4ed')
+        self.line([(70,1005),(1850,1005)],color='#D5DAE8')
         self.text(72,1043,s,20,GRAY);self.text(1848,1043,'SmartToken / SYH',20,GRAY,'end')
     def save(self):
         self.c.showPage();self.c.save();self.svg.append('</svg>')
@@ -65,18 +66,18 @@ class Figure:
 
 def architecture():
     f=Figure('01-architecture','SmartToken · 整体架构','概念模块视图  /  从任务理解到可解释的路径选择与交付')
-    f.rect(70,165,1780,150,'#f7f9fc','#dce4ed',16)
+    f.rect(70,165,1780,150,'#F5F6F4','#D5DAE8',16)
     f.text(100,202,'交互层',24,GRAY)
     f.text(960,229,'SmartToken 工作台',34,NAVY,'middle')
     f.text(960,275,'任务与约束输入     ·     三类路径比较     ·     用户选路     ·     结果与费用展示',25,GRAY,'middle')
-    f.rect(70,385,1780,355,'#fbfdff','#dce4ed',16)
+    f.rect(70,385,1780,355,'#FFFFFF','#D5DAE8',16)
     f.text(100,425,'应用层',24,GRAY)
     nodes=[(120,'01  理解与规划','LY','能力识别 / Direct与Split'),
         (550,'02  资源与候选','LLC · YJR','Token预测 / 模型能力与价格'),
         (980,'03  路径优化','SYH','预算约束 / 三目标各Top 3'),
         (1410,'04  工作流交付','SYH','依赖调度 / 产物与费用汇总')]
     for x,title,owner,desc in nodes:
-        f.rect(x,465,340,180,'#f0f6fc',BLUE,14)
+        f.rect(x,465,340,180,'#EDF0F7',BLUE,14)
         f.text(x+170,512,title,28,NAVY,'middle');f.text(x+170,555,owner,25,BLUE,'middle')
         f.text(x+170,604,desc,21,GRAY,'middle')
     for x,lab in [(460,'任务计划'),(890,'资源估计'),(1320,'所选路径')]:
@@ -90,7 +91,7 @@ def architecture():
     f.text(100,800,'数据与接口',24,GRAY)
     labels=[(120,'任务与依赖数据','任务结构 / 输入要求'),(550,'模型与历史参考','能力 / 价格 / Token统计'),(980,'方案与结果快照','路径标识 / 步骤与费用'),(1410,'模型服务接口','Adapter / 可扩展执行边界')]
     for x,a,b in labels:
-        f.rect(x,835,340,105,'#f5faf9','#b8d9d5',10)
+        f.rect(x,835,340,105,'#EDF0F7','#BFC7DD',10)
         f.text(x+170,875,a,26,TEAL,'middle');f.text(x+170,914,b,21,GRAY,'middle')
         f.line([(x+170,835),(x+170,740)],color=TEAL)
     f.footer('模块说明图：连线表示模块交互；详细数据名称与存储读写见DFD。')
@@ -144,8 +145,8 @@ def dfd():
     f.line([(1280,760),(1120,760)],True);f.label(1200,805,'步骤执行记录',20)
     f.line([(850,760),(280,760)],True);f.label(570,802,'交付产物与费用记录',23)
     f.text(75,910,'图例',23,NAVY)
-    f.rect(160,880,130,55,'#f7f9fc',NAVY);f.text(310,916,'外部实体',22,GRAY)
-    f.rect(510,880,130,55,'#f0f6fc',BLUE,12);f.text(660,916,'处理过程',22,GRAY)
+    f.rect(160,880,130,55,'#F5F6F4',NAVY);f.text(310,916,'外部实体',22,GRAY)
+    f.rect(510,880,130,55,'#EDF0F7',BLUE,12);f.text(660,916,'处理过程',22,GRAY)
     f.store(870,880,'D','数据',170,55);f.text(1070,916,'数据存储',22,GRAY)
     f.line([(1300,907),(1430,907)],True);f.text(1460,916,'命名数据流',22,GRAY)
     f.footer('逻辑目标方案 · E1为同一用户的重复绘制 · 参考库在本业务范围内只读 · 外部执行为适配接口。')

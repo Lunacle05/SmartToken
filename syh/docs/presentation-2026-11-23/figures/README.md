@@ -24,4 +24,8 @@
 
 ## 复现
 
-使用带有reportlab的Python运行 `build_figures.py`。Windows字体为Microsoft YaHei。然后用 `pdftoppm -scale-to 2560 -png -singlefile 输入.pdf 输出前缀` 生成PNG。已对三张图进行渲染检查并调整文字、连线和留白。
+使用带有reportlab的Python运行 `build_figures.py`。Windows字体为Microsoft YaHei Bold（微软雅黑粗体）。然后用 `pdftoppm -scale-to 2560 -png -singlefile 输入.pdf 输出前缀` 生成PNG。已对三张图进行渲染检查并调整文字、连线和留白。
+
+## 配色与字体修订
+
+按用户提供的《蓝白色简约风艺术摄影作品集演示文稿(1).pptx》读取实际幻灯片配色：主蓝色#2F4380，米白#F5F6F4，正文深色#191919。配图保留白底，卡片使用由主蓝色延展的浅蓝#EDF0F7，去除原青绿色。PDF/PNG使用真实粗体字体，SVG文字设置font-weight=700，三张图及汇总PDF/下载包同步更新。参考PPT只读，未改动原文件。
