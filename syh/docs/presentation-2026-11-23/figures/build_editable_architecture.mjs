@@ -18,13 +18,15 @@ const out = path.join(here, 'Editable-PPT');
 await fs.mkdir(build, { recursive: true });
 await fs.mkdir(out, { recursive: true });
 const dataFile = path.join(build, 'source.json');
-execFileSync(python, [path.join(here, 'editable_architecture_source.py'), path.join(repo, 'syh/logs/english-diagrams/01-System-Architecture.svg'), dataFile]);
-const data = JSON.parse(await fs.readFile(dataFile, 'utf8'));
+const both = process.argv.includes('--both');
 const presentation = Presentation.create({ slideSize: { width: 1920, height: 1080 } });
+for (const diagram of both ? ['01-System-Architecture', '02-Level-1-DFD'] : ['01-System-Architecture']) {
+execFileSync(python, [path.join(here, 'editable_architecture_source.py'), path.join(repo, `syh/logs/english-diagrams/${diagram}.svg`), dataFile]);
+const data = JSON.parse(await fs.readFile(dataFile, 'utf8'));
 const slide = presentation.slides.add();
 slide.background.fill = '#FFFFFF';
 let count = 0;
-const shift = 70;
+const shift = diagram.startsWith('01') ? 70 : 0;
 for (let i = 0; i < data.length; i++) {
   const e = data[i];
   const name = `${++count}-${e.kind}-${e.text ?? ''}`;
@@ -70,16 +72,19 @@ for (let i = 0; i < data.length; i++) {
   }
 }
 const preview = await presentation.export({ slide, format: 'png', scale: 1 });
-await fs.writeFile(path.join(build, 'preview.png'), new Uint8Array(await preview.arrayBuffer()));
+await fs.writeFile(path.join(build, `${diagram}-preview.png`), new Uint8Array(await preview.arrayBuffer()));
+}
 const candidatePath = path.join(build, 'candidate.pptx');
 await (await PresentationFile.exportPptx(presentation)).save(candidatePath);
-const finalPath = path.join(out, 'SmartToken-System-Architecture-Editable.pptx');
-const result = await finalizePresentation({ workspaceDir: repo, candidatePath, finalPath,
+const groupedPath = path.join(build, 'grouped.pptx');
+execFileSync(python, [path.join(here, 'group_editable_diagrams.py'), candidatePath, groupedPath]);
+const finalPath = path.join(out, both ? 'SmartToken-Architecture-DFD-Editable-Grouped.pptx' : 'SmartToken-System-Architecture-Editable-Grouped.pptx');
+const result = await finalizePresentation({ workspaceDir: repo, candidatePath: groupedPath, finalPath,
   pythonExecutable: python,
   integrityValidatorPath: path.join(skill, 'container_tools/inspect_presentation_package_integrity.py'),
   layoutValidatorPath: path.join(skill, 'container_tools/inspect_presentation_layout_geometry.py'),
-  explicitTotalSlideCount: 1, requiredNativeTableOwnerSlides: [], requiredNativeChartOwnerSlides: [],
+  explicitTotalSlideCount: both ? 2 : 1, requiredNativeTableOwnerSlides: [], requiredNativeChartOwnerSlides: [],
   layoutArgs: ['--expected-slide-size-emu', '18288000,10287000', '--validate-heading-fit'],
   fontPolicy: { basis: 'design', families: ['Arial'] }, verifyArtifactToolImport: true,
-  receiptPath: path.join(build, 'validation.json') });
+  receiptPath: path.join(build, `${path.basename(finalPath)}.validation.json`) });
 console.log(JSON.stringify(result));
