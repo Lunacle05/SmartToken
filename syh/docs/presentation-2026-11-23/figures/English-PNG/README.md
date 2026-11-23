@@ -11,3 +11,5 @@ Suggested narration: "We compare feasible routes under budget, capability and co
 Reproduce with `build_english_examples.py`; temporary PDF/SVG files stay in ignored syh/logs. Use pdftoppm to export the four PNGs. The two originals and two examples were visually checked after shortening English labels to fit the boxes.
 
 Architecture layout revision: four 350-unit cards with 120-unit connector gutters; shorter two-line descriptions; independent objective tiles; shortened data labels; explicit text-width checks. The clean architecture PNG and annotated example share the revised layout. The DFD PNG is unchanged.
+
+Latest revision: removed both page headers/subtitles and bottom-right signatures. DFD processes increased from 270x130 to 300x175, with 30-point process titles, 23-point details and larger data-flow labels. Long titles wrap; stored data labels are larger and vertically centered. Original and annotated PNGs are synchronized.

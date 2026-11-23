@@ -10,9 +10,23 @@ BUILD=HERE.parents[2]/'logs/english-diagrams'
 BUILD=BUILD.resolve();BUILD.mkdir(parents=True,exist_ok=True)
 sys.argv=[str(HERE/'build_figures.py'),str(BUILD)]
 base=runpy.run_path(str(HERE/'build_figures.py'),run_name='drawing_base')
-Figure=base['Figure']; BLUE=base['BLUE'];GRAY=base['GRAY']; NAVY=base['NAVY']
+DrawingBase=base['Figure']; BLUE=base['BLUE'];GRAY=base['GRAY']; NAVY=base['NAVY']
 pdfmetrics.registerFont(TTFont('CN','C:/Windows/Fonts/arialbd.ttf'))
 ACCENT='#4776D0'
+
+
+class Figure(DrawingBase):
+    def __init__(self,name,title,subtitle):
+        super().__init__(name,'','')
+        self.c.setTitle(title)
+    def store(self,x,y,id,title,w=360,h=70):
+        self.line([(x+w,y),(x,y),(x,y+h),(x+w,y+h)],color=BLUE)
+        self.line([(x+58,y),(x+58,y+h)],color=BLUE)
+        self.text(x+29,y+h/2+9,id,25,BLUE,'middle')
+        self.text(x+75,y+h/2+9,title,26,BLUE)
+    def footer(self,text):
+        self.line([(70,1005),(1850,1005)],color='#D5DAE8')
+        self.text(72,1043,text,18.5,GRAY)
 
 
 def focus(f,x,y,w,h):
@@ -96,52 +110,65 @@ def architecture(marked=False):
 
 
 def process(f,x,y,num,title,detail):
-    f.rect(x,y,270,130,'#EDF0F7',BLUE,18)
-    f.line([(x,y+38),(x+270,y+38)],color=BLUE)
-    f.text(x+135,y+28,num,22,BLUE,'middle')
-    f.text(x+135,y+78,title,26,BLUE,'middle')
-    f.text(x+135,y+110,detail,20,GRAY,'middle')
+    assert pdfmetrics.stringWidth(detail,'CN',23)<=276, detail
+    f.rect(x,y,300,175,'#EDF0F7',BLUE,18)
+    f.line([(x,y+44),(x+300,y+44)],color=BLUE)
+    f.text(x+150,y+32,num,26,BLUE,'middle')
+    if pdfmetrics.stringWidth(title,'CN',30)>288:
+        first,second=title.split(' ',1)
+        f.text(x+150,y+86,first,30,BLUE,'middle')
+        f.text(x+150,y+121,second,30,BLUE,'middle')
+        f.text(x+150,y+158,detail,23,GRAY,'middle')
+    else:
+        f.text(x+150,y+96,title,30,BLUE,'middle')
+        f.text(x+150,y+143,detail,23,GRAY,'middle')
 
 
 def dfd(marked=False):
     name='02-Level-1-DFD'+('-Annotated' if marked else '')
-    f=Figure(name,'SmartToken | Level 1 Data Flow Diagram','Gane-Sarson notation | Named data flows; process numbers do not indicate execution order')
-    f.entity(70,325,'E1','User',210,110);f.entity(70,680,'E1 (repeated)','User',210,110)
-    process(f,420,310,'1.0','Plan Tasks','Capabilities / Task links')
-    process(f,850,310,'2.0','Estimate Resources','Per-model estimates')
-    process(f,1280,310,'3.0','Optimize Routes','Direct / Split / Objectives')
-    process(f,1280,680,'4.0','Deliver Route','Dependencies / Budget')
-    process(f,850,680,'5.0','Compile Results','Outputs / Cost records')
-    f.store(850,165,'D1','Model Catalog & Historical References',700,62)
-    f.store(1620,475,'D2','Saved Plan',250,85)
-    f.entity(1660,690,'E2','Model Service',210,110)
-    f.line([(280,370),(420,370)],True);f.text(350,348,'Task / limits',20,GRAY,'middle')
-    f.line([(690,370),(850,370)],True);f.text(770,348,'Plan / limits',21,GRAY,'middle')
-    f.line([(1120,370),(1280,370)],True);f.text(1200,348,'Estimates',22,GRAY,'middle')
-    f.line([(970,227),(970,310)],True,color=BLUE);f.label(970,270,'Prices / Token references',20)
-    f.line([(1415,227),(1415,310)],True,color=BLUE);f.label(1415,270,'Capability / Eligibility',20)
-    f.line([(1415,440),(1415,505),(175,505),(175,680)],True)
-    f.text(700,482,'Recommended routes, steps, estimated costs & quality references',22,GRAY,'middle')
-    f.line([(1550,370),(1745,370),(1745,475)],True,color=BLUE);f.label(1745,430,'Plan data',22)
-    f.line([(1620,520),(1585,520),(1585,650),(1415,650),(1415,680)],True,color=BLUE)
-    f.label(1480,635,'Plan & price snapshot',20)
-    selection=[(280,725),(340,725),(340,570),(1235,570),(1235,725),(1280,725)]
-    f.line(selection,True);f.label(770,556,'Route choice (plan_id / route_id)',23)
-    f.line([(1550,720),(1660,720)],True);f.text(1605,701,'Request',21,GRAY,'middle')
-    f.line([(1660,780),(1550,780)],True);f.text(1605,840,'Output / Usage / Error',20,GRAY,'middle')
-    f.line([(1280,760),(1120,760)],True);f.text(1200,805,'Step records',21,GRAY,'middle')
-    f.line([(850,760),(280,760)],True);f.text(570,802,'Deliverables & cost records',23,GRAY,'middle')
-    f.text(75,910,'KEY',23,BLUE)
-    f.rect(160,880,130,55,'#F5F6F4',BLUE);f.text(310,916,'External entity',22,GRAY)
-    f.rect(560,880,130,55,'#EDF0F7',BLUE,12);f.text(710,916,'Process',22,GRAY)
-    f.store(930,880,'D','Data',170,55);f.text(1130,916,'Data store',22,GRAY)
-    f.line([(1390,907),(1520,907)],True);f.text(1550,916,'Named data flow',22,GRAY)
+    f=Figure(name,'SmartToken | Level 1 Data Flow Diagram','')
+    for y,id in [(265,'E1'),(675,'E1 (repeated)')]:
+        f.rect(50,y,230,135,'#F5F6F4',BLUE)
+        f.text(165,y+43,id,25,GRAY,'middle')
+        f.text(165,y+95,'User',32,BLUE,'middle')
+    process(f,420,245,'1.0','Plan Tasks','Capabilities / Task links')
+    process(f,850,245,'2.0','Estimate Resources','Per-model estimates')
+    process(f,1280,245,'3.0','Optimize Routes','Direct / Split paths')
+    process(f,1280,650,'4.0','Deliver Route','Dependencies / Budget')
+    process(f,850,650,'5.0','Compile Results','Outputs / Cost records')
+    f.store(850,65,'D1','Model Catalog & Historical References',730,85)
+    f.store(1620,465,'D2','Saved Plan',270,100)
+    f.rect(1690,660,210,145,'#F5F6F4',BLUE)
+    f.text(1795,696,'E2',25,GRAY,'middle')
+    f.text(1795,743,'Model',30,BLUE,'middle')
+    f.text(1795,781,'Service',30,BLUE,'middle')
+    f.line([(280,335),(420,335)],True);f.text(350,313,'Task input',23,GRAY,'middle')
+    f.line([(720,335),(850,335)],True);f.text(785,313,'Plan data',24,GRAY,'middle')
+    f.line([(1150,335),(1280,335)],True);f.text(1215,313,'Estimates',24,GRAY,'middle')
+    f.line([(1000,150),(1000,245)],True,color=BLUE);f.label(1000,201,'Prices / Token references',24)
+    f.line([(1430,150),(1430,245)],True,color=BLUE);f.label(1430,201,'Capability / Eligibility',24)
+    f.line([(1430,420),(1430,490),(165,490),(165,675)],True)
+    f.text(700,468,'Recommended routes, steps, estimated costs & quality references',25,GRAY,'middle')
+    f.line([(1580,335),(1770,335),(1770,465)],True,color=BLUE);f.label(1770,412,'Plan data',25)
+    f.line([(1620,515),(1585,515),(1585,620),(1430,620),(1430,650)],True,color=BLUE)
+    f.label(1480,605,'Plan & price snapshot',24)
+    f.line([(280,720),(340,720),(340,570),(1235,570),(1235,710),(1280,710)],True)
+    f.label(785,550,'Route choice (plan_id / route_id)',26)
+    f.line([(1580,710),(1690,710)],True);f.text(1635,688,'Request',23,GRAY,'middle')
+    f.line([(1690,780),(1580,780)],True);f.text(1640,861,'Output / Usage / Error',23,GRAY,'middle')
+    f.line([(1280,755),(1150,755)],True);f.text(1215,860,'Step logs',24,GRAY,'middle')
+    f.line([(850,755),(280,755)],True);f.text(570,860,'Deliverables & cost records',25,GRAY,'middle')
+    f.text(75,949,'KEY',24,BLUE)
+    f.rect(160,915,130,55,'#F5F6F4',BLUE);f.text(310,951,'External entity',24,GRAY)
+    f.rect(560,915,130,55,'#EDF0F7',BLUE,12);f.text(710,951,'Process',24,GRAY)
+    f.store(930,915,'D','Data',170,55);f.text(1130,951,'Data store',24,GRAY)
+    f.line([(1390,942),(1520,942)],True);f.text(1550,951,'Named data flow',24,GRAY)
     f.footer('Target logical design. E1 is repeated; D1 is read-only in scope. Model calls use an adapter boundary.')
     if marked:
-        focus(f,1609,463,273,109)
-        focus(f,515,522,510,43)
-        note(f,2,'Match selection to its saved plan','The chosen route determines the workflow',x=1200,w=650)
-        f.rect(1836,448,40,40,ACCENT,None,10);f.text(1856,477,'2',26,'#ffffff','middle')
+        focus(f,1609,454,292,122)
+        focus(f,500,513,570,47)
+        note(f,2,'Match selection to its saved plan','The chosen route determines the workflow',x=50,w=720)
+        f.rect(1850,440,40,40,ACCENT,None,10);f.text(1870,469,'2',26,'#ffffff','middle')
     f.save()
 
 
