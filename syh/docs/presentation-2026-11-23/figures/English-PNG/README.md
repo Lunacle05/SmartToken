@@ -1,0 +1,11 @@
+# English diagrams and highlight examples
+
+The two originals are `01-System-Architecture.png` and `02-Level-1-DFD.png`. Both are English-only 3840 x 2160 PNGs with the team blue/white palette and bold labels.
+
+The two `-Annotated.png` images demonstrate a single animation state each. Architecture highlights Route Optimization and the three objectives. DFD highlights the saved plan and route-choice data.
+
+For actual PowerPoint animation, insert an original PNG, then add native PowerPoint outline shapes, a numbered badge and a short text callout. Apply Fade In and Fade Out to those shapes. The annotated examples are flattened PNGs; their marks cannot animate separately.
+
+Suggested narration: "We compare feasible routes under budget, capability and context constraints." Then: "The user's route choice is matched to a saved plan before the workflow is organized."
+
+Reproduce with `build_english_examples.py`; temporary PDF/SVG files stay in ignored syh/logs. Use pdftoppm to export the four PNGs. The two originals and two examples were visually checked after shortening English labels to fit the boxes.
