@@ -19,3 +19,5 @@ For crisp file insertion: `01-System-Architecture-8K.png` is a native vector-to-
 Architecture presentation refinement: the top bar now contains only four large centered bold actions connected by drawn arrows. Workbench heading and member names removed. CORE descriptions use three short lines; ampersand/slash-separated labels are rewritten. Balanced objective is expressed as highest Q per dollar. The 4K original, annotated example and native 8K export are synchronized.
 
 Latest compact layout: USER sits above the top panel, matching the left alignment of CORE and DATA, with more space before the first user action. CORE cards use larger 26-point keywords. Task Planning keeps Plan beside Direct and Split with an open gap and no brace. Original, annotated and native 8K architecture PNGs share this layout.
+
+Highlighted flow arrows now use 4.5-unit strokes with matching label colors: red planning/recommendation flows, cyan Route, and orange selection/results. A native editable one-slide PowerPoint version is provided in `../Editable-PPT/SmartToken-System-Architecture-Editable.pptx`.

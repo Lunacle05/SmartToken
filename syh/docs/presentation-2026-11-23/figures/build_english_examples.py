@@ -2,6 +2,7 @@
 from pathlib import Path
 import runpy
 import sys
+import math
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
@@ -13,12 +14,25 @@ base=runpy.run_path(str(HERE/'build_figures.py'),run_name='drawing_base')
 DrawingBase=base['Figure']; BLUE=base['BLUE'];GRAY=base['GRAY']; NAVY=base['NAVY']
 pdfmetrics.registerFont(TTFont('CN','C:/Windows/Fonts/arialbd.ttf'))
 ACCENT='#4776D0'
+FLOW_RED='#C0504D'
+FLOW_CYAN='#31859B'
+FLOW_GOLD='#E46C0A'
 
 
 class Figure(DrawingBase):
     def __init__(self,name,title,subtitle):
         super().__init__(name,'','')
         self.c.setTitle(title)
+    def line(self,pts,arrow=False,color=BLUE,dash=False,width=2.5):
+        c=self.c;c.setStrokeColor(base['HexColor'](color));c.setLineWidth(width);c.setDash([9,6] if dash else [])
+        p=c.beginPath();p.moveTo(pts[0][0],1080-pts[0][1])
+        for x,y in pts[1:]:p.lineTo(x,1080-y)
+        c.drawPath(p)
+        self.svg.append('<polyline points="'+' '.join(f'{x},{y}' for x,y in pts)+f'" fill="none" stroke="{color}" stroke-width="{width}"/>')
+        if arrow:
+            (a,b),(x,y)=pts[-2:];ang=math.atan2(y-b,x-a);length=15 if width>3 else 13
+            ends=[(x-length*math.cos(ang-d),y-length*math.sin(ang-d)) for d in (.42,-.42)]
+            self.line([ends[0],(x,y),ends[1]],color=color,width=width)
     def store(self,x,y,id,title,w=360,h=70):
         self.line([(x+w,y),(x,y),(x,y+h),(x+w,y+h)],color=BLUE)
         self.line([(x+58,y),(x+58,y+h)],color=BLUE)
@@ -78,17 +92,21 @@ def architecture(marked=False):
             centered(x+245,650,'Split',26,140)
         for y,line in zip((582,615,650),lines):
             centered(x+175,y,line,26,302)
-    for x,caption in [(430,'Plan'),(900,'Estimates'),(1370,'Route')]:
-        f.line([(x,585),(x+120,585)],True,BLUE)
-        centered(x+60,558,caption,22 if caption=='Estimates' else 24,114)
+    for x,caption,color in [(430,'Plan',FLOW_RED),(900,'Estimates',FLOW_RED),(1370,'Route',FLOW_CYAN)]:
+        f.line([(x,585),(x+120,585)],True,color,width=4.5)
+        centered(x+60,558,caption,22 if caption=='Estimates' else 24,114,color)
 
-    f.line([(255,295),(255,460)],True,BLUE)
-    f.label(255,353,'Task and budget',26)
-    f.line([(1195,460),(1195,295)],True,BLUE)
-    f.label(1195,353,'Recommendations',26)
-    f.line([(1665,460),(1665,295)],True,BLUE)
-    f.line([(1665,295),(1665,460)],True,BLUE)
-    f.label(1665,353,'Selection and results',26)
+    def flow_label(x,y,text,color):
+        width=pdfmetrics.stringWidth(text,'CN',26)+16
+        f.rect(x-width/2,y-25,width,36,'#FFFFFF',None)
+        centered(x,y,text,26,width,color)
+    f.line([(255,295),(255,460)],True,FLOW_RED,width=4.5)
+    flow_label(255,353,'Task and budget',FLOW_RED)
+    f.line([(1195,460),(1195,295)],True,FLOW_RED,width=4.5)
+    flow_label(1195,353,'Recommendations',FLOW_RED)
+    f.line([(1665,460),(1665,295)],True,FLOW_GOLD,width=4.5)
+    f.line([(1665,295),(1665,460)],True,FLOW_GOLD,width=4.5)
+    flow_label(1665,353,'Selection and results',FLOW_GOLD)
 
     for x,title,detail in [(285,'COST','Lowest full cost'),(825,'BALANCED','Highest Q per dollar'),(1365,'QUALITY','Highest Q')]:
         f.rect(x,716,450,69,'#F5F6F4',None,10)
