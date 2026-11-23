@@ -53,7 +53,7 @@ def architecture(marked=False):
 
     # Each text region has its own padding; connectors use dedicated gutters.
     f.rect(80,170,1760,125,'#F5F6F4','#D5DAE8',16)
-    f.text(104,205,'USER',23,GRAY)
+    f.text(84,153,'USER',23,GRAY)
     for x,label in [(255,'Task and budget'),(725,'Compare routes'),(1195,'Choose a route'),(1665,'View results')]:
         centered(x,245,label,36,340,BLUE)
     for x in (450,920,1390):
@@ -74,7 +74,6 @@ def architecture(marked=False):
         if num=='01':
             centered(x+175,580,'Capabilities',26,302)
             centered(x+104,632,'Plan',26,110)
-            f.text(x+158,649,'{',62,BLUE)
             centered(x+245,614,'Direct',26,140)
             centered(x+245,650,'Split',26,140)
         for y,line in zip((582,615,650),lines):
