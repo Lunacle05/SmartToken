@@ -2,12 +2,14 @@
 from pathlib import Path
 from html import escape
 import math
+import sys
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.colors import HexColor
 
-OUT=Path(__file__).parent
+OUT=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).parent
+OUT.mkdir(parents=True,exist_ok=True)
 W,H=1920,1080
 pdfmetrics.registerFont(TTFont('CN','C:/Windows/Fonts/msyhbd.ttc'))
 # Matched to the supplied blue/white portfolio PPTX, using actual slide colors.
@@ -40,7 +42,7 @@ class Figure:
             ends=[(x-l*math.cos(ang-d),y-l*math.sin(ang-d)) for d in (.42,-.42)]
             self.line([ends[0],(x,y),ends[1]],color=color)
     def label(self,x,y,s,size=22):
-        width=pdfmetrics.stringWidth(s,'CN',size)+20
+        width=pdfmetrics.stringWidth(s,'CN',size)+12
         self.rect(x-width/2,y-size+1,width,size+10,'#ffffff',None)
         self.text(x,y,s,size,GRAY,'middle')
     def process(self,x,y,num,title,detail,w=250,h=130):
@@ -48,7 +50,7 @@ class Figure:
         self.line([(x,y+38),(x+w,y+38)],color=BLUE)
         self.text(x+w/2,y+28,num,22,BLUE,'middle')
         self.text(x+w/2,y+78,title,29,NAVY,'middle')
-        self.text(x+w/2,y+110,detail,20,GRAY,'middle')
+        self.text(x+w/2,y+110,detail,22,GRAY,'middle')
     def entity(self,x,y,id,title,w=200,h=100):
         self.rect(x,y,w,h,'#F5F6F4',NAVY)
         self.text(x+w/2,y+36,id,22,GRAY,'middle');self.text(x+w/2,y+76,title,27,NAVY,'middle')
@@ -81,7 +83,7 @@ def architecture():
         f.text(x+170,512,title,28,NAVY,'middle');f.text(x+170,555,owner,25,BLUE,'middle')
         f.text(x+170,604,desc,21,GRAY,'middle')
     for x,lab in [(460,'任务计划'),(890,'资源估计'),(1320,'所选路径')]:
-        f.line([(x,555),(x+90,555)],True,BLUE);f.label(x+45,538,lab,18)
+        f.line([(x,555),(x+90,555)],True,BLUE);f.label(x+45,538,lab,20)
     f.line([(290,315),(290,465)],True,BLUE);f.label(290,357,'任务 / 约束',22)
     f.line([(1150,465),(1150,315)],True,BLUE);f.label(1150,357,'推荐方案',22)
     f.line([(1580,465),(1580,315)],True,BLUE)
@@ -125,13 +127,13 @@ def dfd():
     f.store(850,165,'D1','模型目录与历史参考',700,62)
     f.store(1620,475,'D2','方案快照',250,85)
     f.entity(1660,690,'E2','模型执行服务',210,110)
-    f.line([(280,370),(420,370)],True);f.label(350,348,'任务 / 约束',20)
-    f.line([(690,370),(850,370)],True);f.label(770,348,'任务计划 / 约束',18)
-    f.line([(1120,370),(1280,370)],True);f.label(1200,348,'计划·候选·预测',17)
+    f.line([(280,370),(420,370)],True);f.label(350,348,'任务 / 约束',22)
+    f.line([(690,370),(850,370)],True);f.label(770,348,'计划与约束',22)
+    f.line([(1120,370),(1280,370)],True);f.label(1200,348,'候选预测数据',22)
     f.line([(970,227),(970,310)],True,color=TEAL)
-    f.label(970,270,'价格 / 预测参考',19)
+    f.label(970,270,'价格 / 预测参考',22)
     f.line([(1415,227),(1415,310)],True,color=TEAL)
-    f.label(1415,270,'候选能力 / 约束',19)
+    f.label(1415,270,'候选能力 / 约束',22)
     f.line([(1415,440),(1415,480),(175,480),(175,680)],True)
     f.label(700,467,'推荐路径及其步骤、预计费用与质量参考',23)
     f.line([(1550,370),(1745,370),(1745,475)],True,color=TEAL)
@@ -140,9 +142,9 @@ def dfd():
     f.label(1480,635,'方案及价格快照',21)
     f.line([(280,725),(340,725),(340,570),(1235,570),(1235,725),(1280,725)],True)
     f.label(770,556,'路径选择（plan_id / route_id）',23)
-    f.line([(1550,720),(1660,720)],True);f.label(1605,701,'调用请求',19)
-    f.line([(1660,780),(1550,780)],True);f.label(1605,821,'输出 / 用量 / 错误',19)
-    f.line([(1280,760),(1120,760)],True);f.label(1200,805,'步骤执行记录',20)
+    f.line([(1550,720),(1660,720)],True);f.label(1605,701,'调用请求',22)
+    f.line([(1660,780),(1550,780)],True);f.label(1605,840,'输出 / 用量 / 错误',22)
+    f.line([(1280,760),(1120,760)],True);f.label(1200,805,'步骤执行记录',22)
     f.line([(850,760),(280,760)],True);f.label(570,802,'交付产物与费用记录',23)
     f.text(75,910,'图例',23,NAVY)
     f.rect(160,880,130,55,'#F5F6F4',NAVY);f.text(310,916,'外部实体',22,GRAY)
