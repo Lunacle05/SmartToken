@@ -100,21 +100,6 @@ def architecture():
     f.save()
 
 
-def context():
-    f=Figure('02-dfd-context','SmartToken · DFD 上下文图','系统边界视图  /  将SmartToken作为一个整体处理过程')
-    f.entity(120,430,'E1','用户',260,170)
-    f.process(750,390,'0','SmartToken 系统','规划 · 预测 · 优化 · 交付',420,250)
-    f.entity(1500,430,'E2','模型执行服务',300,170)
-    f.line([(380,465),(750,465)],True);f.label(565,445,'任务、约束与路径选择')
-    f.line([(750,565),(380,565)],True);f.label(565,605,'推荐路径、交付产物与费用')
-    f.line([(1170,465),(1500,465)],True);f.label(1335,445,'模型调用请求',23)
-    f.line([(1500,565),(1170,565)],True);f.label(1335,605,'输出、用量或错误',23)
-    f.text(960,790,'E1 / E2 是系统外部实体；0号过程在一级DFD中分解。',26,GRAY,'middle')
-    f.text(960,845,'模型目录、历史参考与方案快照属于系统内部数据，不在上下文图展开。',23,GRAY,'middle')
-    f.footer('逻辑目标方案 · 模型执行服务为Adapter对接边界；不表示本次案例调用了外部模型。')
-    f.save()
-
-
 def dfd():
     f=Figure('03-dfd-level1','SmartToken · 一级数据流图','Gane–Sarson风格  /  箭头表示命名数据；编号表示处理过程，不表示时间顺序')
     f.entity(70,325,'E1','用户',210,110)
@@ -156,4 +141,4 @@ def dfd():
 
 
 if __name__=='__main__':
-    architecture();context();dfd()
+    architecture();dfd()
