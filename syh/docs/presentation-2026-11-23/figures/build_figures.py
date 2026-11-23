@@ -83,7 +83,9 @@ def architecture():
         f.text(x+170,512,title,28,NAVY,'middle');f.text(x+170,555,owner,25,BLUE,'middle')
         f.text(x+170,604,desc,21,GRAY,'middle')
     for x,lab in [(460,'任务计划'),(890,'资源估计'),(1320,'所选路径')]:
-        f.line([(x,555),(x+90,555)],True,BLUE);f.label(x+45,538,lab,20)
+        # Text fits inside the connector gap; no white label mask over box edges.
+        f.line([(x,555),(x+90,555)],True,BLUE)
+        f.text(x+45,538,lab,20,GRAY,'middle')
     f.line([(290,315),(290,465)],True,BLUE);f.label(290,357,'任务 / 约束',22)
     f.line([(1150,465),(1150,315)],True,BLUE);f.label(1150,357,'推荐方案',22)
     f.line([(1580,465),(1580,315)],True,BLUE)
@@ -119,8 +121,9 @@ def dfd():
     f.label(970,270,'价格 / 预测参考',22)
     f.line([(1415,227),(1415,310)],True,color=TEAL)
     f.label(1415,270,'候选能力 / 约束',22)
-    f.line([(1415,440),(1415,480),(175,480),(175,680)],True)
-    f.label(700,467,'推荐路径及其步骤、预计费用与质量参考',23)
+    # Leave a clear band between the process boxes, caption and return flow.
+    f.line([(1415,440),(1415,505),(175,505),(175,680)],True)
+    f.text(700,482,'推荐路径及其步骤、预计费用与质量参考',23,GRAY,'middle')
     f.line([(1550,370),(1745,370),(1745,475)],True,color=TEAL)
     f.label(1745,430,'方案快照',22)
     f.line([(1620,520),(1585,520),(1585,650),(1415,650),(1415,680)],True,color=TEAL)
