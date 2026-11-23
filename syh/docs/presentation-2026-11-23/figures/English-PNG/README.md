@@ -9,3 +9,5 @@ For actual PowerPoint animation, insert an original PNG, then add native PowerPo
 Suggested narration: "We compare feasible routes under budget, capability and context constraints." Then: "The user's route choice is matched to a saved plan before the workflow is organized."
 
 Reproduce with `build_english_examples.py`; temporary PDF/SVG files stay in ignored syh/logs. Use pdftoppm to export the four PNGs. The two originals and two examples were visually checked after shortening English labels to fit the boxes.
+
+Architecture layout revision: four 350-unit cards with 120-unit connector gutters; shorter two-line descriptions; independent objective tiles; shortened data labels; explicit text-width checks. The clean architecture PNG and annotated example share the revised layout. The DFD PNG is unchanged.

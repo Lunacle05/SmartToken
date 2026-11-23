@@ -31,43 +31,67 @@ def note(f,num,title,detail,x=1220,w=630):
 
 def architecture(marked=False):
     name='01-System-Architecture'+('-Annotated' if marked else '')
-    f=Figure(name,'SmartToken | System Architecture','Conceptual view | Task planning, resource estimation, route selection and delivery')
-    f.rect(70,165,1780,150,'#F5F6F4','#D5DAE8',16)
-    f.text(100,202,'USER INTERFACE',23,GRAY)
-    f.text(960,229,'SmartToken Workbench',34,BLUE,'middle')
-    f.text(960,275,'Task & constraints   /   Compare three strategies   /   Select a route   /   View results & costs',25,GRAY,'middle')
-    f.rect(70,385,1780,355,'#FFFFFF','#D5DAE8',16)
-    f.text(100,425,'APPLICATION',23,GRAY)
-    nodes=[(120,'01  Task Planning','LY','Capabilities / Direct & Split'),
-           (550,'02  Resources & Models','LLC / YJR','Tokens / Capability / Pricing'),
-           (980,'03  Route Optimization','SYH','Constraints / Top 3 per strategy'),
-           (1410,'04  Workflow Delivery','SYH','Dependencies / Outputs / Costs')]
-    for x,title,owner,desc in nodes:
-        f.rect(x,465,340,180,'#EDF0F7',BLUE,14)
-        f.text(x+170,512,title,26,BLUE,'middle');f.text(x+170,555,owner,25,BLUE,'middle')
-        f.text(x+170,604,desc,20,GRAY,'middle')
-    for x,lab in [(460,'Plan'),(890,'Estimates'),(1320,'Route')]:
-        f.line([(x,555),(x+90,555)],True,BLUE);f.text(x+45,538,lab,19,GRAY,'middle')
-    f.line([(290,315),(290,465)],True,BLUE);f.label(290,357,'Task / constraints',22)
-    f.line([(1150,465),(1150,315)],True,BLUE);f.label(1150,357,'Recommendations',22)
-    f.line([(1580,465),(1580,315)],True,BLUE);f.line([(1580,315),(1580,465)],True,BLUE)
-    f.label(1580,357,'Selection / results',22)
-    f.text(960,701,'COST: lowest total cost     /     BALANCED: highest Q / C     /     QUALITY: highest Q',24,BLUE,'middle')
-    f.text(100,800,'DATA / APIs',23,GRAY)
-    items=[(120,'Task & Dependency Data','Task structure / Input requirements'),
-           (550,'Model & Historical Data','Capability / Pricing / Token statistics'),
-           (980,'Plan & Result Snapshots','Route IDs / Steps / Cost records'),
-           (1410,'Model Service Interface','Adapter / Extensible execution')]
-    for x,a,b in items:
-        f.rect(x,835,340,105,'#EDF0F7','#BFC7DD',10)
-        f.text(x+170,875,a,24,BLUE,'middle');f.text(x+170,914,b,18,GRAY,'middle')
-        f.line([(x+170,835),(x+170,740)],color=BLUE)
-    f.footer('Q = historical quality reference; C = full estimated cost. Module links are expanded in the DFD.')
+    f=Figure(name,'SmartToken | System Architecture','Plan the task. Estimate resources. Compare routes. Organize delivery.')
+    def centered(x,y,text,size,width,color=GRAY):
+        actual=pdfmetrics.stringWidth(text,'CN',size)
+        assert actual <= width, (text,actual,width)
+        f.text(x,y,text,size,color,'middle')
+
+    # Each text region has its own padding; connectors use dedicated gutters.
+    f.rect(80,170,1760,125,'#F5F6F4','#D5DAE8',16)
+    f.text(104,205,'USER INTERFACE',20,GRAY)
+    centered(960,220,'SmartToken Workbench',34,1160,BLUE)
+    centered(960,266,'Task & budget   /   Compare routes   /   Choose a route   /   View results',25,1480)
+
+    f.rect(60,390,1800,420,'#FFFFFF','#D5DAE8',16)
+    f.text(84,428,'CORE',23,GRAY)
+    cards=[
+        (80,'01','Task Planning','LY',['Identify capabilities','Prepare Direct / Split']),
+        (550,'02','Resource Estimates','LLC / YJR',['Predict token usage','Check capability & price']),
+        (1020,'03','Route Optimization','SYH',['Apply budget constraints','Top 3 per objective']),
+        (1490,'04','Workflow Delivery','SYH',['Follow dependencies','Collect outputs & costs']),
+    ]
+    for x,num,title,owner,lines in cards:
+        f.rect(x,460,350,220,'#EDF0F7',BLUE,16)
+        f.text(x+24,492,num,21,BLUE)
+        centered(x+175,535,title,28,302,BLUE)
+        centered(x+175,582,lines[0],22,302)
+        centered(x+175,615,lines[1],22,302)
+        centered(x+175,655,owner,22,302,BLUE)
+    for x,caption in [(430,'Plan'),(900,'Estimates'),(1370,'Route')]:
+        f.line([(x,585),(x+120,585)],True,BLUE)
+        centered(x+60,558,caption,20,100)
+
+    f.line([(255,295),(255,460)],True,BLUE)
+    f.label(255,353,'Task & budget',22)
+    f.line([(1195,460),(1195,295)],True,BLUE)
+    f.label(1195,353,'Recommendations',22)
+    f.line([(1665,460),(1665,295)],True,BLUE)
+    f.line([(1665,295),(1665,460)],True,BLUE)
+    f.label(1665,353,'Selection / results',22)
+
+    for x,title,detail in [(285,'COST','Lowest full cost'),(825,'BALANCED','Highest Q / C'),(1365,'QUALITY','Highest Q')]:
+        f.rect(x,716,450,69,'#F5F6F4',None,10)
+        centered(x+225,744,title,22,414,BLUE)
+        centered(x+225,772,detail,21,414)
+
+    f.text(84,848,'DATA',22,GRAY)
+    data=[(80,'Tasks & Dependencies','Task structure / Inputs'),
+          (550,'Model References','Capability / Price / Tokens'),
+          (1020,'Plan Snapshots','Route IDs / Steps / Costs'),
+          (1490,'Model Adapter','Model service interface')]
+    for x,title,detail in data:
+        f.line([(x+175,810),(x+175,870)],color=BLUE)
+        f.rect(x,870,350,100,'#EDF0F7','#BFC7DD',12)
+        centered(x+175,909,title,24,302,BLUE)
+        centered(x+175,948,detail,21,302)
+    f.footer('Q = historical quality reference. C = full estimated cost. See the DFD for detailed data flows.')
     if marked:
-        focus(f,983,468,334,174)
-        focus(f,435,670,1115,57)
+        focus(f,1026,466,338,208)
+        focus(f,279,709,1542,82)
         note(f,1,'Compare feasible routes','Budget + capability + context limits')
-        f.rect(1298,443,40,40,ACCENT,None,10);f.text(1318,472,'1',26,'#ffffff','middle')
+        f.rect(1338,440,40,40,ACCENT,None,10)
+        f.text(1358,469,'1',26,'#ffffff','middle')
     f.save()
 
 
