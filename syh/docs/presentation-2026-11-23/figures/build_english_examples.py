@@ -53,6 +53,7 @@ def architecture(marked=False):
 
     # Each text region has its own padding; connectors use dedicated gutters.
     f.rect(80,170,1760,125,'#F5F6F4','#D5DAE8',16)
+    f.text(104,205,'USER',23,GRAY)
     for x,label in [(255,'Task and budget'),(725,'Compare routes'),(1195,'Choose a route'),(1665,'View results')]:
         centered(x,245,label,36,340,BLUE)
     for x in (450,920,1390):
@@ -61,17 +62,23 @@ def architecture(marked=False):
     f.rect(60,390,1800,420,'#FFFFFF','#D5DAE8',16)
     f.text(84,428,'CORE',23,GRAY)
     cards=[
-        (80,'01','Task Planning',['Identify capabilities','Plan direct execution','Plan split execution']),
-        (550,'02','Resource Estimates',['Predict token usage','Check model capability','Estimate total cost']),
-        (1020,'03','Route Optimization',['Apply budget constraints','Compare feasible routes','Top 3 per objective']),
-        (1490,'04','Workflow Delivery',['Follow dependencies','Collect step outputs','Record costs']),
+        (80,'01','Task Planning',[]),
+        (550,'02','Resource Estimates',['Token usage','Model capability','Total cost']),
+        (1020,'03','Route Optimization',['Constraints','Route ranking','Top 3 per objective']),
+        (1490,'04','Workflow Delivery',['Dependencies','Outputs','Costs']),
     ]
     for x,num,title,lines in cards:
         f.rect(x,460,350,220,'#EDF0F7',BLUE,16)
         f.text(x+24,492,num,21,BLUE)
         centered(x+175,535,title,32,320,BLUE)
+        if num=='01':
+            centered(x+175,580,'Capabilities',26,302)
+            centered(x+104,632,'Plan',26,110)
+            f.text(x+158,649,'{',62,BLUE)
+            centered(x+245,614,'Direct',26,140)
+            centered(x+245,650,'Split',26,140)
         for y,line in zip((582,615,650),lines):
-            centered(x+175,y,line,22,302)
+            centered(x+175,y,line,26,302)
     for x,caption in [(430,'Plan'),(900,'Estimates'),(1370,'Route')]:
         f.line([(x,585),(x+120,585)],True,BLUE)
         centered(x+60,558,caption,22 if caption=='Estimates' else 24,114)
