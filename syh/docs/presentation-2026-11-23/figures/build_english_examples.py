@@ -53,46 +53,46 @@ def architecture(marked=False):
 
     # Each text region has its own padding; connectors use dedicated gutters.
     f.rect(80,170,1760,125,'#F5F6F4','#D5DAE8',16)
-    f.text(104,205,'USER INTERFACE',20,GRAY)
-    centered(960,220,'SmartToken Workbench',42,1160,BLUE)
-    centered(960,266,'Task & budget   /   Compare routes   /   Choose a route   /   View results',25,1480)
+    for x,label in [(255,'Task and budget'),(725,'Compare routes'),(1195,'Choose a route'),(1665,'View results')]:
+        centered(x,245,label,36,340,BLUE)
+    for x in (450,920,1390):
+        f.line([(x,232),(x+80,232)],True,BLUE)
 
     f.rect(60,390,1800,420,'#FFFFFF','#D5DAE8',16)
     f.text(84,428,'CORE',23,GRAY)
     cards=[
-        (80,'01','Task Planning','LY',['Identify capabilities','Prepare Direct / Split']),
-        (550,'02','Resource Estimates','LLC / YJR',['Predict token usage','Check capability & price']),
-        (1020,'03','Route Optimization','SYH',['Apply budget constraints','Top 3 per objective']),
-        (1490,'04','Workflow Delivery','SYH',['Follow dependencies','Collect outputs & costs']),
+        (80,'01','Task Planning',['Identify capabilities','Plan direct execution','Plan split execution']),
+        (550,'02','Resource Estimates',['Predict token usage','Check model capability','Estimate total cost']),
+        (1020,'03','Route Optimization',['Apply budget constraints','Compare feasible routes','Top 3 per objective']),
+        (1490,'04','Workflow Delivery',['Follow dependencies','Collect step outputs','Record costs']),
     ]
-    for x,num,title,owner,lines in cards:
+    for x,num,title,lines in cards:
         f.rect(x,460,350,220,'#EDF0F7',BLUE,16)
         f.text(x+24,492,num,21,BLUE)
         centered(x+175,535,title,32,320,BLUE)
-        centered(x+175,582,lines[0],22,302)
-        centered(x+175,615,lines[1],22,302)
-        centered(x+175,655,owner,22,302,BLUE)
+        for y,line in zip((582,615,650),lines):
+            centered(x+175,y,line,22,302)
     for x,caption in [(430,'Plan'),(900,'Estimates'),(1370,'Route')]:
         f.line([(x,585),(x+120,585)],True,BLUE)
         centered(x+60,558,caption,22 if caption=='Estimates' else 24,114)
 
     f.line([(255,295),(255,460)],True,BLUE)
-    f.label(255,353,'Task & budget',26)
+    f.label(255,353,'Task and budget',26)
     f.line([(1195,460),(1195,295)],True,BLUE)
     f.label(1195,353,'Recommendations',26)
     f.line([(1665,460),(1665,295)],True,BLUE)
     f.line([(1665,295),(1665,460)],True,BLUE)
-    f.label(1665,353,'Selection / results',26)
+    f.label(1665,353,'Selection and results',26)
 
-    for x,title,detail in [(285,'COST','Lowest full cost'),(825,'BALANCED','Highest Q / C'),(1365,'QUALITY','Highest Q')]:
+    for x,title,detail in [(285,'COST','Lowest full cost'),(825,'BALANCED','Highest Q per dollar'),(1365,'QUALITY','Highest Q')]:
         f.rect(x,716,450,69,'#F5F6F4',None,10)
         centered(x+225,744,title,28,414,BLUE)
         centered(x+225,772,detail,21,414)
 
     f.text(84,848,'DATA',22,GRAY)
-    data=[(80,'Tasks & Dependencies','Task structure / Inputs'),
-          (550,'Model References','Capability / Price / Tokens'),
-          (1020,'Plan Snapshots','Route IDs / Steps / Costs'),
+    data=[(80,'Task Dependencies','Task inputs and links'),
+          (550,'Model References','Capabilities, prices, tokens'),
+          (1020,'Plan Snapshots','Route IDs, steps, costs'),
           (1490,'Model Adapter','Model service interface')]
     for x,title,detail in data:
         f.line([(x+175,810),(x+175,870)],color=BLUE)
