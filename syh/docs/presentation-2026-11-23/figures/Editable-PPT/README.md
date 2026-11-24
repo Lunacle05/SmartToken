@@ -1,6 +1,14 @@
 # Editable architecture and DFD slides
 
-## User-selected layout refinement (latest)
+## Dense technical architecture (latest)
+
+`SmartToken-Technical-Architecture-Editable.pptx` and `../English-PNG/06-Technical-Architecture.png` are the latest requested technical/paper figure. Input leads to ML planning, DL estimates, constrained optimization and selected-plan report delivery. Native objects show an eight-dimension capability vector, Direct and a fork/join task DAG, a model-aware regressor, task/model proxy-cost heatmap, conceptual cost-quality frontier and task-model allocations. Five stage groups can be ungrouped/regrouped; only the five model-family brand marks are raster assets. PNG is 5760 x 3240, rendered from the finalized PPT.
+
+Qwen, Llama, DeepSeek, Gemma and Claude are example families from the **DL catalogue**. The figure separately shows the **routing catalogue** for price, capability and historical quality; these catalogues have different membership. The planner's current Qwen3-8B reference-token basis is explicitly labelled. ML uses local E5 and relevant TF-IDF features, not the DL MiniLM encoder. No PDF/CSV ingestion, measured quality, live Provider execution or measured savings is claimed. See `../ARCHITECTURE_CONTENT_MAP.md` for exact repository sources and scope.
+
+Rebuild using `build_technical_architecture.py`, `build_editable_architecture.mjs --technical`, then `export_visual_architecture.mjs --technical`. Font, package, geometry and first-party import checks are followed by final visual inspection. Full asset URLs and license remain in slide notes.
+
+## Previous USER / CORE / DATA layout refinement
 
 `SmartToken-Architecture-Final-Editable.pptx` and `../English-PNG/05-Reference-Architecture.png` follow the user's latest selected reference: USER / CORE / DATA, with Task Planning, Resource Estimates, Route Optimization and Workflow Delivery. The chosen reference takes precedence over the separate conference-pipeline variant below. Main objects remain editable and grouped; only the two sourced brand marks are embedded images.
 

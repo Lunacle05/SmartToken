@@ -16,5 +16,23 @@
     "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/master/LICENSE",
     "resolved_source": "https://raw.githubusercontent.com/lobehub/lobe-icons/master/LICENSE",
     "bytes": 1064
+  },
+  {
+    "file": "qwen.png",
+    "source": "https://unpkg.com/@lobehub/icons-static-png@2.12.0/light/qwen-color.png",
+    "resolved_source": "https://unpkg.com/@lobehub/icons-static-png@2.12.0/light/qwen-color.png",
+    "bytes": 4809
+  },
+  {
+    "file": "meta.png",
+    "source": "https://unpkg.com/@lobehub/icons-static-png@2.12.0/light/meta-color.png",
+    "resolved_source": "https://unpkg.com/@lobehub/icons-static-png@2.12.0/light/meta-color.png",
+    "bytes": 13478
+  },
+  {
+    "file": "gemma.png",
+    "source": "https://unpkg.com/@lobehub/icons-static-png@2.12.0/light/gemma-color.png",
+    "resolved_source": "https://unpkg.com/@lobehub/icons-static-png@2.12.0/light/gemma-color.png",
+    "bytes": 16826
   }
 ]

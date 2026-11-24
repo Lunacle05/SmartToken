@@ -1,6 +1,6 @@
 # Brand mark credits
 
-Claude and DeepSeek marks are taken from the Lobe Icons static PNG package, version 2.12.0. See `sources.json` for exact source/resolved URLs and `LICENSE` for the retained MIT notice. They identify reference model/provider families and do not imply endorsement, official partnership, catalogue completeness or live execution.
+Claude, DeepSeek, Qwen, Meta and Gemma marks are taken from the Lobe Icons static PNG package, version 2.12.0. The Meta mark denotes the Llama family. See `sources.json` for exact source/resolved URLs and `LICENSE` for the retained MIT notice. They identify reference model/provider families and do not imply endorsement, official partnership, catalogue completeness or live execution.
 
 - https://github.com/lobehub/lobe-icons
 - https://github.com/lobehub/lobe-icons/blob/master/LICENSE
