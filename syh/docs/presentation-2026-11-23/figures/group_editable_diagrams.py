@@ -83,7 +83,11 @@ with ZipFile(source) as archive, ZipFile(output, 'w', ZIP_DEFLATED) as result:
                 element.attrib.pop('noUngrp', None)
             tree = root.find('p:cSld/p:spTree', NS)
             ids = [int(e.get('id')) for e in root.findall('.//p:cNvPr', NS)]
-            regions = visual_regions if '--visual' in sys.argv else architecture_regions if item.filename.endswith('slide1.xml') else dfd_regions
+            research_regions=[('Input',(30,65,230,870)),('ML',(310,65,450,870)),('DL',(810,65,640,870)),('Optimization',(1500,65,390,900))]
+            technical_regions=[('Input',(25,70,185,884)),('ML planning',(250,70,400,884)),('DL estimates',(700,70,455,884)),('Optimization',(1205,70,420,884)),('Delivery',(1675,70,215,884))]
+            if '--refined' in sys.argv:
+                technical_regions=[('Input',(25,70,185,898)),('ML planning',(240,70,420,898)),('DL estimates',(700,70,455,898)),('Optimization',(1195,70,455,898)),('Delivery',(1675,70,215,898))]
+            regions = technical_regions if '--technical' in sys.argv else research_regions if '--research' in sys.argv else visual_regions if '--visual' in sys.argv else architecture_regions if item.filename.endswith('slide1.xml') else dfd_regions
             next_id = max(ids) + 1
             for label, region in regions:
                 group(tree, label, region, next_id)
