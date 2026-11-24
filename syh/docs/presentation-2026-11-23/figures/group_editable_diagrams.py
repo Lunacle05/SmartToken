@@ -83,7 +83,8 @@ with ZipFile(source) as archive, ZipFile(output, 'w', ZIP_DEFLATED) as result:
                 element.attrib.pop('noUngrp', None)
             tree = root.find('p:cSld/p:spTree', NS)
             ids = [int(e.get('id')) for e in root.findall('.//p:cNvPr', NS)]
-            regions = visual_regions if '--visual' in sys.argv else architecture_regions if item.filename.endswith('slide1.xml') else dfd_regions
+            research_regions=[('Input',(30,65,230,870)),('ML',(310,65,450,870)),('DL',(810,65,640,870)),('Optimization',(1500,65,390,900))]
+            regions = research_regions if '--research' in sys.argv else visual_regions if '--visual' in sys.argv else architecture_regions if item.filename.endswith('slide1.xml') else dfd_regions
             next_id = max(ids) + 1
             for label, region in regions:
                 group(tree, label, region, next_id)

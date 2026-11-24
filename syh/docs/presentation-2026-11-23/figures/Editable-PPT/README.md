@@ -1,5 +1,13 @@
 # Editable architecture and DFD slides
 
+## Conference-paper pipeline (preferred, 2026-11-24)
+
+`SmartToken-Research-Pipeline.pptx` and `../English-PNG/04-Research-Pipeline.png` implement the clarified request: Input followed by three algorithm blocks, ML, DL and Optimization. The product UI/workflow/data-layer structure is removed. Native vectors show two ML feature paths, an eight-head capability vector and Direct/Split plan; five candidate model identities, text/structure/model inputs and model-aware MLP; a schematic task-by-model output-token matrix; and reference price/quality, feasibility filtering and three strategy rankings. Capability labels belong to ML, token prediction belongs to DL, costs derive from token estimates and prices, and Q remains historical reference data. Matrix cells carry symbols rather than invented experimental values.
+
+The four columns are native editable PowerPoint groups. PNG is 5760 x 3240, rendered from the finalized grouped PPTX. Source checks: `llc/dl/model.py` for model-aware output-token regression and model embeddings, `llc/dl/dimensions.py` for capability vocabulary, and `llc/dl/features_v2.py` for structural features. Networks, vectors, tasks and route paths are illustrations rather than an assertion that every pictured node equals a trained unit or a current live execution step.
+
+Rebuild with `build_research_pipeline.py`, `build_editable_architecture.mjs --research`, then `export_visual_architecture.mjs --research`. Keep runtime environment variables as below and select fresh final filenames for a new revision. Final package, geometry, font-policy and first-party import checks pass; the final grouped file was reimported and rendered, with four groups, no raster pictures and no grouping locks.
+
 ## Illustrated architecture (2026-11-24)
 
 `SmartToken-Architecture-Illustrated.pptx` is the new illustrated, one-slide architecture. The matching report image is `../English-PNG/03-Visual-Architecture.png` (5760 x 3240), rendered directly from the validated grouped PPTX. It replaces repeated prose with capability chips, Direct/Split task graphs, a five-model candidate pool, a schematic model-aware MLP, three sets of ranked route diagrams, model chips and output/cost document icons. Blue/white remains dominant; model identities and flow types use restrained theme colors.

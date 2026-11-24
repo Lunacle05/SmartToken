@@ -14,14 +14,15 @@ const python = path.join(runtime, 'python/python.exe');
 const { Presentation, PresentationFile } = await import(pathToFileURL(path.join(runtime, 'node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs')).href);
 const { finalizePresentation } = await import(pathToFileURL(path.join(skill, 'container_tools/artifact_tool_utils.mjs')).href);
 const visual = process.argv.includes('--visual');
-const build = path.join(repo, visual ? 'syh/logs/editable-visual-architecture' : 'syh/logs/editable-architecture');
+const research = process.argv.includes('--research');
+const build = path.join(repo, research ? 'syh/logs/research-pipeline' : visual ? 'syh/logs/editable-visual-architecture' : 'syh/logs/editable-architecture');
 const out = path.join(here, 'Editable-PPT');
 await fs.mkdir(build, { recursive: true });
 await fs.mkdir(out, { recursive: true });
 const dataFile = path.join(build, 'source.json');
 const both = process.argv.includes('--both');
 const presentation = Presentation.create({ slideSize: { width: 1920, height: 1080 } });
-for (const diagram of visual ? ['03-Visual-Architecture'] : both ? ['01-System-Architecture', '02-Level-1-DFD'] : ['01-System-Architecture']) {
+for (const diagram of research ? ['04-Research-Pipeline'] : visual ? ['03-Visual-Architecture'] : both ? ['01-System-Architecture', '02-Level-1-DFD'] : ['01-System-Architecture']) {
 execFileSync(python, [path.join(here, 'editable_architecture_source.py'), path.join(repo, `syh/logs/english-diagrams/${diagram}.svg`), dataFile]);
 const data = JSON.parse(await fs.readFile(dataFile, 'utf8'));
 const slide = presentation.slides.add();
@@ -79,8 +80,8 @@ await fs.writeFile(path.join(build, `${diagram}-preview.png`), new Uint8Array(aw
 const candidatePath = path.join(build, 'candidate.pptx');
 await (await PresentationFile.exportPptx(presentation)).save(candidatePath);
 const groupedPath = path.join(build, 'grouped.pptx');
-execFileSync(python, [path.join(here, 'group_editable_diagrams.py'), candidatePath, groupedPath, ...(visual ? ['--visual'] : [])]);
-const finalPath = path.join(out, visual ? 'SmartToken-Architecture-Illustrated.pptx' : both ? 'SmartToken-Architecture-DFD-Editable-Grouped.pptx' : 'SmartToken-System-Architecture-Editable-Grouped.pptx');
+execFileSync(python, [path.join(here, 'group_editable_diagrams.py'), candidatePath, groupedPath, ...(research ? ['--research'] : visual ? ['--visual'] : [])]);
+const finalPath = path.join(out, research ? 'SmartToken-Research-Pipeline.pptx' : visual ? 'SmartToken-Architecture-Illustrated.pptx' : both ? 'SmartToken-Architecture-DFD-Editable-Grouped.pptx' : 'SmartToken-System-Architecture-Editable-Grouped.pptx');
 const result = await finalizePresentation({ workspaceDir: repo, candidatePath: groupedPath, finalPath,
   pythonExecutable: python,
   integrityValidatorPath: path.join(skill, 'container_tools/inspect_presentation_package_integrity.py'),
