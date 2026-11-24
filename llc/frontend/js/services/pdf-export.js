@@ -53,7 +53,7 @@ function assemblePdf(canvases) {
 
   const count = canvases.length;
   const maxObj = 2 + count * 3;
-  append('%PDF-1.4\n%SmartSpace PDF exporter\n');
+  append('%PDF-1.4\n%SmartToken PDF exporter\n');
   beginObject(1);
   append('<< /Type /Catalog /Pages 2 0 R >>');
   endObject();
@@ -105,7 +105,7 @@ function renderReportPages(report, logoImage) {
     ctx.fillRect(0,0,PW,PH);
     if (logoImage) ctx.drawImage(logoImage, M, 19, 124, 35);
     else {
-      ctx.fillStyle='#202228'; setFont(18,700); ctx.fillText('SmartSpace',M,39);
+      ctx.fillStyle='#202228'; setFont(18,700); ctx.fillText('SmartToken',M,39);
     }
     ctx.strokeStyle = '#ebedf0'; ctx.lineWidth = .8;
     ctx.beginPath(); ctx.moveTo(M,61); ctx.lineTo(PW-M,61); ctx.stroke();
@@ -199,7 +199,7 @@ function renderReportPages(report, logoImage) {
 
   drawLines('OPTIMIZATION REPORT',{size:9,weight:700,color:'#90959e',lineHeight:16,after:15});
   drawLines(report.title,{size:23,weight:700,color:'#202329',lineHeight:31,after:14});
-  drawLines(`SmartSpace  /  ${report.scenario||'通用对话'}  /  ${formatDate(report.createdAt)}`,
+  drawLines(`SmartToken  /  ${report.scenario||'通用对话'}  /  ${formatDate(report.createdAt)}`,
     {size:10,color:'#9ba1a9',lineHeight:18,after:13});
   const sourceNote=report.source==='example'
     ? '演示样例 · 所有数值均为虚构示意，不能用作客户决策依据。'
@@ -269,14 +269,14 @@ function renderReportPages(report, logoImage) {
     c.strokeStyle='#eceef1';c.lineWidth=.7;
     c.beginPath();c.moveTo(M,PH-39);c.lineTo(PW-M,PH-39);c.stroke();
     c.fillStyle='#a1a6ae';c.font=`9px ${FONT}`;
-    c.fillText('SmartSpace  ·  Quality first. Token smart.',M,PH-23);
+    c.fillText('SmartToken  ·  Quality first. Token smart.',M,PH-23);
     const pageNumber=`${index+1} / ${pages.length}`;
     c.fillText(pageNumber,PW-M-c.measureText(pageNumber).width,PH-23);
   });
   return pages;
 }
 async function loadWordmark() {
-  const url=new URL('../../assets/smartspace-wordmark.png',import.meta.url).href;
+  const url=new URL('../../assets/smarttoken-wordmark.svg',import.meta.url).href;
   const img=new Image();
   img.crossOrigin='anonymous';  // also works if logo is hosted on a separate static origin
   img.src=url;

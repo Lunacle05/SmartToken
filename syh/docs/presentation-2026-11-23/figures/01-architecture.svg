@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect x="0" y="0" width="1920" height="1080" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="70" y="77" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="46" fill="#2F4380" text-anchor="start">SmartToken · 整体架构</text>
+<text x="72" y="122" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="23" fill="#191919" text-anchor="start">概念模块视图  /  从任务理解到可解释的路径选择与交付</text>
+<rect x="70" y="165" width="1780" height="150" rx="16" fill="#F5F6F4" stroke="#D5DAE8" stroke-width="2"/>
+<text x="100" y="202" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="24" fill="#191919" text-anchor="start">交互层</text>
+<text x="960" y="229" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="34" fill="#2F4380" text-anchor="middle">SmartToken 工作台</text>
+<text x="960" y="275" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="25" fill="#191919" text-anchor="middle">任务与约束输入     ·     三类路径比较     ·     用户选路     ·     结果与费用展示</text>
+<rect x="70" y="385" width="1780" height="355" rx="16" fill="#FFFFFF" stroke="#D5DAE8" stroke-width="2"/>
+<text x="100" y="425" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="24" fill="#191919" text-anchor="start">应用层</text>
+<rect x="120" y="465" width="340" height="180" rx="14" fill="#EDF0F7" stroke="#2F4380" stroke-width="2"/>
+<text x="290" y="512" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="28" fill="#2F4380" text-anchor="middle">01  理解与规划</text>
+<text x="290" y="555" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="25" fill="#2F4380" text-anchor="middle">LY</text>
+<text x="290" y="604" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="21" fill="#191919" text-anchor="middle">能力识别 / Direct与Split</text>
+<rect x="550" y="465" width="340" height="180" rx="14" fill="#EDF0F7" stroke="#2F4380" stroke-width="2"/>
+<text x="720" y="512" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="28" fill="#2F4380" text-anchor="middle">02  资源与候选</text>
+<text x="720" y="555" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="25" fill="#2F4380" text-anchor="middle">LLC · YJR</text>
+<text x="720" y="604" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="21" fill="#191919" text-anchor="middle">Token预测 / 模型能力与价格</text>
+<rect x="980" y="465" width="340" height="180" rx="14" fill="#EDF0F7" stroke="#2F4380" stroke-width="2"/>
+<text x="1150" y="512" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="28" fill="#2F4380" text-anchor="middle">03  路径优化</text>
+<text x="1150" y="555" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="25" fill="#2F4380" text-anchor="middle">SYH</text>
+<text x="1150" y="604" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="21" fill="#191919" text-anchor="middle">预算约束 / 三目标各Top 3</text>
+<rect x="1410" y="465" width="340" height="180" rx="14" fill="#EDF0F7" stroke="#2F4380" stroke-width="2"/>
+<text x="1580" y="512" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="28" fill="#2F4380" text-anchor="middle">04  工作流交付</text>
+<text x="1580" y="555" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="25" fill="#2F4380" text-anchor="middle">SYH</text>
+<text x="1580" y="604" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="21" fill="#191919" text-anchor="middle">依赖调度 / 产物与费用汇总</text>
+<polyline points="460,555 550,555" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<polyline points="538.12984377594,560.3008858897745 550,555 538.12984377594,549.6991141102255" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<rect x="459.0" y="521" width="92.00000000000001" height="28" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="505" y="538" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="18" fill="#191919" text-anchor="middle">任务计划</text>
+<polyline points="890,555 980,555" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<polyline points="968.12984377594,560.3008858897745 980,555 968.12984377594,549.6991141102255" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<rect x="889.0" y="521" width="92.00000000000001" height="28" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="935" y="538" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="18" fill="#191919" text-anchor="middle">资源估计</text>
+<polyline points="1320,555 1410,555" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<polyline points="1398.12984377594,560.3008858897745 1410,555 1398.12984377594,549.6991141102255" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<rect x="1319.0" y="521" width="92.00000000000001" height="28" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="1365" y="538" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="18" fill="#191919" text-anchor="middle">所选路径</text>
+<polyline points="290,315 290,465" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<polyline points="284.6991141102256,453.12984377594 290,465 295.3008858897744,453.12984377594" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<rect x="224.248046875" y="336" width="131.50390625" height="32" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="290" y="357" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="22" fill="#191919" text-anchor="middle">任务 / 约束</text>
+<polyline points="1150,465 1150,315" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<polyline points="1155.3008858897745,326.87015622406 1150,315 1144.6991141102255,326.87015622406" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<rect x="1096.0" y="336" width="108.0" height="32" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="1150" y="357" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="22" fill="#191919" text-anchor="middle">推荐方案</text>
+<polyline points="1580,465 1580,315" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<polyline points="1585.3008858897745,326.87015622406 1580,315 1574.6991141102255,326.87015622406" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<polyline points="1580,315 1580,465" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<polyline points="1574.6991141102255,453.12984377594 1580,465 1585.3008858897745,453.12984377594" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<rect x="1492.248046875" y="336" width="175.50390625" height="32" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="1580" y="357" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="22" fill="#191919" text-anchor="middle">选路 / 交付交互</text>
+<text x="960" y="701" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="24" fill="#2F4380" text-anchor="middle">省钱：完整费用最低       均衡：历史质量参考 / 费用最高       质量：历史质量参考最高</text>
+<text x="100" y="800" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="24" fill="#191919" text-anchor="start">数据与接口</text>
+<rect x="120" y="835" width="340" height="105" rx="10" fill="#EDF0F7" stroke="#BFC7DD" stroke-width="2"/>
+<text x="290" y="875" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="26" fill="#2F4380" text-anchor="middle">任务与依赖数据</text>
+<text x="290" y="914" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="21" fill="#191919" text-anchor="middle">任务结构 / 输入要求</text>
+<polyline points="290,835 290,740" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<rect x="550" y="835" width="340" height="105" rx="10" fill="#EDF0F7" stroke="#BFC7DD" stroke-width="2"/>
+<text x="720" y="875" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="26" fill="#2F4380" text-anchor="middle">模型与历史参考</text>
+<text x="720" y="914" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="21" fill="#191919" text-anchor="middle">能力 / 价格 / Token统计</text>
+<polyline points="720,835 720,740" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<rect x="980" y="835" width="340" height="105" rx="10" fill="#EDF0F7" stroke="#BFC7DD" stroke-width="2"/>
+<text x="1150" y="875" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="26" fill="#2F4380" text-anchor="middle">方案与结果快照</text>
+<text x="1150" y="914" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="21" fill="#191919" text-anchor="middle">路径标识 / 步骤与费用</text>
+<polyline points="1150,835 1150,740" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<rect x="1410" y="835" width="340" height="105" rx="10" fill="#EDF0F7" stroke="#BFC7DD" stroke-width="2"/>
+<text x="1580" y="875" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="26" fill="#2F4380" text-anchor="middle">模型服务接口</text>
+<text x="1580" y="914" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="21" fill="#191919" text-anchor="middle">Adapter / 可扩展执行边界</text>
+<polyline points="1580,835 1580,740" fill="none" stroke="#2F4380" stroke-width="2.5"/>
+<polyline points="70,1005 1850,1005" fill="none" stroke="#D5DAE8" stroke-width="2.5"/>
+<text x="72" y="1043" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="20" fill="#191919" text-anchor="start">模块说明图：连线表示模块交互；详细数据名称与存储读写见DFD。</text>
+<text x="1848" y="1043" font-family="Microsoft YaHei, sans-serif" font-weight="700" font-size="20" fill="#191919" text-anchor="end">SmartToken / SYH</text>
+</svg>

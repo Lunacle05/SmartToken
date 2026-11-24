@@ -1,4 +1,4 @@
-/* SmartSpace conversation page — index.html */
+/* SmartToken conversation page — index.html */
 import { icon } from '../core/icons.js';
 import { getSearchParams } from '../core/utils.js';
 import { safeInlineMarkdown } from '../core/markdown.js';
@@ -11,19 +11,29 @@ import { headerActions, showToast, renderSidebarHistory } from '../components/sh
 
 const QUICK_STARTS = [
   {
-    title:'优化客服回答',
-    subtitle:'缩短回复，同时保留解决问题的能力',
-    prompt:'请制定一个客服回答优化方案，并整理成可交付的报告。'
+    title:'客服回答优化',
+    subtitle:'回复模板、转交规则与验收用例',
+    prompt:'请为校园二手书平台设计客服方案：规则为付款后48小时内发货，未发货可取消，已发货需联系人工。请给出回复模板、分流流程和验收用例。'
   },
   {
     title:'编程与复利计算',
-    subtitle:'观察不同模型如何分工',
-    prompt:'请用 Python 编写复利程序，再计算本金100、利率10%、2期后的金额。'
+    subtitle:'程序、逐年金额与计算检查',
+    prompt:'请用Python编写复利计算程序，再计算本金2000、年利率5%、3年后的金额。'
   },
   {
-    title:'销售增长分析',
-    subtitle:'比较预计费用、质量与节省依据',
-    prompt:'计算销售额从100增长到120的增长率，并解释结果。'
+    title:'销售数据分析',
+    subtitle:'汇总、增长率与经营建议',
+    prompt:'请分析季度销售额[120,150,180,210]，计算总额、平均值和首末增长率，并整理经营建议。'
+  },
+  {
+    title:'数据清洗与排序',
+    subtitle:'可运行代码、去重结果与校验',
+    prompt:'请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。'
+  },
+  {
+    title:'盈亏平衡测算',
+    subtitle:'成本模型、临界销量与利润',
+    prompt:'请计算固定成本12000、单价80、单位变动成本30时的盈亏平衡销量，并计算销量300时的利润。'
   }
 ];
 
@@ -45,7 +55,7 @@ function buildMessage(message) {
   row.innerHTML=`
     <div class="assistant-avatar"><img src="./assets/smartspace-mark.png" alt="" /></div>
     <div class="assistant-content">
-      <div class="assistant-name">SmartSpace</div>
+      <div class="assistant-name">SmartToken</div>
       <div class="assistant-text"></div>
       <div class="assistant-controls">
         <button class="btn copy-reply" type="button">${icon('copy',{size:'small'})} 复制内容</button>
@@ -105,7 +115,7 @@ function renderChat() {
   if(busy) {
     const typing=document.createElement('div');
     typing.className='message message-assistant';
-    typing.innerHTML='<div class="assistant-avatar"><img src="./assets/smartspace-mark.png" alt="" /></div><div class="assistant-content"><div class="assistant-name">SmartSpace</div><div class="typing" aria-label="正在生成回复"><span></span><span></span><span></span></div></div>';
+    typing.innerHTML='<div class="assistant-avatar"><img src="./assets/smartspace-mark.png" alt="" /></div><div class="assistant-content"><div class="assistant-name">SmartToken</div><div class="typing" aria-label="正在生成回复"><span></span><span></span><span></span></div></div>';
     messagesNode.append(typing);
   }
   const prior=document.getElementById('prior-report');
@@ -177,7 +187,7 @@ export function initChatPage() {
     <div class="chat-page">
       <div class="chat-scroller" id="chat-scroller">
         <section class="welcome" id="chat-welcome" aria-label="欢迎页面">
-          <div class="welcome-mark"><img src="./assets/smartspace-mark.png" alt="SmartSpace" /></div>
+          <div class="welcome-mark"><img src="./assets/smartspace-mark.png" alt="SmartToken" /></div>
           <div class="eyebrow" style="margin-bottom:16px">QUALITY FIRST · TOKEN SMART</div>
           <h1><span class="intro-line">让每一次好回答，</span><span class="intro-line">都更高效。</span></h1>
           <p>输入任务，比较省钱、均衡、质量三类推荐，每类最多三条模型路径。选择路径后查看任务结果与费用对比。</p>

@@ -55,7 +55,7 @@ export function reportToMarkdown(report) {
   return [
     `# ${r.title}`,
     '',
-    '> SmartSpace · Optimization Report',
+    '> SmartToken · Optimization Report',
     '',
     `- 报告编号：${r.id}`,
     `- 生成时间：${formatDate(r.createdAt)}`,
@@ -104,7 +104,7 @@ export function reportToMarkdown(report) {
     ...analysisAppendix(r),
     '---',
     '',
-    '© SmartSpace · Quality first. Token smart.',
+    '© SmartToken · Quality first. Token smart.',
     ''
   ].join('\n');
 }

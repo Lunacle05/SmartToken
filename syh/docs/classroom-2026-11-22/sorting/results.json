@@ -1,0 +1,602 @@
+{
+  "f41c4125c3a89a3f": {
+    "demo_version": "1.0",
+    "plan_id": "demo-3f3f6abc60bb9efee8c318b8",
+    "route_id": "f41c4125c3a89a3f",
+    "status": "simulated",
+    "execution_mode": "simulation_only",
+    "original_prompt": "请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+    "selected_route": {
+      "rank": 1,
+      "label": "当前偏好推荐",
+      "plan_type": "direct",
+      "steps": [
+        {
+          "subtask_id": "DIRECT",
+          "model_id": "deepseek-r1-distill-qwen-7b",
+          "provider": "offline_history_only",
+          "function": "请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+          "dimensions": [
+            "coding",
+            "math"
+          ],
+          "quality_unscored": false,
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 16,
+          "output_tokens_est": 1157,
+          "base_task_cost_est_usd": 0.00011633999999999999,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "coding",
+              "score": 0.5258511979823455,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            },
+            {
+              "dimension": "math",
+              "score": 0.8320610687022901,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 0.00011633999999999999,
+      "overhead_cost_est_usd": 0.0,
+      "estimated_quality": 0.5258511979823455,
+      "quality_definition": "bottleneck_0_1",
+      "quality_per_usd": 4519.951847879883,
+      "efficiency_status": "finite",
+      "quality_evidence_status": "configured",
+      "answer_quality_verified": false,
+      "route_id": "f41c4125c3a89a3f",
+      "comparison": {
+        "estimated_saving_usd": 9.177199999999989e-05,
+        "estimated_saving_percent": 44.09740908741444,
+        "quality_proxy_difference": -0.02522068095838592
+      }
+    },
+    "trace": [
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "deepseek-r1-distill-qwen-7b",
+        "function": "请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+        "depends_on": [],
+        "status": "simulated",
+        "input_tokens_est": 16,
+        "output_tokens_est": 1157,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "values = [8, 3, 8, 1, 5, 3]\nclean = sorted(set(values))\nprint(clean)\nprint(sum(clean))\nprint(sum(clean) / len(clean))\n\n去重升序：[1, 3, 5, 8]\n元素数：4\n总和：17\n平均值：4.2500\n检查：相邻值严格递增；输出集合与输入集合相同。",
+        "simulated_context": {}
+      }
+    ],
+    "example_answer": "values = [8, 3, 8, 1, 5, 3]\nclean = sorted(set(values))\nprint(clean)\nprint(sum(clean))\nprint(sum(clean) / len(clean))\n\n去重升序：[1, 3, 5, 8]\n元素数：4\n总和：17\n平均值：4.2500\n检查：相邻值严格递增；输出集合与输入集合相同。",
+    "answer_source": "deterministic_sorting_template",
+    "estimated_cost_usd": 0.00011633999999999999,
+    "comparison": {
+      "estimated_saving_usd": 9.177199999999989e-05,
+      "estimated_saving_percent": 44.09740908741444,
+      "quality_proxy_difference": -0.02522068095838592
+    },
+    "baseline": {
+      "label": "固定较强模型直接完成同一任务（预计）",
+      "model_id": "qwen3-8b",
+      "estimated_cost_usd": 0.00020811199999999988,
+      "quality_proxy": 0.5510718789407314,
+      "selection_basis": "所需能力历史短板分最高的单一模型；费用同一价格/预测口径"
+    },
+    "actual_cost_usd": null,
+    "actual_quality": null,
+    "api_calls": 0,
+    "quality_verified": false,
+    "artifact_provenance": "authored_or_deterministic_example",
+    "artifact_inputs": {
+      "values": [
+        "8",
+        "3",
+        "8",
+        "1",
+        "5",
+        "3"
+      ]
+    },
+    "artifact_version": "classroom-artifacts-v2",
+    "real_execution": {
+      "enabled": false,
+      "adapter": null,
+      "key_configured": false,
+      "note": "真实执行接入口保留；后续通过服务器配置接入，Demo 不读取或使用 API Key。"
+    }
+  },
+  "e85208666c6f5546": {
+    "demo_version": "1.0",
+    "plan_id": "demo-3f3f6abc60bb9efee8c318b8",
+    "route_id": "e85208666c6f5546",
+    "status": "simulated",
+    "execution_mode": "simulation_only",
+    "original_prompt": "请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+    "selected_route": {
+      "rank": 2,
+      "label": "备选 2",
+      "plan_type": "split",
+      "steps": [
+        {
+          "subtask_id": "T1",
+          "model_id": "gemma-2-9b-it",
+          "provider": "offline_history_only",
+          "function": "编写去重排序程序：请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+          "dimensions": [
+            "coding"
+          ],
+          "quality_unscored": false,
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 20,
+          "output_tokens_est": 120,
+          "base_task_cost_est_usd": 4.720000000000001e-06,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "coding",
+              "score": 0.6317780580075663,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        },
+        {
+          "subtask_id": "T2",
+          "model_id": "deepseek-r1-distill-qwen-7b",
+          "provider": "offline_history_only",
+          "function": "检查去重后的统计结果：请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+          "dimensions": [
+            "math"
+          ],
+          "quality_unscored": false,
+          "depends_on": [
+            "T1"
+          ],
+          "input_refs": [
+            "original_prompt",
+            "T1.output"
+          ],
+          "input_tokens_est": 140,
+          "output_tokens_est": 1157,
+          "base_task_cost_est_usd": 0.00011649999999999999,
+          "context_cost_est_usd": 4.800000000000301e-06,
+          "quality_evidence": [
+            {
+              "dimension": "math",
+              "score": 0.8320610687022901,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 0.0001260200000000003,
+      "overhead_cost_est_usd": 4.800000000000301e-06,
+      "estimated_quality": 0.6317780580075663,
+      "quality_definition": "bottleneck_0_1",
+      "quality_per_usd": 5013.315807074789,
+      "efficiency_status": "finite",
+      "quality_evidence_status": "configured",
+      "answer_quality_verified": false,
+      "route_id": "e85208666c6f5546",
+      "comparison": {
+        "estimated_saving_usd": 8.209199999999958e-05,
+        "estimated_saving_percent": 39.44606750211407,
+        "quality_proxy_difference": 0.08070617906683486
+      }
+    },
+    "trace": [
+      {
+        "subtask_id": "T1",
+        "model_id": "gemma-2-9b-it",
+        "function": "编写去重排序程序：请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+        "depends_on": [],
+        "status": "simulated",
+        "input_tokens_est": 20,
+        "output_tokens_est": 120,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "values = [8, 3, 8, 1, 5, 3]\nclean = sorted(set(values))\nprint(clean)\nprint(sum(clean))\nprint(sum(clean) / len(clean))",
+        "simulated_context": {}
+      },
+      {
+        "subtask_id": "T2",
+        "model_id": "deepseek-r1-distill-qwen-7b",
+        "function": "检查去重后的统计结果：请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+        "depends_on": [
+          "T1"
+        ],
+        "status": "simulated",
+        "input_tokens_est": 140,
+        "output_tokens_est": 1157,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "去重升序：[1, 3, 5, 8]\n元素数：4\n总和：17\n平均值：4.2500\n检查：相邻值严格递增；输出集合与输入集合相同。",
+        "simulated_context": {
+          "T1": "values = [8, 3, 8, 1, 5, 3]\nclean = sorted(set(values))\nprint(clean)\nprint(sum(clean))\nprint(sum(clean) / len(clean))"
+        }
+      }
+    ],
+    "example_answer": "values = [8, 3, 8, 1, 5, 3]\nclean = sorted(set(values))\nprint(clean)\nprint(sum(clean))\nprint(sum(clean) / len(clean))\n\n去重升序：[1, 3, 5, 8]\n元素数：4\n总和：17\n平均值：4.2500\n检查：相邻值严格递增；输出集合与输入集合相同。",
+    "answer_source": "deterministic_sorting_template",
+    "estimated_cost_usd": 0.0001260200000000003,
+    "comparison": {
+      "estimated_saving_usd": 8.209199999999958e-05,
+      "estimated_saving_percent": 39.44606750211407,
+      "quality_proxy_difference": 0.08070617906683486
+    },
+    "baseline": {
+      "label": "固定较强模型直接完成同一任务（预计）",
+      "model_id": "qwen3-8b",
+      "estimated_cost_usd": 0.00020811199999999988,
+      "quality_proxy": 0.5510718789407314,
+      "selection_basis": "所需能力历史短板分最高的单一模型；费用同一价格/预测口径"
+    },
+    "actual_cost_usd": null,
+    "actual_quality": null,
+    "api_calls": 0,
+    "quality_verified": false,
+    "artifact_provenance": "authored_or_deterministic_example",
+    "artifact_inputs": {
+      "values": [
+        "8",
+        "3",
+        "8",
+        "1",
+        "5",
+        "3"
+      ]
+    },
+    "artifact_version": "classroom-artifacts-v2",
+    "real_execution": {
+      "enabled": false,
+      "adapter": null,
+      "key_configured": false,
+      "note": "真实执行接入口保留；后续通过服务器配置接入，Demo 不读取或使用 API Key。"
+    }
+  },
+  "09e6c8dd204f8a76": {
+    "demo_version": "1.0",
+    "plan_id": "demo-3f3f6abc60bb9efee8c318b8",
+    "route_id": "09e6c8dd204f8a76",
+    "status": "simulated",
+    "execution_mode": "simulation_only",
+    "original_prompt": "请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+    "selected_route": {
+      "rank": 3,
+      "label": "备选 3",
+      "plan_type": "split",
+      "steps": [
+        {
+          "subtask_id": "T1",
+          "model_id": "llama-3.1-8b-instruct",
+          "provider": "offline_history_only",
+          "function": "编写去重排序程序：请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+          "dimensions": [
+            "coding"
+          ],
+          "quality_unscored": false,
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 22,
+          "output_tokens_est": 234,
+          "base_task_cost_est_usd": 5.010000000000001e-06,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "coding",
+              "score": 0.6153846153846154,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        },
+        {
+          "subtask_id": "T2",
+          "model_id": "deepseek-r1-distill-qwen-7b",
+          "provider": "offline_history_only",
+          "function": "检查去重后的统计结果：请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+          "dimensions": [
+            "math"
+          ],
+          "quality_unscored": false,
+          "depends_on": [
+            "T1"
+          ],
+          "input_refs": [
+            "original_prompt",
+            "T1.output"
+          ],
+          "input_tokens_est": 254,
+          "output_tokens_est": 1157,
+          "base_task_cost_est_usd": 0.00011649999999999999,
+          "context_cost_est_usd": 9.360000000000588e-06,
+          "quality_evidence": [
+            {
+              "dimension": "math",
+              "score": 0.8320610687022901,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 0.00013087000000000057,
+      "overhead_cost_est_usd": 9.360000000000588e-06,
+      "estimated_quality": 0.6153846153846154,
+      "quality_definition": "bottleneck_0_1",
+      "quality_per_usd": 4702.258847593892,
+      "efficiency_status": "finite",
+      "quality_evidence_status": "configured",
+      "answer_quality_verified": false,
+      "route_id": "09e6c8dd204f8a76",
+      "comparison": {
+        "estimated_saving_usd": 7.724199999999931e-05,
+        "estimated_saving_percent": 37.11559160452033,
+        "quality_proxy_difference": 0.06431273644388402
+      }
+    },
+    "trace": [
+      {
+        "subtask_id": "T1",
+        "model_id": "llama-3.1-8b-instruct",
+        "function": "编写去重排序程序：请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+        "depends_on": [],
+        "status": "simulated",
+        "input_tokens_est": 22,
+        "output_tokens_est": 234,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "values = [8, 3, 8, 1, 5, 3]\nclean = sorted(set(values))\nprint(clean)\nprint(sum(clean))\nprint(sum(clean) / len(clean))",
+        "simulated_context": {}
+      },
+      {
+        "subtask_id": "T2",
+        "model_id": "deepseek-r1-distill-qwen-7b",
+        "function": "检查去重后的统计结果：请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+        "depends_on": [
+          "T1"
+        ],
+        "status": "simulated",
+        "input_tokens_est": 254,
+        "output_tokens_est": 1157,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "去重升序：[1, 3, 5, 8]\n元素数：4\n总和：17\n平均值：4.2500\n检查：相邻值严格递增；输出集合与输入集合相同。",
+        "simulated_context": {
+          "T1": "values = [8, 3, 8, 1, 5, 3]\nclean = sorted(set(values))\nprint(clean)\nprint(sum(clean))\nprint(sum(clean) / len(clean))"
+        }
+      }
+    ],
+    "example_answer": "values = [8, 3, 8, 1, 5, 3]\nclean = sorted(set(values))\nprint(clean)\nprint(sum(clean))\nprint(sum(clean) / len(clean))\n\n去重升序：[1, 3, 5, 8]\n元素数：4\n总和：17\n平均值：4.2500\n检查：相邻值严格递增；输出集合与输入集合相同。",
+    "answer_source": "deterministic_sorting_template",
+    "estimated_cost_usd": 0.00013087000000000057,
+    "comparison": {
+      "estimated_saving_usd": 7.724199999999931e-05,
+      "estimated_saving_percent": 37.11559160452033,
+      "quality_proxy_difference": 0.06431273644388402
+    },
+    "baseline": {
+      "label": "固定较强模型直接完成同一任务（预计）",
+      "model_id": "qwen3-8b",
+      "estimated_cost_usd": 0.00020811199999999988,
+      "quality_proxy": 0.5510718789407314,
+      "selection_basis": "所需能力历史短板分最高的单一模型；费用同一价格/预测口径"
+    },
+    "actual_cost_usd": null,
+    "actual_quality": null,
+    "api_calls": 0,
+    "quality_verified": false,
+    "artifact_provenance": "authored_or_deterministic_example",
+    "artifact_inputs": {
+      "values": [
+        "8",
+        "3",
+        "8",
+        "1",
+        "5",
+        "3"
+      ]
+    },
+    "artifact_version": "classroom-artifacts-v2",
+    "real_execution": {
+      "enabled": false,
+      "adapter": null,
+      "key_configured": false,
+      "note": "真实执行接入口保留；后续通过服务器配置接入，Demo 不读取或使用 API Key。"
+    }
+  },
+  "639a0bbaf4777e7d": {
+    "demo_version": "1.0",
+    "plan_id": "demo-3f3f6abc60bb9efee8c318b8",
+    "route_id": "639a0bbaf4777e7d",
+    "status": "simulated",
+    "execution_mode": "simulation_only",
+    "original_prompt": "请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+    "selected_route": {
+      "rank": 2,
+      "label": "备选 2",
+      "plan_type": "split",
+      "steps": [
+        {
+          "subtask_id": "T1",
+          "model_id": "gemma-2-9b-it",
+          "provider": "offline_history_only",
+          "function": "编写去重排序程序：请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+          "dimensions": [
+            "coding"
+          ],
+          "quality_unscored": false,
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 20,
+          "output_tokens_est": 120,
+          "base_task_cost_est_usd": 4.720000000000001e-06,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "coding",
+              "score": 0.6317780580075663,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        },
+        {
+          "subtask_id": "T2",
+          "model_id": "qwen3-8b",
+          "provider": "offline_history_only",
+          "function": "检查去重后的统计结果：请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+          "dimensions": [
+            "math"
+          ],
+          "quality_unscored": false,
+          "depends_on": [
+            "T1"
+          ],
+          "input_refs": [
+            "original_prompt",
+            "T1.output"
+          ],
+          "input_tokens_est": 140,
+          "output_tokens_est": 1504,
+          "base_task_cost_est_usd": 0.0002082519999999999,
+          "context_cost_est_usd": 4.2000000000002495e-06,
+          "quality_evidence": [
+            {
+              "dimension": "math",
+              "score": 0.9185750636132316,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 0.00021717200000000015,
+      "overhead_cost_est_usd": 4.2000000000002495e-06,
+      "estimated_quality": 0.6317780580075663,
+      "quality_definition": "bottleneck_0_1",
+      "quality_per_usd": 2909.113780816891,
+      "efficiency_status": "finite",
+      "quality_evidence_status": "configured",
+      "answer_quality_verified": false,
+      "route_id": "639a0bbaf4777e7d",
+      "comparison": {
+        "estimated_saving_usd": -9.06000000000027e-06,
+        "estimated_saving_percent": -4.353425078803854,
+        "quality_proxy_difference": 0.08070617906683486
+      }
+    },
+    "trace": [
+      {
+        "subtask_id": "T1",
+        "model_id": "gemma-2-9b-it",
+        "function": "编写去重排序程序：请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+        "depends_on": [],
+        "status": "simulated",
+        "input_tokens_est": 20,
+        "output_tokens_est": 120,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "values = [8, 3, 8, 1, 5, 3]\nclean = sorted(set(values))\nprint(clean)\nprint(sum(clean))\nprint(sum(clean) / len(clean))",
+        "simulated_context": {}
+      },
+      {
+        "subtask_id": "T2",
+        "model_id": "qwen3-8b",
+        "function": "检查去重后的统计结果：请用Python将数据[8,3,8,1,5,3]去重并升序排序，再计算去重后的总和与平均值。",
+        "depends_on": [
+          "T1"
+        ],
+        "status": "simulated",
+        "input_tokens_est": 140,
+        "output_tokens_est": 1504,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "去重升序：[1, 3, 5, 8]\n元素数：4\n总和：17\n平均值：4.2500\n检查：相邻值严格递增；输出集合与输入集合相同。",
+        "simulated_context": {
+          "T1": "values = [8, 3, 8, 1, 5, 3]\nclean = sorted(set(values))\nprint(clean)\nprint(sum(clean))\nprint(sum(clean) / len(clean))"
+        }
+      }
+    ],
+    "example_answer": "values = [8, 3, 8, 1, 5, 3]\nclean = sorted(set(values))\nprint(clean)\nprint(sum(clean))\nprint(sum(clean) / len(clean))\n\n去重升序：[1, 3, 5, 8]\n元素数：4\n总和：17\n平均值：4.2500\n检查：相邻值严格递增；输出集合与输入集合相同。",
+    "answer_source": "deterministic_sorting_template",
+    "estimated_cost_usd": 0.00021717200000000015,
+    "comparison": {
+      "estimated_saving_usd": -9.06000000000027e-06,
+      "estimated_saving_percent": -4.353425078803854,
+      "quality_proxy_difference": 0.08070617906683486
+    },
+    "baseline": {
+      "label": "固定较强模型直接完成同一任务（预计）",
+      "model_id": "qwen3-8b",
+      "estimated_cost_usd": 0.00020811199999999988,
+      "quality_proxy": 0.5510718789407314,
+      "selection_basis": "所需能力历史短板分最高的单一模型；费用同一价格/预测口径"
+    },
+    "actual_cost_usd": null,
+    "actual_quality": null,
+    "api_calls": 0,
+    "quality_verified": false,
+    "artifact_provenance": "authored_or_deterministic_example",
+    "artifact_inputs": {
+      "values": [
+        "8",
+        "3",
+        "8",
+        "1",
+        "5",
+        "3"
+      ]
+    },
+    "artifact_version": "classroom-artifacts-v2",
+    "real_execution": {
+      "enabled": false,
+      "adapter": null,
+      "key_configured": false,
+      "note": "真实执行接入口保留；后续通过服务器配置接入，Demo 不读取或使用 API Key。"
+    }
+  }
+}

@@ -78,7 +78,7 @@ function renderDetail(report) {
             <br />
             <span class="badge ${meta.badge}">${meta.label}</span>
             <h1 class="detail-title">${escapeHtml(report.title)}</h1>
-            <p class="detail-subtitle">SmartSpace Optimization Report · ${escapeHtml(report.scenario||'通用对话')} · ${formatDate(report.createdAt)}</p>
+            <p class="detail-subtitle">SmartToken Optimization Report · ${escapeHtml(report.scenario||'通用对话')} · ${formatDate(report.createdAt)}</p>
           </div>
           <div class="detail-head-actions">
             <button class="btn" data-download="md" type="button">${icon('download',{size:'small'})} 下载 MD</button>

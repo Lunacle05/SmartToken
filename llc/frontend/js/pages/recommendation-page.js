@@ -8,7 +8,7 @@ export function initRecommendationPage() {
   document.getElementById('page-view').innerHTML=`
     <div class="pipeline-page"><div class="pipeline-container">
       <section class="pipeline-hero"><div>
-        <div class="eyebrow">SMARTSPACE · TOKEN PREDICTION</div>
+        <div class="eyebrow">SMARTTOKEN · TOKEN PREDICTION</div>
         <h1>看看你的任务需要多少 Token</h1>
         <p>提交写作、问答、编程、数学等实际任务与材料，查看各参考模型的 Token 预测。质量证据充分时，再比较直接完成与分步完成方案。</p>
       </div></section>

@@ -42,5 +42,5 @@ export function scenarioFromText(text) {
 }
 export function makeReportFilename(report, extension) {
   const name = String(report?.title || 'Optimization').replace(/[^a-zA-Z0-9\u4e00-\u9fa5]+/g, '-').slice(0, 30);
-  return `SmartSpace-${name || 'Report'}-${String(report?.id || 'report').slice(-6)}.${extension}`;
+  return `SmartToken-${name || 'Report'}-${String(report?.id || 'report').slice(-6)}.${extension}`;
 }

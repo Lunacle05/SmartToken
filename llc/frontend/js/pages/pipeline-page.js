@@ -414,7 +414,7 @@ export function initPipelinePage() {
         <span>03 · DL Token 预测</span><i>→</i><span>04 · 执行回传</span><i>→</i><span>05 · 报告</span>
       </div>
       <div class="pipeline-alert">
-        ${icon('info',{size:'small'})}<span><strong>数据边界：</strong>task_plans.json 是同学明确约定的内部文件；页面中的 HTTP 路径和 DL 返回结构是 SmartSpace 建议的前端适配层。预测 Token 不等于实际 Token；规划 LLM 的用量也需单独统计。</span>
+        ${icon('info',{size:'small'})}<span><strong>数据边界：</strong>task_plans.json 是同学明确约定的内部文件；页面中的 HTTP 路径和 DL 返回结构是 SmartToken 建议的前端适配层。预测 Token 不等于实际 Token；规划 LLM 的用量也需单独统计。</span>
       </div>
       <div class="pipeline-layout">
         <div class="pipeline-stack">
@@ -481,7 +481,7 @@ export function initPipelinePage() {
             <div class="pipeline-dropzone">
               <input type="file" id="import-pred-file" accept=".json,application/json" />
               <label class="btn btn-soft" for="import-pred-file" id="import-pred-button">${icon('file',{size:'small'})} 导入预测 JSON</label>
-              <p>预测返回结构是 SmartSpace 的建议，需要与 DL 同学确认。</p>
+              <p>预测返回结构是 SmartToken 的建议，需要与 DL 同学确认。</p>
             </div>
           </section>
           <section class="pipeline-panel">

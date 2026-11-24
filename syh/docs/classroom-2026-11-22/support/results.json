@@ -1,0 +1,357 @@
+{
+  "0a00c30c3a2d663d": {
+    "demo_version": "1.0",
+    "plan_id": "demo-14800b51a50f8744ad2f98f5",
+    "route_id": "0a00c30c3a2d663d",
+    "status": "simulated",
+    "execution_mode": "simulation_only",
+    "original_prompt": "请为校园二手书平台设计客服方案：规则为付款后48小时内发货，未发货可取消，已发货需联系人工。请给出回复模板、分流流程和验收用例。",
+    "selected_route": {
+      "rank": 1,
+      "label": "当前偏好推荐",
+      "plan_type": "direct",
+      "steps": [
+        {
+          "subtask_id": "DIRECT",
+          "model_id": "gemma-2-9b-it",
+          "provider": "offline_history_only",
+          "function": "请为校园二手书平台设计客服方案：规则为付款后48小时内发货，未发货可取消，已发货需联系人工。请给出回复模板、分流流程和验收用例。",
+          "dimensions": [
+            "knowledge"
+          ],
+          "quality_unscored": false,
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 23,
+          "output_tokens_est": 120,
+          "base_task_cost_est_usd": 4.780000000000001e-06,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "knowledge",
+              "score": 0.5,
+              "minimum": 0.5,
+              "source": "demo-assumed-missing-dimensions-v1:offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 4.780000000000001e-06,
+      "overhead_cost_est_usd": 0.0,
+      "estimated_quality": 0.5,
+      "quality_definition": "bottleneck_0_1",
+      "quality_per_usd": 104602.51046025103,
+      "efficiency_status": "finite",
+      "quality_evidence_status": "configured",
+      "answer_quality_verified": false,
+      "route_id": "0a00c30c3a2d663d",
+      "comparison": {
+        "estimated_saving_usd": 0.0002035419999999999,
+        "estimated_saving_percent": 97.70547517784968,
+        "quality_proxy_difference": 0.0
+      }
+    },
+    "trace": [
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "gemma-2-9b-it",
+        "function": "请为校园二手书平台设计客服方案：规则为付款后48小时内发货，未发货可取消，已发货需联系人工。请给出回复模板、分流流程和验收用例。",
+        "depends_on": [],
+        "status": "simulated",
+        "input_tokens_est": 23,
+        "output_tokens_est": 120,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "分流流程\n1. 查询订单是否发货。\n2. 未发货：提供取消入口；付款超过48小时则同时转人工查单。\n3. 已发货：转人工处理，附订单号与诉求，不承诺自动退款。\n\n回复模板\n未发货取消：「订单尚未发货，你可以在订单页申请取消；如入口异常，我会转交人工协助。」\n催发货：「平台规则为付款后48小时内发货。请提供订单号；超时订单将转交人工查询。」\n已发货：「订单已经发货，我会将订单号和你的诉求转交人工，请勿重复提交。」\n\n验收用例\nA. 付款24小时未发货、要求取消 → 提供取消入口。\nB. 付款49小时未发货 → 转人工查单。\nC. 已发货、要求退款 → 转人工，不承诺退款到账时间。\nD. 无订单号 → 先询问订单号，不猜测订单状态。",
+        "simulated_context": {}
+      }
+    ],
+    "example_answer": "分流流程\n1. 查询订单是否发货。\n2. 未发货：提供取消入口；付款超过48小时则同时转人工查单。\n3. 已发货：转人工处理，附订单号与诉求，不承诺自动退款。\n\n回复模板\n未发货取消：「订单尚未发货，你可以在订单页申请取消；如入口异常，我会转交人工协助。」\n催发货：「平台规则为付款后48小时内发货。请提供订单号；超时订单将转交人工查询。」\n已发货：「订单已经发货，我会将订单号和你的诉求转交人工，请勿重复提交。」\n\n验收用例\nA. 付款24小时未发货、要求取消 → 提供取消入口。\nB. 付款49小时未发货 → 转人工查单。\nC. 已发货、要求退款 → 转人工，不承诺退款到账时间。\nD. 无订单号 → 先询问订单号，不猜测订单状态。",
+    "answer_source": "authored_support_scenario",
+    "estimated_cost_usd": 4.780000000000001e-06,
+    "comparison": {
+      "estimated_saving_usd": 0.0002035419999999999,
+      "estimated_saving_percent": 97.70547517784968,
+      "quality_proxy_difference": 0.0
+    },
+    "baseline": {
+      "label": "固定较强模型直接完成同一任务（预计）",
+      "model_id": "qwen3-8b",
+      "estimated_cost_usd": 0.0002083219999999999,
+      "quality_proxy": 0.5,
+      "selection_basis": "所需能力历史短板分最高的单一模型；费用同一价格/预测口径"
+    },
+    "actual_cost_usd": null,
+    "actual_quality": null,
+    "api_calls": 0,
+    "quality_verified": false,
+    "artifact_provenance": "authored_or_deterministic_example",
+    "artifact_inputs": {},
+    "artifact_version": "classroom-artifacts-v2",
+    "real_execution": {
+      "enabled": false,
+      "adapter": null,
+      "key_configured": false,
+      "note": "真实执行接入口保留；后续通过服务器配置接入，Demo 不读取或使用 API Key。"
+    }
+  },
+  "4fcadc37c0c364d0": {
+    "demo_version": "1.0",
+    "plan_id": "demo-14800b51a50f8744ad2f98f5",
+    "route_id": "4fcadc37c0c364d0",
+    "status": "simulated",
+    "execution_mode": "simulation_only",
+    "original_prompt": "请为校园二手书平台设计客服方案：规则为付款后48小时内发货，未发货可取消，已发货需联系人工。请给出回复模板、分流流程和验收用例。",
+    "selected_route": {
+      "rank": 2,
+      "label": "备选 2",
+      "plan_type": "direct",
+      "steps": [
+        {
+          "subtask_id": "DIRECT",
+          "model_id": "llama-3.1-8b-instruct",
+          "provider": "offline_history_only",
+          "function": "请为校园二手书平台设计客服方案：规则为付款后48小时内发货，未发货可取消，已发货需联系人工。请给出回复模板、分流流程和验收用例。",
+          "dimensions": [
+            "knowledge"
+          ],
+          "quality_unscored": false,
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 25,
+          "output_tokens_est": 234,
+          "base_task_cost_est_usd": 5.055000000000002e-06,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "knowledge",
+              "score": 0.5,
+              "minimum": 0.5,
+              "source": "demo-assumed-missing-dimensions-v1:offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 5.055000000000002e-06,
+      "overhead_cost_est_usd": 0.0,
+      "estimated_quality": 0.5,
+      "quality_definition": "bottleneck_0_1",
+      "quality_per_usd": 98911.96834817009,
+      "efficiency_status": "finite",
+      "quality_evidence_status": "configured",
+      "answer_quality_verified": false,
+      "route_id": "4fcadc37c0c364d0",
+      "comparison": {
+        "estimated_saving_usd": 0.0002032669999999999,
+        "estimated_saving_percent": 97.57346799665902,
+        "quality_proxy_difference": 0.0
+      }
+    },
+    "trace": [
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "llama-3.1-8b-instruct",
+        "function": "请为校园二手书平台设计客服方案：规则为付款后48小时内发货，未发货可取消，已发货需联系人工。请给出回复模板、分流流程和验收用例。",
+        "depends_on": [],
+        "status": "simulated",
+        "input_tokens_est": 25,
+        "output_tokens_est": 234,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "分流流程\n1. 查询订单是否发货。\n2. 未发货：提供取消入口；付款超过48小时则同时转人工查单。\n3. 已发货：转人工处理，附订单号与诉求，不承诺自动退款。\n\n回复模板\n未发货取消：「订单尚未发货，你可以在订单页申请取消；如入口异常，我会转交人工协助。」\n催发货：「平台规则为付款后48小时内发货。请提供订单号；超时订单将转交人工查询。」\n已发货：「订单已经发货，我会将订单号和你的诉求转交人工，请勿重复提交。」\n\n验收用例\nA. 付款24小时未发货、要求取消 → 提供取消入口。\nB. 付款49小时未发货 → 转人工查单。\nC. 已发货、要求退款 → 转人工，不承诺退款到账时间。\nD. 无订单号 → 先询问订单号，不猜测订单状态。",
+        "simulated_context": {}
+      }
+    ],
+    "example_answer": "分流流程\n1. 查询订单是否发货。\n2. 未发货：提供取消入口；付款超过48小时则同时转人工查单。\n3. 已发货：转人工处理，附订单号与诉求，不承诺自动退款。\n\n回复模板\n未发货取消：「订单尚未发货，你可以在订单页申请取消；如入口异常，我会转交人工协助。」\n催发货：「平台规则为付款后48小时内发货。请提供订单号；超时订单将转交人工查询。」\n已发货：「订单已经发货，我会将订单号和你的诉求转交人工，请勿重复提交。」\n\n验收用例\nA. 付款24小时未发货、要求取消 → 提供取消入口。\nB. 付款49小时未发货 → 转人工查单。\nC. 已发货、要求退款 → 转人工，不承诺退款到账时间。\nD. 无订单号 → 先询问订单号，不猜测订单状态。",
+    "answer_source": "authored_support_scenario",
+    "estimated_cost_usd": 5.055000000000002e-06,
+    "comparison": {
+      "estimated_saving_usd": 0.0002032669999999999,
+      "estimated_saving_percent": 97.57346799665902,
+      "quality_proxy_difference": 0.0
+    },
+    "baseline": {
+      "label": "固定较强模型直接完成同一任务（预计）",
+      "model_id": "qwen3-8b",
+      "estimated_cost_usd": 0.0002083219999999999,
+      "quality_proxy": 0.5,
+      "selection_basis": "所需能力历史短板分最高的单一模型；费用同一价格/预测口径"
+    },
+    "actual_cost_usd": null,
+    "actual_quality": null,
+    "api_calls": 0,
+    "quality_verified": false,
+    "artifact_provenance": "authored_or_deterministic_example",
+    "artifact_inputs": {},
+    "artifact_version": "classroom-artifacts-v2",
+    "real_execution": {
+      "enabled": false,
+      "adapter": null,
+      "key_configured": false,
+      "note": "真实执行接入口保留；后续通过服务器配置接入，Demo 不读取或使用 API Key。"
+    }
+  },
+  "b4b520e4c737cc88": {
+    "demo_version": "1.0",
+    "plan_id": "demo-14800b51a50f8744ad2f98f5",
+    "route_id": "b4b520e4c737cc88",
+    "status": "simulated",
+    "execution_mode": "simulation_only",
+    "original_prompt": "请为校园二手书平台设计客服方案：规则为付款后48小时内发货，未发货可取消，已发货需联系人工。请给出回复模板、分流流程和验收用例。",
+    "selected_route": {
+      "rank": 3,
+      "label": "备选 3",
+      "plan_type": "split",
+      "steps": [
+        {
+          "subtask_id": "T1",
+          "model_id": "gemma-2-9b-it",
+          "provider": "offline_history_only",
+          "function": "整理订单规则与分流流程：请为校园二手书平台设计客服方案：规则为付款后48小时内发货，未发货可取消，已发货需联系人工。请给出回复模板、分流流程和验收用例。",
+          "dimensions": [
+            "knowledge"
+          ],
+          "quality_unscored": false,
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 28,
+          "output_tokens_est": 122,
+          "base_task_cost_est_usd": 4.952000000000001e-06,
+          "context_cost_est_usd": 0.0,
+          "quality_evidence": [
+            {
+              "dimension": "knowledge",
+              "score": 0.5,
+              "minimum": 0.5,
+              "source": "demo-assumed-missing-dimensions-v1:offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        },
+        {
+          "subtask_id": "T2",
+          "model_id": "llama-3.1-8b-instruct",
+          "provider": "offline_history_only",
+          "function": "编写客服回复及验收用例：请为校园二手书平台设计客服方案：规则为付款后48小时内发货，未发货可取消，已发货需联系人工。请给出回复模板、分流流程和验收用例。",
+          "dimensions": [
+            "knowledge"
+          ],
+          "quality_unscored": false,
+          "depends_on": [
+            "T1"
+          ],
+          "input_refs": [
+            "original_prompt",
+            "T1.output"
+          ],
+          "input_tokens_est": 152,
+          "output_tokens_est": 238,
+          "base_task_cost_est_usd": 5.210000000000002e-06,
+          "context_cost_est_usd": 1.8300000000000079e-06,
+          "quality_evidence": [
+            {
+              "dimension": "knowledge",
+              "score": 0.5,
+              "minimum": 0.5,
+              "source": "demo-assumed-missing-dimensions-v1:offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true,
+              "used_for_routing": true
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 1.1992000000000012e-05,
+      "overhead_cost_est_usd": 1.8300000000000079e-06,
+      "estimated_quality": 0.5,
+      "quality_definition": "bottleneck_0_1",
+      "quality_per_usd": 41694.46297531684,
+      "efficiency_status": "finite",
+      "quality_evidence_status": "configured",
+      "answer_quality_verified": false,
+      "route_id": "b4b520e4c737cc88",
+      "comparison": {
+        "estimated_saving_usd": 0.00019632999999999988,
+        "estimated_saving_percent": 94.24352684786051,
+        "quality_proxy_difference": 0.0
+      }
+    },
+    "trace": [
+      {
+        "subtask_id": "T1",
+        "model_id": "gemma-2-9b-it",
+        "function": "整理订单规则与分流流程：请为校园二手书平台设计客服方案：规则为付款后48小时内发货，未发货可取消，已发货需联系人工。请给出回复模板、分流流程和验收用例。",
+        "depends_on": [],
+        "status": "simulated",
+        "input_tokens_est": 28,
+        "output_tokens_est": 122,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "分流流程\n1. 查询订单是否发货。\n2. 未发货：提供取消入口；付款超过48小时则同时转人工查单。\n3. 已发货：转人工处理，附订单号与诉求，不承诺自动退款。",
+        "simulated_context": {}
+      },
+      {
+        "subtask_id": "T2",
+        "model_id": "llama-3.1-8b-instruct",
+        "function": "编写客服回复及验收用例：请为校园二手书平台设计客服方案：规则为付款后48小时内发货，未发货可取消，已发货需联系人工。请给出回复模板、分流流程和验收用例。",
+        "depends_on": [
+          "T1"
+        ],
+        "status": "simulated",
+        "input_tokens_est": 152,
+        "output_tokens_est": 238,
+        "actual_input_tokens": null,
+        "actual_output_tokens": null,
+        "actual_cost_usd": null,
+        "simulated_output": "回复模板\n未发货取消：「订单尚未发货，你可以在订单页申请取消；如入口异常，我会转交人工协助。」\n催发货：「平台规则为付款后48小时内发货。请提供订单号；超时订单将转交人工查询。」\n已发货：「订单已经发货，我会将订单号和你的诉求转交人工，请勿重复提交。」\n\n验收用例\nA. 付款24小时未发货、要求取消 → 提供取消入口。\nB. 付款49小时未发货 → 转人工查单。\nC. 已发货、要求退款 → 转人工，不承诺退款到账时间。\nD. 无订单号 → 先询问订单号，不猜测订单状态。",
+        "simulated_context": {
+          "T1": "分流流程\n1. 查询订单是否发货。\n2. 未发货：提供取消入口；付款超过48小时则同时转人工查单。\n3. 已发货：转人工处理，附订单号与诉求，不承诺自动退款。"
+        }
+      }
+    ],
+    "example_answer": "分流流程\n1. 查询订单是否发货。\n2. 未发货：提供取消入口；付款超过48小时则同时转人工查单。\n3. 已发货：转人工处理，附订单号与诉求，不承诺自动退款。\n\n回复模板\n未发货取消：「订单尚未发货，你可以在订单页申请取消；如入口异常，我会转交人工协助。」\n催发货：「平台规则为付款后48小时内发货。请提供订单号；超时订单将转交人工查询。」\n已发货：「订单已经发货，我会将订单号和你的诉求转交人工，请勿重复提交。」\n\n验收用例\nA. 付款24小时未发货、要求取消 → 提供取消入口。\nB. 付款49小时未发货 → 转人工查单。\nC. 已发货、要求退款 → 转人工，不承诺退款到账时间。\nD. 无订单号 → 先询问订单号，不猜测订单状态。",
+    "answer_source": "authored_support_scenario",
+    "estimated_cost_usd": 1.1992000000000012e-05,
+    "comparison": {
+      "estimated_saving_usd": 0.00019632999999999988,
+      "estimated_saving_percent": 94.24352684786051,
+      "quality_proxy_difference": 0.0
+    },
+    "baseline": {
+      "label": "固定较强模型直接完成同一任务（预计）",
+      "model_id": "qwen3-8b",
+      "estimated_cost_usd": 0.0002083219999999999,
+      "quality_proxy": 0.5,
+      "selection_basis": "所需能力历史短板分最高的单一模型；费用同一价格/预测口径"
+    },
+    "actual_cost_usd": null,
+    "actual_quality": null,
+    "api_calls": 0,
+    "quality_verified": false,
+    "artifact_provenance": "authored_or_deterministic_example",
+    "artifact_inputs": {},
+    "artifact_version": "classroom-artifacts-v2",
+    "real_execution": {
+      "enabled": false,
+      "adapter": null,
+      "key_configured": false,
+      "note": "真实执行接入口保留；后续通过服务器配置接入，Demo 不读取或使用 API Key。"
+    }
+  }
+}

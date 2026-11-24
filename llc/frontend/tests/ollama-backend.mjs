@@ -49,10 +49,10 @@ try {
     } catch {}
     await new Promise(resolve=>setTimeout(resolve,100));
   }
-  assert.ok(ready,`SmartSpace backend did not start: ${stderr}`);
+  assert.ok(ready,`SmartToken backend did not start: ${stderr}`);
   const deniedPage=await fetch(`http://127.0.0.1:${appPort}/`);
   assert.equal(deniedPage.status,401);
-  assert.match(deniedPage.headers.get('www-authenticate'),/Basic realm="SmartSpace"/);
+  assert.match(deniedPage.headers.get('www-authenticate'),/Basic realm="SmartToken"/);
   const denied=await fetch(`http://127.0.0.1:${appPort}/api/chat`,{
     method:'POST',headers:{'Content-Type':'application/json'},body:'{}'
   });
