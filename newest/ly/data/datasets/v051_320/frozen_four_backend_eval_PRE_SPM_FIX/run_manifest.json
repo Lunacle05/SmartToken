@@ -1,0 +1,44 @@
+{
+  "status": "RESEARCH_EVALUATION_COMPLETE",
+  "created_at": "2026-11-15T18:56:21.413479+00:00",
+  "evaluation_label": "RESEARCH_EVALUATION_V051_AI_LABELS",
+  "validation_rows": 1536,
+  "research_test_rows": 1536,
+  "validation_predictions_sha256": "bd12001dcf83af5828beaea06d4036380f7bb0db59ca342bb1fae370ebc53082",
+  "research_test_predictions_sha256": "495585b527df3358fec640163f557d16920bea811e65b68fec228d5c9c74064e",
+  "test_gold_read_during_prediction": false,
+  "dataset_hashes": {
+    "validation_csv": "55d758dcabc05ae031a586bcd628590d03ea12497fc12abc9d963d08f90ceb29",
+    "test_inputs_csv": "064689221494f32a837bed6bf7bd77192b4d55636f890d4aa22670aad89d2e31",
+    "test_labels_csv": "5ee206dfcce145946dab80dd85b8c2e777d459405bcc821c4a54ec9ff2986afb",
+    "manifest_json": "523192a05a8f658bbf59ada70d1c37aa2136ea05ac5cfaa92540a9e9c6231527"
+  },
+  "model_hashes": {
+    "v5": "e044c01f98a796ea6a1c0fee3f0ddfdacc57ebd336b4d90b8526a143129b23e7",
+    "candidate_c": "ad75434baac6922657bbf58f3c0a495e88d2b7e1042dc79e6d26faee675d4733",
+    "best8_research_head_bank": "fd6fd5fb5299a1e2610747512cc8846dba09da7d74239501fddc4260dd69f7cf",
+    "best8_v5_bundle": "e044c01f98a796ea6a1c0fee3f0ddfdacc57ebd336b4d90b8526a143129b23e7",
+    "candidate_c_vectorizer": "72cb3104ecc16d1c51fe7838469d2eefd97fdcf004eeb66eb4ec5af0ce57ec8c"
+  },
+  "known_limits": [
+    "AI-labelled v0.5.1 research data, not independent human blind Gold.",
+    "Full historical training/evaluation pool isolation remains UNVERIFIED.",
+    "Best8/Hybrid-H1 are UNVERIFIED_PARITY_RESEARCH_ONLY because original V12 SentencePiece was not present."
+  ],
+  "scored_at": "2026-11-15T18:58:26.941005+00:00",
+  "test_gold_read_after_predictions_frozen": true,
+  "validation_predictions_sha256_after_scoring": "bd12001dcf83af5828beaea06d4036380f7bb0db59ca342bb1fae370ebc53082",
+  "research_test_predictions_sha256_after_scoring": "495585b527df3358fec640163f557d16920bea811e65b68fec228d5c9c74064e",
+  "validation_macro_f1": {
+    "v5": 0.6126869658119658,
+    "candidate_c": 0.7185061573296867,
+    "best8": 0.7468459478540124,
+    "hybrid_h1": 0.7396781156861802
+  },
+  "research_test_macro_f1": {
+    "v5": 0.6303694260931103,
+    "candidate_c": 0.7455137764793983,
+    "best8": 0.7245542398959298,
+    "hybrid_h1": 0.719416395284401
+  }
+}

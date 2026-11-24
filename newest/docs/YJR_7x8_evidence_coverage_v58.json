@@ -1,0 +1,1566 @@
+{
+  "schema_version": "1.0",
+  "summary": {
+    "models": 7,
+    "dimensions": 8,
+    "total_slots": 56,
+    "numeric_evidence_any_source": 48,
+    "same_protocol_independent_scores": 16,
+    "provider_native_quantified": 34,
+    "epoch_source_native_quantified": 6,
+    "epoch_nonoverlapping_newly_covered": 6,
+    "model_identity_review_required": [
+      "claude-haiku-4-5-20251001"
+    ],
+    "historic_source_verified_scores": 7,
+    "not_yet_quantified_slots": 8,
+    "officially_unsupported_slots": 1,
+    "unquantified_non_unsupported_slots": 7,
+    "all_eight_dimensions_with_historic_quality_scores": false,
+    "by_dimension": {
+      "agents": {
+        "any_numeric": 7,
+        "independent_same_protocol": 0,
+        "historic_verified": 2,
+        "provider_native": 7,
+        "epoch_native": 0
+      },
+      "coding": {
+        "any_numeric": 7,
+        "independent_same_protocol": 4,
+        "historic_verified": 1,
+        "provider_native": 7,
+        "epoch_native": 0
+      },
+      "reasoning": {
+        "any_numeric": 7,
+        "independent_same_protocol": 4,
+        "historic_verified": 4,
+        "provider_native": 6,
+        "epoch_native": 1
+      },
+      "knowledge": {
+        "any_numeric": 7,
+        "independent_same_protocol": 0,
+        "historic_verified": 0,
+        "provider_native": 4,
+        "epoch_native": 3
+      },
+      "math": {
+        "any_numeric": 6,
+        "independent_same_protocol": 4,
+        "historic_verified": 0,
+        "provider_native": 0,
+        "epoch_native": 2
+      },
+      "multilingual": {
+        "any_numeric": 4,
+        "independent_same_protocol": 0,
+        "historic_verified": 0,
+        "provider_native": 4,
+        "epoch_native": 0
+      },
+      "multimodal": {
+        "any_numeric": 6,
+        "independent_same_protocol": 0,
+        "historic_verified": 0,
+        "provider_native": 6,
+        "epoch_native": 0
+      },
+      "instruction_following": {
+        "any_numeric": 4,
+        "independent_same_protocol": 4,
+        "historic_verified": 0,
+        "provider_native": 0,
+        "epoch_native": 0
+      }
+    },
+    "interpretation": "Numeric evidence across native protocols is NOT 0–100 comparable model quality. Only the separate YJR historical score is admissible for the current hard quality gate."
+  },
+  "rows": [
+    {
+      "model_id": "claude-opus-5-5",
+      "dimension": "agents",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "AutomationBench (40.0 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://www.anthropic.com/claude-opus-5-5"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "dimension": "coding",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": 89.3,
+      "independent_protocol": "LiveBench-v1-2026-06-25-category-mean",
+      "provider_native_metric_count": 2,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Terminal-Bench 4.0 (66.4 percent)",
+        "FrontierCode v1.1 (Main) (54.4 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://livebench.ai/v1/",
+        "https://www.anthropic.com/claude-opus-5-5"
+      ],
+      "coverage_tier": "independent_and_provider",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "dimension": "reasoning",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": 52.0,
+      "historic_yjr_source_verified": true,
+      "same_protocol_independent_score": 92.2,
+      "independent_protocol": "LiveBench-v1-2026-06-25-category-mean",
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Humanity's Last Exam (with tools) (67.7 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://livebench.ai/v1/",
+        "https://www.anthropic.com/claude-opus-5-5"
+      ],
+      "coverage_tier": "independent_and_provider",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": true,
+      "historical_quality_threshold_met": true,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "dimension": "knowledge",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "GDPval-AA v2.1 (1846 benchmark_points)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://www.anthropic.com/claude-opus-5-5"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "dimension": "math",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": 97.1,
+      "independent_protocol": "LiveBench-v1-2026-06-25-category-mean",
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "not_published_for_exact_version",
+      "source_urls": [
+        "https://livebench.ai/v1/"
+      ],
+      "coverage_tier": "independent_same_protocol",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "dimension": "multilingual",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Global-MMLU zero-shot Chinese (Simplified) vs same-model English ratio (99.3 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://platform.claude.com/docs/en/build-with-claude/multilingual-support"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "dimension": "multimodal",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Chartography (with tools) (89.0 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://www.anthropic.com/claude-opus-5-5"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "dimension": "instruction_following",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": 65.7,
+      "independent_protocol": "LiveBench-v1-2026-06-25-category-mean",
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "documented_capability_without_comparable_score",
+      "source_urls": [
+        "https://livebench.ai/v1/",
+        "https://platform.claude.com/docs/en/models/overview"
+      ],
+      "coverage_tier": "independent_same_protocol",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "dimension": "agents",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "OSWorld 2.1 (80.1 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://www.anthropic.com/claude-sonnet-5-5"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "dimension": "coding",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": 88.9,
+      "independent_protocol": "LiveBench-v1-2026-06-25-category-mean",
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Terminal-Bench 4.0 (70.6 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://livebench.ai/v1/",
+        "https://www.anthropic.com/claude-sonnet-5-5"
+      ],
+      "coverage_tier": "independent_and_provider",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "dimension": "reasoning",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": 49.1,
+      "historic_yjr_source_verified": true,
+      "same_protocol_independent_score": 86.8,
+      "independent_protocol": "LiveBench-v1-2026-06-25-category-mean",
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Humanity's Last Exam (with tools) (64.5 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://livebench.ai/v1/",
+        "https://www.anthropic.com/claude-sonnet-5-5"
+      ],
+      "coverage_tier": "independent_and_provider",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": true,
+      "historical_quality_threshold_met": false,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "dimension": "knowledge",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "GDPval-AA v2.1 (1844 benchmark_points)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://www.anthropic.com/claude-sonnet-5-5"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "dimension": "math",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": 96.7,
+      "independent_protocol": "LiveBench-v1-2026-06-25-category-mean",
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "not_published_for_exact_version",
+      "source_urls": [
+        "https://livebench.ai/v1/"
+      ],
+      "coverage_tier": "independent_same_protocol",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "dimension": "multilingual",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Global-MMLU zero-shot Chinese (Simplified) vs same-model English ratio (98.5 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://platform.claude.com/docs/en/build-with-claude/multilingual-support"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "dimension": "multimodal",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Chartography (no tools) (61.6 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://www.anthropic.com/claude-sonnet-5-5"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "dimension": "instruction_following",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": 70.5,
+      "independent_protocol": "LiveBench-v1-2026-06-25-category-mean",
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "documented_capability_without_comparable_score",
+      "source_urls": [
+        "https://livebench.ai/v1/",
+        "https://platform.claude.com/docs/en/models/overview"
+      ],
+      "coverage_tier": "independent_same_protocol",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "dimension": "agents",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "OSWorld 2.1 (offline subset) (72.4 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://www.anthropic.com/claude-haiku-5-5"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "dimension": "coding",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": 76.4,
+      "independent_protocol": "LiveBench-v1-2026-06-25-category-mean",
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Terminal-Bench 4.0 (39.2 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://livebench.ai/v1/",
+        "https://www.anthropic.com/claude-haiku-5-5"
+      ],
+      "coverage_tier": "independent_and_provider",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "dimension": "reasoning",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": 45.4,
+      "historic_yjr_source_verified": true,
+      "same_protocol_independent_score": 81.2,
+      "independent_protocol": "LiveBench-v1-2026-06-25-category-mean",
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Humanity's Last Exam (no tools) (45.9 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://livebench.ai/v1/",
+        "https://www.anthropic.com/claude-haiku-5-5"
+      ],
+      "coverage_tier": "independent_and_provider",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": true,
+      "historical_quality_threshold_met": false,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "dimension": "knowledge",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "GDPval-AA v2.1 (1620 benchmark_points)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://www.anthropic.com/claude-haiku-5-5"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "dimension": "math",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": 92.8,
+      "independent_protocol": "LiveBench-v1-2026-06-25-category-mean",
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "not_published_for_exact_version",
+      "source_urls": [
+        "https://livebench.ai/v1/"
+      ],
+      "coverage_tier": "independent_same_protocol",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "dimension": "multilingual",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Global-MMLU zero-shot Chinese (Simplified) vs same-model English ratio (97.7 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://platform.claude.com/docs/en/build-with-claude/multilingual-support"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "dimension": "multimodal",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Chartography (no tools) (46.4 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://www.anthropic.com/claude-haiku-5-5"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "dimension": "instruction_following",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": 66.5,
+      "independent_protocol": "LiveBench-v1-2026-06-25-category-mean",
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "documented_capability_without_comparable_score",
+      "source_urls": [
+        "https://livebench.ai/v1/",
+        "https://platform.claude.com/docs/en/models/overview"
+      ],
+      "coverage_tier": "independent_same_protocol",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-haiku-4-5-20251001",
+      "dimension": "agents",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "OSWorld 2.1 (offline subset) (15.7 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://www.anthropic.com/claude-haiku-5-5"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-haiku-4-5-20251001",
+      "dimension": "coding",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "SWE-bench Verified (73.3 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://www.anthropic.com/news/claude-haiku-4-5"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-haiku-4-5-20251001",
+      "dimension": "reasoning",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Humanity's Last Exam (no tools) (10.2 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://www.anthropic.com/claude-haiku-5-5"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-haiku-4-5-20251001",
+      "dimension": "knowledge",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "GDPval-AA v2.1 (735 benchmark_points)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://www.anthropic.com/claude-haiku-5-5"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-haiku-4-5-20251001",
+      "dimension": "math",
+      "numeric_evidence_available": false,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "not_published_for_exact_version",
+      "source_urls": [],
+      "coverage_tier": "no_exact_version_measurement",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-haiku-4-5-20251001",
+      "dimension": "multilingual",
+      "numeric_evidence_available": false,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "not_published_for_exact_version",
+      "source_urls": [],
+      "coverage_tier": "no_exact_version_measurement",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-haiku-4-5-20251001",
+      "dimension": "multimodal",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Chartography (no tools) (6.4 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://www.anthropic.com/claude-haiku-5-5"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-haiku-4-5-20251001",
+      "dimension": "instruction_following",
+      "numeric_evidence_available": false,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "not_published_for_exact_version",
+      "source_urls": [],
+      "coverage_tier": "no_exact_version_measurement",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-sonnet-4-5-20250929",
+      "dimension": "agents",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": 36.6,
+      "historic_yjr_source_verified": true,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "OSWorld (61.4 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://www.anthropic.com/news/claude-sonnet-4-5"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": true,
+      "historical_quality_threshold_met": false,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-sonnet-4-5-20250929",
+      "dimension": "coding",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "SWE-bench Verified (77.2 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://www.anthropic.com/news/claude-sonnet-4-5"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-sonnet-4-5-20250929",
+      "dimension": "reasoning",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 1,
+      "epoch_source_native_metrics": [
+        "GPQA Diamond (82 percent)"
+      ],
+      "epoch_evidence_source_url": "https://epoch.ai/models/claude-sonnet-4-5",
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "documented_capability_without_comparable_score",
+      "source_urls": [
+        "https://epoch.ai/models/claude-sonnet-4-5",
+        "https://www.anthropic.com/news/claude-sonnet-4-5"
+      ],
+      "coverage_tier": "independent_epoch_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-sonnet-4-5-20250929",
+      "dimension": "knowledge",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 1,
+      "epoch_source_native_metrics": [
+        "SimpleQA Verified (31 percent)"
+      ],
+      "epoch_evidence_source_url": "https://epoch.ai/models/claude-sonnet-4-5",
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "documented_capability_without_comparable_score",
+      "source_urls": [
+        "https://epoch.ai/models/claude-sonnet-4-5",
+        "https://www.anthropic.com/news/claude-sonnet-4-5"
+      ],
+      "coverage_tier": "independent_epoch_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-sonnet-4-5-20250929",
+      "dimension": "math",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 1,
+      "epoch_source_native_metrics": [
+        "OTIS Mock AIME 2024-2025 (78 percent)"
+      ],
+      "epoch_evidence_source_url": "https://epoch.ai/models/claude-sonnet-4-5",
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "documented_capability_without_comparable_score",
+      "source_urls": [
+        "https://epoch.ai/models/claude-sonnet-4-5",
+        "https://www.anthropic.com/news/claude-sonnet-4-5"
+      ],
+      "coverage_tier": "independent_epoch_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-sonnet-4-5-20250929",
+      "dimension": "multilingual",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "MMMLU (14 languages) (89.5 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://assets.claude.com/78073f739564e986ff3e28522761a7a0b4484f84.pdf"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-sonnet-4-5-20250929",
+      "dimension": "multimodal",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "MMMU-Pro (no tools) (63.4 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://assets.claude.com/78073f739564e986ff3e28522761a7a0b4484f84.pdf"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "claude-sonnet-4-5-20250929",
+      "dimension": "instruction_following",
+      "numeric_evidence_available": false,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "not_published_for_exact_version",
+      "source_urls": [],
+      "coverage_tier": "no_exact_version_measurement",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "deepseek-flash",
+      "dimension": "agents",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Automation-Bench v1.0.6 (60.5 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://api-docs.deepseek.com/updates/"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "deepseek-flash",
+      "dimension": "coding",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "DeepSWE v1.1 (77.0 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://api-docs.deepseek.com/updates/"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "deepseek-flash",
+      "dimension": "reasoning",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Humanity's Last Exam (no tools) (42.6 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://api-docs.deepseek.com/updates/"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "deepseek-flash",
+      "dimension": "knowledge",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 1,
+      "epoch_source_native_metrics": [
+        "SimpleQA Verified (43 percent)"
+      ],
+      "epoch_evidence_source_url": "https://epoch.ai/models/deepseek-v4-1-flash-1017",
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "not_published_for_exact_version",
+      "source_urls": [
+        "https://epoch.ai/models/deepseek-v4-1-flash-1017"
+      ],
+      "coverage_tier": "independent_epoch_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "deepseek-flash",
+      "dimension": "math",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 1,
+      "epoch_source_native_metrics": [
+        "OTIS Mock AIME 2024-2025 (99 percent)"
+      ],
+      "epoch_evidence_source_url": "https://epoch.ai/models/deepseek-v4-1-flash-1017",
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "older_version_only_no_current_score",
+      "source_urls": [
+        "https://api-docs.deepseek.com/updates/",
+        "https://epoch.ai/models/deepseek-v4-1-flash-1017"
+      ],
+      "coverage_tier": "independent_epoch_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "deepseek-flash",
+      "dimension": "multilingual",
+      "numeric_evidence_available": false,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "not_published_for_exact_version",
+      "source_urls": [],
+      "coverage_tier": "no_exact_version_measurement",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "deepseek-flash",
+      "dimension": "multimodal",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Chartography (with tools) (83.0 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://api-docs.deepseek.com/quick_start/pricing/",
+        "https://api-docs.deepseek.com/updates/"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "deepseek-flash",
+      "dimension": "instruction_following",
+      "numeric_evidence_available": false,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "not_published_for_exact_version",
+      "source_urls": [],
+      "coverage_tier": "no_exact_version_measurement",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "deepseek-v4-pro",
+      "dimension": "agents",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": 48.1,
+      "historic_yjr_source_verified": true,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 2,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Toolathlon-Verified (74.1 percent)",
+        "AutomationBench (Public) (31.8 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://api-docs.deepseek.com/updates/"
+      ],
+      "coverage_tier": "provider_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": true,
+      "historical_quality_threshold_met": false,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "deepseek-v4-pro",
+      "dimension": "coding",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": 46.2,
+      "historic_yjr_source_verified": true,
+      "same_protocol_independent_score": 77.2,
+      "independent_protocol": "LiveBench-v1-2026-06-25-category-mean",
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "DeepSWE (62.7 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://api-docs.deepseek.com/updates/",
+        "https://livebench.ai/v1/"
+      ],
+      "coverage_tier": "independent_and_provider",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": true,
+      "historical_quality_threshold_met": false,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "deepseek-v4-pro",
+      "dimension": "reasoning",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": 50.0,
+      "historic_yjr_source_verified": true,
+      "same_protocol_independent_score": 85.8,
+      "independent_protocol": "LiveBench-v1-2026-06-25-category-mean",
+      "provider_native_metric_count": 1,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [
+        "Humanity's Last Exam (no tools) (42.7 percent)"
+      ],
+      "provider_status": "published_raw_benchmark",
+      "source_urls": [
+        "https://api-docs.deepseek.com/updates/",
+        "https://livebench.ai/v1/"
+      ],
+      "coverage_tier": "independent_and_provider",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": true,
+      "historical_quality_threshold_met": true,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "deepseek-v4-pro",
+      "dimension": "knowledge",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 1,
+      "epoch_source_native_metrics": [
+        "SimpleQA Verified (53 percent)"
+      ],
+      "epoch_evidence_source_url": "https://epoch.ai/models/deepseek-v4-pro-0813",
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "not_published_for_exact_version",
+      "source_urls": [
+        "https://epoch.ai/models/deepseek-v4-pro-0813"
+      ],
+      "coverage_tier": "independent_epoch_native_metric",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "deepseek-v4-pro",
+      "dimension": "math",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": 95.1,
+      "independent_protocol": "LiveBench-v1-2026-06-25-category-mean",
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "not_published_for_exact_version",
+      "source_urls": [
+        "https://livebench.ai/v1/"
+      ],
+      "coverage_tier": "independent_same_protocol",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "deepseek-v4-pro",
+      "dimension": "multilingual",
+      "numeric_evidence_available": false,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "not_published_for_exact_version",
+      "source_urls": [],
+      "coverage_tier": "no_exact_version_measurement",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "deepseek-v4-pro",
+      "dimension": "multimodal",
+      "numeric_evidence_available": false,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": null,
+      "independent_protocol": null,
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "officially_unsupported_capability",
+      "source_urls": [
+        "https://api-docs.deepseek.com/quick_start/pricing/"
+      ],
+      "coverage_tier": "unsupported",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    },
+    {
+      "model_id": "deepseek-v4-pro",
+      "dimension": "instruction_following",
+      "numeric_evidence_available": true,
+      "historic_yjr_score": null,
+      "historic_yjr_source_verified": false,
+      "same_protocol_independent_score": 67.7,
+      "independent_protocol": "LiveBench-v1-2026-06-25-category-mean",
+      "provider_native_metric_count": 0,
+      "epoch_source_native_metric_count": 0,
+      "epoch_source_native_metrics": [],
+      "epoch_evidence_source_url": null,
+      "epoch_score_is_comparable_to_livebench_or_yjr": false,
+      "provider_metric_labels": [],
+      "provider_status": "not_published_for_exact_version",
+      "source_urls": [
+        "https://livebench.ai/v1/"
+      ],
+      "coverage_tier": "independent_same_protocol",
+      "is_absent_score_zero": false,
+      "cross_protocol_scores_are_comparable": false,
+      "historical_score_source_valid": false,
+      "historical_quality_threshold_met": null,
+      "research_measurement_is_not_a_quality_certificate": true
+    }
+  ]
+}

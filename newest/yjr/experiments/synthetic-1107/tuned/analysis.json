@@ -1,0 +1,887 @@
+{
+  "data_kind": "synthetic",
+  "dataset_sha256": "a637087ffd042c6b9481ccab53ac3a82186cb44a06c74b83cfb561dd51b71c54",
+  "selected_trial": 0,
+  "seed": 42,
+  "selection": "validation macro-F1, micro-F1, stable trial order",
+  "trials": [
+    {
+      "trial": 0,
+      "config": {
+        "epochs": 40,
+        "learning_rate": 0.3,
+        "balanced": false
+      },
+      "fixed_validation": {
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "per_label_f1": {
+          "agents": 1.0,
+          "coding": 1.0,
+          "reasoning": 1.0,
+          "knowledge": 1.0,
+          "math": 1.0,
+          "multilingual": 1.0,
+          "multimodal": 1.0,
+          "instruction_following": 1.0
+        },
+        "n": 16,
+        "empty_predictions": 0,
+        "support": {
+          "agents": 3,
+          "coding": 3,
+          "reasoning": 3,
+          "knowledge": 3,
+          "math": 3,
+          "multilingual": 3,
+          "multimodal": 3,
+          "instruction_following": 3
+        }
+      },
+      "tuned_validation": {
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "per_label_f1": {
+          "agents": 1.0,
+          "coding": 1.0,
+          "reasoning": 1.0,
+          "knowledge": 1.0,
+          "math": 1.0,
+          "multilingual": 1.0,
+          "multimodal": 1.0,
+          "instruction_following": 1.0
+        },
+        "n": 16,
+        "empty_predictions": 0,
+        "support": {
+          "agents": 3,
+          "coding": 3,
+          "reasoning": 3,
+          "knowledge": 3,
+          "math": 3,
+          "multilingual": 3,
+          "multimodal": 3,
+          "instruction_following": 3
+        }
+      },
+      "thresholds": {
+        "agents": 0.5,
+        "coding": 0.5,
+        "reasoning": 0.5,
+        "knowledge": 0.5,
+        "math": 0.5,
+        "multilingual": 0.5,
+        "multimodal": 0.5,
+        "instruction_following": 0.5
+      },
+      "threshold_curves": {
+        "agents": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "coding": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "reasoning": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "knowledge": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "math": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "multilingual": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "multimodal": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "instruction_following": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "config": {
+        "epochs": 80,
+        "learning_rate": 0.5,
+        "balanced": false
+      },
+      "fixed_validation": {
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "per_label_f1": {
+          "agents": 1.0,
+          "coding": 1.0,
+          "reasoning": 1.0,
+          "knowledge": 1.0,
+          "math": 1.0,
+          "multilingual": 1.0,
+          "multimodal": 1.0,
+          "instruction_following": 1.0
+        },
+        "n": 16,
+        "empty_predictions": 0,
+        "support": {
+          "agents": 3,
+          "coding": 3,
+          "reasoning": 3,
+          "knowledge": 3,
+          "math": 3,
+          "multilingual": 3,
+          "multimodal": 3,
+          "instruction_following": 3
+        }
+      },
+      "tuned_validation": {
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "per_label_f1": {
+          "agents": 1.0,
+          "coding": 1.0,
+          "reasoning": 1.0,
+          "knowledge": 1.0,
+          "math": 1.0,
+          "multilingual": 1.0,
+          "multimodal": 1.0,
+          "instruction_following": 1.0
+        },
+        "n": 16,
+        "empty_predictions": 0,
+        "support": {
+          "agents": 3,
+          "coding": 3,
+          "reasoning": 3,
+          "knowledge": 3,
+          "math": 3,
+          "multilingual": 3,
+          "multimodal": 3,
+          "instruction_following": 3
+        }
+      },
+      "thresholds": {
+        "agents": 0.5,
+        "coding": 0.5,
+        "reasoning": 0.5,
+        "knowledge": 0.5,
+        "math": 0.5,
+        "multilingual": 0.5,
+        "multimodal": 0.5,
+        "instruction_following": 0.5
+      },
+      "threshold_curves": {
+        "agents": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "coding": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "reasoning": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "knowledge": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "math": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "multilingual": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "multimodal": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "instruction_following": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "config": {
+        "epochs": 80,
+        "learning_rate": 0.3,
+        "balanced": true
+      },
+      "fixed_validation": {
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "per_label_f1": {
+          "agents": 1.0,
+          "coding": 1.0,
+          "reasoning": 1.0,
+          "knowledge": 1.0,
+          "math": 1.0,
+          "multilingual": 1.0,
+          "multimodal": 1.0,
+          "instruction_following": 1.0
+        },
+        "n": 16,
+        "empty_predictions": 0,
+        "support": {
+          "agents": 3,
+          "coding": 3,
+          "reasoning": 3,
+          "knowledge": 3,
+          "math": 3,
+          "multilingual": 3,
+          "multimodal": 3,
+          "instruction_following": 3
+        }
+      },
+      "tuned_validation": {
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "per_label_f1": {
+          "agents": 1.0,
+          "coding": 1.0,
+          "reasoning": 1.0,
+          "knowledge": 1.0,
+          "math": 1.0,
+          "multilingual": 1.0,
+          "multimodal": 1.0,
+          "instruction_following": 1.0
+        },
+        "n": 16,
+        "empty_predictions": 0,
+        "support": {
+          "agents": 3,
+          "coding": 3,
+          "reasoning": 3,
+          "knowledge": 3,
+          "math": 3,
+          "multilingual": 3,
+          "multimodal": 3,
+          "instruction_following": 3
+        }
+      },
+      "thresholds": {
+        "agents": 0.5,
+        "coding": 0.5,
+        "reasoning": 0.5,
+        "knowledge": 0.5,
+        "math": 0.5,
+        "multilingual": 0.5,
+        "multimodal": 0.5,
+        "instruction_following": 0.5
+      },
+      "threshold_curves": {
+        "agents": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "coding": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "reasoning": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "knowledge": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "math": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "multilingual": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "multimodal": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ],
+        "instruction_following": [
+          {
+            "threshold": 0.25,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.35,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.5,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.65,
+            "f1": 1.0
+          },
+          {
+            "threshold": 0.75,
+            "f1": 1.0
+          }
+        ]
+      }
+    }
+  ],
+  "imbalance": {
+    "train": {
+      "agents": {
+        "positive": 7,
+        "negative": 33
+      },
+      "coding": {
+        "positive": 7,
+        "negative": 33
+      },
+      "reasoning": {
+        "positive": 7,
+        "negative": 33
+      },
+      "knowledge": {
+        "positive": 7,
+        "negative": 33
+      },
+      "math": {
+        "positive": 7,
+        "negative": 33
+      },
+      "multilingual": {
+        "positive": 7,
+        "negative": 33
+      },
+      "multimodal": {
+        "positive": 7,
+        "negative": 33
+      },
+      "instruction_following": {
+        "positive": 7,
+        "negative": 33
+      }
+    },
+    "val": {
+      "agents": {
+        "positive": 3,
+        "negative": 13
+      },
+      "coding": {
+        "positive": 3,
+        "negative": 13
+      },
+      "reasoning": {
+        "positive": 3,
+        "negative": 13
+      },
+      "knowledge": {
+        "positive": 3,
+        "negative": 13
+      },
+      "math": {
+        "positive": 3,
+        "negative": 13
+      },
+      "multilingual": {
+        "positive": 3,
+        "negative": 13
+      },
+      "multimodal": {
+        "positive": 3,
+        "negative": 13
+      },
+      "instruction_following": {
+        "positive": 3,
+        "negative": 13
+      }
+    },
+    "test": {
+      "agents": {
+        "positive": 3,
+        "negative": 13
+      },
+      "coding": {
+        "positive": 3,
+        "negative": 13
+      },
+      "reasoning": {
+        "positive": 3,
+        "negative": 13
+      },
+      "knowledge": {
+        "positive": 3,
+        "negative": 13
+      },
+      "math": {
+        "positive": 3,
+        "negative": 13
+      },
+      "multilingual": {
+        "positive": 3,
+        "negative": 13
+      },
+      "multimodal": {
+        "positive": 3,
+        "negative": 13
+      },
+      "instruction_following": {
+        "positive": 3,
+        "negative": 13
+      }
+    }
+  },
+  "test": {
+    "macro_f1": 1.0,
+    "micro_f1": 1.0,
+    "per_label_f1": {
+      "agents": 1.0,
+      "coding": 1.0,
+      "reasoning": 1.0,
+      "knowledge": 1.0,
+      "math": 1.0,
+      "multilingual": 1.0,
+      "multimodal": 1.0,
+      "instruction_following": 1.0
+    },
+    "n": 16,
+    "empty_predictions": 0,
+    "support": {
+      "agents": 3,
+      "coding": 3,
+      "reasoning": 3,
+      "knowledge": 3,
+      "math": 3,
+      "multilingual": 3,
+      "multimodal": 3,
+      "instruction_following": 3
+    }
+  },
+  "test_errors": [],
+  "limitations": [
+    "Template synthetic F1 does not measure real generalization"
+  ]
+}

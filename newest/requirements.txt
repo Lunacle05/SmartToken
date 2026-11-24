@@ -1,0 +1,11 @@
+# SmartToken official workbench environment (Windows / CPython 3.12)
+# LY service + SYH + LLC Python. YJR catalog runs through these dependencies.
+# Streamlit 1.51 requires pandas<3 while LY requires pandas>=3.
+# Do not install YJR's optional Streamlit UI in this .venv.
+# Sources: existing module requirements from the project's verified source.
+# Do not replace these with system-wide `pip freeze` output.
+-r llc/requirements-recommendation.txt
+-r ly/requirements-service.txt
+-r syh/requirements.txt
+# YJR Streamlit UI is optional and intentionally not installed here.
+pytest>=8,<9

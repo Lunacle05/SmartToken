@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "cases": 7,
+  "synthetic_only": true,
+  "output": "C:\\Users\\26357\\Documents\\Codex\\SmartToken\\syh\\docs\\acceptance-stage5-py311\\benchmark.json"
+}

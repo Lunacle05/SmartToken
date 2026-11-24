@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "request_id": "mock-simple_direct",
+  "subtasks": [],
+  "direct_task": {
+    "subtask_id": "DIRECT",
+    "instruction": "计算2加3。",
+    "dimensions": [
+      "math"
+    ],
+    "depends_on": [],
+    "input_refs": [
+      "original_prompt"
+    ],
+    "output_type": "text"
+  }
+}

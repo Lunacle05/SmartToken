@@ -1,0 +1,335 @@
+{
+  "request": {
+    "schema_version": "1.0",
+    "request_id": "b788bc9d19-split-1",
+    "original_prompt": "Calculate growth from 100 to 120, then explain the result.",
+    "constraints": {
+      "budget_usd": 0.05,
+      "quality_priority": "cost_first",
+      "max_subtasks": 4,
+      "allow_split": true
+    },
+    "generation": {
+      "temperature": 0.2,
+      "max_output_tokens": 512
+    }
+  },
+  "scope": "reviewed plan; Split Runner validation selected explicitly by harness",
+  "candidate_matrix": {
+    "schema_version": "1.0",
+    "request_id": "b788bc9d19-split-1",
+    "eligible_models": {
+      "DIRECT": [
+        "qwen3-8b"
+      ],
+      "T1": [
+        "qwen3-8b"
+      ],
+      "T2": [
+        "qwen3-8b"
+      ]
+    },
+    "rejected": []
+  },
+  "prediction_matrix": {
+    "schema_version": "1.0",
+    "request_id": "b788bc9d19-split-1",
+    "predictor_version": "model_aware_v3:instruction-only-context-forecast-v1",
+    "predictions": [
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "qwen3-8b",
+        "input_tokens_est": 55,
+        "output_tokens_est": 2723
+      },
+      {
+        "subtask_id": "T1",
+        "model_id": "qwen3-8b",
+        "input_tokens_est": 83,
+        "output_tokens_est": 4071
+      },
+      {
+        "subtask_id": "T2",
+        "model_id": "qwen3-8b",
+        "input_tokens_est": 76,
+        "output_tokens_est": 1909
+      }
+    ]
+  },
+  "task_plan": {
+    "schema_version": "1.0",
+    "request_id": "b788bc9d19-split-1",
+    "direct_task": {
+      "subtask_id": "DIRECT",
+      "instruction": "Calculate growth from 100 to 120, then explain the result.",
+      "dimensions": [
+        "math",
+        "reasoning"
+      ],
+      "depends_on": [],
+      "input_refs": [
+        "original_prompt"
+      ],
+      "output_type": "text"
+    },
+    "subtasks": [
+      {
+        "subtask_id": "T1",
+        "instruction": "Calculate the percentage growth from 100 to 120. Return only the percentage.",
+        "dimensions": [
+          "math"
+        ],
+        "depends_on": [],
+        "input_refs": [
+          "original_prompt"
+        ],
+        "output_type": "text"
+      },
+      {
+        "subtask_id": "T2",
+        "instruction": "Explain the numerical result from T1 in one short sentence.",
+        "dimensions": [
+          "reasoning"
+        ],
+        "depends_on": [
+          "T1"
+        ],
+        "input_refs": [
+          "original_prompt",
+          "T1.output"
+        ],
+        "output_type": "text"
+      }
+    ]
+  },
+  "natural_optimization_decision": {
+    "schema_version": "1.0",
+    "request_id": "b788bc9d19-split-1",
+    "plan_comparison": [
+      {
+        "plan_type": "direct",
+        "estimated_total_cost_usd": 0.0
+      },
+      {
+        "plan_type": "split",
+        "estimated_total_cost_usd": 0.0
+      }
+    ],
+    "status": "feasible",
+    "selected_plan": "direct",
+    "assignments": [
+      {
+        "subtask_id": "DIRECT",
+        "model_id": "qwen3-8b",
+        "estimated_task_cost_usd": 0.0,
+        "selection_reason": "DIRECT/qwen3-8b: base predicted task cost 0 USD; direct has minimum full predicted cost 0 USD within budget 0.05 USD; equal cost, Direct wins the tie; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+      }
+    ],
+    "overhead_cost_est_usd": 0.0,
+    "estimated_total_cost_usd": 0.0
+  },
+  "acceptance_decision": {
+    "schema_version": "1.0",
+    "request_id": "b788bc9d19-split-1",
+    "plan_comparison": [
+      {
+        "plan_type": "split",
+        "estimated_total_cost_usd": 0.0
+      }
+    ],
+    "status": "feasible",
+    "selected_plan": "split",
+    "assignments": [
+      {
+        "subtask_id": "T1",
+        "model_id": "qwen3-8b",
+        "estimated_task_cost_usd": 0.0,
+        "selection_reason": "T1/qwen3-8b: base predicted task cost 0 USD; split has minimum full predicted cost 0 USD within budget 0.05 USD; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+      },
+      {
+        "subtask_id": "T2",
+        "model_id": "qwen3-8b",
+        "estimated_task_cost_usd": 0.0,
+        "selection_reason": "T2/qwen3-8b: base predicted task cost 0 USD; split has minimum full predicted cost 0 USD within budget 0.05 USD; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+      }
+    ],
+    "overhead_cost_est_usd": 0.0,
+    "estimated_total_cost_usd": 0.0
+  },
+  "result": {
+    "schema_version": "1.0",
+    "request_id": "b788bc9d19-split-1",
+    "status": "completed",
+    "selected_plan": "split",
+    "final_answer": "The growth from 100 to 120 is an increase of 20%.",
+    "execution_trace": [
+      {
+        "subtask_id": "T1",
+        "model_id": "qwen3-8b",
+        "actual_input_tokens": 83,
+        "actual_output_tokens": 4,
+        "actual_cost_usd": 0.0,
+        "latency_ms": 195,
+        "status": "succeeded",
+        "output": "20%",
+        "usage_source": "provider"
+      },
+      {
+        "subtask_id": "T2",
+        "model_id": "qwen3-8b",
+        "actual_input_tokens": 85,
+        "actual_output_tokens": 21,
+        "actual_cost_usd": 0.0,
+        "latency_ms": 306,
+        "status": "succeeded",
+        "output": "The growth from 100 to 120 is an increase of 20%.",
+        "usage_source": "provider"
+      }
+    ],
+    "actual_overhead_cost_usd": 0.0,
+    "actual_total_cost_usd": 0.0,
+    "total_latency_ms": 508,
+    "quality_check_passed": null
+  },
+  "journal": [
+    {
+      "request_id": "b788bc9d19-split-1",
+      "kind": "catalog_snapshot",
+      "models": [
+        {
+          "model_id": "qwen3-8b",
+          "provider": "local_ollama",
+          "callable": true,
+          "input_modalities": [
+            "text"
+          ],
+          "context_window_tokens": 8192,
+          "supports_tools": false,
+          "pricing": {
+            "input_usd_per_1m": 0,
+            "output_usd_per_1m": 0
+          },
+          "quality_scores": {},
+          "quality_source": null,
+          "price_date": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "kind": "decision",
+      "schema_version": "1.0",
+      "request_id": "b788bc9d19-split-1",
+      "plan_comparison": [
+        {
+          "plan_type": "split",
+          "estimated_total_cost_usd": 0.0
+        }
+      ],
+      "status": "feasible",
+      "selected_plan": "split",
+      "assignments": [
+        {
+          "subtask_id": "T1",
+          "model_id": "qwen3-8b",
+          "estimated_task_cost_usd": 0.0,
+          "selection_reason": "T1/qwen3-8b: base predicted task cost 0 USD; split has minimum full predicted cost 0 USD within budget 0.05 USD; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+        },
+        {
+          "subtask_id": "T2",
+          "model_id": "qwen3-8b",
+          "estimated_task_cost_usd": 0.0,
+          "selection_reason": "T2/qwen3-8b: base predicted task cost 0 USD; split has minimum full predicted cost 0 USD within budget 0.05 USD; configured feasibility rules satisfied; predicted cost and quality evidence do not guarantee actual cost or final-answer quality"
+        }
+      ],
+      "overhead_cost_est_usd": 0.0,
+      "estimated_total_cost_usd": 0.0
+    },
+    {
+      "schema_version": "1.0",
+      "request_id": "b788bc9d19-split-1",
+      "kind": "call_started",
+      "subtask_id": "T1",
+      "model_id": "qwen3-8b",
+      "attempt": 1
+    },
+    {
+      "schema_version": "1.0",
+      "request_id": "b788bc9d19-split-1",
+      "kind": "execution",
+      "subtask_id": "T1",
+      "model_id": "qwen3-8b",
+      "actual_input_tokens": 83,
+      "actual_output_tokens": 4,
+      "actual_cost_usd": 0.0,
+      "latency_ms": 195,
+      "status": "succeeded",
+      "output": "20%",
+      "usage_source": "provider"
+    },
+    {
+      "schema_version": "1.0",
+      "request_id": "b788bc9d19-split-1",
+      "kind": "call_started",
+      "subtask_id": "T2",
+      "model_id": "qwen3-8b",
+      "attempt": 1
+    },
+    {
+      "schema_version": "1.0",
+      "request_id": "b788bc9d19-split-1",
+      "kind": "execution",
+      "subtask_id": "T2",
+      "model_id": "qwen3-8b",
+      "actual_input_tokens": 85,
+      "actual_output_tokens": 21,
+      "actual_cost_usd": 0.0,
+      "latency_ms": 306,
+      "status": "succeeded",
+      "output": "The growth from 100 to 120 is an increase of 20%.",
+      "usage_source": "provider"
+    },
+    {
+      "kind": "result",
+      "schema_version": "1.0",
+      "request_id": "b788bc9d19-split-1",
+      "status": "completed",
+      "selected_plan": "split",
+      "final_answer": "The growth from 100 to 120 is an increase of 20%.",
+      "execution_trace": [
+        {
+          "subtask_id": "T1",
+          "model_id": "qwen3-8b",
+          "actual_input_tokens": 83,
+          "actual_output_tokens": 4,
+          "actual_cost_usd": 0.0,
+          "latency_ms": 195,
+          "status": "succeeded",
+          "output": "20%",
+          "usage_source": "provider"
+        },
+        {
+          "subtask_id": "T2",
+          "model_id": "qwen3-8b",
+          "actual_input_tokens": 85,
+          "actual_output_tokens": 21,
+          "actual_cost_usd": 0.0,
+          "latency_ms": 306,
+          "status": "succeeded",
+          "output": "The growth from 100 to 120 is an increase of 20%.",
+          "usage_source": "provider"
+        }
+      ],
+      "actual_overhead_cost_usd": 0.0,
+      "actual_total_cost_usd": 0.0,
+      "total_latency_ms": 508,
+      "quality_check_passed": null
+    }
+  ],
+  "accounting": {
+    "accounting_consistent": true,
+    "complete_actual_usage": true,
+    "actual_total_cost_usd": 0.0,
+    "journal_consistent": true,
+    "recorded_attempts": 2
+  }
+}

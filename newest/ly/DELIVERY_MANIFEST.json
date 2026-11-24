@@ -1,0 +1,71 @@
+{
+  "product": "SmartToken LY 2026-11-16 Data B originals restored / cross-member preview",
+  "release_status": "ORIGINAL_DATA_B_MODELS_VERIFIED_AND_ML_SMOKE_PASS; V5_INFERENCE_AND_FULL_E2E_NOT_VERIFIED",
+  "scope": {
+    "ly": "repaired",
+    "llc": "frontend_live_ml_adapter_proposal_requires_owner_review",
+    "yjr": "unchanged",
+    "syh": "unchanged",
+    "wyp": "unchanged"
+  },
+  "assets": {
+    "official_v5_joblib_sha256": "e044c01f98a796ea6a1c0fee3f0ddfdacc57ebd336b4d90b8526a143129b23e7",
+    "official_encoder_path": "ly/data/models/task_classifier/sentence_transformer_active_learning_targeted_v1/embedding_model/model.safetensors",
+    "official_encoder_sha256": "7a77d5da5ee721c7c740e4082447d3026b6521d3eac5edb93edb6aa88f03b7d7",
+    "official_encoder_restored": true,
+    "data_b_structural_should_split_sha256": "6cd2859302d7045dbfd8fa16f47b1f987425ee963b2f83f6c647d61efe13918f",
+    "data_b_boundary_gold_independent_sha256": "f239e94222f4402ef32f146953c440ba107e58ee71828b3927c3ae5ec146ae8e",
+    "data_b_originals_restored": true,
+    "data_b_model_manifest": "ly/data/models/dataB_600/RESTORED_ASSETS_20261116.json",
+    "v5_encoder_in_download_zip": false
+  },
+  "uploaded_data_rows": {
+    "dataA_pooled.parquet": 17548,
+    "dataA_pooled_with_external.parquet": 18448,
+    "dataA_reviewed.parquet": 1061
+  },
+  "tests": {
+    "LY_pytest": "73 passed (Python 3.13 sklearn 1.8 compatibility warnings; recommended Python 3.11 + sklearn 1.9.1)",
+    "LLC_node": "four script suites passed",
+    "YJR_SYH_excluding_known_RealCatalog_failure": "112 passed, 2 skipped",
+    "LY_mock_plan_validation": "10/10 with restored trained Data B splitter and explicit Mock classifier, Provider calls 0",
+    "LY_to_LLC_HTTP": "200; preserves budget/quality/direct in mock mode"
+  },
+  "not_run": {
+    "v5_sentence_transformer_inference": "Dependency unavailable locally; original encoder SHA256 verified",
+    "parquet_data_split_and_dataB_retraining": "pyarrow unavailable",
+    "streamlit_gui": "streamlit unavailable",
+    "llm_provider_end_to_end": "no configured callable provider / Token Predictor",
+    "data_b_original_retraining": "No original DataB 600 / boundary candidates Parquet; historic model inference restored, exact training not rerun"
+  },
+  "missing": [
+    "blind_gold_test",
+    "LLC_real_usage_and_predictor",
+    "YJR_snapshot_hash_original",
+    "SYH_real_runner_records",
+    "WYP_experiment_results",
+    "exact_original_DataB_training_split_and_candidate_tables_optional_for_retraining"
+  ],
+  "main_document": "ly/docs/RESTORED_DATA_B_ACCEPTANCE_20261116.md",
+  "v051_data_integration": {
+    "status": "V051_PROVISIONAL_DATA_LAYER_REPRODUCIBLE_SHADOW_NOT_GOLD",
+    "guide": "ly/docs/V051_DATA_INTEGRATION_TEAM_HANDOFF_20261116.md",
+    "staged_target_dimension_pairs": 2927,
+    "unique_staged_prompt_ids": 2924,
+    "head_train_rows": {
+      "multilingual": 1839,
+      "multimodal": 3983,
+      "agents": 534
+    },
+    "source_alignment_verified": true,
+    "four_backends_compared_on_new_independent_gold": false,
+    "frozen_weights_changed": false,
+    "test_results": "79 passed (environment Python3.13/sklearn1.8 warning; deployment Python3.11/sklearn1.9.1 still required)",
+    "model_selection": "NOT_PERFORMED",
+    "known_gaps": [
+      "No independently adjudicated Gold",
+      "No new 4-backend F1",
+      "No full provider usage/Runner verification"
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "label": "EXISTING_AI_ASSISTED_RESEARCH_TEST_PREDICTIONS_PRE_SPM_FIX",
+  "independent_new_blind_test": false,
+  "runtime_best8_tokenizer_parity_verified": false,
+  "selection_source": "EXISTING_48_PROMPT_AI_ASSISTED_RESEARCH_VALIDATION_PRE_SPM_FIX",
+  "selected_backend_by_dimension": {
+    "coding": "best8",
+    "math": "candidate_c",
+    "reasoning": "candidate_c",
+    "knowledge": "best8",
+    "multimodal": "candidate_c",
+    "multilingual": "candidate_c",
+    "agents": "candidate_c",
+    "instruction_following": "best8"
+  },
+  "validation_selected_macro_f1": 0.7564584187164832,
+  "research_test_selected_macro_f1": 0.7735831493504127,
+  "research_test_selected_micro_f1": 0.7304347826086957,
+  "research_test_selected_exact_match": 0.22916666666666666,
+  "research_test_existing_backend_macro_f1": {
+    "v5": 0.6303694260931103,
+    "candidate_c": 0.7455137764793983,
+    "best8": 0.7245542398959298,
+    "hybrid_h1": 0.719416395284401
+  },
+  "research_test_by_dimension": {
+    "coding": {
+      "backend": "best8",
+      "f1": 0.9333333333333333,
+      "tp": 7,
+      "fp": 1,
+      "fn": 0,
+      "tn": 40,
+      "positive_support": 7,
+      "validation_selection_f1": 1.0
+    },
+    "math": {
+      "backend": "candidate_c",
+      "f1": 0.8717948717948718,
+      "tp": 17,
+      "fp": 5,
+      "fn": 0,
+      "tn": 26,
+      "positive_support": 17,
+      "validation_selection_f1": 0.8108108108108109
+    },
+    "reasoning": {
+      "backend": "candidate_c",
+      "f1": 0.6666666666666666,
+      "tp": 18,
+      "fp": 18,
+      "fn": 0,
+      "tn": 12,
+      "positive_support": 18,
+      "validation_selection_f1": 0.6153846153846154
+    },
+    "knowledge": {
+      "backend": "best8",
+      "f1": 0.7407407407407407,
+      "tp": 20,
+      "fp": 14,
+      "fn": 0,
+      "tn": 14,
+      "positive_support": 20,
+      "validation_selection_f1": 0.7407407407407407
+    },
+    "multimodal": {
+      "backend": "candidate_c",
+      "f1": 0.9565217391304348,
+      "tp": 11,
+      "fp": 1,
+      "fn": 0,
+      "tn": 36,
+      "positive_support": 11,
+      "validation_selection_f1": 0.96
+    },
+    "multilingual": {
+      "backend": "candidate_c",
+      "f1": 1.0,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 44,
+      "positive_support": 4,
+      "validation_selection_f1": 1.0
+    },
+    "agents": {
+      "backend": "candidate_c",
+      "f1": 0.6666666666666666,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "tn": 46,
+      "positive_support": 2,
+      "validation_selection_f1": 0.6666666666666666
+    },
+    "instruction_following": {
+      "backend": "best8",
+      "f1": 0.35294117647058826,
+      "tp": 6,
+      "fp": 22,
+      "fn": 0,
+      "tn": 20,
+      "positive_support": 6,
+      "validation_selection_f1": 0.25806451612903225
+    }
+  },
+  "prediction_sha256": "7ccbe706c7f03535b50f12e8c863905d3d3eb7f4eb86db84365403d5cb7b5709",
+  "label_sha256": "5ee206dfcce145946dab80dd85b8c2e777d459405bcc821c4a54ec9ff2986afb",
+  "limitation": "Research-only evidence: do not claim these values prove new-runtime generalization."
+}

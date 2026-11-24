@@ -1,0 +1,68 @@
+# Local configuration, credentials, keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+secrets.json
+
+# Python / Node / editor
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+node_modules/
+.npm/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated local task records, logs, user content, runtime databases
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.bak_*
+*.tmp
+syh/logs/
+llc/frontend/.smartspace-data/
+workspace/
+review/
+report-output/
+reports-output/
+
+# Model weights / runtime assets / generated archives (never commit to public GitHub)
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.ckpt
+*.joblib
+*.pkl
+*.bin
+*.zip
+*.7z
+*.tar.gz
+*.part[0-9]*
+ly/data/models/
+llc/artifacts/encoder/
+llc/artifacts/qwen-tokenizer/
+llc/artifacts/token_predictor/
+dist/
+
+# Generated audits (keep reviewed public source evidence JSON, not runtime audits)
+yjr/data/catalog/research-audit/
+
+# Local installer work / old scratch
+patch_verify_test/
+runtime_restore_path_test/

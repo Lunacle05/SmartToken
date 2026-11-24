@@ -1,0 +1,59 @@
+﻿model_id,provider_version,dimension,evidence_status,benchmark,reported_value,unit,source_url,evaluation_notes,is_YJR_normalized_score
+claude-opus-5-5,Claude Opus 5.5,agents,published_raw_benchmark,AutomationBench,40.0,percent,https://www.anthropic.com/claude-opus-5-5,"Business workflows; Zapier independent run, exact protocol in original source",NO
+claude-opus-5-5,Claude Opus 5.5,coding,published_raw_benchmark,Terminal-Bench 4.0,66.4,percent,https://www.anthropic.com/claude-opus-5-5,"Agentic coding; xhigh effort, Claude Code harness",NO
+claude-opus-5-5,Claude Opus 5.5,coding,published_raw_benchmark,FrontierCode v1.1 (Main),54.4,percent,https://www.anthropic.com/claude-opus-5-5,Agentic coding; max effort,NO
+claude-opus-5-5,Claude Opus 5.5,reasoning,published_raw_benchmark,Humanity's Last Exam (with tools),67.7,percent,https://www.anthropic.com/claude-opus-5-5,Multidisciplinary reasoning with tools; not pure reasoning ability,NO
+claude-opus-5-5,Claude Opus 5.5,knowledge,published_raw_benchmark,GDPval-AA v2.1,1846,benchmark_points,https://www.anthropic.com/claude-opus-5-5,"Real professional knowledge work; benchmark points, NOT an accuracy percentage",NO
+claude-opus-5-5,Claude Opus 5.5,math,not_published_for_exact_version,,,,,No published same-version benchmark found,NO
+claude-opus-5-5,Claude Opus 5.5,multilingual,documented_capability_without_comparable_score,,,,https://platform.claude.com/docs/en/models/overview,The official Claude model overview confirms multilingual input/output support; this is NOT a multilingual benchmark rating.,NO
+claude-opus-5-5,Claude Opus 5.5,multimodal,published_raw_benchmark,Chartography (with tools),89.0,percent,https://www.anthropic.com/claude-opus-5-5,Visual chart recognition with tools,NO
+claude-opus-5-5,Claude Opus 5.5,instruction_following,documented_capability_without_comparable_score,,,,https://platform.claude.com/docs/en/models/overview,Provider states models support general instructions; no same-scale IFBench/IFEval score established here.,NO
+claude-sonnet-5-5,Claude Sonnet 5.5,agents,published_raw_benchmark,OSWorld 2.1,80.1,percent,https://www.anthropic.com/claude-sonnet-5-5,Computer-use agent; partial subset,NO
+claude-sonnet-5-5,Claude Sonnet 5.5,coding,published_raw_benchmark,Terminal-Bench 4.0,70.6,percent,https://www.anthropic.com/claude-sonnet-5-5,Agentic terminal coding; differs in setup from other organizations,NO
+claude-sonnet-5-5,Claude Sonnet 5.5,reasoning,published_raw_benchmark,Humanity's Last Exam (with tools),64.5,percent,https://www.anthropic.com/claude-sonnet-5-5,Multidisciplinary reasoning with tools,NO
+claude-sonnet-5-5,Claude Sonnet 5.5,knowledge,published_raw_benchmark,GDPval-AA v2.1,1844,benchmark_points,https://www.anthropic.com/claude-sonnet-5-5,Professional work; not direct factual knowledge accuracy,NO
+claude-sonnet-5-5,Claude Sonnet 5.5,math,not_published_for_exact_version,,,,,No published same-version benchmark found,NO
+claude-sonnet-5-5,Claude Sonnet 5.5,multilingual,documented_capability_without_comparable_score,,,,https://platform.claude.com/docs/en/models/overview,The official Claude model overview confirms multilingual input/output support; this is NOT a multilingual benchmark rating.,NO
+claude-sonnet-5-5,Claude Sonnet 5.5,multimodal,published_raw_benchmark,Chartography (no tools),61.6,percent,https://www.anthropic.com/claude-sonnet-5-5,Visual chart recognition without tools,NO
+claude-sonnet-5-5,Claude Sonnet 5.5,instruction_following,documented_capability_without_comparable_score,,,,https://platform.claude.com/docs/en/models/overview,Provider states models support general instructions; no same-scale IFBench/IFEval score established here.,NO
+claude-haiku-5-5,Claude Haiku 5.5,agents,published_raw_benchmark,OSWorld 2.1 (offline subset),72.4,percent,https://www.anthropic.com/claude-haiku-5-5,"Computer-use agent; offline subset, do not mix with full OSWorld",NO
+claude-haiku-5-5,Claude Haiku 5.5,coding,published_raw_benchmark,Terminal-Bench 4.0,39.2,percent,https://www.anthropic.com/claude-haiku-5-5,Agentic terminal coding,NO
+claude-haiku-5-5,Claude Haiku 5.5,reasoning,published_raw_benchmark,Humanity's Last Exam (no tools),45.9,percent,https://www.anthropic.com/claude-haiku-5-5,Expert academic knowledge and reasoning without tools,NO
+claude-haiku-5-5,Claude Haiku 5.5,knowledge,published_raw_benchmark,GDPval-AA v2.1,1620,benchmark_points,https://www.anthropic.com/claude-haiku-5-5,Professional work; benchmark score is not an accuracy percentage,NO
+claude-haiku-5-5,Claude Haiku 5.5,math,not_published_for_exact_version,,,,,No published same-version benchmark found,NO
+claude-haiku-5-5,Claude Haiku 5.5,multilingual,documented_capability_without_comparable_score,,,,https://platform.claude.com/docs/en/models/overview,The official Claude model overview confirms multilingual input/output support; this is NOT a multilingual benchmark rating.,NO
+claude-haiku-5-5,Claude Haiku 5.5,multimodal,published_raw_benchmark,Chartography (no tools),46.4,percent,https://www.anthropic.com/claude-haiku-5-5,Visual reasoning without tools,NO
+claude-haiku-5-5,Claude Haiku 5.5,instruction_following,documented_capability_without_comparable_score,,,,https://platform.claude.com/docs/en/models/overview,Provider states models support general instructions; no same-scale IFBench/IFEval score established here.,NO
+claude-haiku-4-5-20251001,Claude Haiku 4.5,agents,published_raw_benchmark,OSWorld 2.1 (offline subset),15.7,percent,https://www.anthropic.com/claude-haiku-5-5,Comparison table from Haiku 5.5 release; older model on same subset,NO
+claude-haiku-4-5-20251001,Claude Haiku 4.5,coding,published_raw_benchmark,SWE-bench Verified,73.3,percent,https://www.anthropic.com/news/claude-haiku-4-5,"Anthropic October 2025 result; specific harness, repeated runs and prompt variant",NO
+claude-haiku-4-5-20251001,Claude Haiku 4.5,reasoning,published_raw_benchmark,Humanity's Last Exam (no tools),10.2,percent,https://www.anthropic.com/claude-haiku-5-5,Comparison table from Haiku 5.5 announcement,NO
+claude-haiku-4-5-20251001,Claude Haiku 4.5,knowledge,published_raw_benchmark,GDPval-AA v2.1,735,benchmark_points,https://www.anthropic.com/claude-haiku-5-5,Comparison table from Haiku 5.5 announcement,NO
+claude-haiku-4-5-20251001,Claude Haiku 4.5,math,not_published_for_exact_version,,,,,No published same-version benchmark found,NO
+claude-haiku-4-5-20251001,Claude Haiku 4.5,multilingual,not_published_for_exact_version,,,,,No published same-version benchmark found,NO
+claude-haiku-4-5-20251001,Claude Haiku 4.5,multimodal,published_raw_benchmark,Chartography (no tools),6.4,percent,https://www.anthropic.com/claude-haiku-5-5,Comparison table from Haiku 5.5 announcement,NO
+claude-haiku-4-5-20251001,Claude Haiku 4.5,instruction_following,not_published_for_exact_version,,,,,No published same-version benchmark found,NO
+claude-sonnet-4-5-20250929,Claude Sonnet 4.5,agents,published_raw_benchmark,OSWorld,61.4,percent,https://www.anthropic.com/news/claude-sonnet-4-5,"Computer use; released September 2025, this benchmark differs from OSWorld 2.1",NO
+claude-sonnet-4-5-20250929,Claude Sonnet 4.5,coding,published_raw_benchmark,SWE-bench Verified,77.2,percent,https://www.anthropic.com/news/claude-sonnet-4-5,"Full 500 problems, original model benchmark under stated harness",NO
+claude-sonnet-4-5-20250929,Claude Sonnet 4.5,reasoning,documented_capability_without_comparable_score,,,,https://www.anthropic.com/news/claude-sonnet-4-5,"Official release reports improvements in reasoning, but no normalized eight-dimension score.",NO
+claude-sonnet-4-5-20250929,Claude Sonnet 4.5,knowledge,documented_capability_without_comparable_score,,,,https://www.anthropic.com/news/claude-sonnet-4-5,"Official release reports gains in domain-specific knowledge, not a comparable knowledge quality score.",NO
+claude-sonnet-4-5-20250929,Claude Sonnet 4.5,math,documented_capability_without_comparable_score,,,,https://www.anthropic.com/news/claude-sonnet-4-5,Official release reports improvements in math; no exact current eight-dimensional score from this article.,NO
+claude-sonnet-4-5-20250929,Claude Sonnet 4.5,multilingual,not_published_for_exact_version,,,,,No published same-version benchmark found,NO
+claude-sonnet-4-5-20250929,Claude Sonnet 4.5,multimodal,not_published_for_exact_version,,,,,No published same-version benchmark found,NO
+claude-sonnet-4-5-20250929,Claude Sonnet 4.5,instruction_following,not_published_for_exact_version,,,,,No published same-version benchmark found,NO
+deepseek-flash,DeepSeek-V4.1-Flash-1017,agents,published_raw_benchmark,Automation-Bench v1.0.6,60.5,percent,https://api-docs.deepseek.com/updates/,Reported for DeepSeek-V4.1-Flash-1017 on 2026-10-17,NO
+deepseek-flash,DeepSeek-V4.1-Flash-1017,coding,published_raw_benchmark,DeepSWE v1.1,77.0,percent,https://api-docs.deepseek.com/updates/,Reported for DeepSeek-V4.1-Flash-1017; Mini-SWE-V2 harness,NO
+deepseek-flash,DeepSeek-V4.1-Flash-1017,reasoning,published_raw_benchmark,Humanity's Last Exam (no tools),42.6,percent,https://api-docs.deepseek.com/updates/,HLE pure-text subset only; current DeepSeek-V4.1-Flash-1017,NO
+deepseek-flash,DeepSeek-V4.1-Flash-1017,knowledge,not_published_for_exact_version,,,,,No published same-version benchmark found,NO
+deepseek-flash,DeepSeek-V4.1-Flash-1017,math,older_version_only_no_current_score,,,,https://api-docs.deepseek.com/updates/,"Earlier V4.1 Flash (September 10) reported MathArena Apex 65.6, but that score is NOT carried over to the October 17 snapshot.",NO
+deepseek-flash,DeepSeek-V4.1-Flash-1017,multilingual,not_published_for_exact_version,,,,,No published same-version benchmark found,NO
+deepseek-flash,DeepSeek-V4.1-Flash-1017,multimodal,published_raw_benchmark,Chartography (with tools),83.0,percent,https://api-docs.deepseek.com/updates/,"Visual chart reasoning, with tools; current 1017 release",NO
+deepseek-flash,DeepSeek-V4.1-Flash-1017,instruction_following,not_published_for_exact_version,,,,,No published same-version benchmark found,NO
+deepseek-v4-pro,DeepSeek-V4-Pro-0813,agents,published_raw_benchmark,Toolathlon-Verified,74.1,percent,https://api-docs.deepseek.com/updates/,Official V4-Pro GA 2026-08-13; tool-use agent evaluation,NO
+deepseek-v4-pro,DeepSeek-V4-Pro-0813,agents,published_raw_benchmark,AutomationBench (Public),31.8,percent,https://api-docs.deepseek.com/updates/,Official V4-Pro GA 2026-08-13,NO
+deepseek-v4-pro,DeepSeek-V4-Pro-0813,coding,published_raw_benchmark,DeepSWE,62.7,percent,https://api-docs.deepseek.com/updates/,Official V4-Pro GA; benchmark revision distinct from DeepSWE v1.1,NO
+deepseek-v4-pro,DeepSeek-V4-Pro-0813,reasoning,published_raw_benchmark,Humanity's Last Exam (no tools),42.7,percent,https://api-docs.deepseek.com/updates/,Official V4-Pro GA; do not compare with HLE with tools,NO
+deepseek-v4-pro,DeepSeek-V4-Pro-0813,knowledge,not_published_for_exact_version,,,,,No published same-version benchmark found,NO
+deepseek-v4-pro,DeepSeek-V4-Pro-0813,math,not_published_for_exact_version,,,,,No published same-version benchmark found,NO
+deepseek-v4-pro,DeepSeek-V4-Pro-0813,multilingual,not_published_for_exact_version,,,,,No published same-version benchmark found,NO
+deepseek-v4-pro,DeepSeek-V4-Pro-0813,multimodal,officially_unsupported_capability,,,,https://api-docs.deepseek.com/quick_start/pricing/,Vision not supported for DeepSeek-V4-Pro in current API model details.,NO
+deepseek-v4-pro,DeepSeek-V4-Pro-0813,instruction_following,not_published_for_exact_version,,,,,No published same-version benchmark found,NO

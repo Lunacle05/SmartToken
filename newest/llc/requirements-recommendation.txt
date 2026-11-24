@@ -1,0 +1,14 @@
+# Local CPU inference uses the checked-in, weight-compatible runtime pins.
+-r requirements.txt
+
+# API pins verified in the deployed runtime and docs/evidence/python-runtime.lock.
+fastapi==0.163.1
+uvicorn==0.54.0
+httpx==0.28.1
+
+# Material extraction pins: source syh/requirements-materials.txt and its
+# materials-report.md recorded pypdf 6.21.4 / Pillow 13.0.0 test environment.
+pypdf==6.21.4
+Pillow==13.0.0
+defusedxml==0.7.1
+pypdfium2==5.13.0

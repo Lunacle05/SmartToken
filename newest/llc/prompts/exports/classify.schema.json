@@ -1,0 +1,88 @@
+{
+  "type": "object",
+  "properties": {
+    "predictions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "enum": [
+              "DIRECT",
+              "T1",
+              "T2"
+            ]
+          },
+          "scores": {
+            "type": "object",
+            "properties": {
+              "agents": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "coding": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "reasoning": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "knowledge": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "math": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "multilingual": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "multimodal": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "instruction_following": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "agents",
+              "coding",
+              "reasoning",
+              "knowledge",
+              "math",
+              "multilingual",
+              "multimodal",
+              "instruction_following"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "task_id",
+          "scores"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "predictions"
+  ],
+  "additionalProperties": false
+}

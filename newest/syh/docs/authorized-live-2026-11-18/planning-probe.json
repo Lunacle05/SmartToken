@@ -1,0 +1,1004 @@
+{
+  "source": "outputs/syh-authorized-live-20261118-01/planning-probe.json",
+  "total": 25,
+  "approved": 3,
+  "records": [
+    {
+      "prompt": "Write a Python function to check whether an integer is prime.",
+      "status": "ok",
+      "reasons": [],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.0946244779234073,
+          "coding": 0.9188484590176624,
+          "reasoning": 0.013501312577049755,
+          "knowledge": 0.24679674240213376,
+          "math": 0.6205568850519534,
+          "multilingual": 2.2674159726174297e-32,
+          "multimodal": 0.012366176940711307,
+          "instruction_following": 0.09850061276344932
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-0",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to check whether an integer is prime.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "coding",
+            "math"
+          ],
+          "dimension_confidence": {
+            "coding": 0.9188484590176624,
+            "math": 0.6205568850519534
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to check whether an integer is a perfect square.",
+      "status": "ok",
+      "reasons": [],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.07530216663621393,
+          "coding": 0.3517277478947072,
+          "reasoning": 0.019386303217128642,
+          "knowledge": 0.24914901213810658,
+          "math": 0.6810253880839552,
+          "multilingual": 4.0483274874447784e-33,
+          "multimodal": 0.014653840803988948,
+          "instruction_following": 0.11725217087858043
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-1",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to check whether an integer is a perfect square.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math"
+          ],
+          "dimension_confidence": {
+            "math": 0.6810253880839552
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to compute the greatest common divisor of two integers.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.02210370305856281,
+          "coding": 0.1894408850187317,
+          "reasoning": 0.008107542372056095,
+          "knowledge": 0.16526725843851484,
+          "math": 0.7641841288769217,
+          "multilingual": 4.973623371092994e-38,
+          "multimodal": 0.006158770078414822,
+          "instruction_following": 0.07223589971196884
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-2",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to compute the greatest common divisor of two integers.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math"
+          ],
+          "dimension_confidence": {
+            "math": 0.7641841288769217
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to compute the least common multiple of two integers.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary",
+        "uncertain_labels"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.05183876339327593,
+          "coding": 0.13889256479243653,
+          "reasoning": 0.012135978389677705,
+          "knowledge": 0.14327168762564033,
+          "math": 0.8227308666131884,
+          "multilingual": 2.74327595222915e-42,
+          "multimodal": 0.005783345529798831,
+          "instruction_following": 0.4299384853336652
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-3",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to compute the least common multiple of two integers.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math",
+            "instruction_following"
+          ],
+          "dimension_confidence": {
+            "math": 0.8227308666131884,
+            "instruction_following": 0.4299384853336652
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to find all prime numbers up to n.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary",
+        "uncertain_labels"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.22357794340454676,
+          "coding": 0.816355849684276,
+          "reasoning": 0.006579383988613668,
+          "knowledge": 0.18955092928440315,
+          "math": 0.7247144011857444,
+          "multilingual": 2.1585281136980023e-29,
+          "multimodal": 0.03077054662514595,
+          "instruction_following": 0.12215311811810593
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-4",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to find all prime numbers up to n.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "coding",
+            "math"
+          ],
+          "dimension_confidence": {
+            "coding": 0.816355849684276,
+            "math": 0.7247144011857444
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to calculate the sum of squares of integers from 1 to n.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.026792639786939493,
+          "coding": 0.06504622172699229,
+          "reasoning": 0.004526689000538776,
+          "knowledge": 0.08634005201228782,
+          "math": 0.9112301736393552,
+          "multilingual": 1.5553952549882763e-38,
+          "multimodal": 0.01255437242145685,
+          "instruction_following": 0.015562430967666609
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-5",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to calculate the sum of squares of integers from 1 to n.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math"
+          ],
+          "dimension_confidence": {
+            "math": 0.9112301736393552
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to test whether a number is a power of two.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.07515626283594316,
+          "coding": 0.31525045169112154,
+          "reasoning": 0.01971802731518244,
+          "knowledge": 0.2461883483668768,
+          "math": 0.7325569558374406,
+          "multilingual": 8.113184594259301e-40,
+          "multimodal": 0.008177581037174432,
+          "instruction_following": 0.04911807919473985
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-6",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to test whether a number is a power of two.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math"
+          ],
+          "dimension_confidence": {
+            "math": 0.7325569558374406
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to convert an integer to its binary representation.",
+      "status": "needs_review",
+      "reasons": [
+        "uncertain_labels"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.03188967510844187,
+          "coding": 0.9276668444707936,
+          "reasoning": 0.006140210329624694,
+          "knowledge": 0.34417787097527763,
+          "math": 0.4766259355446447,
+          "multilingual": 6.727126371361538e-31,
+          "multimodal": 0.010546840819674995,
+          "instruction_following": 0.3644055827339365
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-7",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to convert an integer to its binary representation.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "coding"
+          ],
+          "dimension_confidence": {
+            "coding": 0.9276668444707936
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to compute the nth Fibonacci number.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.0748950988332341,
+          "coding": 0.24060233162660052,
+          "reasoning": 0.0066221604792184915,
+          "knowledge": 0.13929996441188525,
+          "math": 0.6647713306046602,
+          "multilingual": 2.0559221209790553e-29,
+          "multimodal": 0.013412251474525424,
+          "instruction_following": 0.09442307031912127
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-8",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to compute the nth Fibonacci number.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math"
+          ],
+          "dimension_confidence": {
+            "math": 0.6647713306046602
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to compute the factorial of an integer.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.032218903260524616,
+          "coding": 0.7229398599154475,
+          "reasoning": 0.010052789384008104,
+          "knowledge": 0.2009751753157168,
+          "math": 0.7122023657990175,
+          "multilingual": 4.723973358358687e-36,
+          "multimodal": 0.008603040917576328,
+          "instruction_following": 0.04347899218888623
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-9",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to compute the factorial of an integer.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "coding",
+            "math"
+          ],
+          "dimension_confidence": {
+            "coding": 0.7229398599154475,
+            "math": 0.7122023657990175
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to calculate the mean of a list of numbers.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary",
+        "uncertain_labels"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.022207416140668287,
+          "coding": 0.42364777202308446,
+          "reasoning": 0.00494062822443117,
+          "knowledge": 0.12859374496740253,
+          "math": 0.8423064294473781,
+          "multilingual": 1.289399288697576e-37,
+          "multimodal": 0.014176513224536171,
+          "instruction_following": 0.045205688343304844
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-10",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to calculate the mean of a list of numbers.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math"
+          ],
+          "dimension_confidence": {
+            "math": 0.8423064294473781
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to find the median of a list of numbers.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary",
+        "uncertain_labels"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.16782740448134034,
+          "coding": 0.37364105938483916,
+          "reasoning": 0.007884319373338519,
+          "knowledge": 0.2598834642759679,
+          "math": 0.64857500047101,
+          "multilingual": 4.969936667801724e-35,
+          "multimodal": 0.03886341979430484,
+          "instruction_following": 0.034499362055398934
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-11",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to find the median of a list of numbers.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math"
+          ],
+          "dimension_confidence": {
+            "math": 0.64857500047101
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to calculate compound interest.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.04251318698061933,
+          "coding": 0.09976297353479137,
+          "reasoning": 0.04508448989257631,
+          "knowledge": 0.2541880388286866,
+          "math": 0.6518819367187886,
+          "multilingual": 1.1844155587395185e-34,
+          "multimodal": 0.008366712541749225,
+          "instruction_following": 0.07975218676548584
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-12",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to calculate compound interest.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math"
+          ],
+          "dimension_confidence": {
+            "math": 0.6518819367187886
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to compute the percentage growth between two positive numbers.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary",
+        "uncertain_labels"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.022908292851858376,
+          "coding": 0.01350481958293666,
+          "reasoning": 0.06665931032810246,
+          "knowledge": 0.05133323322704963,
+          "math": 0.9064583643913469,
+          "multilingual": 8.043249407603798e-45,
+          "multimodal": 0.010187214656886889,
+          "instruction_following": 0.040693666223730655
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-13",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to compute the percentage growth between two positive numbers.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math"
+          ],
+          "dimension_confidence": {
+            "math": 0.9064583643913469
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to perform binary search on a sorted list of numbers.",
+      "status": "needs_review",
+      "reasons": [
+        "uncertain_labels"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.15041334275662546,
+          "coding": 0.6264769208703648,
+          "reasoning": 0.01788051434372573,
+          "knowledge": 0.38945202635162246,
+          "math": 0.4348991503489765,
+          "multilingual": 1.1862447066224054e-35,
+          "multimodal": 0.03528518210586587,
+          "instruction_following": 0.3775599322222143
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-14",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to perform binary search on a sorted list of numbers.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "coding",
+            "knowledge"
+          ],
+          "dimension_confidence": {
+            "coding": 0.6264769208703648,
+            "knowledge": 0.38945202635162246
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to check whether an integer is divisible by three.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary",
+        "uncertain_labels"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.09961156753348596,
+          "coding": 0.4313537644251738,
+          "reasoning": 0.008994135603376642,
+          "knowledge": 0.24629231802261864,
+          "math": 0.6663948882549389,
+          "multilingual": 3.261189914996001e-35,
+          "multimodal": 0.011420720982925368,
+          "instruction_following": 0.42824571074223633
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-15",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to check whether an integer is divisible by three.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math",
+            "instruction_following"
+          ],
+          "dimension_confidence": {
+            "math": 0.6663948882549389,
+            "instruction_following": 0.42824571074223633
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to return the prime factors of a positive integer.",
+      "status": "ok",
+      "reasons": [],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.04645945633213096,
+          "coding": 0.38276507633090473,
+          "reasoning": 0.022077498678662204,
+          "knowledge": 0.20313868020837145,
+          "math": 0.6101243623707923,
+          "multilingual": 1.4338581574892938e-36,
+          "multimodal": 0.012005034813904145,
+          "instruction_following": 0.0621500680655262
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-16",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to return the prime factors of a positive integer.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math"
+          ],
+          "dimension_confidence": {
+            "math": 0.6101243623707923
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to calculate the area of a circle.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary",
+        "uncertain_labels"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.07089912892502294,
+          "coding": 0.08761419132735923,
+          "reasoning": 0.005188886060743111,
+          "knowledge": 0.24401320225003617,
+          "math": 0.7050332034107782,
+          "multilingual": 4.415677910653061e-33,
+          "multimodal": 0.025424723307277585,
+          "instruction_following": 0.28800246167320376
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-17",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to calculate the area of a circle.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math"
+          ],
+          "dimension_confidence": {
+            "math": 0.7050332034107782
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to solve a quadratic equation.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.04251375194353135,
+          "coding": 0.28500711241510934,
+          "reasoning": 0.003134310407999665,
+          "knowledge": 0.21853593204528113,
+          "math": 0.7382123885132948,
+          "multilingual": 3.7375045067004977e-28,
+          "multimodal": 0.010318873307959088,
+          "instruction_following": 0.835782435769949
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-18",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to solve a quadratic equation.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math",
+            "instruction_following"
+          ],
+          "dimension_confidence": {
+            "math": 0.7382123885132948,
+            "instruction_following": 0.835782435769949
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to calculate Euclidean distance between two points.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary",
+        "uncertain_labels"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.09605087054942106,
+          "coding": 0.0370637780469188,
+          "reasoning": 0.004626024679271437,
+          "knowledge": 0.2984381600092611,
+          "math": 0.7292955961488582,
+          "multilingual": 1.0987850347849555e-32,
+          "multimodal": 0.020747493478425107,
+          "instruction_following": 0.7031696906328375
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-19",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to calculate Euclidean distance between two points.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math",
+            "instruction_following"
+          ],
+          "dimension_confidence": {
+            "math": 0.7292955961488582,
+            "instruction_following": 0.7031696906328375
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to compute the number of combinations of n items taken k at a time.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary",
+        "uncertain_labels"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.07675648765365545,
+          "coding": 0.047224077350200705,
+          "reasoning": 0.016072903777511537,
+          "knowledge": 0.1511220676085112,
+          "math": 0.7930962053485637,
+          "multilingual": 4.606936017873893e-40,
+          "multimodal": 0.017161975110140223,
+          "instruction_following": 0.04371610147963283
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-20",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to compute the number of combinations of n items taken k at a time.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math"
+          ],
+          "dimension_confidence": {
+            "math": 0.7930962053485637
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to sum the digits of a positive integer.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.04003458239156097,
+          "coding": 0.2888853847863289,
+          "reasoning": 0.005699366372557013,
+          "knowledge": 0.10767372579348757,
+          "math": 0.8141528216015407,
+          "multilingual": 6.675679064541476e-36,
+          "multimodal": 0.013212917003188608,
+          "instruction_following": 0.10946518658906672
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-21",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to sum the digits of a positive integer.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math"
+          ],
+          "dimension_confidence": {
+            "math": 0.8141528216015407
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to find the maximum of three numbers.",
+      "status": "needs_review",
+      "reasons": [
+        "split_without_candidate_boundary",
+        "uncertain_labels"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.08848448379046463,
+          "coding": 0.3507815918873773,
+          "reasoning": 0.004703505718194275,
+          "knowledge": 0.10886609306345213,
+          "math": 0.8223925634245262,
+          "multilingual": 7.672127695664873e-36,
+          "multimodal": 0.016481286912030983,
+          "instruction_following": 0.28345956413178097
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-22",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to find the maximum of three numbers.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "math"
+          ],
+          "dimension_confidence": {
+            "math": 0.8223925634245262
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to convert Celsius to Fahrenheit.",
+      "status": "needs_review",
+      "reasons": [
+        "uncertain_labels"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.22233986806696676,
+          "coding": 0.4319812334740105,
+          "reasoning": 0.014024990337980943,
+          "knowledge": 0.5087915844710267,
+          "math": 0.42650733811678615,
+          "multilingual": 1.236418340451953e-24,
+          "multimodal": 0.032317615361506506,
+          "instruction_following": 0.2577063877523585
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-23",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to convert Celsius to Fahrenheit.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "knowledge"
+          ],
+          "dimension_confidence": {
+            "knowledge": 0.5087915844710267
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Write a Python function to check whether a year is a leap year.",
+      "status": "needs_review",
+      "reasons": [
+        "uncertain_labels"
+      ],
+      "scores": {
+        "DIRECT": {
+          "agents": 0.3348278707027841,
+          "coding": 0.22156974028759555,
+          "reasoning": 0.06846818220440959,
+          "knowledge": 0.5399238414666386,
+          "math": 0.4129694788887381,
+          "multilingual": 2.8515784673505425e-38,
+          "multimodal": 0.0675030618168652,
+          "instruction_following": 0.31786459546142576
+        }
+      },
+      "task_plan": {
+        "schema_version": "1.0",
+        "request_id": "probe-24",
+        "subtasks": [],
+        "direct_task": {
+          "subtask_id": "DIRECT",
+          "instruction": "Write a Python function to check whether a year is a leap year.",
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "output_type": "text",
+          "dimensions": [
+            "agents",
+            "knowledge"
+          ],
+          "dimension_confidence": {
+            "agents": 0.3348278707027841,
+            "knowledge": 0.5399238414666386
+          }
+        }
+      }
+    }
+  ]
+}

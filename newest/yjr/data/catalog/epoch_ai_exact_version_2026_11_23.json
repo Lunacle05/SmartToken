@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "reviewed_at": "2026-11-23",
+  "dataset_id": "EpochAI-Public-Model-Scorecard-v1-2026-11-23",
+  "quality_note": "Source-native rounded scorecard metrics with heterogeneous protocols; no conversion to YJR quality thresholds or mixing with LiveBench v1. Missing is not zero.",
+  "models": {
+    "claude-opus-5-5": {
+      "model_id": "claude-opus-5-5",
+      "match_status": "no_new_comparable_metric",
+      "evaluated_label": "claude-opus-5-5",
+      "source_release_date": null,
+      "source_url": null,
+      "dimensions": {
+        "agents": [],
+        "coding": [],
+        "reasoning": [],
+        "knowledge": [],
+        "math": [],
+        "multilingual": [],
+        "multimodal": [],
+        "instruction_following": []
+      }
+    },
+    "claude-sonnet-5-5": {
+      "model_id": "claude-sonnet-5-5",
+      "match_status": "no_new_comparable_metric",
+      "evaluated_label": "claude-sonnet-5-5",
+      "source_release_date": null,
+      "source_url": null,
+      "dimensions": {
+        "agents": [],
+        "coding": [],
+        "reasoning": [],
+        "knowledge": [],
+        "math": [],
+        "multilingual": [],
+        "multimodal": [],
+        "instruction_following": []
+      }
+    },
+    "claude-haiku-5-5": {
+      "model_id": "claude-haiku-5-5",
+      "match_status": "no_new_comparable_metric",
+      "evaluated_label": "claude-haiku-5-5",
+      "source_release_date": null,
+      "source_url": null,
+      "dimensions": {
+        "agents": [],
+        "coding": [],
+        "reasoning": [],
+        "knowledge": [],
+        "math": [],
+        "multilingual": [],
+        "multimodal": [],
+        "instruction_following": []
+      }
+    },
+    "claude-haiku-4-5-20251001": {
+      "model_id": "claude-haiku-4-5-20251001",
+      "match_status": "catalog_alias_release_date_conflict",
+      "evaluated_label": "Claude Haiku 4.5; published Oct 15, 2025; catalog alias ends 20251001",
+      "source_release_date": "2025-10-15",
+      "source_url": "https://epoch.ai/models/claude-haiku-4-5",
+      "dimensions": {
+        "agents": [],
+        "coding": [],
+        "reasoning": [],
+        "knowledge": [],
+        "math": [],
+        "multilingual": [],
+        "multimodal": [],
+        "instruction_following": []
+      }
+    },
+    "claude-sonnet-4-5-20250929": {
+      "model_id": "claude-sonnet-4-5-20250929",
+      "match_status": "exact_release_family_and_version",
+      "evaluated_label": "Claude Sonnet 4.5",
+      "source_release_date": "2025-09-29",
+      "source_url": "https://epoch.ai/models/claude-sonnet-4-5",
+      "dimensions": {
+        "agents": [],
+        "coding": [],
+        "reasoning": [
+          {
+            "benchmark": "GPQA Diamond",
+            "value": 82,
+            "unit": "percent",
+            "precision": "public_scorecard_integer_rounded",
+            "source_url": "https://epoch.ai/models/claude-sonnet-4-5",
+            "eligible_as_yjr_0_100_score": false
+          }
+        ],
+        "knowledge": [
+          {
+            "benchmark": "SimpleQA Verified",
+            "value": 31,
+            "unit": "percent",
+            "precision": "public_scorecard_integer_rounded",
+            "source_url": "https://epoch.ai/models/claude-sonnet-4-5",
+            "eligible_as_yjr_0_100_score": false
+          }
+        ],
+        "math": [
+          {
+            "benchmark": "OTIS Mock AIME 2024-2025",
+            "value": 78,
+            "unit": "percent",
+            "precision": "public_scorecard_integer_rounded",
+            "source_url": "https://epoch.ai/models/claude-sonnet-4-5",
+            "eligible_as_yjr_0_100_score": false
+          }
+        ],
+        "multilingual": [],
+        "multimodal": [],
+        "instruction_following": []
+      }
+    },
+    "deepseek-flash": {
+      "model_id": "deepseek-flash",
+      "match_status": "exact_release_family_and_version",
+      "evaluated_label": "DeepSeek V4.1 Flash 1017",
+      "source_release_date": "2026-10-17",
+      "source_url": "https://epoch.ai/models/deepseek-v4-1-flash-1017",
+      "dimensions": {
+        "agents": [],
+        "coding": [],
+        "reasoning": [],
+        "knowledge": [
+          {
+            "benchmark": "SimpleQA Verified",
+            "value": 43,
+            "unit": "percent",
+            "precision": "public_scorecard_integer_rounded",
+            "source_url": "https://epoch.ai/models/deepseek-v4-1-flash-1017",
+            "eligible_as_yjr_0_100_score": false
+          }
+        ],
+        "math": [
+          {
+            "benchmark": "OTIS Mock AIME 2024-2025",
+            "value": 99,
+            "unit": "percent",
+            "precision": "public_scorecard_integer_rounded",
+            "source_url": "https://epoch.ai/models/deepseek-v4-1-flash-1017",
+            "eligible_as_yjr_0_100_score": false
+          }
+        ],
+        "multilingual": [],
+        "multimodal": [],
+        "instruction_following": []
+      }
+    },
+    "deepseek-v4-pro": {
+      "model_id": "deepseek-v4-pro",
+      "match_status": "exact_release_family_and_version",
+      "evaluated_label": "DeepSeek V4 Pro 0813",
+      "source_release_date": "2026-08-13",
+      "source_url": "https://epoch.ai/models/deepseek-v4-pro-0813",
+      "dimensions": {
+        "agents": [],
+        "coding": [],
+        "reasoning": [],
+        "knowledge": [
+          {
+            "benchmark": "SimpleQA Verified",
+            "value": 53,
+            "unit": "percent",
+            "precision": "public_scorecard_integer_rounded",
+            "source_url": "https://epoch.ai/models/deepseek-v4-pro-0813",
+            "eligible_as_yjr_0_100_score": false
+          }
+        ],
+        "math": [],
+        "multilingual": [],
+        "multimodal": [],
+        "instruction_following": []
+      }
+    }
+  }
+}

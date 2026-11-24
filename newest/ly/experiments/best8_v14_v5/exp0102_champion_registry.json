@@ -1,0 +1,208 @@
+{
+  "registry_schema_version": "LY_RESEARCH_CHAMPION_REGISTRY_v1",
+  "created_by": "EXP-00+EXP-01+EXP-02",
+  "as_of_date": "2026-11-10",
+  "production_active": {
+    "model_id": "LY_V5_CURRENT_20261108",
+    "source": "LY_Current_Model_20261108.zip",
+    "model_bundle_sha256": "e044c01f98a796ea6a1c0fee3f0ddfdacc57ebd336b4d90b8526a143129b23e7",
+    "status": "PROTECTED_KEEP_NO_AUTOMATIC_REPLACEMENT",
+    "legacy_corrected_macro_f1_OLD_170_TEST": 0.7820367490807486,
+    "in_current_oof_comparison": false,
+    "reason": "Unknown V5 training IDs; potential overlap; tokenizer parity unresolved"
+  },
+  "shared_encoder": {
+    "original_weights_sha256": "7a77d5da5ee721c7c740e4082447d3026b6521d3eac5edb93edb6aa88f03b7d7",
+    "original_tokenizer_sha256": "6040ba36e3e2f7b2fa6ae076b69d024a08666bea4c345105a32e542900fcc7e7",
+    "v12_research_spm_sha256": "9104bbc7a7761d39b75d18f646ed28359e94d5fa1513000659e874bbb2d79c92",
+    "fast_tokenizer_parity": "BLOCKED",
+    "max_sequence_length_for_cached_embeddings": 128
+  },
+  "selection_policy": {
+    "data": "V12 verified 3037 row development pool only",
+    "group_cv": "outer=5 folds, inner=3 folds",
+    "base_research_champion": "F0_EMBED_LR",
+    "candidate_families": [
+      "F0_EMBED_LR",
+      "F1_EARLY_LR",
+      "F2_LATE_FUSION"
+    ],
+    "f1_gain_min": 0.02,
+    "bootstrap_ci_positive_required": true,
+    "multimodal_auto_promotion_allowed": false,
+    "historical_research_holdout_used_for_selection": false
+  },
+  "research_champions": {
+    "coding": {
+      "family": "F1_EARLY_LR",
+      "status": "RESEARCH_ONLY",
+      "selection_basis": "OUTER_OOF_WITH_GUARDRAILS_NOT_BLIND",
+      "f0_baseline_oof_f1": 0.7861271676300579,
+      "selected_family_oof_f1": 0.8295687885010267,
+      "OOF_selection_bias_warning": "Winner was selected after comparing OOF families",
+      "training_artifact": "models/research_head_bank_RESEARCH_ONLY.joblib",
+      "final_fit_threshold": 0.5,
+      "reason": "Research challenger passed all pre-registered safeguards",
+      "v5_production_override_allowed": false,
+      "final_fit_config": {
+        "C": 3.0,
+        "class_weight": "balanced"
+      },
+      "final_fit_alpha": 1.0,
+      "trained_on_dev_rows": 3037,
+      "historical_research_test_used_for_fit": false
+    },
+    "math": {
+      "family": "F0_EMBED_LR",
+      "status": "RESEARCH_ONLY",
+      "selection_basis": "OUTER_OOF_WITH_GUARDRAILS_NOT_BLIND",
+      "f0_baseline_oof_f1": 0.7645687645687645,
+      "selected_family_oof_f1": 0.7645687645687645,
+      "OOF_selection_bias_warning": "Winner was selected after comparing OOF families",
+      "training_artifact": "models/research_head_bank_RESEARCH_ONLY.joblib",
+      "final_fit_threshold": 0.65,
+      "reason": "No challenger passed every safeguard",
+      "v5_production_override_allowed": false,
+      "final_fit_config": {
+        "C": 3.0,
+        "class_weight": "balanced"
+      },
+      "final_fit_alpha": 1.0,
+      "trained_on_dev_rows": 3037,
+      "historical_research_test_used_for_fit": false
+    },
+    "reasoning": {
+      "family": "F2_LATE_FUSION",
+      "status": "RESEARCH_ONLY",
+      "selection_basis": "OUTER_OOF_WITH_GUARDRAILS_NOT_BLIND",
+      "f0_baseline_oof_f1": 0.6453305351521511,
+      "selected_family_oof_f1": 0.683585313174946,
+      "OOF_selection_bias_warning": "Winner was selected after comparing OOF families",
+      "training_artifact": "models/research_head_bank_RESEARCH_ONLY.joblib",
+      "final_fit_threshold": 0.45,
+      "reason": "Research challenger passed all pre-registered safeguards",
+      "v5_production_override_allowed": false,
+      "final_fit_config": {
+        "C": 3.0,
+        "class_weight": "balanced"
+      },
+      "final_fit_alpha": 0.5,
+      "trained_on_dev_rows": 3037,
+      "historical_research_test_used_for_fit": false
+    },
+    "knowledge": {
+      "family": "F0_EMBED_LR",
+      "status": "RESEARCH_ONLY",
+      "selection_basis": "OUTER_OOF_WITH_GUARDRAILS_NOT_BLIND",
+      "f0_baseline_oof_f1": 0.842051017778923,
+      "selected_family_oof_f1": 0.842051017778923,
+      "OOF_selection_bias_warning": "Winner was selected after comparing OOF families",
+      "training_artifact": "models/research_head_bank_RESEARCH_ONLY.joblib",
+      "final_fit_threshold": 0.4,
+      "reason": "No challenger passed every safeguard",
+      "v5_production_override_allowed": false,
+      "final_fit_config": {
+        "C": 3.0,
+        "class_weight": null
+      },
+      "final_fit_alpha": 1.0,
+      "trained_on_dev_rows": 3037,
+      "historical_research_test_used_for_fit": false
+    },
+    "multimodal": {
+      "family": "F0_EMBED_LR",
+      "status": "RESEARCH_ONLY",
+      "selection_basis": "OUTER_OOF_WITH_GUARDRAILS_NOT_BLIND",
+      "f0_baseline_oof_f1": 0.36363636363636365,
+      "selected_family_oof_f1": 0.36363636363636365,
+      "OOF_selection_bias_warning": "Winner was selected after comparing OOF families",
+      "training_artifact": "models/research_head_bank_RESEARCH_ONLY.joblib",
+      "final_fit_threshold": 0.5,
+      "reason": "No challenger passed every safeguard",
+      "v5_production_override_allowed": false,
+      "final_fit_config": {
+        "C": 3.0,
+        "class_weight": "balanced"
+      },
+      "final_fit_alpha": 1.0,
+      "trained_on_dev_rows": 3037,
+      "historical_research_test_used_for_fit": false
+    },
+    "multilingual": {
+      "family": "F0_EMBED_LR",
+      "status": "RESEARCH_ONLY",
+      "selection_basis": "OUTER_OOF_WITH_GUARDRAILS_NOT_BLIND",
+      "f0_baseline_oof_f1": 0.9205175600739371,
+      "selected_family_oof_f1": 0.9205175600739371,
+      "OOF_selection_bias_warning": "Winner was selected after comparing OOF families",
+      "training_artifact": "models/research_head_bank_RESEARCH_ONLY.joblib",
+      "final_fit_threshold": 0.3,
+      "reason": "No challenger passed every safeguard",
+      "v5_production_override_allowed": false,
+      "final_fit_config": {
+        "C": 3.0,
+        "class_weight": null
+      },
+      "final_fit_alpha": 1.0,
+      "trained_on_dev_rows": 3037,
+      "historical_research_test_used_for_fit": false
+    },
+    "agents": {
+      "family": "F1_EARLY_LR",
+      "status": "RESEARCH_ONLY",
+      "selection_basis": "OUTER_OOF_WITH_GUARDRAILS_NOT_BLIND",
+      "f0_baseline_oof_f1": 0.6987341772151898,
+      "selected_family_oof_f1": 0.7530562347188264,
+      "OOF_selection_bias_warning": "Winner was selected after comparing OOF families",
+      "training_artifact": "models/research_head_bank_RESEARCH_ONLY.joblib",
+      "final_fit_threshold": 0.55,
+      "reason": "Research challenger passed all pre-registered safeguards",
+      "v5_production_override_allowed": false,
+      "final_fit_config": {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "final_fit_alpha": 1.0,
+      "trained_on_dev_rows": 3037,
+      "historical_research_test_used_for_fit": false
+    },
+    "instruction_following": {
+      "family": "F1_EARLY_LR",
+      "status": "RESEARCH_ONLY",
+      "selection_basis": "OUTER_OOF_WITH_GUARDRAILS_NOT_BLIND",
+      "f0_baseline_oof_f1": 0.6617647058823529,
+      "selected_family_oof_f1": 0.7536865101037684,
+      "OOF_selection_bias_warning": "Winner was selected after comparing OOF families",
+      "training_artifact": "models/research_head_bank_RESEARCH_ONLY.joblib",
+      "final_fit_threshold": 0.35,
+      "reason": "Research challenger passed all pre-registered safeguards",
+      "v5_production_override_allowed": false,
+      "final_fit_config": {
+        "C": 3.0,
+        "class_weight": null
+      },
+      "final_fit_alpha": 1.0,
+      "trained_on_dev_rows": 3037,
+      "historical_research_test_used_for_fit": false
+    }
+  },
+  "family_oof_macro_f1": {
+    "F0_EMBED_LR": 0.7103412864922175,
+    "F1_EARLY_LR": 0.752496833432997,
+    "F2_LATE_FUSION": 0.7415752880817092,
+    "INNER_SELECTED": 0.7453340839648432
+  },
+  "data_provenance": {
+    "embedding": "9a98cc116ed8809281e2a00f36f2b41ba07d628d138e93d0513203be052c5d88",
+    "embedding_manifest": "bf5986bf66dc9339adf01904ed63743439ac2ce4321560a5bfadf9a1e2a6c9c9",
+    "split_manifest": "f7e756888c47840938edfdddd39050815442511113f7747cb915277402a8561e",
+    "labels_development": "2fb26e7ca305caea1394babd18894f8768032ef2850bc98bd9eb835d70a802ce",
+    "dev_ids": "2d79a481f6dfcca5586e089b87a7d3534bf4c5f8c8b8be720039895bef0a9913"
+  },
+  "release_eligibility": "BLOCKED_NO_FAST_TOKENIZER_PARITY_NO_NEW_INDEPENDENT_BLIND",
+  "frozen_encoder_label_exposure_unknown": true,
+  "oof_scope": "HEAD_ONLY_OOF_WITH_FROZEN_SHARED_ENCODER",
+  "grouping_scope": "EXACT_NORMALIZED_PROMPT_AND_CONVERSATION_ROOT_NOT_FUZZY_SEMANTIC",
+  "research_head_bank_sha256": "fd6fd5fb5299a1e2610747512cc8846dba09da7d74239501fddc4260dd69f7cf",
+  "final_fit_duration_sec": 34.7
+}

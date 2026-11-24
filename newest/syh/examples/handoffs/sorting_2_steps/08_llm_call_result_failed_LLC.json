@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "request_id": "mock-sorting_2_steps",
+  "subtask_id": "T1",
+  "model_id": "demo-model-a",
+  "text": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "usage_source": "unavailable",
+  "latency_ms": 4000,
+  "status": "failed",
+  "error": {
+    "code": "MODEL_API_ERROR",
+    "message": "模拟调用超时"
+  }
+}

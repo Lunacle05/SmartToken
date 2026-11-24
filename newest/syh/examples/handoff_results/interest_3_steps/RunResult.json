@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "request_id": "mock-interest_3_steps",
+  "status": "completed",
+  "selected_plan": "split",
+  "final_answer": "[MOCK ONLY: interest_3_steps] Synthetic response for scheduling/accounting; not a verified answer.",
+  "execution_trace": [
+    {
+      "subtask_id": "T1",
+      "model_id": "demo-model-a",
+      "actual_input_tokens": 110,
+      "actual_output_tokens": 250,
+      "actual_cost_usd": 0.000555,
+      "latency_ms": 1300,
+      "status": "succeeded",
+      "output": "[MOCK ONLY: interest_3_steps] Synthetic response for scheduling/accounting; not a verified answer.",
+      "usage_source": "provider"
+    },
+    {
+      "subtask_id": "T2",
+      "model_id": "demo-model-a",
+      "actual_input_tokens": 110,
+      "actual_output_tokens": 250,
+      "actual_cost_usd": 0.000555,
+      "latency_ms": 1300,
+      "status": "succeeded",
+      "output": "[MOCK ONLY: interest_3_steps] Synthetic response for scheduling/accounting; not a verified answer.",
+      "usage_source": "provider"
+    },
+    {
+      "subtask_id": "T3",
+      "model_id": "demo-model-a",
+      "actual_input_tokens": 110,
+      "actual_output_tokens": 250,
+      "actual_cost_usd": 0.000555,
+      "latency_ms": 1300,
+      "status": "succeeded",
+      "output": "[MOCK ONLY: interest_3_steps] Synthetic response for scheduling/accounting; not a verified answer.",
+      "usage_source": "provider"
+    }
+  ],
+  "actual_overhead_cost_usd": 0.0,
+  "actual_total_cost_usd": 0.001665,
+  "total_latency_ms": 2,
+  "quality_check_passed": null
+}

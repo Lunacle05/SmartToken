@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "free_input": true,
+  "paths_per_category": [
+    3,
+    3,
+    3
+  ],
+  "selected_alternative_exact": true,
+  "compound_example": "121.00",
+  "actual_cost_usd": null,
+  "actual_quality": null,
+  "llm_calls": 0,
+  "generic_quality_assumptions_visible": true,
+  "zero_budget_no_fake_routes": true,
+  "real_execution_enabled": false
+}

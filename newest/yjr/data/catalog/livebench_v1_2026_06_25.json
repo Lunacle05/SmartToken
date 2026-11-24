@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "protocol": "LiveBench-v1-2026-06-25-category-mean",
+  "reviewed_at": "2026-11-23",
+  "source_url": "https://livebench.ai/v1/",
+  "category_scope": {
+    "reasoning": "Reasoning",
+    "coding": "Coding",
+    "math": "Mathematics",
+    "instruction_following": "Instruction Following"
+  },
+  "do_not_map": "Agentic Coding is NOT generic Agents; Language is NOT Multilingual; Data Analysis is NOT Knowledge.",
+  "quality_policy": "Research-only same-protocol category comparison, never accepted as a YJR 0..100 certified hard quality threshold.",
+  "models": {
+    "claude-opus-5-5": {
+      "model_id": "claude-opus-5-5",
+      "evaluated_label": "Claude 5.5 Opus Thinking Max Effort",
+      "evidence_status": "matched_research_label",
+      "dimensions": {
+        "agents": null,
+        "coding": 89.3,
+        "reasoning": 92.2,
+        "knowledge": null,
+        "math": 97.1,
+        "multilingual": null,
+        "multimodal": null,
+        "instruction_following": 65.7
+      },
+      "setting_note": "Leaderboard evaluated effort / harness may differ from deployed settings; research comparison, not a quality guarantee."
+    },
+    "claude-sonnet-5-5": {
+      "model_id": "claude-sonnet-5-5",
+      "evaluated_label": "Claude Sonnet 5.5 xHigh Effort",
+      "evidence_status": "matched_research_label",
+      "dimensions": {
+        "agents": null,
+        "coding": 88.9,
+        "reasoning": 86.8,
+        "knowledge": null,
+        "math": 96.7,
+        "multilingual": null,
+        "multimodal": null,
+        "instruction_following": 70.5
+      },
+      "setting_note": "Leaderboard evaluated effort / harness may differ from deployed settings; research comparison, not a quality guarantee."
+    },
+    "claude-haiku-5-5": {
+      "model_id": "claude-haiku-5-5",
+      "evaluated_label": "Claude Haiku 5.5 xHigh Effort",
+      "evidence_status": "matched_research_label",
+      "dimensions": {
+        "agents": null,
+        "coding": 76.4,
+        "reasoning": 81.2,
+        "knowledge": null,
+        "math": 92.8,
+        "multilingual": null,
+        "multimodal": null,
+        "instruction_following": 66.5
+      },
+      "setting_note": "Leaderboard evaluated effort / harness may differ from deployed settings; research comparison, not a quality guarantee."
+    },
+    "claude-haiku-4-5-20251001": {
+      "model_id": "claude-haiku-4-5-20251001",
+      "evaluated_label": "未找到同一评测版本与精确型号匹配的公开类别成绩",
+      "evidence_status": "no_exact_protocol_result",
+      "dimensions": {
+        "agents": null,
+        "coding": null,
+        "reasoning": null,
+        "knowledge": null,
+        "math": null,
+        "multilingual": null,
+        "multimodal": null,
+        "instruction_following": null
+      },
+      "setting_note": "No value inferred from other releases, similar names, or other benchmark families."
+    },
+    "claude-sonnet-4-5-20250929": {
+      "model_id": "claude-sonnet-4-5-20250929",
+      "evaluated_label": "未找到同一评测版本与精确型号匹配的公开类别成绩",
+      "evidence_status": "no_exact_protocol_result",
+      "dimensions": {
+        "agents": null,
+        "coding": null,
+        "reasoning": null,
+        "knowledge": null,
+        "math": null,
+        "multilingual": null,
+        "multimodal": null,
+        "instruction_following": null
+      },
+      "setting_note": "No value inferred from other releases, similar names, or other benchmark families."
+    },
+    "deepseek-flash": {
+      "model_id": "deepseek-flash",
+      "evaluated_label": "未找到同一评测版本与精确型号匹配的公开类别成绩",
+      "evidence_status": "no_exact_protocol_result",
+      "dimensions": {
+        "agents": null,
+        "coding": null,
+        "reasoning": null,
+        "knowledge": null,
+        "math": null,
+        "multilingual": null,
+        "multimodal": null,
+        "instruction_following": null
+      },
+      "setting_note": "No value inferred from other releases, similar names, or other benchmark families."
+    },
+    "deepseek-v4-pro": {
+      "model_id": "deepseek-v4-pro",
+      "evaluated_label": "DeepSeek V4 Pro 0813 open",
+      "evidence_status": "matched_research_label",
+      "dimensions": {
+        "agents": null,
+        "coding": 77.2,
+        "reasoning": 85.8,
+        "knowledge": null,
+        "math": 95.1,
+        "multilingual": null,
+        "multimodal": null,
+        "instruction_following": 67.7
+      },
+      "setting_note": "Leaderboard evaluated effort / harness may differ from deployed settings; research comparison, not a quality guarantee."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "request_id": "mock-simple_direct",
+  "subtask_id": "DIRECT",
+  "model_id": "demo-model-b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "计算2加3。"
+    }
+  ],
+  "generation": {
+    "temperature": 0.2,
+    "max_output_tokens": 1024
+  }
+}

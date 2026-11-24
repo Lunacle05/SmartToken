@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "request_id": "mock-report_4_steps",
+  "original_prompt": "根据给定销售额100、120整理数据，计算增长率，解释变化，输出中文JSON总结。",
+  "constraints": {
+    "budget_usd": 0.05,
+    "quality_priority": "balanced",
+    "max_subtasks": 4,
+    "allow_split": true
+  },
+  "generation": {
+    "temperature": 0.2,
+    "max_output_tokens": 1024
+  }
+}

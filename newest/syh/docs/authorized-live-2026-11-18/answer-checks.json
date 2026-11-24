@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "case": "ml-01",
+      "kind": "primality",
+      "tests": 10101,
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "case": "ml-02",
+      "kind": "perfect_square",
+      "tests": 10101,
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "case": "ml-03",
+      "kind": "prime_factorization",
+      "tests": 1000,
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "case": "split-1",
+      "kind": "growth",
+      "expected": "20%",
+      "actual": "20%",
+      "passed": true
+    },
+    {
+      "case": "split-2",
+      "kind": "compound_growth",
+      "expected": "121.00",
+      "actual": "110",
+      "passed": false,
+      "final_answer": "The final amount after a 10% growth in the first period is 110."
+    }
+  ],
+  "passed_cases": 4,
+  "total_cases": 5,
+  "scope": "independent answer checks on five selected integration cases; no project-wide capability score"
+}
