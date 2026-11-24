@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Proposed future same-protocol YJR evaluation; this is NOT an observed score ledger",
+  "recommended_model_version_key": "provider + immutable release ID + evaluation effort / tool-harness + benchmark version",
+  "normalization": "Not specified. Repeated measurements and uncertainty estimation needed before any common 0-100 quality score is issued.",
+  "quality_gate": "Never promote zero-filled missing dimensions, vendor benchmark percentages or third-party averages to certified quality thresholds.",
+  "dimensions": {
+    "agents": {
+      "primary_benchmarks": "tau2-bench / OSWorld-Verified",
+      "benchmark_source": "https://github.com/sierra-research/tau2-bench",
+      "metric_interpretation": "task success and tool-use, not generic intelligence",
+      "required_for_research_complete": true,
+      "missing_approach": "Acquire exact-version score or run the same evaluation; otherwise remain unknown"
+    },
+    "coding": {
+      "primary_benchmarks": "SWE-bench Verified / LiveCodeBench",
+      "benchmark_source": "https://www.swebench.com/verified.html",
+      "metric_interpretation": "resolved issues under matching software harness",
+      "required_for_research_complete": true,
+      "missing_approach": "Acquire exact-version score or run the same evaluation; otherwise remain unknown"
+    },
+    "reasoning": {
+      "primary_benchmarks": "GPQA Diamond / Humanity Last Exam",
+      "benchmark_source": "https://artificialanalysis.ai/evaluations/",
+      "metric_interpretation": "science reasoning and reasoning-intensive questions",
+      "required_for_research_complete": true,
+      "missing_approach": "Acquire exact-version score or run the same evaluation; otherwise remain unknown"
+    },
+    "knowledge": {
+      "primary_benchmarks": "MMLU-Pro / SimpleQA Verified",
+      "benchmark_source": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+      "metric_interpretation": "knowledge accuracy and grounded factual precision",
+      "required_for_research_complete": true,
+      "missing_approach": "Acquire exact-version score or run the same evaluation; otherwise remain unknown"
+    },
+    "math": {
+      "primary_benchmarks": "AIME / FrontierMath",
+      "benchmark_source": "https://epoch.ai/benchmarks/frontiermath",
+      "metric_interpretation": "exact solution correctness; prevent CoT/effort mismatch",
+      "required_for_research_complete": true,
+      "missing_approach": "Acquire exact-version score or run the same evaluation; otherwise remain unknown"
+    },
+    "multilingual": {
+      "primary_benchmarks": "Global-MMLU / MGSM",
+      "benchmark_source": "https://huggingface.co/datasets/CohereLabs/Global-MMLU",
+      "metric_interpretation": "per-language accuracy, track absolute vs English-relative ratios",
+      "required_for_research_complete": true,
+      "missing_approach": "Acquire exact-version score or run the same evaluation; otherwise remain unknown"
+    },
+    "multimodal": {
+      "primary_benchmarks": "MMMU-Pro / MathVista",
+      "benchmark_source": "https://mmmu-benchmark.github.io/",
+      "metric_interpretation": "image-supported questions; mark text-only models unsupported",
+      "required_for_research_complete": true,
+      "missing_approach": "Acquire exact-version score or run the same evaluation; otherwise remain unknown"
+    },
+    "instruction_following": {
+      "primary_benchmarks": "IFEval / IFBench",
+      "benchmark_source": "https://github.com/allenai/IFBench",
+      "metric_interpretation": "verifiable constraints and exact instruction adherence",
+      "required_for_research_complete": true,
+      "missing_approach": "Acquire exact-version score or run the same evaluation; otherwise remain unknown"
+    }
+  }
+}

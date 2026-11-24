@@ -1,0 +1,34 @@
+{
+  "coding": {
+    "positive_support": 28,
+    "points": 171
+  },
+  "math": {
+    "positive_support": 40,
+    "points": 171
+  },
+  "reasoning": {
+    "positive_support": 108,
+    "points": 171
+  },
+  "knowledge": {
+    "positive_support": 98,
+    "points": 171
+  },
+  "multimodal": {
+    "positive_support": 12,
+    "points": 171
+  },
+  "multilingual": {
+    "positive_support": 21,
+    "points": 171
+  },
+  "agents": {
+    "positive_support": 2,
+    "points": 171
+  },
+  "instruction_following": {
+    "positive_support": 74,
+    "points": 171
+  }
+}

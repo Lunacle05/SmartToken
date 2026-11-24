@@ -1,0 +1,20 @@
+﻿sample_id,dimension,previous,corrected,reason
+XR-MEMORY-LONGMEMEVAL-valid-00015,reasoning,1,0,Count historical pieces of furniture over listed activities; ordinary tally.
+XR-LLMROUTER-GENERIC-test-01435,reasoning,1,0,Add seven feet then multiply by two thirds: routine arithmetic only.
+XR-LLMROUTER-GENERIC-test-01529,reasoning,1,0,"Distance-per-day and speed to time: direct arithmetic and unit relationship, no independent reasoning."
+XR-LLMROUTER-GENERIC-test-03617,reasoning,1,0,Compare fixed orange-peeling rates over one hour: direct numerical arithmetic.
+XR-LLMROUTER-GENERIC-train-01993,math,1,0,Attendance table: tally marked unavailable days and directly read highest attendance; simple count not Math or multistep Reasoning.
+XR-LLMROUTER-GENERIC-train-01993,reasoning,1,0,Attendance table: tally marked unavailable days and directly read highest attendance; simple count not Math or multistep Reasoning.
+XR-LLMROUTER-GENERIC-train-01993,none_reason,,other,Attendance table: tally marked unavailable days and directly read highest attendance; simple count not Math or multistep Reasoning.
+XR-LLMROUTER-GENERIC-train-02149,reasoning,1,0,"Four bicycles, two wheels each and ten spokes per wheel: straight multiplication, no independent inferential reasoning."
+XR-MEMORY-LONGMEMEVAL-train-00085,reasoning,1,0,Count recalled wedding events; ordinary count is not automatically Reasoning.
+XR-MEMORY-LONGMEMEVAL-train-00090,reasoning,1,0,Count recalled projects while excluding thesis; simple filtering and tally.
+XR-MEMORY-LONGMEMEVAL-train-00094,math,0,1,Compare monetary savings between train and taxi fares recalled from context: numeric subtraction is essential.
+XR-MEMORY-LONGMEMEVAL-train-00094,reasoning,1,0,Compare monetary savings between train and taxi fares recalled from context: numeric subtraction is essential.
+XR-MEMORY-LONGMEMEVAL-train-00236,reasoning,1,0,Count recalled cocktail-making attempts; no independent multi-step reasoning.
+XR-MEMORY-LONGMEMEVAL-valid-00023,math,0,1,Compute difference between nightly accommodation costs in two locations using history facts.
+XR-MEMORY-LONGMEMEVAL-valid-00023,reasoning,1,0,Compute difference between nightly accommodation costs in two locations using history facts.
+XR-PERSONALIZED-train-00120,reasoning,0,1,"Closest-pair code requires designing or selecting a nontrivial geometric algorithm, not only code syntax."
+XR-PERSONALIZED-train-00514,math,1,0,"Write a program using randint and partition integers by sign/threshold: coding task with simple comparisons, not mathematical derivation."
+XR-LLMROUTER-GENERIC-train-00549,reasoning,1,0,Substitute into elementary algebraic identity; not an additional reasoning task.
+XR-LLMROUTER-GENERIC-train-00582,reasoning,1,0,Apply half-as-many and subtraction: routine arithmetic word problem.

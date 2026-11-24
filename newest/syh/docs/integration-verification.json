@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-23",
+  "repository": "https://github.com/Lunacle05/SmartToken.git",
+  "source_archive_sha256": "bab5189a93d42e40b8f90902e442720190ebf612891d16dcac196cc0c3820da2",
+  "module_directory": "syh",
+  "original_files_unchanged": {
+    "README_SmartToken.md": "5a33e2a2e0ccd6415d4e9c1339aee5fe1ae6572c3f219d8e6a7b2de17e2d48f4",
+    "SmartToken_分工_阶段DDL_接口规范_v1.7.md": "7ff857a8471af7a0782ab444264fc7653d51fbd95a58f88da7a2d848c6e90390",
+    "llc/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ly/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "syh/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "wyp/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "yjr/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tests_run": 31,
+  "failures": 0,
+  "errors": 0,
+  "test_command": "python -m unittest discover -s syh/tests -t . -v",
+  "tested_python": "3.14.3",
+  "python_3_11_syntax": "pass; runtime not tested",
+  "mock_only": true,
+  "independent_oracle_cases": 60,
+  "synthetic_api_prompts": 5,
+  "git_clone_completed": true,
+  "repository_path": "C:\\Users\\26357\\Documents\\Codex\\SmartToken",
+  "specification_text_matches_archive": true,
+  "working_tree_line_endings": "Git for Windows core.autocrlf=true",
+  "delivery_method": "git commit and push; consult origin/main for current delivery state"
+}

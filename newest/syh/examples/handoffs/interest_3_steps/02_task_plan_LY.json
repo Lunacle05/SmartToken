@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "request_id": "mock-interest_3_steps",
+  "subtasks": [
+    {
+      "subtask_id": "T1",
+      "instruction": "计算三年复利金额",
+      "dimensions": [
+        "math"
+      ],
+      "depends_on": [],
+      "input_refs": [
+        "original_prompt"
+      ],
+      "output_type": "text"
+    },
+    {
+      "subtask_id": "T2",
+      "instruction": "解释复利公式和计算步骤",
+      "dimensions": [
+        "reasoning"
+      ],
+      "depends_on": [
+        "T1"
+      ],
+      "input_refs": [
+        "original_prompt",
+        "T1.output"
+      ],
+      "output_type": "text"
+    },
+    {
+      "subtask_id": "T3",
+      "instruction": "将计算与解释翻译为英文",
+      "dimensions": [
+        "multilingual"
+      ],
+      "depends_on": [
+        "T1",
+        "T2"
+      ],
+      "input_refs": [
+        "original_prompt",
+        "T1.output",
+        "T2.output"
+      ],
+      "output_type": "text"
+    }
+  ],
+  "direct_task": {
+    "subtask_id": "DIRECT",
+    "instruction": "计算本金1000年利率5%的三年复利，解释公式并翻译为英文。",
+    "dimensions": [
+      "math",
+      "multilingual",
+      "reasoning"
+    ],
+    "depends_on": [],
+    "input_refs": [
+      "original_prompt"
+    ],
+    "output_type": "text"
+  }
+}

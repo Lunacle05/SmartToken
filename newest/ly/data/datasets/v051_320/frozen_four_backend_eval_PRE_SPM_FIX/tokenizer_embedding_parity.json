@@ -1,0 +1,12 @@
+{
+  "status": "V14_TOKENIZER_PARITY_UNVERIFIED",
+  "historical_v12_spm_sha256": "9104bbc7a7761d39b75d18f646ed28359e94d5fa1513000659e874bbb2d79c92",
+  "original_v12_spm_found": false,
+  "original_v12_spm_candidates": [],
+  "current_v5_tokenizer_sha256": "6040ba36e3e2f7b2fa6ae076b69d024a08666bea4c345105a32e542900fcc7e7",
+  "token_id_parity_verified": false,
+  "reason": "Original V12 SentencePiece file was not present in the supplied assets; token IDs cannot be compared.",
+  "research_mode": "UNVERIFIED_PARITY_RESEARCH_ONLY",
+  "v14_input_policy": "prompt-only, max_seq_length=128",
+  "v5_input_policy": "prompt-only, original max_seq_length=512"
+}

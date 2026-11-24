@@ -1,0 +1,254 @@
+{
+  "labels": {
+    "best_epoch": 6,
+    "epochs_ran": 10,
+    "validation": {
+      "count": 96334,
+      "mae": 1220.23790146781,
+      "rmse": 4326.25913006813,
+      "bias": -642.6321547947765
+    },
+    "test": {
+      "count": 95611,
+      "mae": 1186.5878821474516,
+      "rmse": 4325.155514798449,
+      "bias": -627.7057660729414
+    },
+    "by_pool": {
+      "llmrouter_flagship": {
+        "count": 26159,
+        "mae": 1628.7645169922398,
+        "rmse": 5358.604032815962,
+        "bias": -700.3986773194694
+      },
+      "llmrouter_small": {
+        "count": 46795,
+        "mae": 1490.151875200342,
+        "rmse": 4708.107726609444,
+        "bias": -882.5097766855433
+      },
+      "xroute": {
+        "count": 22657,
+        "mae": 49.09502581983493,
+        "rmse": 87.87062315650104,
+        "bias": -17.513439555104384
+      }
+    },
+    "by_source": {
+      "llmrouterbench": {
+        "count": 72954,
+        "mae": 1539.8539901855963,
+        "rmse": 4951.19308786109,
+        "bias": -817.2104888011623
+      },
+      "xroutebench": {
+        "count": 22657,
+        "mae": 49.09502581983493,
+        "rmse": 87.87062315650104,
+        "bias": -17.513439555104384
+      }
+    },
+    "model_mae": {
+      "claude-sonnet-4": 241.26571709233792,
+      "cogito-v1-preview-llama-8b": 447.4123931623932,
+      "cogito-v2-1-671b": 54.63372549019608,
+      "deephermes-3-llama-3-8b-preview": 602.3931623931624,
+      "deepseek-r1-0528": 2749.3005893909626,
+      "deepseek-r1-0528-qwen3-8b": 2020.8252136752137,
+      "deepseek-r1-distill-qwen-7b": 2917.240170940171,
+      "deepseek-v3-0324": 377.4705304518664,
+      "deepseek-v3.1": 57.0478431372549,
+      "deepseek-v3.1-terminus": 406.68320235756386,
+      "fin-r1": 785.3196581196581,
+      "gemini-2.5-flash": 2567.224790949336,
+      "gemini-2.5-pro": 2529.830576441103,
+      "gemma-2-9b-it": 68.33831258644537,
+      "glm-4-9b-chat": 499.42820512820515,
+      "glm-4.6": 4407.942477876106,
+      "glm-z1-9b-0414": 2289.2833333333333,
+      "gpt-5": 2027.7692687747035,
+      "gpt-5-chat": 211.86171259842519,
+      "gpt-oss-120b": 20.25428082191781,
+      "gpt-oss-20b": 15.483930211202939,
+      "granite-3.3-8b-instruct": 1010.782905982906,
+      "intern-s1": 2639.2109144542774,
+      "intern-s1-mini": 5110.169230769231,
+      "internlm3-8b-instruct": 611.7622915775972,
+      "kimi-k2-0905": 370.07076167076167,
+      "llama-3-8b-instruct-lite": 13.0,
+      "llama-3.1-8b-instruct": 496.5636752136752,
+      "llama-3.1-8b-ultramedical": 250.03760683760683,
+      "llama-3.1-nemotron-nano-8b-v1": 1312.0444444444445,
+      "llama-3.3-70b-instruct-turbo": 70.1207843137255,
+      "llama-4-maverick": 73.22745098039216,
+      "llama3-70b-instruct": 14.055686274509805,
+      "mimo-7b-rl-0530": 333.17820512820515,
+      "minicpm4.1-8b": 3139.189316239316,
+      "mistral-7b-instruct-v0.3": 49.576470588235296,
+      "mistral-small-3-24b-instruct": 48.56313725490196,
+      "mixtral-8x22b-instruct-v0.1": 53.23686274509804,
+      "mixtral-8x7b-instruct-v0.1": 55.589019607843134,
+      "nvidia-nemotron-nano-9b-v2": 1971.0864726027398,
+      "openthinker3-7b": 3719.8358974358976,
+      "qwen2.5-7b-instruct": 20.177254901960783,
+      "qwen2.5-7b-instruct-turbo": 20.423529411764704,
+      "qwen2.5-coder-7b-instruct": 147.1525641025641,
+      "qwen3-235b-a22b-2507": 830.5631212723658,
+      "qwen3-235b-a22b-thinking-2507": 1851.6167400881056,
+      "qwen3-8b": 2056.068376068376,
+      "qwen3-coder-next": 108.43686274509804,
+      "qwen3-next-80b-a3b-instruct": 84.45254901960784,
+      "rnj-1-instruct": 77.98274509803922
+    },
+    "model_sha256": "6f1d798a95cc77b89682b08e184075567b883efae766f0b844b2ce8d06c11292",
+    "records_sha256": "f7f782a430bd30c0aef9efaa3fcdaa6115ed0d9910f5c45fce117b907c8534c7",
+    "seed": 42
+  },
+  "no-labels": {
+    "best_epoch": 4,
+    "epochs_ran": 8,
+    "validation": {
+      "count": 96334,
+      "mae": 1241.6641268918554,
+      "rmse": 4303.591842867399,
+      "bias": -555.5042248842568
+    },
+    "test": {
+      "count": 95611,
+      "mae": 1199.518601416155,
+      "rmse": 4275.473821556383,
+      "bias": -534.2868184623109
+    },
+    "by_pool": {
+      "llmrouter_flagship": {
+        "count": 26159,
+        "mae": 1641.800871592951,
+        "rmse": 5298.032939221633,
+        "bias": -617.5902366298405
+      },
+      "llmrouter_small": {
+        "count": 46795,
+        "mae": 1508.391708515867,
+        "rmse": 4653.384440364207,
+        "bias": -742.7744844534673
+      },
+      "xroute": {
+        "count": 22657,
+        "mae": 50.93851789733857,
+        "rmse": 88.84864910017426,
+        "bias": -7.504170896411705
+      }
+    },
+    "by_source": {
+      "llmrouterbench": {
+        "count": 72954,
+        "mae": 1556.2280203964142,
+        "rmse": 4894.309219910047,
+        "bias": -697.8873673821861
+      },
+      "xroutebench": {
+        "count": 22657,
+        "mae": 50.93851789733857,
+        "rmse": 88.84864910017426,
+        "bias": -7.504170896411705
+      }
+    },
+    "model_mae": {
+      "claude-sonnet-4": 254.30206286836935,
+      "cogito-v1-preview-llama-8b": 450.1307692307692,
+      "cogito-v2-1-671b": 58.02901960784314,
+      "deephermes-3-llama-3-8b-preview": 605.1594017094017,
+      "deepseek-r1-0528": 2638.457760314342,
+      "deepseek-r1-0528-qwen3-8b": 2046.2217948717948,
+      "deepseek-r1-distill-qwen-7b": 2961.141452991453,
+      "deepseek-v3-0324": 385.8762278978389,
+      "deepseek-v3.1": 54.734117647058824,
+      "deepseek-v3.1-terminus": 434.32514734774065,
+      "fin-r1": 802.8794871794872,
+      "gemini-2.5-flash": 2594.3556320708312,
+      "gemini-2.5-pro": 2499.08671679198,
+      "gemma-2-9b-it": 76.70428769017981,
+      "glm-4-9b-chat": 505.0867521367521,
+      "glm-4.6": 4474.790560471976,
+      "glm-z1-9b-0414": 2322.7405982905984,
+      "gpt-5": 2100.401679841897,
+      "gpt-5-chat": 213.78937007874015,
+      "gpt-oss-120b": 22.461472602739725,
+      "gpt-oss-20b": 16.496786042240586,
+      "granite-3.3-8b-instruct": 1006.0568376068376,
+      "intern-s1": 2687.2861356932153,
+      "intern-s1-mini": 5220.520085470085,
+      "internlm3-8b-instruct": 624.4963659683625,
+      "kimi-k2-0905": 388.2314496314496,
+      "llama-3-8b-instruct-lite": 14.408627450980392,
+      "llama-3.1-8b-instruct": 504.2230769230769,
+      "llama-3.1-8b-ultramedical": 254.36282051282052,
+      "llama-3.1-nemotron-nano-8b-v1": 1312.1324786324785,
+      "llama-3.3-70b-instruct-turbo": 72.74980392156863,
+      "llama-4-maverick": 73.86666666666666,
+      "llama3-70b-instruct": 15.927058823529412,
+      "mimo-7b-rl-0530": 312.508547008547,
+      "minicpm4.1-8b": 3167.9337606837607,
+      "mistral-7b-instruct-v0.3": 49.656470588235294,
+      "mistral-small-3-24b-instruct": 51.675294117647056,
+      "mixtral-8x22b-instruct-v0.1": 52.02980392156863,
+      "mixtral-8x7b-instruct-v0.1": 54.6721568627451,
+      "nvidia-nemotron-nano-9b-v2": 1990.8797089041095,
+      "openthinker3-7b": 3747.611965811966,
+      "qwen2.5-7b-instruct": 22.84078431372549,
+      "qwen2.5-7b-instruct-turbo": 22.833725490196077,
+      "qwen2.5-coder-7b-instruct": 154.6482905982906,
+      "qwen3-235b-a22b-2507": 853.6610337972166,
+      "qwen3-235b-a22b-thinking-2507": 1854.2747797356828,
+      "qwen3-8b": 2085.025641025641,
+      "qwen3-coder-next": 113.81333333333333,
+      "qwen3-next-80b-a3b-instruct": 89.25725490196078,
+      "rnj-1-instruct": 80.02196078431372
+    },
+    "model_sha256": "17527afaa87cb61cc0fd8da0117b10e4bf275bffadefe9c6118f9483a2a2b70e",
+    "records_sha256": "f7f782a430bd30c0aef9efaa3fcdaa6115ed0d9910f5c45fce117b907c8534c7",
+    "seed": 42
+  },
+  "mae_reduction_percent": 1.0779923924011932,
+  "models_improved": 43,
+  "paired_question_cluster_bootstrap": {
+    "groups": 4911,
+    "replicates": 1000,
+    "seed": 42,
+    "delta_labels_minus_baseline": -12.930719268703392,
+    "delta_95_percent_interval": [
+      -24.053286514632337,
+      -1.8218710264354705
+    ],
+    "caution": "Fixed predictions, one training seed, resampled whole normalized original questions; not a multi-seed significance claim"
+  },
+  "by_output_length": {
+    "1-256": {
+      "count": 36240,
+      "labels_mae": 60.654028697571746,
+      "baseline_mae": 69.5099889624724
+    },
+    "257-1024": {
+      "count": 30734,
+      "labels_mae": 268.1300839461183,
+      "baseline_mae": 307.4353810112579
+    },
+    "1025-4096": {
+      "count": 18164,
+      "labels_mae": 1037.7032041400573,
+      "baseline_mae": 1123.469445056155
+    },
+    "over4096": {
+      "count": 10473,
+      "labels_mae": 8036.207485916166,
+      "baseline_mae": 7859.5161844743625
+    }
+  },
+  "historical_v2": {
+    "count": 95611,
+    "mae": 1191.1445544968676,
+    "rmse": 4291.672616550977,
+    "bias": -635.9950005752477
+  },
+  "scope": "Approximate dataset labels; historical grouped public test; no independent dependency-subtask quality claim"
+}

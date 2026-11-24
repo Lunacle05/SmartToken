@@ -1,0 +1,174 @@
+{
+  "training_exit_code": 0,
+  "artifact_reload_verified": true,
+  "eight_label_prediction_verified": true,
+  "gate_predictions_verified": true,
+  "requests": 48,
+  "independent_test": false,
+  "smoke_only": true,
+  "scores": {
+    "agents": 0.03994698762191377,
+    "coding": 4.621221093711953e-08,
+    "reasoning": 0.015439867232888127,
+    "knowledge": 0.9713668298804803,
+    "math": 0.09379785890453504,
+    "multilingual": 8.962439104623376e-49,
+    "multimodal": 0.021741332961066704,
+    "instruction_following": 0.0006748928609159328
+  },
+  "gates": {
+    "split": 9.688990739735434e-39,
+    "boundary": 0.013472325786298596
+  },
+  "calibration": {
+    "agents": {
+      "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+      "status": "sigmoid_validation",
+      "threshold_source": "validation_f1",
+      "training_support": {
+        "negative": 98,
+        "positive": 2,
+        "total": 100
+      },
+      "validation_support": {
+        "negative": 20,
+        "positive": 6,
+        "total": 26
+      }
+    },
+    "boundary": {
+      "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+      "status": "sigmoid_validation",
+      "threshold_source": "validation_f1",
+      "training_support": {
+        "negative": 33,
+        "positive": 24,
+        "total": 57
+      },
+      "validation_support": {
+        "negative": 13,
+        "positive": 4,
+        "total": 17
+      }
+    },
+    "coding": {
+      "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+      "status": "sigmoid_validation",
+      "threshold_source": "validation_f1",
+      "training_support": {
+        "negative": 90,
+        "positive": 10,
+        "total": 100
+      },
+      "validation_support": {
+        "negative": 24,
+        "positive": 2,
+        "total": 26
+      }
+    },
+    "instruction_following": {
+      "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+      "status": "sigmoid_validation",
+      "threshold_source": "validation_f1",
+      "training_support": {
+        "negative": 51,
+        "positive": 49,
+        "total": 100
+      },
+      "validation_support": {
+        "negative": 5,
+        "positive": 21,
+        "total": 26
+      }
+    },
+    "knowledge": {
+      "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+      "status": "sigmoid_validation",
+      "threshold_source": "validation_f1",
+      "training_support": {
+        "negative": 75,
+        "positive": 25,
+        "total": 100
+      },
+      "validation_support": {
+        "negative": 15,
+        "positive": 11,
+        "total": 26
+      }
+    },
+    "math": {
+      "status": "unavailable_validation_classes",
+      "threshold_source": "default_0.5",
+      "training_support": {
+        "negative": 61,
+        "positive": 39,
+        "total": 100
+      },
+      "validation_support": {
+        "negative": 26,
+        "positive": 0,
+        "total": 26
+      }
+    },
+    "multilingual": {
+      "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+      "status": "sigmoid_validation",
+      "threshold_source": "validation_f1",
+      "training_support": {
+        "negative": 92,
+        "positive": 8,
+        "total": 100
+      },
+      "validation_support": {
+        "negative": 22,
+        "positive": 4,
+        "total": 26
+      }
+    },
+    "multimodal": {
+      "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+      "status": "sigmoid_validation",
+      "threshold_source": "validation_f1",
+      "training_support": {
+        "negative": 96,
+        "positive": 4,
+        "total": 100
+      },
+      "validation_support": {
+        "negative": 24,
+        "positive": 2,
+        "total": 26
+      }
+    },
+    "reasoning": {
+      "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+      "status": "sigmoid_validation",
+      "threshold_source": "validation_f1",
+      "training_support": {
+        "negative": 93,
+        "positive": 7,
+        "total": 100
+      },
+      "validation_support": {
+        "negative": 24,
+        "positive": 2,
+        "total": 26
+      }
+    },
+    "split": {
+      "caution": "calibration and threshold use the same validation split; evaluate on independent test data",
+      "status": "sigmoid_validation",
+      "threshold_source": "validation_f1",
+      "training_support": {
+        "negative": 20,
+        "positive": 17,
+        "total": 37
+      },
+      "validation_support": {
+        "negative": 7,
+        "positive": 4,
+        "total": 11
+      }
+    }
+  }
+}

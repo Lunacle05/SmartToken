@@ -1,0 +1,94 @@
+{
+  "candidate_c_modified": false,
+  "data_decision": {
+    "combined_rows": 4389,
+    "duplicate_prompt_group_handling": "GroupKFold prevents the same normalized prompt group from crossing folds; sample weights are inverse to group size.",
+    "excluded_eval_prompt_groups": 343,
+    "language_policy": "Original-language context and message are used; Chinese translations are not substituted for training or evaluation text.",
+    "official_v5_modified": false,
+    "raw_dataa_rows": 4000,
+    "reviewed_rows": 1061,
+    "test_labels_used_for_feature_selection_or_thresholding": false,
+    "test_rows_available_but_not_used": 170,
+    "test_rows_used_for_selection": 0,
+    "training_label_counts": {
+      "agents": 268,
+      "coding": 313,
+      "instruction_following": 1042,
+      "knowledge": 2484,
+      "math": 592,
+      "multilingual": 359,
+      "multimodal": 60,
+      "reasoning": 1292
+    },
+    "training_origin_counts": {
+      "dataa_4000": 3241,
+      "reviewed_1061": 713
+    },
+    "training_rows": 3954,
+    "training_source_counts": {
+      "external::bfcl": 400,
+      "llmrouter_generic": 81,
+      "memory_locomo": 7,
+      "memory_longmemeval": 30,
+      "multimodal_geometry3k": 6,
+      "multimodal_mathvista": 6,
+      "personalized": 3362,
+      "synthetic": 6,
+      "timeseries": 37,
+      "video": 19
+    },
+    "training_unique_prompt_groups": 3621,
+    "training_unique_sample_ids": 3954,
+    "valid_rows": 191
+  },
+  "dependencies": {
+    "joblib": "1.6.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.12.0+cpu"
+  },
+  "git_commit": "fc43cd647e2ddd100ce78b4d838966277af86a50",
+  "gpu_available": false,
+  "gpu_count": 0,
+  "hashes": {
+    "adjudication_script_py": "ba9e753d3afcab5ee541652332540bcf50e54534c5f1557c99f2081043936d57",
+    "candidate_c": "ad75434baac6922657bbf58f3c0a495e88d2b7e1042dc79e6d26faee675d4733",
+    "classifier_py": "d0d09df9f7186a49b1b16513bf990660059101c72e5911b8225d3bfa50f449cd",
+    "decomposer_py": "2abf716346aa2794a90848102c025f9d9611c7bb84e9a764ec8f3d115310e822",
+    "model_pilot_directory": "63648ba0d18b958e0cde5d05fb754e54f6c00c29ef6527cfe02812f76aa42f9a",
+    "official_v5_bundle": "e044c01f98a796ea6a1c0fee3f0ddfdacc57ebd336b4d90b8526a143129b23e7",
+    "raw_dataa": "23738f42dba41c1cb77af53488c6014dddfa74454cea4e7cced18c387d7990f1",
+    "reviewed_1061": "d6d526913d2bd600e186365ba5670c3d463cc3471cb462a747eda0ce3a891db1",
+    "round7_script_py": "e62a347508d41afdb604043d3d50e10cf39a7ec3b86f8aec177223b4b8073180",
+    "runtime_context_py": "755f832f0ad913174a39ff73e71493f58ca2f867e501f96882157ed9c849d523",
+    "test_features_hash_only_not_used": "c064d6acc7c07e214ec4c80b69d46a9389aee89eb653ceeb28d02f202f3edfc1",
+    "valid_features": "80b0545b4111108bf691ca9ca43e9288352175ffdec84716dd783160f87e632f"
+  },
+  "model_pilot": {
+    "command": "python -X utf8 ly/scripts/run_round7_targeted.py --epochs 2",
+    "commands": [
+      "python -X utf8 ly/scripts/run_round7_targeted.py --epochs 2",
+      "python -X utf8 ly/scripts/run_round7_targeted.py --epochs 2 --reuse-oof"
+    ],
+    "cpu_only": true,
+    "execution_note": "The first run completed the three-fold OOF but failed while saving the wrapper model; the second reused that OOF and completed final model saving.",
+    "full_finetune_claimed": false,
+    "training_prompt_groups": 356,
+    "training_rows": 360
+  },
+  "official_v5_modified": false,
+  "operating_system": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.12.9",
+  "random_seed": 20261115,
+  "review_usage": {
+    "agents_holdout_used_for_model_selection": false,
+    "fixed_valid191_used_for_model_selection": false,
+    "fixed_valid191_used_for_review_only": true,
+    "gold_modified": false,
+    "historical_170_test_used": false
+  },
+  "workspace_note": "SmartToken-main is untracked in the parent repository; source hashes are authoritative."
+}

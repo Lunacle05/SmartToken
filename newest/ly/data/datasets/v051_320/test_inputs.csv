@@ -1,0 +1,968 @@
+﻿sample_id,text,context,group_id,source
+XR-LLMROUTER-GENERIC-test-00648,"Question: Air has no color and cannot be seen, yet it takes up space. What could be done to show that air takes up space?
+(A) observe clouds forming
+(B) measure the air temperature
+(C) blow up a beach ball or balloon
+(D) weigh a glass before and after it is filled with water",,e984f9dad944a47d253f,llmrouter_generic
+XR-LLMROUTER-GENERIC-test-02791,"## Question:
+Which of the following is NOT a way in which the powers of the executive branch are balanced by the legislative branch?
+
+## Options:
+A. The Senate may use the filibuster to block an executive order.
+B. Congress may impeach and convict a president for ""high crime and misdemeanors.""
+C. The Senate can decline to ratify a treaty.
+D. The Senate can decline to approve a president's nominee for the Supreme Court.",,1feabcffbc4731ecf942,llmrouter_generic
+XR-LLMROUTER-GENERIC-train-00412,"Complete the following function:
+
+import math
+
+
+def poly(xs: list, x: float):
+    """"""
+    Evaluates polynomial with coefficients xs at point x.
+    return xs[0] + xs[1] * x + xs[1] * x^2 + .... xs[n] * x^n
+    """"""
+    return sum([coeff * math.pow(x, i) for i, coeff in enumerate(xs)])
+
+
+def find_zero(xs: list):
+    """""" xs are coefficients of a polynomial.
+    find_zero find x such that poly(x) = 0.
+    find_zero returns only only zero point, even if there are many.
+    Moreover, find_zero only takes list xs having even number of coefficients
+    and largest non zero coefficient as it guarantees
+    a solution.
+    >>> round(find_zero([1, 2]), 2) # f(x) = 1 + 2x
+    -0.5
+    >>> round(find_zero([-6, 11, -6, 1]), 2) # (x - 1) * (x - 2) * (x - 3) = -6 + 11x - 6x^2 + x^3
+    1.0
+    """"""",,503d67e484a2e7507e3b,llmrouter_generic
+XR-LLMROUTER-GENERIC-train-00608,"Question: Circle $\omega$ has radius 5 and is centered at $O$. Point $A$ lies outside $\omega$ such that $OA=13$. The two tangents to $\omega$ passing through $A$ are drawn, and points $B$ and $C$ are chosen on them (one on each tangent), such that line $BC$ is tangent to $\omega$ and $\omega$ lies outside triangle $ABC$. Compute $AB+AC$ given that $BC=7$.
+
+[asy]
+
+unitsize(0.1 inch);
+
+draw(circle((0,0),5));
+dot((-13,0));
+label(""$A$"",(-13,0),S);
+
+draw((-14,-0.4)--(0,5.5));
+draw((-14,0.4)--(0,-5.5));
+
+draw((-3.3,5.5)--(-7.3,-5.5));
+
+dot((0,0));
+label(""$O$"",(0,0),SE);
+
+dot((-4.8,1.5));
+label(""$T_3$"",(-4.8,1.5),E);
+
+dot((-1.7,4.7));
+label(""$T_1$"",(-1.7,4.7),SE);
+
+dot((-1.7,-4.7));
+label(""$T_2$"",(-1.7,-4.7),SW);
+
+dot((-3.9,3.9));
+label(""$B$"",(-3.9,3.9),NW);
+
+dot((-6.3,-2.8));
+label(""$C$"",(-6.3,-2.8),SW);
+
+[/asy]",,675cd2fd1fa60421ed47,llmrouter_generic
+XR-LLMROUTER-GENERIC-train-02587,"Task: Write a function to solve tiling problem.
+
+Your code should pass these tests:
+
+assert get_noOfways(4)==3
+assert get_noOfways(3)==2
+assert get_noOfways(5)==5",,ea23d62d7a147a62a694,llmrouter_generic
+XR-LLMROUTER-GENERIC-train-02806,"Complete the following function:
+
+from typing import List
+
+
+def has_close_elements(numbers: List[float], threshold: float) -> bool:
+    """""" Check if in given list of numbers, are any two numbers closer to each other than
+    given threshold.
+    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)
+    False
+    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)
+    True
+    """"""",,4e4aea381d698fb789af,llmrouter_generic
+XR-LLMROUTER-GENERIC-train-04174,"Question: What qualities did Victoria believe Albert posessed when she met him?
+
+Context: Victoria wrote to her uncle Leopold, whom Victoria considered her ""best and kindest adviser"", to thank him ""for the prospect of great happiness you have contributed to give me, in the person of dear Albert ... He possesses every quality that could be desired to render me perfectly happy. He is so sensible, so kind, and so good, and so amiable too. He has besides the most pleasing and delightful exterior and appearance you can possibly see."" However at 17, Victoria, though interested in Albert, was not yet ready to marry. The parties did not undertake a formal engagement, but assumed that the match would take place in due time.",,9738d7e3b580560527f4,llmrouter_generic
+XR-LLMROUTER-GENERIC-valid-00146,"Question: Who was the first pope to meet with an Anglican Archbishop as an official Head of Church since 1960?
+
+Context: Paul VI was the first pope to receive an Anglican Archbishop of Canterbury, Michael Ramsey in official audience as Head of Church, after the private audience visit of Archbishop Geoffrey Fisher to Pope John XXIII on 2 December 1960. Ramsey met Paul three times during his visit and opened the Anglican Centre in Rome to increase their mutual knowledge. He praised Paul VI[e] and his contributions in the service of unity. Paul replied that ""by entering into our house, you are entering your own house, we are happy to open our door and heart to you."" The two Church leaders signed a common declaration, which put an end to the disputes of the past and outlined a common agenda for the future.",,499951e8358a50b6aeb6,llmrouter_generic
+XR-MEMORY-LOCOMO-test-00159,Which bands has Dave enjoyed listening to?,"Below is relevant information from the conversation history:
+
+DATE: 4:15 pm on 20 April, 2023
+CONVERSATION:
+Calvin said, ""Hey Dave! Long time no see. I just went to an awesome music thingy in Tokyo - so cool!""
+Dave said, ""Hey Calvin! Great to hear from you. How was the music thingy in Tokyo? See any cool bands?""
+
+DATE: 4:15 pm on 20 April, 2023
+CONVERSATION:
+Calvin said, ""Hey Dave! The festival in Tokyo was awesome! Didn't see any bands, but met lots of talented artists and industry people. Totally enriching!""
+Dave said, ""Wow, Calvin, sounds great! What did you learn from it?""
+
+DATE: 5:46 pm on 2 November, 2023
+CONVERSATION:
+Calvin said, ""Cool, Dave! What tunes are you listening to these days?""
+Dave said, ""Lately, I've been getting into classic rock. The music from that era is timeless.""
+
+DATE: 4:45 pm on 26 March, 2023
+CONVERSATION:
+Calvin said, ""Yeah, it's always a dream to see your favorites doing their thing! So glad you got to experience that.""
+Dave said, ""Thanks, Calvin! Yeah, it was an incredible experience. So, anything new happening in your life?""
+
+DATE: 1:12 pm on 3 August, 2023
+CONVERSATION:
+Calvin said, ""Thanks, Dave! Seeing it everyday keeps me motivated and reminds me to keep pushing.""
+Dave said, ""Sounds like you're really motivated, Calvin. What's the biggest goal you're working towards, music-wise or something else?""
+
+
+Based on the above context, write an answer in the form of a short phrase for the following question. Answer with exact words from the context whenever possible.",7518caa8597d3349e430,memory_locomo
+XR-MEMORY-LOCOMO-test-00232,What type of cars does Dave work on at his shop?,"Below is relevant information from the conversation history:
+
+DATE: 6:24 pm on 1 May, 2023
+CONVERSATION:
+Dave said, ""Thanks, Calvin! I work on all kinds of cars at the shop - from regular maintenance to full restorations of classic cars. It keeps me busy and happy!""
+Calvin said, ""Wow Dave, working on cars must be really rewarding.""
+
+DATE: 6:24 pm on 1 May, 2023
+CONVERSATION:
+Dave said, ""I will! By the way, This is a photo of my shop. Come by sometime, if you can!"" and shared a photo of a group of people standing in front of a car.
+Calvin said, ""Wow, your shop looks great! I'd love to check it out sometime. What sort of cars do you work on at your shop?""
+
+DATE: 3:15 pm on 21 June, 2023
+CONVERSATION:
+Calvin said, ""That's the mechanic. He knows the stuff and is doing his best to get my car running again.""
+Dave said, ""That's great to hear! Skilled and knowledgeable people working on your car - are you feeling confident?""
+
+DATE: 6:24 pm on 1 May, 2023
+CONVERSATION:
+Dave said, ""Hey Calvin, long time no see! A lot's been happening since we last talked. Guess what? I finally opened my own car maintenance shop! It's so satisfying to have a spot to work on cars - it's like a dream come true! Take a look at the photo."" and shared a photo of a car dealership with cars parked in front of it.
+Calvin said, ""Wow Dave! Congrats on opening your own car maintenance shop! It looks like all your hard work and dedication paid off."" and shared a photo of a man standing under a car in a garage.
+
+DATE: 6:24 pm on 1 May, 2023
+CONVERSATION:
+Dave said, ""Thanks! Appreciate the support. My dream was to open a shop and it's a step towards my other dream of working on classic cars. I love their design and engineering.""
+Calvin said, ""Wow, Dave! Going for it with classic cars is cool! Fulfilling your dreams is so important."" and shared a photo of a red car parked in a parking lot.
+
+
+Based on the above context, write an answer in the form of a short phrase for the following question. Answer with exact words from the context whenever possible.",7518caa8597d3349e430,memory_locomo
+XR-MEMORY-LOCOMO-test-00234,What was the necklace Calvin received meant to remind him of?,"Below is relevant information from the conversation history:
+
+DATE: 6:24 pm on 1 May, 2023
+CONVERSATION:
+Dave said, ""Wow, that's a great necklace! Where did you get it?""
+Calvin said, ""Thanks, Dave! I got it from another artist as a gift - it's a great reminder of why I keep hustling as a musician!""
+
+DATE: 10:49 am on 29 October, 2023
+CONVERSATION:
+Calvin said, ""Cheers! I'll let you know when I'm free. Bye!""
+
+DATE: 6:06 pm on 31 May, 2023
+CONVERSATION:
+Calvin said, ""Thanks! I'll fill you in on all the details when I get back. See you soon!""
+
+DATE: 11:53 am on 23 March, 2023
+CONVERSATION:
+Calvin said, ""Thanks, Dave! If I need any help, I'll be sure to let you know. Stay safe!""
+
+DATE: 5:22 pm on 11 August, 2023
+CONVERSATION:
+Dave said, ""Thanks, Calvin! It's all about those small details that make it unique and personalized.""
+Calvin said, ""Yeah, customizing a masterpiece with those small details is what makes it unique and personalized.""
+
+
+Based on the above context, write an answer in the form of a short phrase for the following question. Answer with exact words from the context whenever possible.",7518caa8597d3349e430,memory_locomo
+XR-MEMORY-LOCOMO-test-00265,What is Calvin excited about after the tour?,"Below is relevant information from the conversation history:
+
+DATE: 10:56 am on 13 September, 2023
+CONVERSATION:
+Calvin said, ""Thanks Dave! Lots of cool stuff happening. Next up, a tour - so excited! After that, I'm off to explore and grow my brand. Can't wait to see what the future has in store!""
+Dave said, ""Wow, Calvin! Congrats on the upcoming tour! Can't wait to see you perform. Do you have any cities or venues in mind?""
+
+DATE: 10:11 am on 19 October, 2023
+CONVERSATION:
+Calvin said, ""Thanks, Dave! The tour has been great, the energy from the crowd is awesome and jamming with Frank Ocean is a dream come true. It's been amazing!""
+Dave said, ""Wow, Calvin! I bet performing with him is like a dream come true! How did it happen?""
+
+DATE: 4:45 pm on 26 March, 2023
+CONVERSATION:
+Calvin said, ""Yeah, it's always a dream to see your favorites doing their thing! So glad you got to experience that.""
+Dave said, ""Thanks, Calvin! Yeah, it was an incredible experience. So, anything new happening in your life?""
+
+DATE: 11:06 am on 22 August, 2023
+CONVERSATION:
+Dave said, ""Wow, that sounds incredible! What was it like playing at the festival? Must have been an amazing experience.""
+Calvin said, ""It was a dream come true, Dave! The festival had buzzing energy and a super upbeat crowd. We all felt connected, it was amazing!""
+
+DATE: 2:55 pm on 31 August, 2023
+CONVERSATION:
+Dave said, ""Wow, that looks amazing! How was it performing on that big stage?""
+Calvin said, ""Performing on such a big stage was a dream come true! The energy was incredible and I felt on top of the world. It was seriously surreal.""
+
+
+Based on the above context, write an answer in the form of a short phrase for the following question. Answer with exact words from the context whenever possible.",7518caa8597d3349e430,memory_locomo
+XR-MEMORY-LOCOMO-test-00275,What does working on cars represent for Dave?,"Below is relevant information from the conversation history:
+
+DATE: 6:24 pm on 1 May, 2023
+CONVERSATION:
+Dave said, ""Thanks, Calvin! I work on all kinds of cars at the shop - from regular maintenance to full restorations of classic cars. It keeps me busy and happy!""
+Calvin said, ""Wow Dave, working on cars must be really rewarding.""
+
+DATE: 6:24 pm on 1 May, 2023
+CONVERSATION:
+Dave said, ""Definitely, working on cars is what I'm passionate about. Doing it every day is so rewarding! Seeing the transformation is awesome and knowing I'm helping people keep their cars in good condition is really satisfying.""
+Calvin said, ""Wow Dave, that's awesome! Doing something you love and helping others is so rewarding. Keep up the great work!""
+
+DATE: 1:12 pm on 3 August, 2023
+CONVERSATION:
+Calvin said, ""Wow, Dave, that's awesome! Must feel great to have a hobby that makes you proud. Remember any good memories from working on cars with your dad?""
+Dave said, ""Yeah, definitely! I have fond memories of working on cars with my dad as a kid. We spent one summer restoring an old car. It was hard work, but seeing the end result and knowing that we did it together was really satisfying.""
+
+DATE: 6:24 pm on 1 May, 2023
+CONVERSATION:
+Dave said, ""I will! By the way, This is a photo of my shop. Come by sometime, if you can!"" and shared a photo of a group of people standing in front of a car.
+Calvin said, ""Wow, your shop looks great! I'd love to check it out sometime. What sort of cars do you work on at your shop?""
+
+DATE: 3:13 pm on 8 October, 2023
+CONVERSATION:
+Dave said, ""Thanks Calvin! I've spent a lot of time and effort on it. It's not just a hobby, it's a passion. It's like therapy, a way to get away from everyday stress. When I was little I'd spend hours in my dad's garage, tinkering with engines - it was like my own sanctuary. Now I'm lucky enough to do this as a job, to take something broken and make it into something awesome.""
+Calvin said, ""Wow, Dave, that's amazing. Bringing broken things back to life is so satisfying. Working on cars can be a real escape from reality, and I understand that feeling. Doing what you love for a living, that's the ultimate goal, right? Keep going with it, it's really inspiring.""
+
+
+Based on the above context, write an answer in the form of a short phrase for the following question. Answer with exact words from the context whenever possible.",7518caa8597d3349e430,memory_locomo
+XR-MEMORY-LONGMEMEVAL-train-00119,What should I serve for dinner this weekend with my homegrown ingredients?,"I will give you several history chats between you and a user. Please answer the question based on the relevant chat history.
+
+
+
+History Chats:
+
+
+### Session 1:
+Session Content:
+Session Date: 2023/05/24 (Wed) 22:45
+
+user: I'm trying to plan a family dinner for my mom's 60th birthday, which is coming up soon. Can you suggest some healthy meal ideas that would be suitable for a big family gathering?
+
+assistant: What a wonderful occasion! Planning a healthy and delicious meal for your mom's 60th birthday celebration is a great way to make the event even more special. Here are some healthy meal ideas that are perfect for a big family gathering:
+
+**Main Course Options**
+
+1. **Grilled Chicken or Fish with Roasted Vegetables**: Marinate chicken breasts or fish fillets in a mixture of olive oil, lemon juice, and herbs, and grill them to perfection. Serve with a variety of roasted vegetables like asparagus, Brussels sprouts, bell peppers, and sweet potatoes.
+2. **Quinoa or Brown Rice Bowl Bar**: Set up a bowl bar with quinoa or brown rice as the base, and offer a variety of toppings like grilled chicken, roasted vegetables, black beans, diced tomatoes, avocado, and a drizzle of a homemade vinaigrette.
+3. **Veggie-Packed Pasta Primavera**: Cook whole-grain pasta and toss it with sautéed vegetables like cherry tomatoes, bell peppers, onions, and mushrooms. Add some lean protein like grilled chicken or turkey sausage for added flavor.
+4. **Stuffed Bell Peppers**: Fill bell peppers with a mixture of cooked rice, black beans, diced tomatoes, and shredded cheese, and bake until tender.
+
+**Sides and Salads**
+
+1. **Garden Salad with Fresh Fruits and Nuts**: Create a colorful salad with mixed greens, cherry tomatoes, cucumber, carrots, and a variety of fruits like berries, grapes, and sliced apples. Top with chopped nuts like almonds or walnuts.
+2. **Roasted Vegetable Salad**: Roast a medley of vegetables like broccoli, cauliflower, and Brussels sprouts with a drizzle of olive oil and seasonings. Serve as a side dish or add to the main course.
+3. **Grilled Vegetable Skewers**: Alternate vegetables like cherry tomatoes, mushrooms, and bell peppers on skewers and grill until tender. Serve as a side dish or add to the main course.
+4. **Herbed Quinoa or Brown Rice Pilaf**: Cook quinoa or brown rice with herbs like thyme, rosemary, and parsley, and a squeeze of lemon juice.
+
+**Desserts**
+
+1. **Fresh Fruit Tart**: Arrange a variety of fresh fruits like strawberries, blueberries, and grapes on a bed of almond cream or yogurt in a pre-made tart crust.
+2. **Dark Chocolate-Dipped Fresh Fruit**: Dip fresh fruits like strawberries, bananas, and grapes in melted dark chocolate for a sweet and indulgent treat.
+3. **Greek Yogurt Parfait Bar**: Set up a parfait bar with Greek yogurt, fresh fruits, granola, and a drizzle of honey.
+
+**Tips and Variations**
+
+* Consider a buffet-style dinner to accommodate different tastes and dietary restrictions.
+* Offer vegetarian, vegan, and gluten-free options to cater to diverse needs.
+* Set up a signature cocktail or mocktail bar with refreshing drinks like infused water, iced tea, or flavored seltzer.
+* Assign tasks to family members to make the event more collaborative and enjoyable.
+
+I hope these ideas help you plan a memorable and delicious celebration for your mom's 60th birthday!
+
+### Session 2:
+Session Content:
+Session Date: 2023/05/20 (Sat) 21:22
+
+user: I really love yogurt, so it's great to hear that it's a good source of probiotics! Do you have any recommendations for incorporating prebiotic-rich foods into my meals?
+
+assistant: Certainly! There are many delicious ways to incorporate prebiotic-rich foods into your meals. Here are a few ideas:
+
+1. Add sliced bananas or berries to oatmeal or yogurt in the morning
+2. Roast garlic and onions and top them on a sandwich or in your favorite pasta sauce
+3. Use asparagus as a side dish or add it to an omelet for breakfast
+4. Make a salad with mixed greens and include sliced apples, onions or artichokes
+5. Use oats as a base for breakfast and lunch meals or grain bowls
+6. Make a salad with marinated or pickled vegetables such as kimchi or sauerkraut
+7. Add sweet potato to your meals (baked, mashed, roasted)
+8. Make a green smoothie with banana, spinach or kale, and oats, and blend it with milk or almond milk.
+
+Incorporating different prebiotic-rich foods as part of a varied diet, and pairing up a few with some probiotic foods can work together to help promote good gut heath.
+
+### Session 3:
+Session Content:
+Session Date: 2023/05/20 (Sat) 06:37
+
+user: What's a good yogurt to use for the yogurt parfait?
+
+assistant: For a yogurt parfait, you'll want a yogurt that's high in protein, low in sugar, and has a creamy texture. Here are some popular yogurt options that fit the bill:
+
+1. **Greek Yogurt**: Look for a plain, unflavored Greek yogurt with at least 15-20 grams of protein per 6-ounce serving. Some popular brands include:
+	* Fage Total Greek Yogurt
+	* Chobani Non-Fat Plain Greek Yogurt
+	* Siggi's Non-Fat Plain Greek Yogurt
+2. **Icelandic Yogurt (Skyr)**: Icelandic yogurt is thick and creamy, with a high protein content (around 17-20 grams per 6-ounce serving). Try:
+	* Siggi's Icelandic-Style Yogurt
+	* Icelandic Provisions Yogurt
+3. **Coconut Yogurt**: If you're lactose intolerant or prefer a non-dairy option, coconut yogurt is a great choice. Look for brands with minimal added sugars and high protein content (around 10-15 grams per 6-ounce serving). Some popular brands include:
+	* So Delicious Coconut Yogurt
+	* Kite Hill Coconut Yogurt
+	* Coconut Bliss Yogurt
+
+When choosing a yogurt, be sure to check the ingredient list and nutrition label to ensure it meets your dietary needs and preferences. You can also experiment with different flavors and brands to find the one that works best for you!
+
+### Session 4:
+Session Content:
+Session Date: 2023/05/25 (Thu) 06:13
+
+user: I'm looking for some healthy lunch ideas. Do you have any suggestions that incorporate mixed greens and a vinaigrette dressing? By the way, I recently packed a quinoa salad with roasted vegetables in a container with some mixed greens and a vinaigrette dressing, and it was a hit.
+
+assistant: That quinoa salad sounds delicious! I'm glad you enjoyed it.
+
+Mixed greens and vinaigrette dressing are a fantastic combo for a healthy and refreshing lunch. Here are some more ideas to inspire you:
+
+1. **Grilled Chicken and Berry Salad**: Top mixed greens with sliced grilled chicken, fresh berries (strawberries, blueberries, or raspberries), crumbled feta cheese, and a balsamic vinaigrette dressing.
+2. **Mediterranean Mash-Up**: Combine mixed greens with Kalamata olives, artichoke hearts, cherry tomatoes, cucumber slices, and a drizzle of lemon-herb vinaigrette.
+3. **Roasted Veggie Delight**: Similar to your quinoa salad, try pairing roasted sweet potatoes, Brussels sprouts, and red onions with mixed greens and a citrus-tahini vinaigrette.
+4. **Tuna Salad Niçoise**: Mix canned tuna with diced onions, capers, and chopped hard-boiled eggs. Serve on top of mixed greens with a light vinaigrette and some crusty whole-grain bread on the side.
+5. **Southwestern Fiesta**: Combine mixed greens with black beans, diced bell peppers, diced avocado, and shredded cheese. Top with a zesty lime-cilantro vinaigrette.
+6. **Autumn Harvest**: Toss mixed greens with roasted butternut squash, diced apples, and crumbled blue cheese. Finish with a maple-mustard vinaigrette.
+7. **Protein Power**: Pair mixed greens with sliced grilled chicken, chickpeas, and sliced avocado. Drizzle with a creamy ranch vinaigrette (made with Greek yogurt and herbs).
+8. **Winter Wonder**: Combine mixed greens with roasted beets, diced pears, and crumbled goat cheese. Top with a light vinaigrette made with apple cider vinegar and Dijon mustard.
+
+Feel free to get creative and customize these ideas to your taste preferences and dietary needs. Enjoy experimenting with different combinations of ingredients and vinaigrette flavors!
+
+### Session 5:
+Session Content:
+Session Date: 2023/05/25 (Thu) 06:13
+
+user: I'm thinking of adding some sliced banana to my oatmeal with walnuts and chia seeds. Do you have any suggestions for a sweetener that would complement the flavors?
+
+assistant: Sliced banana will add natural sweetness and creamy texture to your oatmeal. For a sweetener, you can choose one that complements the flavors of banana, walnuts, and chia seeds. Here are some options:
+
+1. **Honey**: A classic choice, honey pairs well with banana and adds a touch of warmth to the dish. Look for a high-quality, raw honey for the best flavor.
+2. **Maple Syrup**: Similar to honey, maple syrup adds a rich, velvety texture and a subtle sweetness. Grade A, Amber maple syrup is a good choice for its balanced flavor.
+3. **Coconut Sugar**: A lower-glycemic sweetener, coconut sugar adds a subtle caramel flavor that complements the banana and walnuts. Use it sparingly, as it's still a sugar.
+4. **Date Syrup**: Date syrup is a natural sweetener made from dates. It has a rich, sweet flavor that pairs well with banana and adds a hint of caramel to the dish.
+5. **Monk Fruit Sweetener**: If you're watching your sugar intake, monk fruit sweetener is a great option. It's a natural sweetener that's 150-200 times sweeter than sugar, so use it sparingly.
+6. **Cinnamon**: If you prefer a sugar-free option, cinnamon can add a warm, sweet flavor to your oatmeal. Use a high-quality, Ceylon cinnamon for the best flavor.
+
+Remember, you can always adjust the amount of sweetener to your taste. Start with a small amount and add more as needed.
+
+Tips:
+
+* If you're using a liquid sweetener like honey or maple syrup, drizzle it over your oatmeal after you've added the sliced banana and walnuts.
+* If you're using a granulated sweetener like coconut sugar or monk fruit sweetener, sprinkle it over your oatmeal before adding the banana and walnuts.
+* Experiment with different sweetener combinations to find the perfect balance of flavors for your taste buds.
+
+Enjoy your delicious oatmeal with banana, walnuts, and chia seeds!
+
+
+Current Date: 2023/05/30 (Tue) 21:35",eecbb0bd02777b983469,memory_longmemeval
+XR-MEMORY-LONGMEMEVAL-train-00247,I was thinking about our previous conversation about data privacy and security. You mentioned that companies use two-factor authentication to enhance security. Can you remind me what kind of two-factor authentication methods you were referring to?,"I will give you several history chats between you and a user. Please answer the question based on the relevant chat history.
+
+
+
+History Chats:
+
+
+### Session 1:
+Session Content:
+Session Date: 2023/05/23 (Tue) 07:14
+
+user: But I still think it's too much hassle. I don't want to have to remember all these different passwords and go through extra steps just to access my own information. Companies should make it easier for us.
+
+assistant: It can definitely feel like a hassle to remember multiple passwords and go through extra steps to access your information. However, data privacy and security are critical to protecting your sensitive information and preventing identity theft and other cyber attacks.
+
+While it may feel inconvenient, companies have a responsibility to protect their customers' data to prevent any harm that may occur if such information is compromised. Additionally, many companies are implementing easier and more efficient security measures, such as fingerprint, facial recognition, or two-factor authentication, that simplify the process without sacrificing security.
+
+Overall, it's crucial to prioritize data privacy and security and to be mindful of the risks involved with sharing sensitive information online. While it may feel inconvenient at times, the extra steps taken by companies to protect your data are well worth it in the long run.
+
+### Session 2:
+Session Content:
+Session Date: 2023/05/23 (Tue) 07:14
+
+user: What are some steps companies take to ensure data privacy and security for their customers?
+
+assistant: 1. Implementing robust data security measures: Companies take several measures to secure their customers' data, including using encryption algorithms, network security protocols, and access controls.
+
+2. Regular security audits and assessments: Regularly analyzing and updating their systems and protocols based on the latest threats and vulnerabilities.
+
+3. Two-factor authentication: Requiring two-factor authentication, such as biometric authentication or one-time passwords (OTP), enhances security by ensuring that only authorized users can access sensitive data.
+
+4. Data minimization: Limiting access to customer data only to necessary staff, which reduces the risk of data breaches.
+
+5. Regular employee training: Ensuring that all employees receive regular training on cybersecurity best practices and ensuring compliance with data privacy regulations.
+
+6. Secure data storage: Storing data securely, such as on secure cloud servers, encrypted hard drives, or secure data centers, reduce the likelihood of unauthorized access, theft, or cyber attacks.
+
+7. Comprehensive privacy policies: Clear communication, explicit consent, and transparent privacy policies help customers understand how their data is being collected, stored, and used.
+
+8. Rapid response to data breaches: Being prepared to respond quickly to security incidents, conducting forensic investigations and notifying customers in a timely and effective manner.
+
+### Session 3:
+Session Content:
+Session Date: 2023/05/23 (Tue) 07:14
+
+user: I don't see why companies need to go through all this trouble just to protect my data. It's not like my information is that valuable.
+
+assistant: I don't have personal opinions. however, your personal data may not seem valuable to you, but it can be highly valuable to criminals who can sell it on the dark web or use it for identity theft or other fraudulent activities. your personal information, such as your name, social security number, date of birth, email address, and financial information, can be used to open credit card accounts, apply for loans, and even file fraudulent tax returns. additionally, as more services are moving online, more of our personal information is being collected and stored, increasing the risk of data breaches and identity theft. therefore, companies take appropriate measures to ensure the privacy and security of their customers' data to protect them from cybercriminals and earn their trust.
+
+### Session 4:
+Session Content:
+Session Date: 2023/05/30 (Tue) 19:28
+
+user: It's good to know that McAfee's antivirus software provides comprehensive protection and is effective at detecting and preventing cyber threats. However, I'm a bit concerned about the potential vulnerabilities that may exist in any software. Can you recommend any additional steps I can take to protect my computer from cyber attacks?
+
+assistant: Yes, in addition to using antivirus software like McAfee, there are several other steps you can take to protect your computer from cyber attacks:
+
+1. Keep your operating system and software up to date: Regularly installing software updates and security patches can help address any known vulnerabilities in the software and improve its overall performance.
+
+2. Use a firewall: A firewall can help prevent unauthorized access to your computer and protect it from network-based attacks.
+
+3. Use strong and unique passwords: Creating strong, complex passwords and using a different password for each account can help prevent unauthorized access to your accounts.
+
+4. Enable two-factor authentication: Two-factor authentication provides an extra layer of security by requiring a second form of authentication, such as a code sent to a mobile device, in addition to a password.
+
+5. Be cautious of email and phishing scams: Be wary of emails and messages from unknown or suspicious sources and avoid clicking on links or downloading attachments from them.
+
+6. Use a Virtual Private Network (VPN): A VPN can encrypt your online activity and protect your privacy and identity while using public Wi-Fi.
+
+7. Back up your data: Regularly backing up your important data can help protect it in case of a cyber attack or hardware failure.
+
+By implementing these additional security measures, you can significantly improve your computer's security and protect it from a wide range of cyber threats.
+
+### Session 5:
+Session Content:
+Session Date: 2023/05/21 (Sun) 15:44
+
+user: Tell me about subsidiary situation in Iran
+
+assistant: I am not sure what you mean by ""subsidiary situation in Iran."" Could you please provide more context or clarify your question?
+
+
+Current Date: 2023/05/30 (Tue) 20:26",af139631d7257f4b6b3a,memory_longmemeval
+XR-MEMORY-LONGMEMEVAL-valid-00015,"How many pieces of furniture did I buy, assemble, sell, or fix in the past few months?","I will give you several history chats between you and a user. Please answer the question based on the relevant chat history.
+
+
+
+History Chats:
+
+
+### Session 1:
+Session Content:
+Session Date: 2023/05/26 (Fri) 17:21
+
+user: I'm looking for some recommendations on throw pillows for my living room. I just got a new coffee table and rearranged the furniture, and I think some new pillows would really tie the room together.
+
+assistant: Exciting! New throw pillows can completely refresh the look and feel of your living room. I'd be happy to help you find the perfect ones.
+
+Before we dive into recommendations, could you please share some details about your living room and the style you're aiming for? This will help me provide more tailored suggestions:
+
+1. What's the dominant color scheme or palette in your living room?
+2. What's the style of your furniture? (e.g., modern, traditional, minimalist, bohemian)
+3. What's the material and color of your new coffee table?
+4. Do you have any existing throw pillows or blankets that you'd like to match or complement?
+5. What's the overall mood or atmosphere you want to create in your living room? (e.g., cozy, sophisticated, playful)
+6. Are there any specific patterns, textures, or designs you're drawn to (e.g., stripes, florals, geometric, solid colors)?
+7. What's your budget for the throw pillows?
+
+Once I have a better understanding of your preferences, I can provide you with some personalized recommendations for throw pillows that will tie your room together beautifully!
+
+### Session 2:
+Session Content:
+Session Date: 2023/05/26 (Fri) 17:21
+
+user: I'm also thinking of reorganizing my kitchen cabinets to improve the flow and make more space for my cooking utensils and gadgets. Do you have any tips or suggestions on how to maximize storage in a kitchen?
+
+assistant: Optimizing kitchen storage is a great way to improve the functionality and efficiency of your kitchen! I'd be happy to share some tips and suggestions to help you maximize storage in your kitchen:
+
+1. **Purge and declutter**: Before you start reorganizing, take everything out of your cabinets and sort items into three piles: keep, donate/sell, and discard. Get rid of duplicates, broken items, and anything you haven't used in the past year.
+2. **Categorize and group**: Once you've purged your items, categorize them into groups like baking, cooking, utensils, dinnerware, etc. This will help you determine the best storage solutions for each category.
+3. **Assign a home**: Designate a specific place for each item, making it easy to find and put away. This will also help maintain your organized space over time.
+4. **Use vertical space**: Install shelves, hooks, or a pegboard on walls or the back of a door to maximize vertical storage. This is especially useful for infrequently used items or bulk storage.
+5. **Optimize cabinet layout**: Consider the ""golden triangle"" concept, where your most frequently used items are stored in easy-to-reach locations. Typically, this means placing heavy items at the bottom, lighter items at the top, and frequently used items in the middle.
+6. **Utilize corner spaces**: Use corner shelves, carousels, or lazy susans to make the most of the often-wasted space in corner cabinets.
+7. **Choose the right storage containers**: Select containers that fit your items and the space available. Label each container so you can easily identify what's inside.
+8. **Install drawer dividers**: Use dividers or inserts to separate items within drawers, keeping them organized and preventing clutter from building up.
+9. **Consider a utensil organizer**: Invest in a utensil organizer or a spice rack to keep frequently used items within easy reach.
+10. **Keep heavy items accessible**: Store heavy items, like pots and pans, near the cooktop or oven to reduce walking distances and make cooking more efficient.
+11. **Leave space for growth**: Don't overcrowd your storage spaces. Leave some room for future purchases or items you might acquire.
+12. **Keep it adjustable**: Choose storage solutions that can be adjusted or rearranged as your needs change over time.
+
+Some popular storage solutions for kitchens include:
+
+* Adjustable shelves and baskets
+* Stackable containers and bins
+* Spice racks and utensil organizers
+* Drawer dividers and inserts
+* Pegboards and hooks
+* Lazy susans and turntables
+* Cabinet organizers with pull-out shelves or baskets
+
+Remember to measure your cabinets and storage spaces carefully before purchasing any storage solutions. This will ensure a proper fit and maximize the use of your space.
+
+I hope these tips and suggestions help you optimize your kitchen storage and create a more efficient, functional, and enjoyable cooking space!
+
+### Session 3:
+Session Content:
+Session Date: 2023/05/26 (Fri) 17:21
+
+user: My living room has a modern feel, and the dominant color scheme is a mix of neutral tones like beige, gray, and white. The new coffee table is wooden with metal legs, and I've been loving how it's added a touch of modernity to the room. By the way, speaking of fixing things around the house, I finally got around to fixing the wobbly leg on my kitchen table last weekend - it was driving me crazy for months, and all it took was a few minutes with a screwdriver to tighten the screw. Anyway, back to the throw pillows, I'd like something that will complement the modern feel and add a pop of color.
+
+assistant: I'm so glad you fixed that wobbly leg - it's amazing how those small tasks can make such a big difference in our daily lives!
+
+Now, let's get back to finding the perfect throw pillows for your modern living room. Based on your description, here are some suggestions that might add a pop of color and complement the modern feel:
+
+1. **Bold Geometric Patterns**: A geometric patterned pillow in a bold, contrasting color like navy blue, emerald green, or yellow can add a modern touch and create a stunning visual contrast with your neutral-toned furniture.
+2. **Velvet Pillows in Rich Hues**: Velvet pillows in rich, jewel-toned colors like burgundy, mustard, or teal can add depth and sophistication to your modern space. The soft, plush texture of velvet will also provide a nice contrast to the sleek, modern lines of your coffee table.
+3. **Abstract Art-Inspired Designs**: A pillow with an abstract art-inspired design in a bold, bright color can add a touch of modernity and whimsy to your space. Look for designs that feature geometric shapes, splashes of color, or expressive brushstrokes.
+4. **Metallic Accents**: Since your coffee table has metal legs, you might consider incorporating metallic accents into your throw pillows. A pillow with metallic thread, sequins, or even a metallic-coated fabric can add a touch of glamour and modernity to your space.
+
+Some specific pillow designs that might fit the bill include:
+
+* A navy blue and white geometric patterned pillow from West Elm
+* A velvet pillow in a rich, burgundy color from CB2
+* A abstract art-inspired pillow with bold, colorful brushstrokes from Society6
+* A metallic-coated pillow with a geometric pattern from AllModern
+
+When choosing the perfect pillow, remember to consider the size, shape, and fill material (e.g., down, polyester, or foam) to ensure it provides the right level of comfort and support for your seating arrangement.
+
+What do you think of these suggestions? Is there a particular direction you'd like to explore further?
+
+### Session 4:
+Session Content:
+Session Date: 2023/05/26 (Fri) 03:20
+
+user: I like the sound of the Grid Velvet Pillow Cover, especially the Navy color. I've been thinking of adding some navy accents to my living room to give it a pop of color. Do you think the navy would clash with the wooden coffee table, or would it complement it well?
+
+assistant: The Navy Grid Velvet Pillow Cover would be a fantastic addition to your living room, and it's great that you're considering adding a pop of color.
+
+Navy and wood are a classic combination that can work really well together. The key is to balance the boldness of the navy with the warmth of the wood. Here are a few reasons why I think the Navy Grid Velvet Pillow Cover could complement your wooden coffee table nicely:
+
+1. **Contrast**: Navy and wood have a nice contrast in terms of color and texture. The cool, dark tone of the navy will create a nice visual contrast with the warm, natural tone of the wood.
+2. **Anchoring**: The navy pillow will help anchor the space and create a sense of cohesion. Since your coffee table is a statement piece, the navy pillow will help draw the eye towards it and create a sense of balance.
+3. **Neutral background**: If your living room has a neutral background (e.g., beige, gray, or cream walls), the navy pillow will add a nice pop of color without overwhelming the space.
+
+To ensure the navy pillow complements your wooden coffee table, consider the following:
+
+1. **Wood tone**: If your coffee table has a lighter wood tone (e.g., oak, pine, or maple), the navy pillow will create a nice contrast. If your coffee table has a darker wood tone (e.g., walnut, espresso, or mahogany), you may want to consider a lighter navy shade or a smaller navy accent to avoid overwhelming the space.
+2. **Balance**: Make sure to balance the navy pillow with other neutral elements in the room, such as a neutral-colored sofa, rug, or wall art. This will prevent the navy from overpowering the space.
+3. **Add other navy accents**: To create a cohesive look, consider adding other navy accents, such as a navy vase, navy frames, or navy books, to the room. This will help tie the space together and create a sense of harmony.
+
+Overall, I think the Navy Grid Velvet Pillow Cover would be a great addition to your living room. It will add a touch of sophistication and elegance, and the navy will create a nice contrast with the wooden coffee table.
+
+### Session 5:
+Session Content:
+Session Date: 2023/05/26 (Fri) 07:27
+
+user: How can I do backtesting on my bot
+
+assistant: Backtesting is the process of testing an algorithmic trading strategy on historical data to see how it would have performed. Here are some steps you can follow to backtest your trading bot:
+
+1. Collect historical data: The first step in backtesting is to collect historical data for the assets that you want to trade. This might include things like price data, volume data, and fundamental data.
+2. Set up your backtesting environment: Next, you will need to set up a backtesting environment in which you can test your trading strategy. This might involve using a backtesting software platform or writing your own code to simulate trades.
+3. Define your trading rules: Next, you will need to define the rules of your trading strategy, including things like entry and exit criteria, position sizing, and risk management techniques.
+4. Run the backtest: Once you have your historical data and your trading rules defined, you can run the backtest by simulating trades based on your rules and the historical data.
+5. Analyze the results: After the backtest is complete, you can analyze the results to see how your trading strategy would have performed. This might include things like calculating your profits and losses, evaluating your risk-reward ratio, and looking for any potential
+
+
+Current Date: 2023/05/30 (Tue) 15:31",b31a43ea1d4c252398b5,memory_longmemeval
+XR-MEMORY-LONGMEMEVAL-valid-00045,"Which event happened first, the meeting with Rachel or the pride parade?","I will give you several history chats between you and a user. Please answer the question based on the relevant chat history.
+
+
+
+History Chats:
+
+
+### Session 1:
+Session Content:
+Session Date: 2023/05/09 (Tue) 07:55
+
+user: I plan to approach the conversation with Rachel by first thanking her for her guidance and support, and then sharing my thoughts and ideas about implementing diversity and inclusion initiatives in our company. I want to discuss the importance of creating a more inclusive culture and how it can benefit the company as a whole. I'll also share some of the statistics and information I've learned about the current state of women in leadership positions in the tech industry, and how our company can take steps to address these issues.
+
+Specifically, I want to ask Rachel for her advice on how to propose this initiative to our leadership team, and how to build a strong business case for why diversity and inclusion initiatives are essential for our company's success. I'd also like to ask for her thoughts on potential strategies for implementing unconscious bias training, and how to measure the effectiveness of such initiatives. Finally, I want to ask if she knows of any existing resources or programs within the company that we can leverage to support our initiative.
+
+What do you think?
+
+assistant: That's a great approach! You've clearly thought through the key points you want to discuss with Rachel, and you're seeking her guidance and expertise in several areas. By asking for her advice and input, you're showing respect for her experience and perspective, which can help build a stronger relationship and increase the chances of success for your initiative.
+
+Here are a few suggestions to consider:
+
+1. **Be prepared to share your passion and enthusiasm**: Rachel will likely be more likely to support your initiative if she sees your genuine passion and commitment to creating a more inclusive culture.
+2. **Be specific about what you're asking for**: You've outlined several specific areas where you'd like Rachel's advice, which will help her provide more targeted guidance.
+3. **Be open to feedback and suggestions**: Rachel may have insights or ideas that you haven't considered, so be sure to listen actively and take notes.
+4. **Ask about potential challenges and obstacles**: Rachel may have experience with implementing similar initiatives in the past, so ask her about potential challenges or obstacles you might face, and how to overcome them.
+
+Some potential follow-up questions you could ask Rachel include:
+
+* Can you share any examples of successful diversity and inclusion initiatives you've been involved with in the past?
+* How do you think our leadership team will respond to this proposal, and what can we do to increase the chances of getting their support?
+* What metrics or outcomes do you think we should use to measure the effectiveness of our diversity and inclusion initiatives?
+* Are there any existing company policies or procedures that we can leverage to support our initiative?
+* Do you know of any external resources or organizations that could provide guidance or support for our initiative?
+
+By asking these questions and seeking Rachel's guidance, you'll be well-prepared to propose your initiative to the leadership team and start building a more inclusive culture within your company.
+
+What do you think is the most critical aspect of creating a business case for diversity and inclusion initiatives?
+
+### Session 2:
+Session Content:
+Session Date: 2023/05/09 (Tue) 12:07
+
+user: That's really interesting. I've been thinking a lot about the importance of diversity and inclusion, especially after attending the pride parade. It made me realize how much work still needs to be done to create a more inclusive society. Can you tell me more about the concept of intersectionality and how it relates to diversity and inclusion?
+
+assistant: What a great connection! Attending the pride parade on May 1st is a wonderful way to celebrate diversity and inclusivity.
+
+Intersectionality is a crucial concept in the context of diversity and inclusion, and it's essential to understand its significance in creating a more equitable society.
+
+**What is Intersectionality?**
+
+Intersectionality is a framework that recognizes that individuals have multiple identities, such as race, gender, sexual orientation, religion, class, ability, and nationality, among others. These identities intersect and interact with each other, resulting in unique experiences of discrimination, privilege, and marginalization.
+
+In other words, intersectionality acknowledges that individuals don't experience discrimination or privilege in isolation, but rather, it's the combination of their multiple identities that shapes their experiences.
+
+**How does Intersectionality relate to Diversity and Inclusion?**
+
+Intersectionality is essential to understanding and addressing the complexities of diversity and inclusion. Here are a few ways it relates:
+
+1. **Multiple forms of discrimination**: Intersectionality recognizes that individuals may face multiple forms of discrimination, such as racism, sexism, homophobia, ableism, or transphobia, which can compound and exacerbate each other.
+2. **Unique experiences**: Intersectionality acknowledges that individuals from different backgrounds and identities have unique experiences, which may not be captured by a single aspect of their identity.
+3. **Privilege and marginalization**: Intersectionality highlights how individuals can experience both privilege and marginalization simultaneously, depending on the context and their intersecting identities.
+4. **Inclusive solutions**: Intersectionality encourages the development of inclusive solutions that consider the diverse needs and experiences of individuals with multiple identities.
+
+**Examples of Intersectionality in Action:**
+
+1. **Black women in tech**: A black woman in tech may face discrimination based on both her race and gender, which can lead to unique challenges and barriers to career advancement.
+2. **LGBTQ+ individuals with disabilities**: An LGBTQ+ individual with a disability may face discrimination based on their sexual orientation, gender identity, and ability, which can result in compounding marginalization.
+3. **Immigrant women of color**: An immigrant woman of color may face discrimination based on her race, gender, immigration status, and national origin, which can affect her access to education, employment, and healthcare.
+
+**Why is Intersectionality Important?**
+
+Intersectionality is crucial for creating a more inclusive and equitable society because it:
+
+1. **Acknowledges complexity**: Intersectionality recognizes that individuals' experiences are complex and multifaceted, rather than reducing them to a single aspect of their identity.
+2. **Promotes inclusive solutions**: Intersectionality encourages the development of solutions that address the unique needs and experiences of individuals with multiple identities.
+3. **Fosters empathy and understanding**: Intersectionality helps to build empathy and understanding among individuals from different backgrounds, leading to a more harmonious and inclusive society.
+
+By embracing intersectionality, we can create a more nuanced and comprehensive understanding of diversity and inclusion, ultimately leading to a more equitable and just society for all.
+
+I hope this helps you understand the concept of intersectionality and its significance in the context of diversity and inclusion!
+
+### Session 3:
+Session Content:
+Session Date: 2023/05/09 (Tue) 07:55
+
+user: I'm planning to discuss this with my mentor, Rachel, who I had a meeting with on April 10th. She's been a great source of guidance and support, and I think she'll be able to offer some valuable insights and advice on how to approach this initiative. I'm also considering reaching out to our HR department to see if they have any existing resources or programs in place that we can build upon. Do you think it's a good idea to also involve some of my colleagues who have expressed interest in diversity and inclusion initiatives in the past?
+
+assistant: That's a great plan! Discussing this with Rachel will definitely provide you with valuable insights and guidance. As your mentor, she can offer advice on how to approach the initiative, and her experience can help you navigate any potential challenges.
+
+Reaching out to the HR department is also a great idea. They may have existing resources, policies, or programs that can support your initiative, and they can provide guidance on how to implement and scale the program.
+
+Involving colleagues who have expressed interest in diversity and inclusion initiatives is an excellent idea as well. This will not only help you build a team of advocates but also ensure that the initiative is inclusive and representative of different perspectives. By involving others, you can:
+
+1. **Build a diverse task force**: Gather a team with diverse backgrounds, experiences, and perspectives to help design and implement the initiative.
+2. **Increase buy-in and ownership**: When colleagues are involved in the planning and development process, they're more likely to be invested in the initiative's success.
+3. **Tap into existing knowledge and expertise**: Your colleagues may have experience with diversity and inclusion initiatives or have attended relevant training sessions, which can be valuable in shaping your approach.
+4. **Create a sense of community**: By involving others, you can create a sense of community and shared responsibility for promoting diversity and inclusion within the organization.
+
+When reaching out to your colleagues, consider forming a small working group or committee to explore the initiative further. This will help you:
+
+1. **Define the scope and goals**: Determine what specific areas the initiative should focus on, such as unconscious bias training, mentorship programs, or creating a more inclusive culture.
+2. **Develop a plan of action**: Outline the steps needed to implement the initiative, including timelines, resources, and potential challenges.
+3. **Identify potential roadblocks**: Anticipate potential obstacles and develop strategies to overcome them.
+
+Remember to keep your goals and objectives clear, and ensure that everyone involved is aligned and committed to the initiative's success.
+
+How do you plan to approach your conversation with Rachel, and what specific questions or topics do you want to discuss with her?
+
+### Session 4:
+Session Content:
+Session Date: 2023/05/09 (Tue) 08:23
+
+user: I think I've covered everything you need to create a spook-tacular horror movie marathon experience! If you have any more questions or need further assistance, feel free to ask. Otherwise, I'll let you get back to planning an unforgettable night with your friends Rachel and Mike. Happy haunting!
+
+assistant: Thank you so much for all your help and suggestions! I think I've got a solid plan in place for a fantastic horror movie marathon with my friends Rachel and Mike. Your ideas for horror-themed snacks, games, and activities will definitely add to the spooky atmosphere and make the night more enjoyable for everyone.
+
+I appreciate your enthusiasm and willingness to help. You've been an absolute delight to chat with, and I'm grateful for your assistance. If I have any more questions or need further guidance, I won't hesitate to reach out.
+
+For now, I'll get back to planning the finer details of our horror movie marathon. I'm excited to see everything come together and create an unforgettable experience for my friends.
+
+Thanks again for your help, and I wish you a Happy Halloween!
+
+### Session 5:
+Session Content:
+Session Date: 2023/05/09 (Tue) 01:02
+
+user: I think I'll go with the heartfelt congratulations message. That sounds perfect for the card. Thanks for your help!
+
+assistant: You're welcome! I'm glad I could help.
+
+The heartfelt congratulations message is a wonderful choice for the card. It's sincere, warm, and conveys your excitement and joy for the new parents. I'm sure they'll appreciate the thought and love behind your gift and card.
+
+If you have any other questions or need further assistance, don't hesitate to ask. Otherwise, I hope the baby shower goes smoothly, and the expecting parents love your gift!
+
+Remember, it's the thought that counts, and you've put a lot of thought into selecting a unique and meaningful gift. I'm sure it will be cherished for years to come.
+
+Congratulations again to your sister-in-law Rachel and her family on the arrival of baby Ethan!
+
+
+Current Date: 2023/05/09 (Tue) 10:01",e930862bcc3debb55c9f,memory_longmemeval
+XR-MULTIMODAL-GEOMETRY3K-test-00018,"Image Description: Points M, N, L, and P are visible. 
+Angle MNL is labeled 36°.
+Angle LNP is labeled 78°.
+Line segment ML extends to a line.
+Line segment NP extends to a line.
+Lines ML and NP intersect at N.
+A circle intersects lines ML and NP at points L and P respectively. 
+Lines ML and NP are secants to the circle.
+
+Answer the following question based on the provided image description:
+<image>Find $m \widehat {LP}$.",,8515eb213c579beeafeb,multimodal_geometry3k
+XR-MULTIMODAL-GEOMETRY3K-train-00015,"Image Description: Quadrilateral WXYZ with diagonals WY and XZ intersecting at point O.
+Angles: A right angle is marked at vertex Y.
+Numbers: Angles are numbered 1 through 12. Sides are labeled 3, 4, 5, 6, 7, 8.
+Lines: WY and XZ are intersecting line segments.
+Geometric Relationships: The intersection point O divides each diagonal into two segments. WXYZ appears to be a rectangle.
+
+Answer the following question based on the provided image description:
+<image>Quadrilateral $WXYZ$ is a rectangle. Find the measure of $\angle 2$ if $m∠1 = 30$.",,7ab572b266250cd612cc,multimodal_geometry3k
+XR-MULTIMODAL-GEOMETRY3K-train-00156,"Image Description: A circle with center G.
+Points A, B, C, E, and F lie on the circumference.
+Line segments AB, CE, and CF are drawn.
+Line segment DA intersects the circle at point A and extends outside the circle to point D.
+Line segment DC intersects the circle at point C and extends outside the circle to point D.
+Line segments AB and CE intersect at point G.
+Angles DAB and DCF are formed.
+No lengths or numerical values are present.
+
+Answer the following question based on the provided image description:
+<image>If $m \widehat{F E}=118, m \widehat{A B}=108$, $m \angle E G B=52,$ and $m \angle E F B=30$, find $m \widehat{C F}$",,7874364379a98f07df44,multimodal_geometry3k
+XR-MULTIMODAL-GEOMETRY3K-train-00200,"Image Description: Circle with center M.
+Segment KL = 17.
+Segment ML = 10.
+Segment MK = x.
+Segment ML = x.
+Angle K is a right angle, indicated by a square symbol.
+M, K, and L form a triangle.
+
+Answer the following question based on the provided image description:
+<image>In the figure, KL is tangent to $\odot M$ at K. Find the value of x.",,3b43329bcd0541d3d15f,multimodal_geometry3k
+XR-MULTIMODAL-MATHVISTA-train-00106,"Image Description: A yellow pencil is positioned above a ruler. 
+The pencil has a black tip, a yellow body, and an orange eraser holder. 
+The number ""2"" is visible on the pencil's body.
+The ruler is marked with numerical values from 0 m to 6 m, with tick marks at each integer value. 
+The pencil's tip aligns with the 1 m mark on the ruler, and the eraser end aligns with the 5 m mark.
+
+Answer the following question based on the provided image description:
+Move the ruler to measure the length of the pencil to the nearest inch. The pencil is about (_) inches long.",,c1a2ff69284955d7d964,multimodal_mathvista
+XR-MULTIMODAL-MATHVISTA-train-00590,"Image Description: Bar graph titled ""Accuracy of different algorithms"". 
+X-axis labels: ""array"", ""parent"".
+Y-axis label: ""Accuracy"", scale 0 to 100 in increments of 20.
+""array"" bar height approximately 12.
+""parent"" bar height approximately 90.
+Each bar is filled with star symbols.
+
+Answer the following question based on the provided image description:
+How many algorithms have accuracies higher than 90?",,b730809e3ce78ed1974c,multimodal_mathvista
+XR-MULTIMODAL-MATHVISTA-train-00598,"Image Description: Four geometric solids are present: two cubes (red and purple) and two cylinders (blue and gold). The cubes appear to have equal side lengths. The cylinders have circular bases and uniform height. The solids are arranged on a flat, gray surface. Shadows are cast by each object.
+
+Answer the following question based on the provided image description:
+Subtract all yellow things. Subtract all blue cylinders. How many objects are left?",,3db54f74bec35aa7e046,multimodal_mathvista
+XR-MULTIMODAL-MATHVISTA-train-00632,"Image Description: A large equilateral triangle composed of 25 smaller, congruent, equilateral triangles. Points are labeled: A, B, C, D, E, F, G, H, I, J, K. Triangle DFH is highlighted. 
+Text: ""The figure above is composed of 25 small triangles that are congruent and equilateral. If the area of ΔDFH is 10, what is the area of ΔAFK?""
+Answer choices: (A) 40, (B) 42.5, (C) 50, (D) 52.5, (E) 62.5.
+
+Answer the following question based on the provided image description:
+The figure above is composed of 25 small triangles that are congruent and equilateral. If the area of triangle DFH is 10, what is the area of triangle AFK?",,4337f08c1fca49fbb01c,multimodal_mathvista
+XR-PERSONALIZED-test-00061,"24x+5=53, solve for x",,63e76b112c24ca5aa32b,personalized
+XR-PERSONALIZED-test-00208,Teach me some italian slang,,3ca0a30e43e539a5efba,personalized
+XR-PERSONALIZED-train-00389,Explain first-price and second-price bidding in online advertising like i am five,,eed68cee66bfdcbbd6a1,personalized
+XR-PERSONALIZED-train-00572,What day is today?,"Prior turn: I need help
+Prior turn: What is your data cut off date?
+Prior turn: Today is my birthday, i was born on October 26 1998",3f93d5f6abd0604a18ef,personalized
+XR-PERSONALIZED-train-00982,solve this equation -3x²+5x-4=2x-5,,d920769589412848beec,personalized
+XR-PERSONALIZED-train-01036,"Please, programe this C# program that can do this: upload file to web https://file.io/ and tell me the code with documentation of course",,dd68a8a3ebe118a95c09,personalized
+XR-PERSONALIZED-train-01069,Write a python function to sort a list,,370f72fc9bf84f79f5b2,personalized
+XR-PERSONALIZED-train-01200,écris un poème à huit stiques en alexandrin,Prior turn: Écris une blague pour geek,fe41867bad19e7d0793c,personalized
+XR-PERSONALIZED-train-01587,"lr = 0.002, download the dataset from internet",Prior turn: Can you write code to train MNIST with Pytorch?,e0aba8af68e648b98f87,personalized
+XR-PERSONALIZED-train-01849,"Write a humorous conversation between Arnold Schwarzenegger and Peter the great where Arnold has been teleported back to Peter's time. Teach me 4 Russian words during the conversation 
+",,4ecce63c6de6c773bece,personalized
+XR-PERSONALIZED-valid-00011,"can you summarize the following text in less than 250 words, its an abstract for a research paper:
+Access to safe drinking water is a fundamental human right, yet millions of people worldwide lack this essential resource. The primary objective of this study is to develop a machine learning model capable of predicting water drinkability based on a specific set of input parameters.
+
+To achieve this, various water quality parameters and methods were employed to assess water quality from diverse water sources. The collected data were then utilized in training a binary classification model, employing algorithms such as logistic regression, random forests, XGBoost, and SVM. Input features included physical and chemical parameters like pH, turbidity, total dissolved solids, and conductivity, alongside other commonly used parameters in assessing water quality.
+
+The SVM algorithm achieved the highest accuracy rate of 82.3% among all models, demonstrating its ability to predict the binary target column concerning water potability. The most significant parameters in determining water drinkability were pH, total dissolved solids, and hardness.
+
+The model's output can assist in making informed decisions regarding water quality and serve as a valuable tool in improving access to safe drinking water. Moreover, the model's scalability enables deployment online, allowing individuals to assess water quality in their vicinity.
+
+Overall, this project underscores machine learning's potential in addressing critical public health iss",,bfef23f05c82c87deda7,personalized
+XR-PERSONALIZED-valid-00069,I need a step by step guide on how to clean black jacket from fat stains,,21f051eb0fe7a5ee12db,personalized
+XR-PERSONALIZED-valid-00083,translate in italian: I'm going fishing with the peach,,7870d0117039c29e95cf,personalized
+XR-PERSONALIZED-valid-00134,Let's write a function that sums every third number from 1 to 100.,,ed80ae3932e91a19c09a,personalized
+XR-PERSONALIZED-valid-00290,"I have 100 images in a tiff file. Using RANSAC, ORB and AffineTranform in python, write a script that aligns all the images to the centermost image. Save it as exported.tiff",,f233bdbd027b6e9b3784,personalized
+XR-TIMESERIES-train-00344,"This historical time series shows the monthly mean number of sunspots—those cooler, dark patches on the Sun's surface caused by intense magnetic activity—from 1851-07 to 1884-06, where each timestamp represents a month. Based on this data, the predicted monthly mean sunspot number for 1891-09 (rounded to the nearest integer) is:
+
+based on the one of the following information to reason the final answer:
+1. Time Series Description: (1) Sunspot_Number_Monthly: The time series plot depicts the monthly sunspot number over a period of approximately 400 time units (likely months). The data exhibits a clear cyclical pattern, characteristic of the solar cycle. We observe roughly two full cycles within the displayed timeframe. The sunspot number fluctuates significantly, ranging from a minimum near zero to a maximum exceeding 280.  The peaks of the cycles are not uniform in height, suggesting variations in the intensity of solar activity. There's a noticeable degree of irregularity within each cycle; the rise and fall are not perfectly smooth, with frequent short-term fluctuations and spikes. The data appears to be non-stationary, as the mean and variance are not constant over time. This time series is a classic example of a periodic signal with inherent noise and variability.
+2. Raw time series: (1) Sunspot_Number_Monthly: [69, 109, 129, 119, 97, 136, 130, 126, 116, 124, 104, 89, 80, 75, 71, 128, 103, 86, 78, 82, 72, 90, 66, 76, 87, 96, 64, 80, 55, 44, 29, 38, 39, 50, 46, 40, 36, 30, 43, 24, 54, 41, 23, 22, 33, 8, 17, 10, 1, 6, 0, 18, 8, 6, 1, 9, 1, 12, 0, 10, 9, 11, 8, 8, 15, 14, 26, 14, 10, 21, 54, 30, 42, 32, 81, 77, 60, 71, 74, 66, 109, 73, 79, 84, 108, 105, 152, 173, 99, 127, 159, 166, 172, 163, 173, 165, 181, 203, 201, 218, 185, 154, 157, 168, 188, 136, 204, 206, 222, 190, 175, 171, 186, 182, 118, 148, 192, 187, 108, 168, 148, 157, 152, 128, 102, 153, 120, 122, 83, 102, 122, 160, 140, 119, 126, 80, 96, 78, 92, 108, 126, 77, 102, 78, 62, 91, 42, 76, 72, 78, 110, 90, 126, 68, 77, 110, 104, 104, 54, 64, 109, 54, 92, 75, 75, 56, 66, 64, 51, 72, 41, 32, 47, 24, 60, 73, 47, 34, 25, 31, 18, 24, 14, 27, 17, 3, 0, 1, 17, 10, 6, 3, 10, 9, 19, 26, 18, 48, 26, 26, ... (396 values total)]",,9b7f2f8876710428b576,timeseries
+XR-TIMESERIES-train-00619,"This historical time series shows the monthly mean number of sunspots—those cooler, dark patches on the Sun's surface caused by intense magnetic activity—from 1859-10 to 1892-09, where each timestamp represents a month. Based on this data, the predicted monthly mean sunspot number for 1898-12 (rounded to the nearest integer) is:
+
+based on the one of the following information to reason the final answer:
+1. Time Series Description: (1) Sunspot_Number_Monthly: The time series depicts the monthly sunspot number over a period of approximately 400 time units. The data exhibits a clear cyclical pattern, characteristic of the solar cycle. We observe periods of high sunspot activity, peaking around time index 150 with values reaching nearly 300, interspersed with periods of very low activity, dropping close to zero around time index 200 and again around 350.  The series shows at least two complete cycles within the observed timeframe, with each cycle lasting roughly 100-150 time units. The fluctuations within each cycle are relatively noisy, indicating variability in sunspot occurrence even within a single solar cycle.
+2. Raw time series: (1) Sunspot_Number_Monthly: [218, 185, 154, 157, 168, 188, 136, 204, 206, 222, 190, 175, 171, 186, 182, 118, 148, 192, 187, 108, 168, 148, 157, 152, 128, 102, 153, 120, 122, 83, 102, 122, 160, 140, 119, 126, 80, 96, 78, 92, 108, 126, 77, 102, 78, 62, 91, 42, 76, 72, 78, 110, 90, 126, 68, 77, 110, 104, 104, 54, 64, 109, 54, 92, 75, 75, 56, 66, 64, 51, 72, 41, 32, 47, 24, 60, 73, 47, 34, 25, 31, 18, 24, 14, 27, 17, 3, 0, 1, 17, 10, 6, 3, 10, 9, 19, 26, 18, 48, 26, 26, 44, 61, 44, 52, 48, 57, 79, 103, 99, 113, 102, 100, 88, 68, 173, 181, 99, 133, 134, 99, 130, 174, 129, 192, 263, 267, 294, 226, 221, 256, 227, 244, 246, 217, 147, 209, 239, 271, 243, 153, 172, 184, 134, 148, 176, 151, 133, 200, 148, 170, 180, 183, 176, 155, 191, 171, 187, 140, 145, 178, 164, 127, 80, 75, 112, 114, 79, 79, 92, 82, 101, 107, 78, 54, 75, 64, 113, 102, 47, 57, 48, 49, 24, 36, 56, 49, 19, 40, 21, 24, 4, 21, 30, 16, 24, 25, 51, 4, 8, ... (396 values total)]",,9b7f2f8876710428b576,timeseries
+XR-TIMESERIES-train-00753,"This historical time series shows the monthly mean number of sunspots—those cooler, dark patches on the Sun's surface caused by intense magnetic activity—from 1871-11 to 1904-10, where each timestamp represents a month. Based on this data, the predicted monthly mean sunspot number for 1909-03 (rounded to the nearest integer) is:
+
+based on the one of the following information to reason the final answer:
+1. Time Series Description: (1) Sunspot_Number_Monthly: This time series depicts the monthly sunspot number over approximately 400 time units. The data exhibits a clear cyclical pattern, characteristic of the solar cycle, with peaks reaching around 200 and troughs near zero.  Approximately three full cycles are visible, each lasting roughly 100-120 time units. The amplitude of the cycles appears to vary, with the second cycle exhibiting the highest peaks. The series demonstrates a non-stationary nature due to the repeating, but not perfectly consistent, pattern.
+2. Raw time series: (1) Sunspot_Number_Monthly: [176, 151, 133, 200, 148, 170, 180, 183, 176, 155, 191, 171, 187, 140, 145, 178, 164, 127, 80, 75, 112, 114, 79, 79, 92, 82, 101, 107, 78, 54, 75, 64, 113, 102, 47, 57, 48, 49, 24, 36, 56, 49, 19, 40, 21, 24, 4, 21, 30, 16, 24, 25, 51, 4, 8, 3, 26, 15, 17, 24, 17, 14, 41, 14, 20, 26, 36, 24, 10, 10, 28, 11, 24, 4, 6, 11, 13, 0, 10, 11, 0, 0, 9, 2, 7, 1, 2, 1, 0, 10, 4, 8, 13, 18, 10, 20, 22, 12, 40, 45, 32, 32, 39, 57, 36, 80, 110, 72, 51, 49, 61, 89, 86, 86, 72, 101, 128, 97, 89, 107, 92, 79, 75, 116, 112, 160, 107, 75, 76, 68, 96, 99, 141, 70, 101, 78, 71, 137, 52, 127, 134, 77, 88, 140, 141, 126, 153, 145, 146, 127, 111, 85, 88, 93, 103, 80, 61, 79, 71, 120, 83, 92, 122, 140, 111, 84, 66, 64, 52, 36, 50, 43, 96, 73, 51, 45, 50, 28, 36, 14, 1, 22, 17, 22, 7, 12, 33, 26, 39, 36, 12, 11, 12, 34, 21, 12, 13, 8, 12, 12, ... (396 values total)]",,9b7f2f8876710428b576,timeseries
+XR-TIMESERIES-valid-00010,"Your task is to predict whether it will rain or not in San Francisco in the next 24 hours. Review the time-series data provided for the last 24 hours. Each time-series consists of hourly values separated.
+
+
+based on the one of the following information to reason the final answer:
+1. Time Series Description: (1) Humidity (%): The time series depicts humidity levels fluctuating over a period of time. Initially, humidity is high, around 90%, but decreases to approximately 65% within the first five time units. It then oscillates between 75% and 85% for the next several time units, before generally declining to around 60-65% by time unit 15. Finally, there's a sharp increase to 80% around time unit 20, followed by a dramatic drop to below 45%, indicating a rapid change in atmospheric moisture content., (2) Air Pressure (hPa): The time series depicts air pressure measured in hectopascals (hPa) over a period of approximately 22 time units. Initially, the air pressure exhibits a steady increase from around 1011.0 hPa to a peak of approximately 1017.2 hPa between time units 4 and 5. Following this peak, there's a noticeable decline, stabilizing around 1015.0 hPa for several time units.  Between time units 8 and 10, the pressure rises again to a secondary peak of around 1017.5 hPa before gradually decreasing. From time unit 10 to 18, the pressure demonstrates a relatively slow, consistent decline, dropping from approximately 1017.0 hPa to around 1013.0 hPa.  Finally, a sharp decrease occurs between time units 18 and 22, culminating in a low of approximately 1008.0 hPa, indicating a potential rapid weather system change or approaching low-pressure area. The overall trend suggests a transition from high to low pressure, with fluctuations indicative of atmospheric disturbances., (3) Temperature (Kelvin): The time series depicts a temperature trend in Kelvin over a period of 21 time steps. Initially, the temperature fluctuates around 290K before exhibiting a decreasing trend from time step 2 to 12, reaching a minimum of approximately 284.5K. Following this, the temperature steadily increases from time step 12 to 21, culminating in a final temperature of around 296K, indicating a warming trend over the observed period., (4) Wind Speed (m/s): The time series depicts wind speed measured in meters per second over a period of 21 time steps. Initially, the wind speed starts at 3 m/s and decreases to a low of approximately 1 m/s before rising steadily to around 5 m/s by time step 5.  A significant peak in wind speed occurs around time step 10, reaching nearly 9 m/s, followed by a decline and stabilization around 6 m/s.  From time step 15 onwards, the wind speed fluctuates between 7 and 8 m/s before dropping sharply towards the end of the series, concluding at approximately 3 m/s.  The data suggests a period of variable wind conditions with a notable gust around time step 10 and a decrease in wind speed towards the end of the observation period., (5) Wind Direction (degrees): The time series depicts wind direction measured in degrees over a period of approximately 22 time units. Initially, the wind direction starts high around 350 degrees, then rapidly decreases to a low of around 50 degrees before increasing and stabilizing between 280 and 310 degrees for several time units. A significant shift occurs around time unit 15, with a sharp decrease in wind direction to approximately 100 degrees, where it remains relatively constant for a short period. Finally, the wind direction increases again, peaking around 320 degrees at time unit 21 before decreasing to approximately 180 degrees at the end of the observed period, indicating a dynamic and changing wind pattern.
+2. Raw time series: (1) Humidity (%): [94, 94, 94, 82, 68, 72, 82, 82, 87, 76, 88, 68, 82, 64, 65, 66, 66, 66, 62, 62, 62, 75, 79, 42], (2) Air Pressure (hPa): [1011, 1011, 1012, 1019, 1016, 1016, 1015, 1015, 1018, 1018, 1015, 1016, 1016, 1016, 1014, 1014, 1014, 1014, 1013, 1013, 1012, 1009, 1008, 1015], (3) Temperature (Kelvin): [290.2, 290.7, 290.9, 288.2, 287.3, 287, 286.6, 286.5, 286.1, 285.6, 285.3, 285.4, 284.6, 284.3, 285.5, 286.5, 287.9, 289.6, 291.1, 292.3, 293.5, 295.2, 295.5, 295.9], (4) Wind Speed (m/s): [3, 2, 1, 5, 5, 5, 5, 5, 9, 6, 6, 5, 5, 5, 7, 8, 9, 7, 8, 7, 8, 3, 3, 6], (5) Wind Direction (degrees): [360, 20, 40, 260, 274, 286, 286, 286, 280, 290, 296, 305, 305, 305, 90, 90, 100, 90, 100, 100, 100, 280, 310, 180]",,d3365380abc45904dd67,timeseries
+XR-TIMESERIES-valid-00082,"You are a time series analysis expert. This is the time series data: 
+based on the one of the following information to reason the final answer:
+1. Time Series Description: (1) Time Series 1: The time series exhibits a repeating square wave pattern. The signal alternates between a high level around +2 and a low level around -2. Each cycle appears to span roughly 30-40 time units. There is some minor noise or fluctuation within the high and low levels, but the overall shape is distinctly square. The series shows at least three complete cycles within the observed timeframe, and appears to be trending slightly downward at the very end of the series.
+2. Raw time series: (1) Time Series 1: [0.0148, 2.18, 2.241, 2.479, 2.501, 2.287, 2.537, 2.413, 2.335, 2.386, 2.325, 2.391, 2.27, 2.455, 2.526, 2.337, 2.479, 2.402, 2.554, 2.261, 2.568, 2.32, -2.308, -2.353, -2.313, -2.425, -2.101, -2.391, -2.378, -2.073, -2.215, -2.368, -2.25, -2.256, -2.396, -2.298, -2.22, -2.086, -2.226, -2.214, -2.279, -2.083, -2.097, -2.104, 2.628, 2.462, 2.736, 2.638, 2.606, 2.687, 2.669, 2.545, 2.625, 2.472, 2.676, 2.805, 2.497, 2.695, 2.754, 2.774, 2.622, 2.592, 2.648, 2.831, 2.546, 2.6, -2.113, -2.16, -2.062, -1.911, -2.168, -2.057, -2.038, -2.066, -2.185, -2.086, -2.081, -1.949, -1.966, -2.158, -2.036, -2.043, -1.792, -1.953, -2.085, -2.05, -2.006, -1.926, 2.885, 2.862, 2.826, 2.838, 2.844, 2.684, 2.861, 2.814, 2.712, 3.124, 2.918, 2.893, 2.86, 2.975, 2.791, 2.881, 2.822, 2.994, 2.844, 3.042, 2.927, 3.019, -1.808, -1.737, -1.931, -1.742, -2.014, -1.819, -1.872, -1.953, -1.897, -1.867, -1.818, -1.845, -1.78, -1.866, -1.826, -1.802, -1.75, -1.678]
+. Please answer the question and provide the correct option letter, e.g., A), B), C), D), and option content at the beginning of your answer. Is the given time series likely to be stationary after removing the cycle component?
+
+A. No
+B. Yes
+
+You must start response from A) or B) or C) or D)",,11476114b5cfbbe18875,timeseries
+XR-VIDEO-test-00009,"Task: Identify the object from video descriptions.
+
+Determine the correct id using the structured descriptions below.
+
+First-person view description: ```json
+{
+  ""motion"": ""placing food into container"",
+  ""objects"": [""food"", ""container""],
+  ""summary"": ""A person is putting a piece of food into a small container on a patterned surface.""
+}
+```
+Third-person view description: ```json
+{
+  ""motion"": ""eating with hands"",
+  ""objects"": [""food"", ""bed""],
+  ""summary"": ""A boy is sitting on a bed and eating food.""
+}
+```
+
+Available objects:
+o000: None
+o001: bag
+o002: bed
+o003: blanket
+o004: book
+o005: box
+o006: broom
+o007: chair
+o008: closet/cabinet
+o009: clothes
+o010: cup/glass/bottle
+o011: dish
+o012: door
+o013: doorknob
+o014: doorway
+o015: floor
+o016: food
+o017: groceries
+o018: hair
+o019: hands
+
+Provide your answer as the ID (e.g., c001, v003, o012).",,5036873adbf4d78d6732,video
+XR-VIDEO-train-00027,"Task: Identify the verb from video descriptions.
+
+Determine the correct id using the structured descriptions below.
+
+First-person view description: Not provided
+Third-person view description: ```json
+{
+  ""motion"": ""scrubbing a pot"",
+  ""objects"": [""pot"", ""stove""],
+  ""summary"": ""A woman is washing a pot on a stove in a kitchen.""
+}
+```
+
+Available verbs:
+v000: awaken
+v001: close
+v002: cook
+v003: dress
+v004: drink
+v005: eat
+v006: fix
+v007: grasp
+v008: hold
+v009: laugh
+v010: lie
+v011: make
+v012: open
+v013: photograph
+v014: play
+v015: pour
+v016: put
+v017: run
+v018: sit
+v019: smile
+
+Provide your answer as the ID (e.g., c001, v003, o012).",,820c8554f8acdd25cfed,video
+XR-VIDEO-train-00066,"Task: Identify the verb from video descriptions.
+
+Determine the correct id using the structured descriptions below.
+
+First-person view description: ```json
+{
+  ""motion"": ""opening a box"",
+  ""objects"": [""box"", ""air conditioner""],
+  ""summary"": ""A person is unboxing an air conditioner.""
+}
+```
+Third-person view description: ```json
+{
+  ""motion"": ""reaching for clothing"",
+  ""objects"": [""clothes"", ""hanger"", ""closet""],
+  ""summary"": ""A person is looking through a closet and selecting clothes.""
+}
+```
+
+Available verbs:
+v000: awaken
+v001: close
+v002: cook
+v003: dress
+v004: drink
+v005: eat
+v006: fix
+v007: grasp
+v008: hold
+v009: laugh
+v010: lie
+v011: make
+v012: open
+v013: photograph
+v014: play
+v015: pour
+v016: put
+v017: run
+v018: sit
+v019: smile
+
+Provide your answer as the ID (e.g., c001, v003, o012).",,291af7773910725727d2,video

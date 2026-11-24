@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/root/autodl-tmp/smarttoken-ml-venv/bin/python",
+    "-B",
+    "-m",
+    "ml.hybrid.cli",
+    "run",
+    "--inputs",
+    "ml/hybrid/examples/inputs.jsonl",
+    "--modes",
+    "baseline",
+    "llm",
+    "hybrid",
+    "--backend",
+    "v5",
+    "--outdir",
+    "outputs/comparison-v5-qwen3-002"
+  ],
+  "code_revision": 3,
+  "note": "development smoke comparison; no Gold labels",
+  "environment": {
+    "HYBRID_LLM_MAX_TOKENS": "2048",
+    "HYBRID_LLM_MODEL": "qwen3:8b",
+    "HYBRID_LLM_TIMEOUT_SECONDS": "90",
+    "HYBRID_LLM_REASONING_EFFORT": "none",
+    "HYBRID_LLM_RESPONSE_FORMAT": "json_schema"
+  }
+}

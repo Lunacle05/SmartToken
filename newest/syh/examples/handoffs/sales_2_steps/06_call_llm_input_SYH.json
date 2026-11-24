@@ -1,0 +1,15 @@
+{
+  "request_id": "mock-sales_2_steps",
+  "subtask_id": "T1",
+  "model_id": "demo-model-a",
+  "messages": [
+    {
+      "role": "user",
+      "content": "写Python计算Q1=100、Q2=120的增长率，再用中文解释。"
+    }
+  ],
+  "generation": {
+    "temperature": 0.2,
+    "max_output_tokens": 1024
+  }
+}

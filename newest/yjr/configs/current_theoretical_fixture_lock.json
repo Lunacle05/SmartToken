@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "purpose": "derived theoretical routing fixture, not benchmark evidence",
+  "source_snapshot_sha256": "ef9e4f56da71d0e0c97d426187bfbb477543e2663d34056343fb8feb9855981f",
+  "routing_nonblocking_dimensions": [
+    "instruction_following"
+  ],
+  "input_sha256": {
+    "yjr/configs/quality_policy.json": "7cb413f3536a2749bb469b8e5a08fa7502344d76afe80ce32ef396f3320fb4e2",
+    "syh/src/optimizer/dimension_policy.py": "880120cab6234a1220d87bdc4d14ec66da23653ee94c59a50273b40305c0810c",
+    "yjr/data/catalog/TaskPlan.user_request.json": "378fddbcaa1c0f322da7ef7ecf035c20d6115c8ed77e506edac72521b1d6d780",
+    "yjr/configs/models.json": "681f5cb0c88d57a1c5501ba562846ccb2c464545f31c89c7ae47a3f4ad1a6002"
+  },
+  "matrix_sha256": "1e997decd485fba4c812c90777c10dee3524c52c8228ca80f62f835e67abf3c6"
+}

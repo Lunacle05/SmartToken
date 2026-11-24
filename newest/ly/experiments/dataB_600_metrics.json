@@ -1,0 +1,52 @@
+{
+  "dataset": {
+    "seed_rows": 600,
+    "train_rows": 420,
+    "valid_rows": 90,
+    "test_rows": 90,
+    "candidate_rows": 501,
+    "candidate_train_rows": 355,
+    "candidate_valid_rows": 76,
+    "candidate_test_rows": 70,
+    "duplicate_prompts": 0,
+    "cross_split_prompt_overlap": 0
+  },
+  "should_split_ml": {
+    "threshold": 0.5499999999999999,
+    "accuracy": 0.8222222222222222,
+    "precision": 0.8536585365853658,
+    "recall": 0.7777777777777778,
+    "f1": 0.813953488372093,
+    "support_positive": 45,
+    "support_total": 90,
+    "roc_auc": 0.8730864197530864,
+    "average_precision": 0.8914508130512162
+  },
+  "boundary_ml": {
+    "threshold": 0.05,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support_positive": 70,
+    "support_total": 70
+  },
+  "ml_task_count": {
+    "mae": 0.0,
+    "exact_match": 1.0,
+    "support": 90
+  },
+  "rule_should_split": {
+    "accuracy": 1.0,
+    "support": 90
+  },
+  "rule_task_count": {
+    "mae": 0.0,
+    "exact_match": 1.0,
+    "support": 90
+  },
+  "model_files": {
+    "should_split": "ly\\data\\models\\dataB_600\\should_split_bundle.joblib",
+    "boundary": "ly\\data\\models\\dataB_600\\boundary_bundle.joblib"
+  }
+}

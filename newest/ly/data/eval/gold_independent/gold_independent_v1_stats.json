@@ -1,0 +1,42 @@
+{
+  "version": "gold_independent_v1.0.0",
+  "total_rows": 100,
+  "by_split": {
+    "valid": 54,
+    "test": 46
+  },
+  "by_family": {
+    "direct_normal": 30,
+    "split_2_parallel": 10,
+    "split_2_sequential": 22,
+    "split_3_sequential": 15,
+    "split_4_sequential": 16,
+    "split_chinese": 7
+  },
+  "by_should_split": {
+    "direct": 30,
+    "split": 70
+  },
+  "by_review_status": {
+    "gold": 100
+  },
+  "by_source_label_status": {
+    "existing_gold": 18,
+    "silver_candidate": 82
+  },
+  "duplicate_prompts": 0,
+  "train_rows": 0,
+  "annotation": {
+    "review_method": "single human reviewer confirmed all rows",
+    "reviewer": "Lucinda",
+    "confirmed_date": "2026-11-05",
+    "current_label_vs_reviewer_agreement": {
+      "should_split": 1.0,
+      "task_count": 1.0,
+      "boundaries": 1.0,
+      "dependency_mode": 1.0
+    },
+    "inter_annotator_kappa": null,
+    "inter_annotator_kappa_status": "not applicable; only one human reviewer"
+  }
+}

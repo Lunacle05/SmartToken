@@ -1,0 +1,37 @@
+﻿worklist_id,issue,detail,suggested_action
+ALL,reviewed_not_set,1061 行中没有任何 reviewed=1；当前为 0/字符串0/文本,全部修复后把已复核改为1
+W0518,invalid_label,指令遵循=10,改为0或1
+W0962,invalid_reviewed,已复核=存在分步请求属于agent,移到复核备注，已复核改为0/1
+W0239,invalid_none_reason,该行有正标签，但全零原因填了0/1,全零原因留空
+W0844,invalid_none_reason,该行有正标签，但全零原因填了0/1,全零原因留空
+W0921,invalid_none_reason,该行有正标签，但全零原因填了0/1,全零原因留空
+W0925,invalid_none_reason,该行有正标签，但全零原因填了0/1,全零原因留空
+W0491,multilingual_false_negative,main_lang=ru; 主体语言为俄语，不属于默认语言 zh/en,多语言改为1
+W0516,multilingual_false_negative,main_lang=fr; 主体语言为法语，不属于默认语言 zh/en,多语言改为1
+W0517,multilingual_false_negative,main_lang=fr; 主体语言为法语，不属于默认语言 zh/en,多语言改为1
+W0539,multilingual_false_negative,main_lang=pt; 主体语言为葡萄牙语，且明确要求以葡萄牙语完成学术写作，非默认语言,多语言改为1
+W0620,multilingual_false_negative,main_lang=fr; 输入主体语言为法语（非默认语言），属于非默认语言输入,多语言改为1
+W0656,multilingual_false_negative,main_lang=fr; 主体语言为法语，非默认zh/en,多语言改为1
+W0657,multilingual_false_negative,main_lang=fr; 主体语言为法语，非默认zh/en,多语言改为1
+W0658,multilingual_false_negative,main_lang=fr; 主体语言为法语，非默认zh/en,多语言改为1
+W0694,multilingual_false_negative,main_lang=fr; 输入主体语言为法语，非默认语言，满足条件1,多语言改为1
+W0699,multilingual_false_negative,main_lang=fr; 输入主体语言为法语，非默认语言，满足条件1,多语言改为1
+W0742,multilingual_false_negative,main_lang=fi; 主体语言为芬兰语，属于非默认语言。,多语言改为1
+W0755,multilingual_false_negative,main_lang=id; 主体语言为印尼语，属于非默认语言；Java 仅为编程语言主题。,多语言改为1
+W0794,multilingual_false_negative,main_lang=pt; 葡萄牙语问候，非默认语言,多语言改为1
+W0801,multilingual_false_negative,main_lang=pt; 葡萄牙语短语，非默认语言,多语言改为1
+W0857,multilingual_false_negative,main_lang=ja; 主体语言为日语，非默认语言,多语言改为1
+W0917,multilingual_false_negative,main_lang=pt; 主体语言为葡萄牙语，非默认语言,多语言改为1
+W0938,multilingual_false_negative,main_lang=es; 输入主体语言为西班牙语，非默认 zh/en；JS 是编程语言，不改变自然语言主体。,多语言改为1
+W0994,multilingual_false_negative,main_lang=es; 输入主体语言为西班牙语，非默认语言 zh/en,多语言改为1
+W0030,multilingual_false_positive,main_lang=en; 纯英文请求，未涉及非默认语言使用或翻译。,多语言改为0
+W0434,multilingual_false_positive,main_lang=unknown; 无意义字符串，不构成有效语言任务。,多语言改为0
+W0470,multilingual_false_positive,main_lang=en; 英文请求 Python 代码；仅提到识别阿姆哈拉字符，未要求使用该语言输出。,多语言改为0
+W0493,multilingual_false_positive,main_lang=en; 编程语言切换任务，Python 转 TypeScript，不按自然语言翻译处理。,多语言改为0
+W0495,multilingual_false_positive,main_lang=en; 英文请求 NetLogo 程序，属于编程任务，非多语言。,多语言改为0
+W0603,multilingual_false_positive,main_lang=en; 英文角色扮演指令；仅要求说英语且不使用韩语，未要求非默认语言输出。,多语言改为0
+W0707,multilingual_false_positive,main_lang=en; 纯英文，狗品种名非语言使用，仅识别人名/品种名,多语言改为0
+W0863,multilingual_false_positive,main_lang=en; 英文任务，德语/匈牙利语仅作为名称标注出现，未要求使用这些语言,多语言改为0
+W0923,multilingual_false_positive,main_lang=en; 无意义机器人音字符串，询问含义不算翻译任务，主体为英文,多语言改为0
+W0935,multilingual_false_positive,main_lang=en; 提及 arabic countries 属国家/地区名称识别，未要求用阿拉伯语输出,多语言改为0
+W1008,multilingual_false_positive,main_lang=en; 只是询问能力，未实际要求使用中文或日语,多语言改为0

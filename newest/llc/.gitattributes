@@ -1,0 +1,12 @@
+* text=auto eol=lf
+# Hash-verified training assets must keep their original bytes.
+artifacts/** -text
+*.pt binary
+*.joblib binary
+*.png binary
+*.jpg binary
+
+# Preserve frozen data/source snapshot bytes and hashes on Windows.
+data/** -text -whitespace
+syh/data/public_quality_sources/** -text -whitespace
+*.arrow binary

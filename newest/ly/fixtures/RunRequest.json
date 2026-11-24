@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "request_id": "demo-001",
+  "original_prompt": "先写Python计算Q1销售额100和Q2销售额120的增长率，然后用中文解释结果，最后给出两条建议。",
+  "constraints": {
+    "budget_usd": 0.05,
+    "quality_priority": "balanced",
+    "max_subtasks": 4,
+    "allow_split": true
+  },
+  "generation": {
+    "temperature": 0.2,
+    "max_output_tokens": 1024
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "purpose": "Optional Node chat/report/execution code; not used by normal plan-only ML/DL service",
+  "system_prompts": {
+    "CHAT_SYSTEM_PROMPT": "你是 SmartSpace AI 优化顾问。优先保证回答准确性、满意度和可实施性，在此约束下提出降低 token 成本的建议。清晰、专业、不要虚构统计数值。",
+    "EXECUTION_SYSTEM_PROMPT": "请准确完成当前子任务，只依据给定信息作答；不虚构统计数值。",
+    "REPORT_SYSTEM_PROMPT": "请根据提供的会话生成可执行 LLM token 成本优化报告。\n必须只输出一个 JSON 对象，字段如下：\n{\n\"title\":\"string\",\n\"scenario\":\"string\",\n\"summary\":\"string\",\n\"findings\":[\"string\"],\n\"recommendations\":[{\"priority\":\"P1|P2\",\"title\":\"string\",\"reason\":\"string\",\"steps\":[\"string\"],\"validation\":\"string\"}],\n\"roadmap\":[{\"label\":\"阶段一\",\"title\":\"string\",\"detail\":\"string\"}],\n\"methodology\":\"string\"\n}\n要求：给出真实可实施的方案、阶段路径、指标与质量门槛；绝不编造任何 token 节省百分比或满意度分数。缺少实际 usage 时明确说明需要数据。输出中文。"
+  },
+  "exact_assembly_source": {
+    "chat": "async function chatRoute(req,res) {\n  const body=await readJSON(req);\n  const messages=toSafeMessages(body.messages);\n  const reply=await callModel([\n    {role:'system',content:CHAT_SYSTEM_PROMPT},\n    ...messages.filter(m=>m.role!=='system')\n  ],{maxTokens:CHAT_MAX_TOKENS});\n  sendJSON(res,200,{reply});\n}\n",
+    "report_request": "async function reportRoute(req,res) {\n  const body=await readJSON(req);\n  const messages=toSafeMessages(body.messages).filter(m=>m.role!=='system');\n  if(!messages.length) return sendJSON(res,400,{error:'请先提供会话消息'});\n  const raw=await callModel([\n    {role:'system',content:REPORT_SYSTEM_PROMPT},\n    {role:'user',content:'请分析以下会话（JSON 字符串），输出报告：\\n'+JSON.stringify(messages).slice(0,32000)}\n  ],{json:true,maxTokens:REPORT_MAX_TOKENS});\n",
+    "execution_render": "function renderPrompt(step,outputs) {\n  let prompt=step.prompt_template.replace(/\\{\\{([A-Za-z0-9_-]+)\\.output\\}\\}/g,(_,id)=>{\n    if(!outputs.has(id))throw new Error(`缺少上游步骤 ${id} 的输出`);\n    return outputs.get(id);\n  });\n  for(const context of step.context_from) {\n    if(step.prompt_template.includes(`{{${context.step_id}.output}}`))continue;\n    if(!outputs.has(context.step_id))throw new Error(`缺少上游步骤 ${context.step_id} 的输出`);\n    prompt+=`\\n\\n上游步骤 ${context.step_id} 的完整输出：\\n${outputs.get(context.step_id)}`;\n  }\n  if(prompt.length>40000)throw new Error('子任务输入超过 40000 字符，请缩短资料或拆分计划');\n  return prompt;\n}\n",
+    "execution_messages": "        const prompt=renderPrompt(step,outputs);\n        const result=await invokeModel([\n          {role:'system',content:EXECUTION_SYSTEM_PROMPT},\n          {role:'user',content:prompt}\n        ]);\n"
+  }
+}

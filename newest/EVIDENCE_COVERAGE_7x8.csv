@@ -1,0 +1,57 @@
+﻿model,dimension,LiveBench_v1_score,LiveBench_score_status,provider_evidence_status,provider_metrics,source_url,is_certified_unified_yjr_score
+claude-opus-5-5,agents,,not_available_for_exact_model,published_raw_benchmark,AutomationBench: 40.0 percent,https://www.anthropic.com/claude-opus-5-5,NO
+claude-opus-5-5,coding,89.3,same_protocol_research,published_raw_benchmark,Terminal-Bench 4.0: 66.4 percent | FrontierCode v1.1 (Main): 54.4 percent,https://livebench.ai/v1/,NO
+claude-opus-5-5,reasoning,92.2,same_protocol_research,published_raw_benchmark,Humanity's Last Exam (with tools): 67.7 percent,https://livebench.ai/v1/,NO
+claude-opus-5-5,knowledge,,not_available_for_exact_model,published_raw_benchmark,GDPval-AA v2.1: 1846 benchmark_points,https://www.anthropic.com/claude-opus-5-5,NO
+claude-opus-5-5,math,97.1,same_protocol_research,not_published_for_exact_version,,https://livebench.ai/v1/,NO
+claude-opus-5-5,multilingual,,not_available_for_exact_model,documented_capability_without_comparable_score,,https://platform.claude.com/docs/en/models/overview,NO
+claude-opus-5-5,multimodal,,not_available_for_exact_model,published_raw_benchmark,Chartography (with tools): 89.0 percent,https://www.anthropic.com/claude-opus-5-5,NO
+claude-opus-5-5,instruction_following,65.7,same_protocol_research,documented_capability_without_comparable_score,,https://livebench.ai/v1/,NO
+claude-sonnet-5-5,agents,,not_available_for_exact_model,published_raw_benchmark,OSWorld 2.1: 80.1 percent,https://www.anthropic.com/claude-sonnet-5-5,NO
+claude-sonnet-5-5,coding,88.9,same_protocol_research,published_raw_benchmark,Terminal-Bench 4.0: 70.6 percent,https://livebench.ai/v1/,NO
+claude-sonnet-5-5,reasoning,86.8,same_protocol_research,published_raw_benchmark,Humanity's Last Exam (with tools): 64.5 percent,https://livebench.ai/v1/,NO
+claude-sonnet-5-5,knowledge,,not_available_for_exact_model,published_raw_benchmark,GDPval-AA v2.1: 1844 benchmark_points,https://www.anthropic.com/claude-sonnet-5-5,NO
+claude-sonnet-5-5,math,96.7,same_protocol_research,not_published_for_exact_version,,https://livebench.ai/v1/,NO
+claude-sonnet-5-5,multilingual,,not_available_for_exact_model,documented_capability_without_comparable_score,,https://platform.claude.com/docs/en/models/overview,NO
+claude-sonnet-5-5,multimodal,,not_available_for_exact_model,published_raw_benchmark,Chartography (no tools): 61.6 percent,https://www.anthropic.com/claude-sonnet-5-5,NO
+claude-sonnet-5-5,instruction_following,70.5,same_protocol_research,documented_capability_without_comparable_score,,https://livebench.ai/v1/,NO
+claude-haiku-5-5,agents,,not_available_for_exact_model,published_raw_benchmark,OSWorld 2.1 (offline subset): 72.4 percent,https://www.anthropic.com/claude-haiku-5-5,NO
+claude-haiku-5-5,coding,76.4,same_protocol_research,published_raw_benchmark,Terminal-Bench 4.0: 39.2 percent,https://livebench.ai/v1/,NO
+claude-haiku-5-5,reasoning,81.2,same_protocol_research,published_raw_benchmark,Humanity's Last Exam (no tools): 45.9 percent,https://livebench.ai/v1/,NO
+claude-haiku-5-5,knowledge,,not_available_for_exact_model,published_raw_benchmark,GDPval-AA v2.1: 1620 benchmark_points,https://www.anthropic.com/claude-haiku-5-5,NO
+claude-haiku-5-5,math,92.8,same_protocol_research,not_published_for_exact_version,,https://livebench.ai/v1/,NO
+claude-haiku-5-5,multilingual,,not_available_for_exact_model,documented_capability_without_comparable_score,,https://platform.claude.com/docs/en/models/overview,NO
+claude-haiku-5-5,multimodal,,not_available_for_exact_model,published_raw_benchmark,Chartography (no tools): 46.4 percent,https://www.anthropic.com/claude-haiku-5-5,NO
+claude-haiku-5-5,instruction_following,66.5,same_protocol_research,documented_capability_without_comparable_score,,https://livebench.ai/v1/,NO
+claude-haiku-4-5-20251001,agents,,not_available_for_exact_model,published_raw_benchmark,OSWorld 2.1 (offline subset): 15.7 percent,https://www.anthropic.com/claude-haiku-5-5,NO
+claude-haiku-4-5-20251001,coding,,not_available_for_exact_model,published_raw_benchmark,SWE-bench Verified: 73.3 percent,https://www.anthropic.com/news/claude-haiku-4-5,NO
+claude-haiku-4-5-20251001,reasoning,,not_available_for_exact_model,published_raw_benchmark,Humanity's Last Exam (no tools): 10.2 percent,https://www.anthropic.com/claude-haiku-5-5,NO
+claude-haiku-4-5-20251001,knowledge,,not_available_for_exact_model,published_raw_benchmark,GDPval-AA v2.1: 735 benchmark_points,https://www.anthropic.com/claude-haiku-5-5,NO
+claude-haiku-4-5-20251001,math,,not_available_for_exact_model,not_published_for_exact_version,,,NO
+claude-haiku-4-5-20251001,multilingual,,not_available_for_exact_model,not_published_for_exact_version,,,NO
+claude-haiku-4-5-20251001,multimodal,,not_available_for_exact_model,published_raw_benchmark,Chartography (no tools): 6.4 percent,https://www.anthropic.com/claude-haiku-5-5,NO
+claude-haiku-4-5-20251001,instruction_following,,not_available_for_exact_model,not_published_for_exact_version,,,NO
+claude-sonnet-4-5-20250929,agents,,not_available_for_exact_model,published_raw_benchmark,OSWorld: 61.4 percent,https://www.anthropic.com/news/claude-sonnet-4-5,NO
+claude-sonnet-4-5-20250929,coding,,not_available_for_exact_model,published_raw_benchmark,SWE-bench Verified: 77.2 percent,https://www.anthropic.com/news/claude-sonnet-4-5,NO
+claude-sonnet-4-5-20250929,reasoning,,not_available_for_exact_model,documented_capability_without_comparable_score,,https://www.anthropic.com/news/claude-sonnet-4-5,NO
+claude-sonnet-4-5-20250929,knowledge,,not_available_for_exact_model,documented_capability_without_comparable_score,,https://www.anthropic.com/news/claude-sonnet-4-5,NO
+claude-sonnet-4-5-20250929,math,,not_available_for_exact_model,documented_capability_without_comparable_score,,https://www.anthropic.com/news/claude-sonnet-4-5,NO
+claude-sonnet-4-5-20250929,multilingual,,not_available_for_exact_model,not_published_for_exact_version,,,NO
+claude-sonnet-4-5-20250929,multimodal,,not_available_for_exact_model,not_published_for_exact_version,,,NO
+claude-sonnet-4-5-20250929,instruction_following,,not_available_for_exact_model,not_published_for_exact_version,,,NO
+deepseek-flash,agents,,not_available_for_exact_model,published_raw_benchmark,Automation-Bench v1.0.6: 60.5 percent,https://api-docs.deepseek.com/updates/,NO
+deepseek-flash,coding,,not_available_for_exact_model,published_raw_benchmark,DeepSWE v1.1: 77.0 percent,https://api-docs.deepseek.com/updates/,NO
+deepseek-flash,reasoning,,not_available_for_exact_model,published_raw_benchmark,Humanity's Last Exam (no tools): 42.6 percent,https://api-docs.deepseek.com/updates/,NO
+deepseek-flash,knowledge,,not_available_for_exact_model,not_published_for_exact_version,,,NO
+deepseek-flash,math,,not_available_for_exact_model,older_version_only_no_current_score,,https://api-docs.deepseek.com/updates/,NO
+deepseek-flash,multilingual,,not_available_for_exact_model,not_published_for_exact_version,,,NO
+deepseek-flash,multimodal,,not_available_for_exact_model,published_raw_benchmark,Chartography (with tools): 83.0 percent,https://api-docs.deepseek.com/updates/,NO
+deepseek-flash,instruction_following,,not_available_for_exact_model,not_published_for_exact_version,,,NO
+deepseek-v4-pro,agents,,not_available_for_exact_model,published_raw_benchmark,Toolathlon-Verified: 74.1 percent | AutomationBench (Public): 31.8 percent,https://api-docs.deepseek.com/updates/,NO
+deepseek-v4-pro,coding,77.2,same_protocol_research,published_raw_benchmark,DeepSWE: 62.7 percent,https://livebench.ai/v1/,NO
+deepseek-v4-pro,reasoning,85.8,same_protocol_research,published_raw_benchmark,Humanity's Last Exam (no tools): 42.7 percent,https://livebench.ai/v1/,NO
+deepseek-v4-pro,knowledge,,not_available_for_exact_model,not_published_for_exact_version,,,NO
+deepseek-v4-pro,math,95.1,same_protocol_research,not_published_for_exact_version,,https://livebench.ai/v1/,NO
+deepseek-v4-pro,multilingual,,not_available_for_exact_model,not_published_for_exact_version,,,NO
+deepseek-v4-pro,multimodal,,not_available_for_exact_model,officially_unsupported_capability,,https://api-docs.deepseek.com/quick_start/pricing/,NO
+deepseek-v4-pro,instruction_following,67.7,same_protocol_research,not_published_for_exact_version,,https://livebench.ai/v1/,NO

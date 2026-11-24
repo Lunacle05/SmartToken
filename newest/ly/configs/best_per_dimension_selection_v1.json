@@ -1,0 +1,144 @@
+{
+  "schema": "smarttoken.eight_head_selection.v1",
+  "model_id": "best_per_dimension",
+  "policy": "maximum_per_dimension_F1_on_frozen_existing_validation_with_deterministic_tiebreak",
+  "benchmark": "EXISTING_48_PROMPT_AI_ASSISTED_RESEARCH_VALIDATION_PRE_SPM_FIX",
+  "selection_is_independent_generalization_proof": false,
+  "selection_data": "ly/data/datasets/v051_320/frozen_four_backend_eval_PRE_SPM_FIX/metrics_validation.json",
+  "selection_data_sha256": "700a7bc23ac75cee321594e9cbd44bb339c1b0b5ffb1cca111631fcab8280da7",
+  "candidate_backends": [
+    "v5",
+    "candidate_c",
+    "best8",
+    "hybrid_h1"
+  ],
+  "tie_break_preference": [
+    "candidate_c",
+    "best8",
+    "hybrid_h1",
+    "v5"
+  ],
+  "labels": [
+    "coding",
+    "math",
+    "reasoning",
+    "knowledge",
+    "multimodal",
+    "multilingual",
+    "agents",
+    "instruction_following"
+  ],
+  "selected_backend_by_dimension": {
+    "coding": "best8",
+    "math": "candidate_c",
+    "reasoning": "candidate_c",
+    "knowledge": "best8",
+    "multimodal": "candidate_c",
+    "multilingual": "candidate_c",
+    "agents": "candidate_c",
+    "instruction_following": "best8"
+  },
+  "per_dimension_validation": {
+    "coding": {
+      "selected_backend": "best8",
+      "selected_f1": 1.0,
+      "positive_support": 6,
+      "all_four_f1": {
+        "v5": 0.8,
+        "candidate_c": 0.9090909090909091,
+        "best8": 1.0,
+        "hybrid_h1": 0.9090909090909091
+      }
+    },
+    "math": {
+      "selected_backend": "candidate_c",
+      "selected_f1": 0.8108108108108109,
+      "positive_support": 15,
+      "all_four_f1": {
+        "v5": 0.7777777777777778,
+        "candidate_c": 0.8108108108108109,
+        "best8": 0.8108108108108109,
+        "hybrid_h1": 0.8108108108108109
+      }
+    },
+    "reasoning": {
+      "selected_backend": "candidate_c",
+      "selected_f1": 0.6153846153846154,
+      "positive_support": 17,
+      "all_four_f1": {
+        "v5": 0.6153846153846154,
+        "candidate_c": 0.6153846153846154,
+        "best8": 0.5818181818181818,
+        "hybrid_h1": 0.6153846153846154
+      }
+    },
+    "knowledge": {
+      "selected_backend": "best8",
+      "selected_f1": 0.7407407407407407,
+      "positive_support": 21,
+      "all_four_f1": {
+        "v5": 0.6666666666666666,
+        "candidate_c": 0.7272727272727273,
+        "best8": 0.7407407407407407,
+        "hybrid_h1": 0.7407407407407407
+      }
+    },
+    "multimodal": {
+      "selected_backend": "candidate_c",
+      "selected_f1": 0.96,
+      "positive_support": 13,
+      "all_four_f1": {
+        "v5": 0.9166666666666666,
+        "candidate_c": 0.96,
+        "best8": 0.9166666666666666,
+        "hybrid_h1": 0.9166666666666666
+      }
+    },
+    "multilingual": {
+      "selected_backend": "candidate_c",
+      "selected_f1": 1.0,
+      "positive_support": 4,
+      "all_four_f1": {
+        "v5": 1.0,
+        "candidate_c": 1.0,
+        "best8": 1.0,
+        "hybrid_h1": 1.0
+      }
+    },
+    "agents": {
+      "selected_backend": "candidate_c",
+      "selected_f1": 0.6666666666666666,
+      "positive_support": 2,
+      "all_four_f1": {
+        "v5": 0.0,
+        "candidate_c": 0.6666666666666666,
+        "best8": 0.6666666666666666,
+        "hybrid_h1": 0.6666666666666666
+      }
+    },
+    "instruction_following": {
+      "selected_backend": "best8",
+      "selected_f1": 0.25806451612903225,
+      "positive_support": 5,
+      "all_four_f1": {
+        "v5": 0.125,
+        "candidate_c": 0.058823529411764705,
+        "best8": 0.25806451612903225,
+        "hybrid_h1": 0.25806451612903225
+      }
+    }
+  },
+  "validation_macro_f1_by_model": {
+    "v5": 0.6126869658119658,
+    "candidate_c": 0.7185061573296867,
+    "best8": 0.7468459478540124,
+    "hybrid_h1": 0.7396781156861802
+  },
+  "selected_validation_macro_f1": 0.7564584187164832,
+  "limitations": [
+    "Selected on existing validation: apparent gain is selection-set optimistic.",
+    "Best8 V14 research tokenizer parity is unverified; do not imply production certification.",
+    "Agents and instruction_following have very small positive support.",
+    "No new labels, training, threshold fitting or weight modifications."
+  ]
+}

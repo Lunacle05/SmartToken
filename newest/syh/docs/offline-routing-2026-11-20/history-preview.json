@@ -1,0 +1,341 @@
+{
+  "routing_view_version": "1.0",
+  "request_id": "offline-live-20261120",
+  "status": "ready",
+  "requested_routes": 3,
+  "routes": [
+    {
+      "rank": 1,
+      "label": "当前偏好推荐",
+      "plan_type": "direct",
+      "steps": [
+        {
+          "subtask_id": "DIRECT",
+          "model_id": "llama-3.1-8b-instruct",
+          "provider": "offline_history_only",
+          "function": "You are an expert Python programmer, and here is your task:\n\n\ndef add(x: int, y: int):\n    \"\"\"Add two numbers x and y\n    >>> add(2, 3)\n    5\n    >>> add(5, 7)\n    12\n    \"\"\"\n\n\nYour code should pass these tests:\n\n\nMETADATA = {}\n\n\ndef check(candidate):\n    import random\n\n    assert candidate(0, 1) == 1\n    assert candidate(1, 0) == 1\n    assert candidate(2, 3) == 5\n    assert candidate(5, 7) == 12\n    assert candidate(7, 5) == 12\n\n    for i in range(100):\n        x, y = random.randint(0, 1000), random.randint(0, 1000)\n        assert candidate(x, y) == x + y",
+          "dimensions": [
+            "coding"
+          ],
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 215,
+          "output_tokens_est": 354,
+          "base_task_cost_est_usd": 1.0305000000000014e-05,
+          "context_cost_est_usd": 0,
+          "quality_evidence": [
+            {
+              "dimension": "coding",
+              "score": 0.6153846153846154,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 1.0305000000000014e-05,
+      "overhead_cost_est_usd": 0,
+      "estimated_quality": 0.6153846153846154,
+      "quality_definition": "bottleneck_0_1",
+      "quality_per_usd": 59717.0902847758,
+      "efficiency_status": "finite",
+      "quality_evidence_status": "configured",
+      "answer_quality_verified": false
+    },
+    {
+      "rank": 2,
+      "label": "备选 2",
+      "plan_type": "direct",
+      "steps": [
+        {
+          "subtask_id": "DIRECT",
+          "model_id": "deephermes-3-llama-3-8b-preview",
+          "provider": "offline_history_only",
+          "function": "You are an expert Python programmer, and here is your task:\n\n\ndef add(x: int, y: int):\n    \"\"\"Add two numbers x and y\n    >>> add(2, 3)\n    5\n    >>> add(5, 7)\n    12\n    \"\"\"\n\n\nYour code should pass these tests:\n\n\nMETADATA = {}\n\n\ndef check(candidate):\n    import random\n\n    assert candidate(0, 1) == 1\n    assert candidate(1, 0) == 1\n    assert candidate(2, 3) == 5\n    assert candidate(5, 7) == 12\n    assert candidate(7, 5) == 12\n\n    for i in range(100):\n        x, y = random.randint(0, 1000), random.randint(0, 1000)\n        assert candidate(x, y) == x + y",
+          "dimensions": [
+            "coding"
+          ],
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 186,
+          "output_tokens_est": 76,
+          "base_task_cost_est_usd": 1.393999999999997e-05,
+          "context_cost_est_usd": 0,
+          "quality_evidence": [
+            {
+              "dimension": "coding",
+              "score": 0.5308953341740227,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 1.393999999999997e-05,
+      "overhead_cost_est_usd": 0,
+      "estimated_quality": 0.5308953341740227,
+      "quality_definition": "bottleneck_0_1",
+      "quality_per_usd": 38084.31378579798,
+      "efficiency_status": "finite",
+      "quality_evidence_status": "configured",
+      "answer_quality_verified": false
+    },
+    {
+      "rank": 3,
+      "label": "备选 3",
+      "plan_type": "direct",
+      "steps": [
+        {
+          "subtask_id": "DIRECT",
+          "model_id": "gemma-2-9b-it",
+          "provider": "offline_history_only",
+          "function": "You are an expert Python programmer, and here is your task:\n\n\ndef add(x: int, y: int):\n    \"\"\"Add two numbers x and y\n    >>> add(2, 3)\n    5\n    >>> add(5, 7)\n    12\n    \"\"\"\n\n\nYour code should pass these tests:\n\n\nMETADATA = {}\n\n\ndef check(candidate):\n    import random\n\n    assert candidate(0, 1) == 1\n    assert candidate(1, 0) == 1\n    assert candidate(2, 3) == 5\n    assert candidate(5, 7) == 12\n    assert candidate(7, 5) == 12\n\n    for i in range(100):\n        x, y = random.randint(0, 1000), random.randint(0, 1000)\n        assert candidate(x, y) == x + y",
+          "dimensions": [
+            "coding"
+          ],
+          "depends_on": [],
+          "input_refs": [
+            "original_prompt"
+          ],
+          "input_tokens_est": 200,
+          "output_tokens_est": 532,
+          "base_task_cost_est_usd": 2.3152000000000005e-05,
+          "context_cost_est_usd": 0,
+          "quality_evidence": [
+            {
+              "dimension": "coding",
+              "score": 0.6317780580075663,
+              "minimum": 0.5,
+              "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+              "configured_evidence_complete": true
+            }
+          ]
+        }
+      ],
+      "auxiliary_calls": [],
+      "estimated_total_cost_usd": 2.3152000000000005e-05,
+      "overhead_cost_est_usd": 0,
+      "estimated_quality": 0.6317780580075663,
+      "quality_definition": "bottleneck_0_1",
+      "quality_per_usd": 27288.271337576287,
+      "efficiency_status": "finite",
+      "quality_evidence_status": "configured",
+      "answer_quality_verified": false
+    }
+  ],
+  "missing_routes": 0,
+  "ranking": "balanced",
+  "scope": "given_task_plan_and_callable_candidates",
+  "quality_priority": "balanced",
+  "quality_priority_differentiated": true,
+  "callable_model_count": 0,
+  "data_mode": "offline_replay",
+  "predictor_version": "model_aware_v3:offline-cache",
+  "candidate_rejections": [],
+  "rejections": [
+    {
+      "plan_type": "direct",
+      "reasons": []
+    },
+    {
+      "plan_type": "split",
+      "reasons": [
+        "SPLIT_DISABLED_OR_INVALID_SIZE"
+      ]
+    }
+  ],
+  "notes": [
+    "离线模型池仅用于历史数据评估和模拟优化，不能通过此入口实际调用模型。",
+    "质量门槛 0.5 为显式实验配置，不是已验证的答案正确率保证。",
+    "价格由训练部分历史账单拟合；费用是历史价格情景估计，非当前报价或新发生的 API 支出。",
+    "输入 Token 按训练字符比例近似；输出 Token 使用已标明的预测器。",
+    "历史评分仅在选路后查询；原记录生成设置与页面约束未证实相同。",
+    "模拟 Split 没有真实生成的上下文与答案，不能计入真实链路质量结论。",
+    "仅比较上游提供的 Direct 和 Split 拆分及候选模型；费用包含配置的规划、汇总、上下文和重试。",
+    "省钱最小化完整费用；均衡最大化质量/完整费用；质量优先在预算内最大化质量。",
+    "配置的路径质量代理为各步骤所需能力历史分的最小值，不是最终答案正确率。",
+    "能力分数为历史参考；路径通过约束不代表本次回答已经验证正确。",
+    "本地零 Token 单价不含 GPU 租金；同价时优先 Direct。",
+    "费用是预测值；执行前按实际输入和输出上限预留预算，届时仍可能因预算不足而停止。",
+    "不足三条时显示实际可行数量；depends_on 表示依赖，列表顺序不表示独立任务必须串联。"
+  ],
+  "recommendations": [
+    {
+      "preference": "cost_first",
+      "label": "省钱推荐",
+      "route": {
+        "rank": 1,
+        "label": "当前偏好推荐",
+        "plan_type": "direct",
+        "steps": [
+          {
+            "subtask_id": "DIRECT",
+            "model_id": "llama-3.1-8b-instruct",
+            "provider": "offline_history_only",
+            "function": "You are an expert Python programmer, and here is your task:\n\n\ndef add(x: int, y: int):\n    \"\"\"Add two numbers x and y\n    >>> add(2, 3)\n    5\n    >>> add(5, 7)\n    12\n    \"\"\"\n\n\nYour code should pass these tests:\n\n\nMETADATA = {}\n\n\ndef check(candidate):\n    import random\n\n    assert candidate(0, 1) == 1\n    assert candidate(1, 0) == 1\n    assert candidate(2, 3) == 5\n    assert candidate(5, 7) == 12\n    assert candidate(7, 5) == 12\n\n    for i in range(100):\n        x, y = random.randint(0, 1000), random.randint(0, 1000)\n        assert candidate(x, y) == x + y",
+            "dimensions": [
+              "coding"
+            ],
+            "depends_on": [],
+            "input_refs": [
+              "original_prompt"
+            ],
+            "input_tokens_est": 215,
+            "output_tokens_est": 354,
+            "base_task_cost_est_usd": 1.0305000000000014e-05,
+            "context_cost_est_usd": 0,
+            "quality_evidence": [
+              {
+                "dimension": "coding",
+                "score": 0.6153846153846154,
+                "minimum": 0.5,
+                "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+                "configured_evidence_complete": true
+              }
+            ]
+          }
+        ],
+        "auxiliary_calls": [],
+        "estimated_total_cost_usd": 1.0305000000000014e-05,
+        "overhead_cost_est_usd": 0,
+        "estimated_quality": 0.6153846153846154,
+        "quality_definition": "bottleneck_0_1",
+        "quality_per_usd": 59717.0902847758,
+        "efficiency_status": "finite",
+        "quality_evidence_status": "configured",
+        "answer_quality_verified": false
+      },
+      "same_as": null,
+      "status": "ready",
+      "historical_outcome": {
+        "score": 0,
+        "cost": 9.630000000000001e-06,
+        "input_tokens": 222,
+        "output_tokens": 315
+      }
+    },
+    {
+      "preference": "balanced",
+      "label": "均衡推荐",
+      "route": {
+        "rank": 1,
+        "label": "当前偏好推荐",
+        "plan_type": "direct",
+        "steps": [
+          {
+            "subtask_id": "DIRECT",
+            "model_id": "llama-3.1-8b-instruct",
+            "provider": "offline_history_only",
+            "function": "You are an expert Python programmer, and here is your task:\n\n\ndef add(x: int, y: int):\n    \"\"\"Add two numbers x and y\n    >>> add(2, 3)\n    5\n    >>> add(5, 7)\n    12\n    \"\"\"\n\n\nYour code should pass these tests:\n\n\nMETADATA = {}\n\n\ndef check(candidate):\n    import random\n\n    assert candidate(0, 1) == 1\n    assert candidate(1, 0) == 1\n    assert candidate(2, 3) == 5\n    assert candidate(5, 7) == 12\n    assert candidate(7, 5) == 12\n\n    for i in range(100):\n        x, y = random.randint(0, 1000), random.randint(0, 1000)\n        assert candidate(x, y) == x + y",
+            "dimensions": [
+              "coding"
+            ],
+            "depends_on": [],
+            "input_refs": [
+              "original_prompt"
+            ],
+            "input_tokens_est": 215,
+            "output_tokens_est": 354,
+            "base_task_cost_est_usd": 1.0305000000000014e-05,
+            "context_cost_est_usd": 0,
+            "quality_evidence": [
+              {
+                "dimension": "coding",
+                "score": 0.6153846153846154,
+                "minimum": 0.5,
+                "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+                "configured_evidence_complete": true
+              }
+            ]
+          }
+        ],
+        "auxiliary_calls": [],
+        "estimated_total_cost_usd": 1.0305000000000014e-05,
+        "overhead_cost_est_usd": 0,
+        "estimated_quality": 0.6153846153846154,
+        "quality_definition": "bottleneck_0_1",
+        "quality_per_usd": 59717.0902847758,
+        "efficiency_status": "finite",
+        "quality_evidence_status": "configured",
+        "answer_quality_verified": false
+      },
+      "same_as": "cost_first",
+      "status": "ready",
+      "historical_outcome": {
+        "score": 0,
+        "cost": 9.630000000000001e-06,
+        "input_tokens": 222,
+        "output_tokens": 315
+      }
+    },
+    {
+      "preference": "quality_first",
+      "label": "质量推荐",
+      "route": {
+        "rank": 1,
+        "label": "当前偏好推荐",
+        "plan_type": "direct",
+        "steps": [
+          {
+            "subtask_id": "DIRECT",
+            "model_id": "gemma-2-9b-it",
+            "provider": "offline_history_only",
+            "function": "You are an expert Python programmer, and here is your task:\n\n\ndef add(x: int, y: int):\n    \"\"\"Add two numbers x and y\n    >>> add(2, 3)\n    5\n    >>> add(5, 7)\n    12\n    \"\"\"\n\n\nYour code should pass these tests:\n\n\nMETADATA = {}\n\n\ndef check(candidate):\n    import random\n\n    assert candidate(0, 1) == 1\n    assert candidate(1, 0) == 1\n    assert candidate(2, 3) == 5\n    assert candidate(5, 7) == 12\n    assert candidate(7, 5) == 12\n\n    for i in range(100):\n        x, y = random.randint(0, 1000), random.randint(0, 1000)\n        assert candidate(x, y) == x + y",
+            "dimensions": [
+              "coding"
+            ],
+            "depends_on": [],
+            "input_refs": [
+              "original_prompt"
+            ],
+            "input_tokens_est": 200,
+            "output_tokens_est": 532,
+            "base_task_cost_est_usd": 2.3152000000000005e-05,
+            "context_cost_est_usd": 0,
+            "quality_evidence": [
+              {
+                "dimension": "coding",
+                "score": 0.6317780580075663,
+                "minimum": 0.5,
+                "source": "offline-common-train-v1:993c21da1a61f7ed00a02a8bff277c98fd2f203503a07c7e830b6c8322b92f65",
+                "configured_evidence_complete": true
+              }
+            ]
+          }
+        ],
+        "auxiliary_calls": [],
+        "estimated_total_cost_usd": 2.3152000000000005e-05,
+        "overhead_cost_est_usd": 0,
+        "estimated_quality": 0.6317780580075663,
+        "quality_definition": "bottleneck_0_1",
+        "quality_per_usd": 27288.271337576287,
+        "efficiency_status": "finite",
+        "quality_evidence_status": "configured",
+        "answer_quality_verified": false
+      },
+      "same_as": null,
+      "status": "ready",
+      "historical_outcome": {
+        "score": 1,
+        "cost": 1.908e-05,
+        "input_tokens": 216,
+        "output_tokens": 410
+      }
+    }
+  ],
+  "execution_supported": false,
+  "inference_api_calls": 0,
+  "offline_model_count": 5,
+  "sample_id": "humaneval:15ec040bbe29004ae35bd62c1138bc88fc1d03e07a71befc800250aee99100f4",
+  "minimum_quality": 0.5,
+  "pricing_basis": "nonnegative two-rate fit of project-train historical bills; verified residual <= 1e-8 USD; not current vendor prices",
+  "input_estimator": "training_tokens_per_character_v1_approximate"
+}

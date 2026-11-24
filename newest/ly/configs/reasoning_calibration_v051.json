@@ -1,0 +1,38 @@
+{
+  "schema": "smarttoken.reasoning_calibration.v1",
+  "label": "reasoning",
+  "head_backend": "candidate_c",
+  "label_policy": "v0.5.1",
+  "mode": "OPT_IN_ONLY",
+  "selection_dataset": "existing_48_item_ai_assisted_research_validation_PRE_SPM_FIX",
+  "validation_predictions": "ly/data/datasets/v051_320/frozen_four_backend_eval_PRE_SPM_FIX/validation_predictions.csv",
+  "validation_predictions_sha256": "0613c0b3dbe269f534301fc5f819d5b4c0758a04b0f25bdc390b9dda37d4773e",
+  "validation_labels": "ly/data/datasets/v051_320/validation.csv",
+  "validation_labels_sha256": "55d758dcabc05ae031a586bcd628590d03ea12497fc12abc9d963d08f90ceb29",
+  "original_threshold": 0.45,
+  "candidate_threshold": 0.8,
+  "original_validation": {
+    "tp": 16,
+    "fp": 19,
+    "fn": 1,
+    "f1": 0.6153846153846154
+  },
+  "proposed_validation": {
+    "tp": 12,
+    "fp": 2,
+    "fn": 5,
+    "f1": 0.7741935483870968
+  },
+  "frozen_research_test_at_proposed_threshold": {
+    "tp": 11,
+    "fp": 1,
+    "fn": 7,
+    "f1": 0.7333333333333333
+  },
+  "limitations": [
+    "Selection on this validation set means 0.7742 is optimistically biased.",
+    "Existing research test is AI-assisted PRE_SPM_FIX, not independent gold.",
+    "Do not apply if your team has adopted a materially broader reasoning definition without label-policy reconciliation.",
+    "No new samples, weight retraining, or editing frozen labels."
+  ]
+}

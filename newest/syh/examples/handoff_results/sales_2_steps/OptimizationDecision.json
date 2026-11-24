@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "request_id": "mock-sales_2_steps",
+  "plan_comparison": [
+    {
+      "plan_type": "direct",
+      "estimated_total_cost_usd": 0.0041
+    },
+    {
+      "plan_type": "split",
+      "estimated_total_cost_usd": 0.00068
+    }
+  ],
+  "status": "feasible",
+  "selected_plan": "split",
+  "assignments": [
+    {
+      "subtask_id": "T1",
+      "model_id": "demo-model-a",
+      "estimated_task_cost_usd": 0.00034,
+      "selection_reason": "Minimum full workflow USD cost under configured feasibility rules; unknown quality is not a guarantee"
+    },
+    {
+      "subtask_id": "T2",
+      "model_id": "demo-model-a",
+      "estimated_task_cost_usd": 0.00034,
+      "selection_reason": "Minimum full workflow USD cost under configured feasibility rules; unknown quality is not a guarantee"
+    }
+  ],
+  "overhead_cost_est_usd": 0.0,
+  "estimated_total_cost_usd": 0.00068
+}

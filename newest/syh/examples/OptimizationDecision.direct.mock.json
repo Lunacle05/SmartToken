@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "request_id": "demo-001",
+  "plan_comparison": [
+    {
+      "plan_type": "direct",
+      "estimated_total_cost_usd": 0.0041
+    },
+    {
+      "plan_type": "split",
+      "estimated_total_cost_usd": null,
+      "reasons": [
+        "SPLIT_DISABLED_OR_INVALID_SIZE"
+      ]
+    }
+  ],
+  "status": "feasible",
+  "selected_plan": "direct",
+  "assignments": [
+    {
+      "subtask_id": "DIRECT",
+      "model_id": "demo-model-b",
+      "estimated_task_cost_usd": 0.0041,
+      "selection_reason": "Minimum full workflow USD cost under configured feasibility rules; unknown quality is not a guarantee"
+    }
+  ],
+  "overhead_cost_est_usd": 0.0,
+  "estimated_total_cost_usd": 0.0041
+}
