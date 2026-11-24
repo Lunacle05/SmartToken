@@ -1,5 +1,15 @@
 # Editable architecture and DFD slides
 
+## Illustrated architecture (2026-11-24)
+
+`SmartToken-Architecture-Illustrated.pptx` is the new illustrated, one-slide architecture. The matching report image is `../English-PNG/03-Visual-Architecture.png` (5760 x 3240), rendered directly from the validated grouped PPTX. It replaces repeated prose with capability chips, Direct/Split task graphs, a five-model candidate pool, a schematic model-aware MLP, three sets of ranked route diagrams, model chips and output/cost document icons. Blue/white remains dominant; model identities and flow types use restrained theme colors.
+
+Model icons are original letter/chip symbols, not official logos. Short labels Llama, Qwen, DeepSeek, Hermes and Gemma denote the project's existing candidate families (Llama-3.1-8B-Instruct, Qwen3-8B, DeepSeek-R1-Distill-Qwen-7B, DeepHermes-3-Llama-3-8B-Preview and Gemma-2-9B-IT). They are catalogue candidates; inclusion does not establish live execution. The neural graph and nine route paths are schematic; node counts do not specify trained layer widths and route drawings are not measured performance results. Q remains a historical reference.
+
+The nine native groups cover USER, the four CORE modules and four DATA modules. No images are flattened into the PPTX and no `noGrp` restriction remains. For report readability, insert the PNG across a landscape page instead of shrinking it into a narrow column.
+
+Rebuild with `build_visual_architecture.py`, `build_editable_architecture.mjs --visual`, then `export_visual_architecture.mjs`, using the bundled runtime environment variables described below. The export script reimports the finalized PowerPoint to keep PNG and PPT content identical. Existing delivered files are preserved; select a new final filename when rebuilding a revision.
+
 Use `SmartToken-Architecture-DFD-Editable-Grouped.pptx`: slide 1 is the architecture, slide 2 is the Level 1 DFD. Both use native editable objects with grouping locks removed. Eleven architecture modules and ten DFD modules are pre-grouped so their boxes and text move together. Select multiple objects and press Ctrl+G to group; Ctrl+Shift+G ungroups. Click inside a selected group to edit an individual text box or shape.
 
 The earlier `SmartToken-System-Architecture-Editable.pptx` is preserved as a previous version. Its exporter emitted `noGrp="1"` on shapes, which blocked PowerPoint grouping. Use the new grouped file for further edits.

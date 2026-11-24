@@ -1,0 +1,14 @@
+/** Render the validated grouped PowerPoint, keeping PNG and PPT content identical. */
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+const here=path.dirname(fileURLToPath(import.meta.url));
+const runtime=process.env.SMARTTOKEN_RUNTIME;
+if(!runtime) throw new Error('Set SMARTTOKEN_RUNTIME to the bundled dependencies directory.');
+const {PresentationFile,FileBlob}=await import(pathToFileURL(path.join(runtime,'node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs')).href);
+const pptx=path.join(here,'Editable-PPT/SmartToken-Architecture-Illustrated.pptx');
+const presentation=await PresentationFile.importPptx(await FileBlob.load(pptx));
+const png=await presentation.export({slide:presentation.slides.items[0],format:'png',scale:3});
+const output=path.join(here,'English-PNG/03-Visual-Architecture.png');
+await fs.writeFile(output,new Uint8Array(await png.arrayBuffer()));
+console.log(output);

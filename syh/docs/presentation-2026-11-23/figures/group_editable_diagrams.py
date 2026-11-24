@@ -68,6 +68,11 @@ for x, y, label in [(420,245,'1.0 Plan Tasks'), (850,245,'2.0 Estimate Resources
     dfd_regions.append((label, (x,y,300,175)))
 
 source, output = map(Path, sys.argv[1:3])
+visual_regions=[('USER workflow',(50,68,1830,140))]
+for x,label in [(50,'Task Planning'),(520,'Resource Estimates'),(990,'Route Optimization'),(1460,'Workflow Delivery')]:
+    visual_regions.append((label,(x,365,420,535)))
+for x,label in [(50,'Task Dependencies'),(520,'Model References'),(990,'Plan Snapshots'),(1460,'Model Adapter')]:
+    visual_regions.append((label,(x,967,420,76)))
 with ZipFile(source) as archive, ZipFile(output, 'w', ZIP_DEFLATED) as result:
     for item in archive.infolist():
         data = archive.read(item.filename)
@@ -78,7 +83,7 @@ with ZipFile(source) as archive, ZipFile(output, 'w', ZIP_DEFLATED) as result:
                 element.attrib.pop('noUngrp', None)
             tree = root.find('p:cSld/p:spTree', NS)
             ids = [int(e.get('id')) for e in root.findall('.//p:cNvPr', NS)]
-            regions = architecture_regions if item.filename.endswith('slide1.xml') else dfd_regions
+            regions = visual_regions if '--visual' in sys.argv else architecture_regions if item.filename.endswith('slide1.xml') else dfd_regions
             next_id = max(ids) + 1
             for label, region in regions:
                 group(tree, label, region, next_id)
