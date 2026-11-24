@@ -2,6 +2,8 @@
 
 This note accompanies `English-PNG/06-Technical-Architecture.png` and `Editable-PPT/SmartToken-Technical-Architecture-Editable.pptx`. It records repository evidence, not live model performance. The diagram follows task understanding, token estimation, constrained allocation, user selection and planning-report delivery.
 
+The same content/source boundaries apply to the second-round layout revision, `English-PNG/07-Technical-Architecture-Refined.png` and `Editable-PPT/SmartToken-Technical-Architecture-Refined-Editable.pptx`. Its vertical task-to-model arrows denote assignments; task execution dependencies remain exclusively in the fork/join DAGs. The revision changes layout and hierarchy, not the underlying architecture or evidence.
+
 ## Input and ML
 
 - Prompt and context are supported inputs. Budget and quality/preferences are control inputs to allocation. Arbitrary PDF/CSV/DOC ingestion is deliberately omitted: `newest/ly/src/task_decomposer/adapter.py` rejects nonempty `input_refs` in the current contract.

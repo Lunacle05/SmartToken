@@ -16,15 +16,16 @@ const { finalizePresentation } = await import(pathToFileURL(path.join(skill, 'co
 const visual = process.argv.includes('--visual');
 const research = process.argv.includes('--research');
 const reference = process.argv.includes('--reference');
-const technical = process.argv.includes('--technical');
-const build = path.join(repo, technical ? 'syh/logs/technical-architecture' : reference ? 'syh/logs/reference-architecture' : research ? 'syh/logs/research-pipeline' : visual ? 'syh/logs/editable-visual-architecture' : 'syh/logs/editable-architecture');
+const refined = process.argv.includes('--refined');
+const technical = refined || process.argv.includes('--technical');
+const build = path.join(repo, refined ? 'syh/logs/technical-architecture-refined' : technical ? 'syh/logs/technical-architecture' : reference ? 'syh/logs/reference-architecture' : research ? 'syh/logs/research-pipeline' : visual ? 'syh/logs/editable-visual-architecture' : 'syh/logs/editable-architecture');
 const out = path.join(here, 'Editable-PPT');
 await fs.mkdir(build, { recursive: true });
 await fs.mkdir(out, { recursive: true });
 const dataFile = path.join(build, 'source.json');
 const both = process.argv.includes('--both');
 const presentation = Presentation.create({ slideSize: { width: 1920, height: 1080 } });
-for (const diagram of technical ? ['06-Technical-Architecture'] : reference ? ['05-Reference-Architecture'] : research ? ['04-Research-Pipeline'] : visual ? ['03-Visual-Architecture'] : both ? ['01-System-Architecture', '02-Level-1-DFD'] : ['01-System-Architecture']) {
+for (const diagram of refined ? ['07-Technical-Architecture-Refined'] : technical ? ['06-Technical-Architecture'] : reference ? ['05-Reference-Architecture'] : research ? ['04-Research-Pipeline'] : visual ? ['03-Visual-Architecture'] : both ? ['01-System-Architecture', '02-Level-1-DFD'] : ['01-System-Architecture']) {
 execFileSync(python, [path.join(here, 'editable_architecture_source.py'), path.join(repo, `syh/logs/english-diagrams/${diagram}.svg`), dataFile]);
 const data = JSON.parse(await fs.readFile(dataFile, 'utf8'));
 const slide = presentation.slides.add();
@@ -89,8 +90,8 @@ await fs.writeFile(path.join(build, `${diagram}-preview.png`), new Uint8Array(aw
 const candidatePath = path.join(build, 'candidate.pptx');
 await (await PresentationFile.exportPptx(presentation)).save(candidatePath);
 const groupedPath = path.join(build, 'grouped.pptx');
-execFileSync(python, [path.join(here, 'group_editable_diagrams.py'), candidatePath, groupedPath, ...(technical ? ['--technical'] : research ? ['--research'] : visual || reference ? ['--visual'] : [])]);
-const finalPath = path.join(out, technical ? 'SmartToken-Technical-Architecture-Editable.pptx' : reference ? 'SmartToken-Architecture-Final-Editable.pptx' : research ? 'SmartToken-Research-Pipeline.pptx' : visual ? 'SmartToken-Architecture-Illustrated.pptx' : both ? 'SmartToken-Architecture-DFD-Editable-Grouped.pptx' : 'SmartToken-System-Architecture-Editable-Grouped.pptx');
+execFileSync(python, [path.join(here, 'group_editable_diagrams.py'), candidatePath, groupedPath, ...(refined ? ['--technical','--refined'] : technical ? ['--technical'] : research ? ['--research'] : visual || reference ? ['--visual'] : [])]);
+const finalPath = path.join(out, refined ? 'SmartToken-Technical-Architecture-Refined-Editable.pptx' : technical ? 'SmartToken-Technical-Architecture-Editable.pptx' : reference ? 'SmartToken-Architecture-Final-Editable.pptx' : research ? 'SmartToken-Research-Pipeline.pptx' : visual ? 'SmartToken-Architecture-Illustrated.pptx' : both ? 'SmartToken-Architecture-DFD-Editable-Grouped.pptx' : 'SmartToken-System-Architecture-Editable-Grouped.pptx');
 const result = await finalizePresentation({ workspaceDir: repo, candidatePath: groupedPath, finalPath,
   pythonExecutable: python,
   integrityValidatorPath: path.join(skill, 'container_tools/inspect_presentation_package_integrity.py'),

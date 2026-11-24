@@ -1,6 +1,12 @@
 # Editable architecture and DFD slides
 
-## Dense technical architecture (latest)
+## Round-two layout refinement (latest)
+
+`SmartToken-Technical-Architecture-Refined-Editable.pptx` and `../English-PNG/07-Technical-Architecture-Refined.png` retain the technical diagram's content and provenance while refining layout. All five headers share a baseline and height, INPUT has a matching boundary, the wordmark aligns with the common page rule, and stage bodies share the same bottom edge. Capability labels increase from 17 to 21 logical points. Three strategy rows use vertically paired task/model nodes, model labels increase from 17 to 22 points, and row spacing increases from 45 to 68 units. Vertical assignment arrows are not task-dependency edges. Main data-flow strokes are 4–4.5 units; auxiliary paths and orange control/review lanes remain lighter.
+
+Use `build_technical_architecture_refined.py`, then `build_editable_architecture.mjs --refined` and `export_visual_architecture.mjs --refined` to regenerate. The source pipeline and content boundaries in `../ARCHITECTURE_CONTENT_MAP.md` still apply. The preceding technical edition is preserved. This edition keeps five native groups, editable diagrams/text and five sourced brand images; the PNG is rendered from the final grouped PPT. Review includes 1920-wide and 1280-wide renders in addition to package/import validation.
+
+## Dense technical architecture (first edition)
 
 `SmartToken-Technical-Architecture-Editable.pptx` and `../English-PNG/06-Technical-Architecture.png` are the latest requested technical/paper figure. Input leads to ML planning, DL estimates, constrained optimization and selected-plan report delivery. Native objects show an eight-dimension capability vector, Direct and a fork/join task DAG, a model-aware regressor, task/model proxy-cost heatmap, conceptual cost-quality frontier and task-model allocations. Five stage groups can be ungrouped/regrouped; only the five model-family brand marks are raster assets. PNG is 5760 x 3240, rendered from the finalized PPT.
 
