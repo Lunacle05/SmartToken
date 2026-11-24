@@ -1,5 +1,15 @@
 # Editable architecture and DFD slides
 
+## User-selected layout refinement (latest)
+
+`SmartToken-Architecture-Final-Editable.pptx` and `../English-PNG/05-Reference-Architecture.png` follow the user's latest selected reference: USER / CORE / DATA, with Task Planning, Resource Estimates, Route Optimization and Workflow Delivery. The chosen reference takes precedence over the separate conference-pipeline variant below. Main objects remain editable and grouped; only the two sourced brand marks are embedded images.
+
+Reviewed flow directions: task/budget enters Task Planning; recommendations go from Route Optimization to Compare routes; user choice goes from Choose a route to delivery; reports/estimates return from delivery to View results. Choice and results use separate arrows instead of one ambiguous bidirectional arrow. DL estimates feed Tokens, and Tokens plus reference model prices feed Cost quotes. Catalogue membership is not live execution; ML capabilities, DL token estimates, historical quality and derived cost stay distinct. Latest integration notes in `newest/docs/ARCHITECTURE.md` and `newest/docs/SMARTTOKEN_V55_PLAN_ONLY.md` informed these boundaries. The current output is labelled Plan report / Cost estimate.
+
+Provider/model-family symbols Claude and DeepSeek are examples from the current reference catalogue's provider families; each symbol can represent multiple catalogue variants. Icons come from Lobe Icons static PNG 2.12.0. Credits, resolved URLs and the MIT license are stored under `../assets/model-brands/`, and source/license details are embedded in slide notes. They are not claimed as official asset downloads or endorsements. Remaining objects are original native vectors.
+
+Rebuild: `build_reference_architecture.py`, `build_editable_architecture.mjs --reference`, then `export_visual_architecture.mjs --reference`. PNG is 5760 x 3240, rendered from the finalized deck. Verification includes package, layout, font-policy and first-party import checks, nine native groups, no grouping restriction, and two embedded logo byte sequences matching the source SHA256 values. The final render is visually checked for image visibility and arrow/label alignment.
+
 ## Conference-paper pipeline (preferred, 2026-11-24)
 
 `SmartToken-Research-Pipeline.pptx` and `../English-PNG/04-Research-Pipeline.png` implement the clarified request: Input followed by three algorithm blocks, ML, DL and Optimization. The product UI/workflow/data-layer structure is removed. Native vectors show two ML feature paths, an eight-head capability vector and Direct/Split plan; five candidate model identities, text/structure/model inputs and model-aware MLP; a schematic task-by-model output-token matrix; and reference price/quality, feasibility filtering and three strategy rankings. Capability labels belong to ML, token prediction belongs to DL, costs derive from token estimates and prices, and Q remains historical reference data. Matrix cells carry symbols rather than invented experimental values.

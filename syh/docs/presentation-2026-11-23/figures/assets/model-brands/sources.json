@@ -1,0 +1,20 @@
+[
+  {
+    "file": "claude.png",
+    "source": "https://unpkg.com/@lobehub/icons-static-png@latest/light/claude-color.png",
+    "resolved_source": "https://unpkg.com/@lobehub/icons-static-png@2.12.0/light/claude-color.png",
+    "bytes": 9337
+  },
+  {
+    "file": "deepseek.png",
+    "source": "https://unpkg.com/@lobehub/icons-static-png@latest/light/deepseek-color.png",
+    "resolved_source": "https://unpkg.com/@lobehub/icons-static-png@2.12.0/light/deepseek-color.png",
+    "bytes": 6493
+  },
+  {
+    "file": "LICENSE",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/master/LICENSE",
+    "resolved_source": "https://raw.githubusercontent.com/lobehub/lobe-icons/master/LICENSE",
+    "bytes": 1064
+  }
+]
