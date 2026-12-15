@@ -1,1 +1,0 @@
-data/models/task_classifier/sentence_transformer_active_learning_targeted_v1/embedding_model/model.safetensors filter=lfs diff=lfs merge=lfs -text

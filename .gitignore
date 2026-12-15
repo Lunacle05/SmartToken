@@ -1,0 +1,21 @@
+# Local runtime and development files
+outputs/
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+
+# Local project materials outside the packaged application
+/SmartToken.zip
+/AI_Prompt.md
+/AY26_27_Sem1_GTSC2143_Group_Project.pdf
+/presentation/
+/report/

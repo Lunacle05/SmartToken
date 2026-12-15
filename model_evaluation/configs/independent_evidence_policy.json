@@ -1,0 +1,7 @@
+{
+  "protocol": "LiveBench-v1-2026-06-25-category-mean",
+  "sha256": "00b6d53157ff2a20ef7db626a435fb06994abc7e4bb1cbdab78b6debbd682bde",
+  "source_url": "https://livebench.ai/v1/",
+  "benchmark": "LiveBench v1",
+  "approved_use": "observational_strategic_ranking_not_hard_quality_gate"
+}

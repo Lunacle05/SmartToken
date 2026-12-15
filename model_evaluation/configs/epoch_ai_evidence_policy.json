@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "EpochAI-Public-Model-Scorecard-v1-2026-11-23",
+  "sha256": "5fb58353e1005f6f0d62b89dbe66306475fb2c79409c05b748a254d7e446d825",
+  "quality_use": "research_only_no_hard_threshold",
+  "protocol": "heterogeneous_public_benchmark_results"
+}

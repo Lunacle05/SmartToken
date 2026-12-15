@@ -1,0 +1,174 @@
+[
+  {
+    "dimension": "agents",
+    "source_url": "https://lmspeed.net/zh/leaderboard/best-model-for-agent",
+    "retrieved_on": "2026-11-05",
+    "html_sha256": "e17f2998d15839ef50ad66e06f2dc18121af16c7a852cbe8f24cab16f0d941d1",
+    "method": "LMSpeed classification V3",
+    "scale": "0..100; relative cohort score, not success probability",
+    "records": {
+      "deepseek-v4-pro-0813": {
+        "score": 55.4,
+        "uncertainty_80": 7.3,
+        "rating": "正式评级",
+        "run_date": "2026-11-05"
+      },
+      "claude-sonnet-4-5": {
+        "score": 45.3,
+        "uncertainty_80": 8.7,
+        "rating": "正式评级",
+        "run_date": "2026-11-05"
+      },
+      "claude-sonnet-5-5": {
+        "score": 63.8,
+        "uncertainty_80": 11.2,
+        "rating": "估算",
+        "run_date": "2026-11-05"
+      },
+      "claude-opus-5-5": {
+        "score": 60.1,
+        "uncertainty_80": 10.1,
+        "rating": "估算",
+        "run_date": "2026-11-05"
+      },
+      "claude-haiku-5-5": {
+        "score": 57.6,
+        "uncertainty_80": 11.2,
+        "rating": "估算",
+        "run_date": "2026-11-05"
+      }
+    }
+  },
+  {
+    "dimension": "coding",
+    "source_url": "https://lmspeed.net/zh/leaderboard/best-model-for-coding",
+    "retrieved_on": "2026-11-05",
+    "html_sha256": "db2fef2d8012d475d6da538ebc1e43c849dc94e6477bf8cc01b5edfe6351cf63",
+    "method": "LMSpeed classification V3",
+    "scale": "0..100; relative cohort score, not success probability",
+    "records": {
+      "deepseek-v4-pro-0813": {
+        "score": 52.3,
+        "uncertainty_80": 6.1,
+        "rating": "正式评级",
+        "run_date": "2026-11-05"
+      },
+      "claude-opus-5-5": {
+        "score": 68.7,
+        "uncertainty_80": 9.3,
+        "rating": "估算",
+        "run_date": "2026-11-05"
+      },
+      "claude-sonnet-5-5": {
+        "score": 66.4,
+        "uncertainty_80": 9.3,
+        "rating": "估算",
+        "run_date": "2026-11-05"
+      },
+      "claude-sonnet-4-5": {
+        "score": 50.8,
+        "uncertainty_80": 11.8,
+        "rating": "估算",
+        "run_date": "2026-11-05"
+      },
+      "claude-haiku-4-5": {
+        "score": 47.4,
+        "uncertainty_80": 11.8,
+        "rating": "估算",
+        "run_date": "2026-11-05"
+      }
+    }
+  },
+  {
+    "dimension": "reasoning",
+    "source_url": "https://lmspeed.net/zh/leaderboard/best-model-for-reasoning",
+    "retrieved_on": "2026-11-05",
+    "html_sha256": "10d2e7de54a65aa2b02b91af58117d4652c2e536bf9a2642898fe1b647cc618d",
+    "method": "LMSpeed classification V3",
+    "scale": "0..100; relative cohort score, not success probability",
+    "records": {
+      "claude-opus-5-5": {
+        "score": 60.9,
+        "uncertainty_80": 8.9,
+        "rating": "正式评级",
+        "run_date": "2026-11-05"
+      },
+      "claude-sonnet-5-5": {
+        "score": 58.0,
+        "uncertainty_80": 8.9,
+        "rating": "正式评级",
+        "run_date": "2026-11-05"
+      },
+      "deepseek-v4-pro-0813": {
+        "score": 56.1,
+        "uncertainty_80": 6.1,
+        "rating": "正式评级",
+        "run_date": "2026-11-05"
+      },
+      "claude-haiku-5-5": {
+        "score": 54.3,
+        "uncertainty_80": 8.9,
+        "rating": "正式评级",
+        "run_date": "2026-11-05"
+      }
+    }
+  },
+  {
+    "dimension": "knowledge",
+    "source_url": "https://lmspeed.net/zh/leaderboard/best-model-for-knowledge",
+    "retrieved_on": "2026-11-05",
+    "html_sha256": "fc33aa1bff11e7fb75a40d3107a18692476c9fdb5ac52d9321f939dc764ccd73",
+    "method": "LMSpeed classification V3",
+    "scale": "0..100; relative cohort score, not success probability",
+    "records": {}
+  },
+  {
+    "dimension": "math",
+    "source_url": "https://lmspeed.net/zh/leaderboard/best-model-for-math",
+    "retrieved_on": "2026-11-05",
+    "html_sha256": "55c81cf24cb63b85a62fafb0acdb41f8bd72ae9985e66d416f5946626409a1ca",
+    "method": "LMSpeed classification V3",
+    "scale": "0..100; relative cohort score, not success probability",
+    "records": {
+      "deepseek-v4-pro-0813": {
+        "score": 59.0,
+        "uncertainty_80": 12.1,
+        "rating": "估算",
+        "run_date": "2026-11-05"
+      },
+      "claude-sonnet-4-5": {
+        "score": 44.5,
+        "uncertainty_80": 12.0,
+        "rating": "估算",
+        "run_date": "2026-11-05"
+      }
+    }
+  },
+  {
+    "dimension": "multilingual",
+    "source_url": "https://lmspeed.net/zh/leaderboard/best-model-for-multilingual",
+    "retrieved_on": "2026-11-05",
+    "html_sha256": "c28f5de4dc18b43fbf11355500bac9ae3b2daedc40b338d42431397e97667098",
+    "method": "LMSpeed classification V3",
+    "scale": "0..100; relative cohort score, not success probability",
+    "records": {}
+  },
+  {
+    "dimension": "multimodal",
+    "source_url": "https://lmspeed.net/zh/leaderboard/best-model-for-multimodal",
+    "retrieved_on": "2026-11-05",
+    "html_sha256": "996b4198c09df934bf92e2b9b11841fb8f87415f3138907dda20f71ce6604a98",
+    "method": "LMSpeed classification V3",
+    "scale": "0..100; relative cohort score, not success probability",
+    "records": {}
+  },
+  {
+    "dimension": "instruction_following",
+    "source_url": "https://lmspeed.net/zh/leaderboard/best-model-for-instruction-following",
+    "retrieved_on": "2026-11-05",
+    "html_sha256": "e53a02524a9771620ac1fef1700ebffbe7c2216ac9acba21a9748cfb8d1da9e2",
+    "method": "LMSpeed classification V3",
+    "scale": "0..100; relative cohort score, not success probability",
+    "records": {}
+  }
+]

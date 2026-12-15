@@ -1,5 +1,0 @@
-﻿asset,expected,status,why
-Candidate C exact training pool,"3,954 exact training rows, 3,621 prompt groups, per-sample inclusion ledger + split and Gold version",NOT_FOUND_IN_AVAILABLE_ARCHIVES,"The larger Data A pool and 1,061 reviewed rows are not a drop-in substitute for the exact frozen Candidate C training split."
-Data B 600 original train / candidate table,"dataB_600.parquet and dataB_candidates_600.parquet, 420 train / 90 valid / 90 test, boundary generation manifest",NOT_FOUND_IN_AVAILABLE_ARCHIVES,"The two ML splitter joblib weights exist in source package, but source Silver training Parquet is absent."
-Truly new human adjudicated 8-dim blind Gold,signed independent evaluation with adequate support per dimension,NOT_AVAILABLE,v0.5.1 48/48 and old historic eval sets have already been used and are not independent human-blind Gold.
-Real provider token usage labels,"model_id, request_id, subtask_id, provider input/output tokens, actual cost and status",NOT_AVAILABLE_IN_LY_DATASETS,LLC Token Predictor must obtain execution receipts from LLC/SYH/provider.

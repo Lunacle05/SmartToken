@@ -1,0 +1,1520 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "artifacts/model_registry/historical50_registry_v2.json",
+      "size": 1089634,
+      "sha256": "90c8a8f00e780944b2a1c9b7e9e2d74eaa412a7eb0e1d874e2e713598e97edf3"
+    },
+    {
+      "path": "artifacts/task_decomposition/learned_decomposition_v1.joblib",
+      "size": 379251,
+      "sha256": "ac3f1e343a575323f0dd8db853b0ef1c0d889dc05cbea56345c38a3ea0f87186"
+    },
+    {
+      "path": "deep_learning/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "deep_learning/artifacts/encoder/1_Pooling/config.json",
+      "size": 190,
+      "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+    },
+    {
+      "path": "deep_learning/artifacts/encoder/config.json",
+      "size": 645,
+      "sha256": "6300193cb75e01cf80c96decef7187dfb33094d97cc1490b7ead6ff134476e4e"
+    },
+    {
+      "path": "deep_learning/artifacts/encoder/config_sentence_transformers.json",
+      "size": 122,
+      "sha256": "b8c64b5cece00d8424b4896ea75b512b6008576088497609dfeb6bd63e6d36b8"
+    },
+    {
+      "path": "deep_learning/artifacts/encoder/model.safetensors",
+      "size": 470641600,
+      "sha256": "eaa086f0ffee582aeb45b36e34cdd1fe2d6de2bef61f8a559a1bbc9bd955917b"
+    },
+    {
+      "path": "deep_learning/artifacts/encoder/modules.json",
+      "size": 229,
+      "sha256": "8f4b264b80206c830bebbdcae377e137925650a433b689343a63bdc9b3145460"
+    },
+    {
+      "path": "deep_learning/artifacts/encoder/README.md",
+      "size": 3888,
+      "sha256": "1e98ea05b0de579fcaad3d625b62ea55647142ed674d5f5ebf1440e4bbbb6f23"
+    },
+    {
+      "path": "deep_learning/artifacts/encoder/sentence_bert_config.json",
+      "size": 53,
+      "sha256": "70f4448f31320443fe3557cacea5abf2dcc4915dda8c80646bec9f3bb0aa5a1f"
+    },
+    {
+      "path": "deep_learning/artifacts/encoder/special_tokens_map.json",
+      "size": 239,
+      "sha256": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d"
+    },
+    {
+      "path": "deep_learning/artifacts/encoder/tokenizer.json",
+      "size": 9081518,
+      "sha256": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8"
+    },
+    {
+      "path": "deep_learning/artifacts/encoder/tokenizer_config.json",
+      "size": 526,
+      "sha256": "5036ea374ffedd706e3bef33e2e0d6953cb868ef8a490e76e32ba0faa37a6b9b"
+    },
+    {
+      "path": "deep_learning/artifacts/encoder-manifest.json",
+      "size": 1480,
+      "sha256": "e7a5c1b6246072f3bcb88320f454965cb3e276dc910119295fb521d9fc226478"
+    },
+    {
+      "path": "deep_learning/artifacts/qwen-tokenizer/tokenizer.json",
+      "size": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    {
+      "path": "deep_learning/artifacts/qwen-tokenizer/tokenizer_config.json",
+      "size": 9732,
+      "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    },
+    {
+      "path": "deep_learning/artifacts/qwen-tokenizer-manifest.json",
+      "size": 474,
+      "sha256": "5e56a6804d19d58a3b6ca59297488d81775575c5a27359b12183a66a2d705e21"
+    },
+    {
+      "path": "deep_learning/artifacts/token_predictor/selected/model.pt",
+      "size": 737957,
+      "sha256": "c9218e800854390643716c442539adf07c8b4cb142576a195482bb0f3debc5a9"
+    },
+    {
+      "path": "deep_learning/artifacts/token_predictor/selected/model_config.json",
+      "size": 6084,
+      "sha256": "9fc0738adc4bff355ee828204e73514a81c65e70ed773bfa6e29828a4c9675fc"
+    },
+    {
+      "path": "deep_learning/data/dl/catalog.json",
+      "size": 6656,
+      "sha256": "d9aed9d415029bb42a9005c0f8fe3e1ca7d90fe003cdbed34ce1ef738f9cef86"
+    },
+    {
+      "path": "deep_learning/data/dl/mapping_report.json",
+      "size": 9743,
+      "sha256": "4cb860d8810c4bd45cc6c1d6f7c11c1dd8f3ca1928db75f22fa93996d6b00635"
+    },
+    {
+      "path": "deep_learning/data/dl/mapping_rules.json",
+      "size": 2574,
+      "sha256": "13bce00c19d14a34151d65438a6bdfb2f1f50f0791472f267bb92f7bbb56c814"
+    },
+    {
+      "path": "deep_learning/dl/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "deep_learning/dl/baselines.py",
+      "size": 4772,
+      "sha256": "4af742d22e1696c4bb5f6f232ca59164f8732ac6c4a12c94fb5feac787a03939"
+    },
+    {
+      "path": "deep_learning/dl/catalog.py",
+      "size": 2603,
+      "sha256": "8da695370c0b1b478dc467da7950ed678adcc63cb91cdf850af5cd2d520cd8c0"
+    },
+    {
+      "path": "deep_learning/dl/data_pipeline.py",
+      "size": 7313,
+      "sha256": "44faeb97f8509aae0a486d7003d09eb67c658f710a37242e6adb183788363d7a"
+    },
+    {
+      "path": "deep_learning/dl/dataset_labels.py",
+      "size": 8032,
+      "sha256": "44d40afa818900dc2a45cf7579b4d7c66e35e6b77f86d9ac9ab40e3dcbadf305"
+    },
+    {
+      "path": "deep_learning/dl/dimensions.py",
+      "size": 4695,
+      "sha256": "78f1f0c3735508ab76a826e9cc116ddb0ca846190deb670f214ec0782b31095a"
+    },
+    {
+      "path": "deep_learning/dl/experiment50.py",
+      "size": 37294,
+      "sha256": "1ab7d2cafdef99fc252936bfe9f64dd5f9d398d157b52f99b8f56c7d1c34e63a"
+    },
+    {
+      "path": "deep_learning/dl/features.py",
+      "size": 5436,
+      "sha256": "f6f7056a30eaad650e5f65b7e61733f08f6b67076cd487468c1b887a3bf291c3"
+    },
+    {
+      "path": "deep_learning/dl/features_v2.py",
+      "size": 10160,
+      "sha256": "4451200cb16ba37317fe7718b2849043bf86f651918e66d7aa24525622284dc2"
+    },
+    {
+      "path": "deep_learning/dl/features_v3.py",
+      "size": 2407,
+      "sha256": "e7c9f50530dd371576d36ab87ca81bd325095fbc40cb10c36eceb8ad175fb49b"
+    },
+    {
+      "path": "deep_learning/dl/metrics.py",
+      "size": 3624,
+      "sha256": "65376cd454a74f8a8bcfa70d75378bf512d2e4d2f782ffffc35de7a611ca6658"
+    },
+    {
+      "path": "deep_learning/dl/model.py",
+      "size": 2084,
+      "sha256": "be41efaf415d69f41a3d2f5b45da23d0d46df8c4eb7f6d076af00c6b84138f56"
+    },
+    {
+      "path": "deep_learning/dl/predictor.py",
+      "size": 4113,
+      "sha256": "a26944f36050133683459419216a4ae6cffe485095ff3dfe871dd4359439eed5"
+    },
+    {
+      "path": "deep_learning/dl/predictor_v2.py",
+      "size": 4387,
+      "sha256": "19b631224d1dc14f5b5afa4e5cfe642145c5af1102cf73df3ac4c1bab66b0437"
+    },
+    {
+      "path": "deep_learning/dl/predictor_v3.py",
+      "size": 6625,
+      "sha256": "ff2669d7a8fe18f16443520b9dbb62b0f65bb45f763dd1f91f288966a0d0ec6d"
+    },
+    {
+      "path": "deep_learning/dl/prepare_features.py",
+      "size": 1885,
+      "sha256": "24507c8572cf466ce8ddc48da92ae2a6f95419f7a1c4ed94fe6115f330fadf9a"
+    },
+    {
+      "path": "deep_learning/dl/requirements.txt",
+      "size": 27,
+      "sha256": "cf6225015a6e52e104f3919418edb5136836992a5422d94b9a9fc37bafde88c4"
+    },
+    {
+      "path": "deep_learning/dl/subtasks.py",
+      "size": 12144,
+      "sha256": "8f141dd74eef566ee5c0d2985e3c458a63b43902d070253dcdebb994ffd5267c"
+    },
+    {
+      "path": "deep_learning/dl/train.py",
+      "size": 10032,
+      "sha256": "d0de13e83ee73f73de9f71922d6cd670d5c6751e21cab26431f49b6c78e04545"
+    },
+    {
+      "path": "deep_learning/dl/train_v2.py",
+      "size": 17341,
+      "sha256": "0b5ff4da2a50d00019e241a18522f4e2c3e32c135bddb4dd1982dd22d2020b4c"
+    },
+    {
+      "path": "deep_learning/dl/train_v3.py",
+      "size": 20414,
+      "sha256": "27643649fcea0722c7f08b64c11c424169cd8124982967d8a1c4c262e5bec851"
+    },
+    {
+      "path": "deep_learning/llm/adapter.py",
+      "size": 5240,
+      "sha256": "857c0ffc1aff22691bcd17144f50c73661a912bcd229102ce8067511495bdc44"
+    },
+    {
+      "path": "deep_learning/llm/Modelfile.qwen3-8b",
+      "size": 95,
+      "sha256": "b5168d2615cf5aef4be0dc2939a0cdccdbc58b5895c56f747de3206b97c880b6"
+    },
+    {
+      "path": "deep_learning/llm/package.json",
+      "size": 42,
+      "sha256": "609158e6c5fbc237939fa3ddf7faab80ab690bdc0c8d584414a885130103c4e8"
+    },
+    {
+      "path": "deep_learning/pipeline.py",
+      "size": 11868,
+      "sha256": "69bfa5617badc808fd2fe63edda917325cfa50c0142eaacd7282d0d8705604f3"
+    },
+    {
+      "path": "deep_learning/planner/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "deep_learning/planner/hybrid/__init__.py",
+      "size": 82,
+      "sha256": "a78a4521dd2efc008461a84161686f6a563ef3840df299c847b9b3525e1df9a8"
+    },
+    {
+      "path": "deep_learning/planner/hybrid/cli.py",
+      "size": 11530,
+      "sha256": "310bfcbb1628840e7f1dc3da36952d849e4255f902dcba9e1c8870d70833496c"
+    },
+    {
+      "path": "deep_learning/planner/hybrid/coverage.py",
+      "size": 20691,
+      "sha256": "a6af68957bf2fbb45e0110e67aa8035ffd813c1b1057ff70d94acfef267e0f8d"
+    },
+    {
+      "path": "deep_learning/planner/hybrid/coverage_evaluation.py",
+      "size": 6490,
+      "sha256": "e7cb0dbeb29f6cf610ab079118f4f98d1542e252c60e823dd61fb91940f76311"
+    },
+    {
+      "path": "deep_learning/planner/hybrid/data.py",
+      "size": 7683,
+      "sha256": "43549abca049b3c8d9dff8942c531baf95fd393dc7212b34b7c896aef50d7105"
+    },
+    {
+      "path": "deep_learning/planner/hybrid/evaluation.py",
+      "size": 14959,
+      "sha256": "584f2ca626cb11e8aa761ab5ccf665c36dc58a3a32b70252edcd860def05110b"
+    },
+    {
+      "path": "deep_learning/planner/hybrid/examples/hybrid.env.example",
+      "size": 923,
+      "sha256": "5e001d42b7c6108f3127ee2743848a0817bd4806047e38f6d10d6f8ddcd446e3"
+    },
+    {
+      "path": "deep_learning/planner/hybrid/examples/inputs.jsonl",
+      "size": 897,
+      "sha256": "e2ba7cf5b30a1fcc715d572c1a3541000f297d69790101b67a6178ca6e048aa4"
+    },
+    {
+      "path": "deep_learning/planner/hybrid/llm.py",
+      "size": 16719,
+      "sha256": "9959f7aeed58ab1d7f375e7dde081cf21831585690cad54c81c128b240dc329c"
+    },
+    {
+      "path": "deep_learning/planner/hybrid/models.py",
+      "size": 21895,
+      "sha256": "aedbca4310820804f4e5de987e9bb630c518ea5f287558201f3cef95e7b4ba7e"
+    },
+    {
+      "path": "deep_learning/planner/hybrid/planner.py",
+      "size": 18641,
+      "sha256": "efe5567aafa5239480c54856df96ae4e06163475c6e58a5aeee3664c5592bcfd"
+    },
+    {
+      "path": "deep_learning/planner/hybrid/prompts.py",
+      "size": 10695,
+      "sha256": "2b33b5a0b0203514636d3e05af84e196ce94d79587be1fa91e07184c8e5a9d05"
+    },
+    {
+      "path": "deep_learning/planner/hybrid/proposal.py",
+      "size": 10055,
+      "sha256": "cc569de22a6385f72712c13eed8a3b39296c88451e7f416c04ac28d56aeb7ca6"
+    },
+    {
+      "path": "deep_learning/planner/hybrid/service.py",
+      "size": 4363,
+      "sha256": "e047ec7de76dac0c12698f0fd1aaadea2d4e0549dbef942f1a12ffd7a833d96e"
+    },
+    {
+      "path": "deep_learning/planner/requirements.txt",
+      "size": 23,
+      "sha256": "69c65f7998ef21ec2b7edc38a7362e1d41478293410311c4617ab2b4d61d8bf4"
+    },
+    {
+      "path": "deep_learning/planner/src/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "deep_learning/planner/src/task_decomposer/__init__.py",
+      "size": 521,
+      "sha256": "d7f6cbf18d644daad48e3a8e1b980a14fabecf69affb06c3edd754c3eccfc139"
+    },
+    {
+      "path": "deep_learning/planner/src/task_decomposer/adapter.py",
+      "size": 7303,
+      "sha256": "1055e56e4db4e3570aebac44ed9f6497dec7dfe53dfdc80b0ddf136bb706736e"
+    },
+    {
+      "path": "deep_learning/planner/src/task_decomposer/classifier.py",
+      "size": 6178,
+      "sha256": "99c1bc3a34ba08cb37cf2226710ffc76ccb0c104891aefc1381119a2c6462ba4"
+    },
+    {
+      "path": "deep_learning/planner/src/task_decomposer/dag_builder.py",
+      "size": 2183,
+      "sha256": "61a72c481cca2ea898c8a76a443197fd74088661eca365055dca7c21a3d09970"
+    },
+    {
+      "path": "deep_learning/planner/src/task_decomposer/decomposer.py",
+      "size": 9409,
+      "sha256": "f6069d9f5b69e367055c5e4b6710a5987ca04baebdfd03c150fa11c9984a30ff"
+    },
+    {
+      "path": "deep_learning/planner/src/task_decomposer/downstream_classification_evidence.py",
+      "size": 2643,
+      "sha256": "66093a4906f37f0980ff45108c632c5bf575ee5ae4070a6c2f0486484d491ede"
+    },
+    {
+      "path": "deep_learning/planner/src/task_decomposer/ml_splitter.py",
+      "size": 6634,
+      "sha256": "c884b5fc24267c52e324657e1702245b90be08d02523dc013ea5e00d4c1cf58a"
+    },
+    {
+      "path": "deep_learning/planner/src/task_decomposer/research_backends.py",
+      "size": 13488,
+      "sha256": "d15ff87199dbc40fe73821872870c1ac330c860a1407ad0e5d448a9244d189fd"
+    },
+    {
+      "path": "deep_learning/planner/src/task_decomposer/schema.py",
+      "size": 1276,
+      "sha256": "8ce320576e1a6a9dc18640c2e41bacaf36a7d304929ede97e27959cc298788d3"
+    },
+    {
+      "path": "deep_learning/planner/src/task_decomposer/splitter.py",
+      "size": 6405,
+      "sha256": "86c8a4358ba6fdf6fc87cc410a474ce0aad26cce4eff02efff84a149f4735906"
+    },
+    {
+      "path": "deep_learning/planner/src/task_decomposer/structural_features.py",
+      "size": 934,
+      "sha256": "b794bddc623b22bddaf3488958a2c0806220917a595f7cec206382ed736a05dd"
+    },
+    {
+      "path": "deep_learning/planner/src/task_decomposer/validator.py",
+      "size": 14477,
+      "sha256": "44e6a13390aff41918f296bc00d11d994f063b44a6b857c6f082c0e497d29cca"
+    },
+    {
+      "path": "deep_learning/reference_backend/__init__.py",
+      "size": 63,
+      "sha256": "4cf41e6b769bfe258709e92da7d7bc89e98420ada1592430204a0b0d5f704dcf"
+    },
+    {
+      "path": "deep_learning/reference_backend/src/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "deep_learning/reference_backend/src/contracts.py",
+      "size": 9423,
+      "sha256": "a2b67b5edce1daf750ccf10055369e9cab7261055daa988484b2a01bd2f9c149"
+    },
+    {
+      "path": "deep_learning/reference_backend/src/materials.py",
+      "size": 46039,
+      "sha256": "01112950c499dd88b2f9bdd01019cdf894979c8ec3fede5617f44c86c91f925b"
+    },
+    {
+      "path": "deep_learning/requirements-training.txt",
+      "size": 337,
+      "sha256": "9fb449e32b0995fd7939d17ab3f19f472f03aae2a580252fd15e5b1fea72705d"
+    },
+    {
+      "path": "deep_learning/scripts/download_encoder.py",
+      "size": 2461,
+      "sha256": "a0e31046b633b805db0e744bb56af72688907d0747284b6ddc1a9c74a12fb071"
+    },
+    {
+      "path": "deep_learning/scripts/download_qwen_tokenizer.py",
+      "size": 1437,
+      "sha256": "2cd4dc37a587dd987a3bef16bb38606f0cc4ba9cd1d864470330f553f9c5c2af"
+    },
+    {
+      "path": "deep_learning/scripts/export_prompts.py",
+      "size": 8653,
+      "sha256": "f0a3e3d64e7989fa95b008155d6172b08063f256d1f15828b16e8c08d8fb5ae5"
+    },
+    {
+      "path": "deep_learning/scripts/extract_materials.py",
+      "size": 1250,
+      "sha256": "0e0764a384d8117d61a13b9f96a084f21fb0c76630cc7d8d721f101502c955b1"
+    },
+    {
+      "path": "deep_learning/service.py",
+      "size": 9404,
+      "sha256": "2740e9360547324eeb8d6d24b789ecf9200c1cf05fcf94374fe8b38404843e51"
+    },
+    {
+      "path": "docs/data-and-models.md",
+      "size": 23844,
+      "sha256": "ee4a58d1c4d8fdd17e368ad2652e6ef68184ed157dddb6d237c9496f666c3317"
+    },
+    {
+      "path": "frontend/.gitignore",
+      "size": 54,
+      "sha256": "3ab88713197ec5a7cdb9c56ee47ff7b6f819ccafad6b4b2758f60723f6a0f8ce"
+    },
+    {
+      "path": "frontend/assets/smartspace-mark.png",
+      "size": 61865,
+      "sha256": "322330b15f055f5155965b8a5f68457664b5035866801a83bc3036c366befcec"
+    },
+    {
+      "path": "frontend/assets/smartspace-wordmark.png",
+      "size": 101107,
+      "sha256": "8d45face2d672fe3b97cd12ef0ab89a2769bec4c9f98f75ad6b72d1d7742cc06"
+    },
+    {
+      "path": "frontend/css/base.css",
+      "size": 1998,
+      "sha256": "094f7ac1bc51e3321d3f97ee35d9d3ea8df21912ca321bb8c158034432853e18"
+    },
+    {
+      "path": "frontend/css/chat.css",
+      "size": 36946,
+      "sha256": "7c991e7bc30278be56fae1747083abea69172e027b4ac9b794a6c92c11a892e2"
+    },
+    {
+      "path": "frontend/css/components.css",
+      "size": 3433,
+      "sha256": "141afb5c9358478f8ae7a96b5e9ea43b04344e6e52b655824a04c007e282d152"
+    },
+    {
+      "path": "frontend/css/layout.css",
+      "size": 4999,
+      "sha256": "78b5640b66f65a0021d18b0f3768476d417e007e35eb7d7a2b404cb08d5535b2"
+    },
+    {
+      "path": "frontend/css/pipeline.css",
+      "size": 10281,
+      "sha256": "2731a4861f872c56a49843cccf501bfb63ea323fcfd4b903cbf0acdb1ef726d8"
+    },
+    {
+      "path": "frontend/css/reports.css",
+      "size": 12858,
+      "sha256": "480051d3d1afc352bf19f014c116caefb3ac644b34c30a8e420bf791ee920a87"
+    },
+    {
+      "path": "frontend/css/responsive.css",
+      "size": 3151,
+      "sha256": "6f5613d73243b314df04199e1c16d3108be76a051dbfd84568b2c97ecec156e8"
+    },
+    {
+      "path": "frontend/css/tokens.css",
+      "size": 1164,
+      "sha256": "778ed8a3bba087b1c688e0fa4af0481ba81b64d6c0ea31ca3161d80969fc4caf"
+    },
+    {
+      "path": "frontend/demo.html",
+      "size": 479,
+      "sha256": "a2dd9cafea5a3b13f19b7c1e40cfaad856946d56ca5ba8c18dc51f45bd908179"
+    },
+    {
+      "path": "frontend/index.html",
+      "size": 1189,
+      "sha256": "0a485dd12ebaa66cfc94782f35b48f58abc7cd5f80a54d00d1dd546791c33bb5"
+    },
+    {
+      "path": "frontend/js/app.js",
+      "size": 681,
+      "sha256": "5c8a1662157ca8c387e0b0abd7739c9738dfeb1a98a724e4e5df184cd96094f9"
+    },
+    {
+      "path": "frontend/js/components/reference-forecast.js",
+      "size": 12472,
+      "sha256": "c768fb0a17159262821d841c55f579bbe0018d8f8e29d1cfdd6f23f7b9bcb5b3"
+    },
+    {
+      "path": "frontend/js/components/report-actions.js",
+      "size": 1418,
+      "sha256": "929fc48bedccad5c1d15056b9158490d79ce5aa88d2df8b2dc8c1a3c28eb9490"
+    },
+    {
+      "path": "frontend/js/components/route-workbench.js",
+      "size": 20337,
+      "sha256": "3d6ec528e746582634fb3c5796d60ac4645c31042ede3e1bc6df69a088825842"
+    },
+    {
+      "path": "frontend/js/components/shell.js",
+      "size": 5818,
+      "sha256": "b6dad73c9a2641f6857390c36252e47beb1372f87ce490927e8b30ca7414a8b8"
+    },
+    {
+      "path": "frontend/js/config.js",
+      "size": 808,
+      "sha256": "6bc5f3aa6db822b36f8de8839fde23fadeff143ccdaedbed33ca466be5df8aac"
+    },
+    {
+      "path": "frontend/js/core/cost-display.js",
+      "size": 1479,
+      "sha256": "7b0b6c881f97bdc3f36efddd2bc343a9c240b67d5f356f6e55835c40a11af411"
+    },
+    {
+      "path": "frontend/js/core/dag.js",
+      "size": 11187,
+      "sha256": "e75d4f85eb073589996b4b0fac9685ba9a011548f382cc46b926547007c0a2fb"
+    },
+    {
+      "path": "frontend/js/core/execution-view.js",
+      "size": 6600,
+      "sha256": "cda4eb67e46ccdab52f5654b3c071a2ae58338b0c5cb97cae0649f0e3423c0f2"
+    },
+    {
+      "path": "frontend/js/core/formal-routes.js",
+      "size": 35685,
+      "sha256": "531718e07b1a5ad0a337f762f2237c1aed9eedeee55cdbb062a6e7cadf1c073b"
+    },
+    {
+      "path": "frontend/js/core/i18n.js",
+      "size": 19827,
+      "sha256": "b013c8965d42b55ff93800a277e56249fefb8feff8e9af66dbd4a7f34c76bca9"
+    },
+    {
+      "path": "frontend/js/core/icons.js",
+      "size": 1972,
+      "sha256": "8738d4b0136aa1ba4e672c557f6282cb76185e3aaa027db956237a6cf8f2eeb4"
+    },
+    {
+      "path": "frontend/js/core/markdown.js",
+      "size": 431,
+      "sha256": "22e1569487b63b775e4e26263c9405783a9b6285a901d0f6611758dd0c205959"
+    },
+    {
+      "path": "frontend/js/core/material-display.js",
+      "size": 724,
+      "sha256": "6209ff120c68425425e373de072f0bc837f5b837e413fa33ca51190520f52c35"
+    },
+    {
+      "path": "frontend/js/core/material-provenance.js",
+      "size": 1355,
+      "sha256": "8fdd943bbe6191cd450005527e8fa4d34653210785715bc8e64eee6c4ea8bafc"
+    },
+    {
+      "path": "frontend/js/core/reference-quotes.js",
+      "size": 5956,
+      "sha256": "ee389e9ab8c19cd869f31d83b575bc6374f51f61bd72097449d306184c327843"
+    },
+    {
+      "path": "frontend/js/core/report-availability.js",
+      "size": 1585,
+      "sha256": "921d8a05e65c20f98f469a2c958dc1549e0fa0cbe3e41690cd80f151d728058d"
+    },
+    {
+      "path": "frontend/js/core/report-navigation.js",
+      "size": 557,
+      "sha256": "a636c107fc9a620b5b17f03189f9fe94edebf5e52056dff21918bb02c8b088fe"
+    },
+    {
+      "path": "frontend/js/core/route-choice.js",
+      "size": 3484,
+      "sha256": "46e26116be184c878e1b68c9be5f0f98d98742f5fdf76f24ce9f6bb5b2e4e819"
+    },
+    {
+      "path": "frontend/js/core/store.js",
+      "size": 13400,
+      "sha256": "fbc09a062d25f2ae63a6fc64d337262f6eb1cd0aa11efe52e5851cd9110cfdb4"
+    },
+    {
+      "path": "frontend/js/core/ui-language-catalog.js",
+      "size": 74087,
+      "sha256": "12c6b95aa4c8f4f887f106bf9a89666c3f5cfc3e5b24be8a6273a69887076b66"
+    },
+    {
+      "path": "frontend/js/core/utils.js",
+      "size": 2178,
+      "sha256": "02c11524bb01944d47c21724dacc8e32104649fde926033b34359dec8fa6397a"
+    },
+    {
+      "path": "frontend/js/core/workflow-recovery.js",
+      "size": 8895,
+      "sha256": "91d71c02b3577b444d8b1fdf85f0f4f31054b030257464b970c1ed54b112fdb4"
+    },
+    {
+      "path": "frontend/js/core/workflow-validation.js",
+      "size": 6414,
+      "sha256": "73ba56e6d7f4a489a991b959d01c0b0e4c737b4ff92c53d3f90069086f45cd11"
+    },
+    {
+      "path": "frontend/js/data/fixtures.js",
+      "size": 4772,
+      "sha256": "779543a6e962eed08d428faf67d8842c6381a2c1f9858336aad304685090e2a1"
+    },
+    {
+      "path": "frontend/js/pages/chat-page.js",
+      "size": 34255,
+      "sha256": "1f3aa9aba51f02cb9ee2c9942d0f3ae6dc45a70aba60d7de9f661656895f5765"
+    },
+    {
+      "path": "frontend/js/pages/demo-page.js",
+      "size": 3086,
+      "sha256": "13266e8ea28972b56b57ec5eae4e866cea9bab4b9c14552c72f5febcf7a737df"
+    },
+    {
+      "path": "frontend/js/pages/pipeline-page.js",
+      "size": 8672,
+      "sha256": "3a96170cff56b8843b9f335b1ef9da106fa4e5469fdb142f3f48ea72489a01f9"
+    },
+    {
+      "path": "frontend/js/pages/real-page.js",
+      "size": 10268,
+      "sha256": "8df88966cdf23cca63a6927714d0625c0cc86302b0f1e8daad9f4f1402537b96"
+    },
+    {
+      "path": "frontend/js/pages/recommendation-page.js",
+      "size": 3446,
+      "sha256": "45bb36c871fe02092e1caabd64e3d9a6179d69ec115448cc768cd0023e4c7124"
+    },
+    {
+      "path": "frontend/js/pages/report-detail-page.js",
+      "size": 32546,
+      "sha256": "f10b079670be0ff69ed91e5131bb6abc88683b94892ed485fff04e08180fcfa1"
+    },
+    {
+      "path": "frontend/js/pages/reports-page.js",
+      "size": 6697,
+      "sha256": "abe87c374cd3f0ca492e61b4d8e7430d6d51ad61cc218e8a0f5b4914448f6ba3"
+    },
+    {
+      "path": "frontend/js/services/candidate-evidence-view.js",
+      "size": 20672,
+      "sha256": "da4c2eb7c7ba9b10ea474a09ccc36ffdff1c462ac8349f9ea8c8011191d0f0c1"
+    },
+    {
+      "path": "frontend/js/services/chat-service.js",
+      "size": 3326,
+      "sha256": "4e67096cce704e5b7f79e088865fb9d0c1c1f265df27dfa8767608b9be2c6231"
+    },
+    {
+      "path": "frontend/js/services/conversation-report.js",
+      "size": 3771,
+      "sha256": "b051045756e00b9529f6af36756b500d6ab5458dcb0620ac2b4ff8c894826d1f"
+    },
+    {
+      "path": "frontend/js/services/dl-prediction-service.js",
+      "size": 1826,
+      "sha256": "9db774dbb72cfe1ed85425ed07b656c78e49fbdfa2c900f3b3351b0000b7239c"
+    },
+    {
+      "path": "frontend/js/services/download.js",
+      "size": 542,
+      "sha256": "b510bda954f261ceb7ee24147f541cbadf655d99f81dbdbe91fd03f52497a36b"
+    },
+    {
+      "path": "frontend/js/services/evidence-summary.js",
+      "size": 2619,
+      "sha256": "707cd07cff715da16148ea4845b39cf37034be64966f4aa0ab58691259b112e1"
+    },
+    {
+      "path": "frontend/js/services/execution-service.js",
+      "size": 1263,
+      "sha256": "9c57627d56db42bba0efd26b9d11894964d2013b01fbae8d025d97318f7282d6"
+    },
+    {
+      "path": "frontend/js/services/formal-integration-service.js",
+      "size": 2300,
+      "sha256": "1f2dab1dc2da67f0bd1c24431fd27c8b0d628c114a48d11f48a180b913673aa8"
+    },
+    {
+      "path": "frontend/js/services/markdown-export.js",
+      "size": 31332,
+      "sha256": "c83393a65a461a6230c3befbf55606b5c7829f03e70c94c4f1477b8cd4185dc9"
+    },
+    {
+      "path": "frontend/js/services/material-service.js",
+      "size": 2692,
+      "sha256": "257dc6a3a9611ffca19647ec1f54a22bd554721acfab5db8242e96bd0bbed32d"
+    },
+    {
+      "path": "frontend/js/services/ml-plan-service.js",
+      "size": 2982,
+      "sha256": "f11fb3ecc6a98aabbddcd142f98b0481be4a27e387a8d837d8ff138eec685ea1"
+    },
+    {
+      "path": "frontend/js/services/pdf-export.js",
+      "size": 21009,
+      "sha256": "4eb863e68c6f4f33628ee4bccbb8305d9180f2975f8870c1a8263534eff53639"
+    },
+    {
+      "path": "frontend/js/services/report-language.js",
+      "size": 7425,
+      "sha256": "d5922997e04dc0ff428f4fd320edd7f249da2ee09adca3bb1ab48b2afceca318"
+    },
+    {
+      "path": "frontend/js/services/report-service.js",
+      "size": 7179,
+      "sha256": "62774c9a6f58fb0124572b464ee710ad31df75ea7da1671d4097a8a0466a5495"
+    },
+    {
+      "path": "frontend/js/services/smarttoken-report.js",
+      "size": 26023,
+      "sha256": "a72df7915a2e378b2915a2cca9d596646f6447b0bb1cccd8daa692f458cfd0f8"
+    },
+    {
+      "path": "frontend/package.json",
+      "size": 284,
+      "sha256": "ee3b1c8d6850e573e72d9e2b7143c5ebf6d918be16394669f34ce6a1cdeb04bb"
+    },
+    {
+      "path": "frontend/pipeline.html",
+      "size": 394,
+      "sha256": "93e71bd672accd5c66c18dd3cdc872c31c88aa243606b9ef4167047a5ff6578d"
+    },
+    {
+      "path": "frontend/real.html",
+      "size": 394,
+      "sha256": "93e71bd672accd5c66c18dd3cdc872c31c88aa243606b9ef4167047a5ff6578d"
+    },
+    {
+      "path": "frontend/recommendations.html",
+      "size": 921,
+      "sha256": "da42502fe42dc490d94349da3e0d75773cd9d530ba4b7ab26ea68ea49b9a0c74"
+    },
+    {
+      "path": "frontend/report.html",
+      "size": 1187,
+      "sha256": "7f4a012267343e1ffd43beefed5623be5a496db47b7bbd524ca3129e7ab661a9"
+    },
+    {
+      "path": "frontend/reports.html",
+      "size": 1191,
+      "sha256": "46799f4146fc8506c3e08274e8be62b69a62e4f41a9f04e45beee165aa8d0d71"
+    },
+    {
+      "path": "frontend/samples/execution_status.frontend_example.json",
+      "size": 562,
+      "sha256": "ed65fc43bd9a9c507498e21de1cefd460e691fc2a607b47f0e56b17fb58ad75b"
+    },
+    {
+      "path": "frontend/samples/task_plans.json",
+      "size": 1112,
+      "sha256": "9aa89ca6551949215f9068b0ddf911929e0df0932f6b597aca28bf4a10520d5d"
+    },
+    {
+      "path": "frontend/samples/token_predictions.frontend_example.json",
+      "size": 1137,
+      "sha256": "80eaadb694b448d710b40cf98c7abbcd938753939428fe95d32062382ce31553"
+    },
+    {
+      "path": "machine_learning/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "machine_learning/configs/best_per_dimension_selection_v1.json",
+      "size": 4315,
+      "sha256": "45962a0a205adca549b0ffdd176354d1bcd28896388b899634a166214bfd0777"
+    },
+    {
+      "path": "machine_learning/data/datasets/v051_320/frozen_four_backend_eval_PRE_SPM_FIX/metrics_validation.json",
+      "size": 113279,
+      "sha256": "700a7bc23ac75cee321594e9cbd44bb339c1b0b5ffb1cca111631fcab8280da7"
+    },
+    {
+      "path": "machine_learning/data/models/task_classifier/sentence_transformer_active_learning_targeted_v1/embedding_model/1_Pooling/config.json",
+      "size": 94,
+      "sha256": "bb80272f7adad76ce93073c25e18113ee66be1e91f60bcdd72aa41d05b28247e"
+    },
+    {
+      "path": "machine_learning/data/models/task_classifier/sentence_transformer_active_learning_targeted_v1/embedding_model/2_Normalize/config.json",
+      "size": 100,
+      "sha256": "46465f75bf7d0b90617a5f2cf64e9489d7da46d492a33a19340821899f004881"
+    },
+    {
+      "path": "machine_learning/data/models/task_classifier/sentence_transformer_active_learning_targeted_v1/embedding_model/config.json",
+      "size": 787,
+      "sha256": "c86079de60cbef700ec61faa66da1a27599df84a7bced4d5d98ebe1fff7fe986"
+    },
+    {
+      "path": "machine_learning/data/models/task_classifier/sentence_transformer_active_learning_targeted_v1/embedding_model/config_sentence_transformers.json",
+      "size": 295,
+      "sha256": "61d5ee0b071da882796a3c59580a3705e1892f8ab7333dcd1a033019c1a67977"
+    },
+    {
+      "path": "machine_learning/data/models/task_classifier/sentence_transformer_active_learning_targeted_v1/embedding_model/model.safetensors",
+      "size": 470637416,
+      "sha256": "7a77d5da5ee721c7c740e4082447d3026b6521d3eac5edb93edb6aa88f03b7d7"
+    },
+    {
+      "path": "machine_learning/data/models/task_classifier/sentence_transformer_active_learning_targeted_v1/embedding_model/modules.json",
+      "size": 432,
+      "sha256": "5861cc45c276c15a212ad0a21a5a8664bb8ee0f70b1857d92a7f3e94df0f5d0e"
+    },
+    {
+      "path": "machine_learning/data/models/task_classifier/sentence_transformer_active_learning_targeted_v1/embedding_model/sentence_bert_config.json",
+      "size": 250,
+      "sha256": "5fee3fcdc4a727fad422f0fed0c867b0921eefa9051de221521956ed42eb4c19"
+    },
+    {
+      "path": "machine_learning/data/models/task_classifier/sentence_transformer_active_learning_targeted_v1/embedding_model/tokenizer.json",
+      "size": 17082735,
+      "sha256": "6040ba36e3e2f7b2fa6ae076b69d024a08666bea4c345105a32e542900fcc7e7"
+    },
+    {
+      "path": "machine_learning/data/models/task_classifier/sentence_transformer_active_learning_targeted_v1/embedding_model/tokenizer_config.json",
+      "size": 425,
+      "sha256": "13d6f251e75c2dee803766afb09b03e9a1e5584a45499b042b59de1c82182256"
+    },
+    {
+      "path": "machine_learning/experiments/best8_v14_v5/exp0102_champion_registry.json",
+      "size": 8775,
+      "sha256": "59df5781937a96578b3565831b7e3e49ce2caf2c1875f7be44c09e1e32fc7608"
+    },
+    {
+      "path": "machine_learning/experiments/best8_v14_v5/research_head_bank_RESEARCH_ONLY.joblib",
+      "size": 1477838,
+      "sha256": "fd6fd5fb5299a1e2610747512cc8846dba09da7d74239501fddc4260dd69f7cf"
+    },
+    {
+      "path": "machine_learning/experiments/best8_v14_v5/tokenizer_from_json_research.model",
+      "size": 5568991,
+      "sha256": "9104bbc7a7761d39b75d18f646ed28359e94d5fa1513000659e874bbb2d79c92"
+    },
+    {
+      "path": "machine_learning/experiments/best8_v14_v5/v5_model_bundle.joblib",
+      "size": 29402,
+      "sha256": "e044c01f98a796ea6a1c0fee3f0ddfdacc57ebd336b4d90b8526a143129b23e7"
+    },
+    {
+      "path": "machine_learning/experiments/shadow_candidates_v3/candidate_b_e5_char_tfidf.joblib",
+      "size": 1372937,
+      "sha256": "72cb3104ecc16d1c51fe7838469d2eefd97fdcf004eeb66eb4ec5af0ce57ec8c"
+    },
+    {
+      "path": "machine_learning/experiments/shadow_candidates_v3/candidate_c_selective_ab.joblib",
+      "size": 761075,
+      "sha256": "ad75434baac6922657bbf58f3c0a495e88d2b7e1042dc79e6d26faee675d4733"
+    },
+    {
+      "path": "machine_learning/integration/__init__.py",
+      "size": 86,
+      "sha256": "12bb7d948a67ed13ab65c336a923ebbe9af00001cb47046989845007c5d50425"
+    },
+    {
+      "path": "machine_learning/integration/bridge.py",
+      "size": 9862,
+      "sha256": "86f0126dd38985c49b35816236c1589cd6d299ac24494a62ff18e2deba1162a5"
+    },
+    {
+      "path": "machine_learning/integration/llc_interfaces.py",
+      "size": 1864,
+      "sha256": "7b39a39b705ac9c68a2410d8db9b1ded43d51c2a742dd4855598e5eaad0ae465"
+    },
+    {
+      "path": "machine_learning/integration/ml_api.py",
+      "size": 2780,
+      "sha256": "0ef67c8bc725d8b1f6db8d6e0fdd5159387b574113c06080f3bb8c1b1e3f0e7e"
+    },
+    {
+      "path": "machine_learning/integration/service_factory.py",
+      "size": 1849,
+      "sha256": "14ac1da7db7622c6ff5558b540b74b82c731978a327eb6498cb199a6f1c4d6c7"
+    },
+    {
+      "path": "machine_learning/models/v5/model_bundle.joblib",
+      "size": 29402,
+      "sha256": "e044c01f98a796ea6a1c0fee3f0ddfdacc57ebd336b4d90b8526a143129b23e7"
+    },
+    {
+      "path": "machine_learning/scripts/serve.py",
+      "size": 18694,
+      "sha256": "cacbc8324c08af39767f0d8f6e96a556ff997eb57e9b38231da34fc9d3e46e11"
+    },
+    {
+      "path": "machine_learning/src/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/__init__.py",
+      "size": 407,
+      "sha256": "6eab4f5a8abd9af5e24228a619a2f4c97e15127c36038df8314311b4b8771a9c"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/adapter.py",
+      "size": 8325,
+      "sha256": "4c5b299a7884d32e679ab162560ddec3bf6bdb457a791e9f362e675cd5e8d378"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/classifier.py",
+      "size": 6392,
+      "sha256": "1c3cb14b2d17ae069238271ae176a9410a98329e0432c4be9a734544b05f1007"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/dag_builder.py",
+      "size": 1212,
+      "sha256": "b1d9176fba042ab6ebc6c57f6ce5fb8951d8f5ce5cf158fa85b2a28d9d968387"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/decomposer.py",
+      "size": 16034,
+      "sha256": "52b2aff9bbe764b1dd5ad1b0293723ae834334dbf4e14f8441928017075eb74d"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/demo_classifier.py",
+      "size": 1534,
+      "sha256": "8f6db8dd26ee5779ffe644e0937c524d1a35c9e2db7f11e8beef9cd01a28ffd4"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/downstream_classification_evidence.py",
+      "size": 2721,
+      "sha256": "ab2340481a9577f3eb6d1ff368c7edf13f37fed1f8218e3c19901d79f841abb9"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/head_selector.py",
+      "size": 3880,
+      "sha256": "bed432cfe91fe57d6dac698a0ae0db58b11599e0c19013fd888ae180b6f04392"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/learned_decomposition.py",
+      "size": 31238,
+      "sha256": "550ff78d06c6dc86e0e4e1475f012968f4d16ae2f1b7fb7a175efd9d152d4825"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/material_context.py",
+      "size": 2822,
+      "sha256": "2ebce280c9b909b7a83d8e1f4f46868da89c772ba2535d2e88b54ffaa87c35e6"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/ml_splitter.py",
+      "size": 9592,
+      "sha256": "78fe26a00a0e2dcc2bae055de299d44cb8d29687b3d36f9b7580764c4ab8e6ba"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/reasoning_policy.py",
+      "size": 3380,
+      "sha256": "61cc19a64e05f8601b39f2d5bf19e69e55415fd532822914ece18ae44bcf9b4d"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/research_backends.py",
+      "size": 21632,
+      "sha256": "5b6d05dc7f78263aafdb584f36d65d455846011212e343694b653551b83bf128"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/schema.py",
+      "size": 1325,
+      "sha256": "a91f79c2e2da6256a73a0445d254b2225d232ad5b5743e8bee83a3c7ff970a38"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/splitter.py",
+      "size": 5388,
+      "sha256": "8d6d11a60814d9f95c4b93e8d1cb1d51242376c7e35f66d4a97068f964320529"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/structural_features.py",
+      "size": 966,
+      "sha256": "c8997d75a8e04be622b7a2323e29bcffd62962ab82b76005f14353535fbaacdf"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/v051_annotation_pipeline.py",
+      "size": 17435,
+      "sha256": "68e45d1b7d332551dd316ae285a251d95155a30f821ddb3f11cc5a713b2ef82d"
+    },
+    {
+      "path": "machine_learning/src/task_decomposer/validator.py",
+      "size": 14902,
+      "sha256": "db3968ee64184da059cd939a8599ea41562a7df5f5c41b9887264caa303c046e"
+    },
+    {
+      "path": "model_evaluation/__init__.py",
+      "size": 84,
+      "sha256": "3a10a22de40d49de0e86cbc18800450bd8833b512541bc4a34380b1df51ca772"
+    },
+    {
+      "path": "model_evaluation/build_dataset_quality.py",
+      "size": 9294,
+      "sha256": "e8fc5c5fc8ca9b40f458968a056bd85ab78e7dce78deb9c2dfd4138b3a6e1448"
+    },
+    {
+      "path": "model_evaluation/build_real_catalog.py",
+      "size": 7457,
+      "sha256": "e00b1e646e3ea680b7c7072eb3cf2f9720d46debef56af5cfaaac1d2a3be6a3f"
+    },
+    {
+      "path": "model_evaluation/configs/current_theoretical_fixture_lock.json",
+      "size": 837,
+      "sha256": "575e5ea7649a9e5d69cee4f16ccae331cf1c1342a387645749e29848d0f068d0"
+    },
+    {
+      "path": "model_evaluation/configs/eight_dimension_evaluation_protocol.json",
+      "size": 3819,
+      "sha256": "52b91622f0e372ff84088c17bdbafdc623736c906d876f0d0da0e849e1e0e1b0"
+    },
+    {
+      "path": "model_evaluation/configs/epoch_ai_evidence_policy.json",
+      "size": 289,
+      "sha256": "b51be503bdbef700b36ba691be63ebee5895167d6d1611ff47ba937570b5fc51"
+    },
+    {
+      "path": "model_evaluation/configs/independent_evidence_policy.json",
+      "size": 295,
+      "sha256": "d402bca228862d53450f873fa63c54764cddb73abe8dfa1989f73635d31fa26c"
+    },
+    {
+      "path": "model_evaluation/configs/model_sources.json",
+      "size": 26626,
+      "sha256": "092f5fb0c2ee128971637d28c17d476adf43b160dd576f12cd0bc3cc9c713f13"
+    },
+    {
+      "path": "model_evaluation/configs/models.json",
+      "size": 4800,
+      "sha256": "681f5cb0c88d57a1c5501ba562846ccb2c464545f31c89c7ae47a3f4ad1a6002"
+    },
+    {
+      "path": "model_evaluation/configs/quality_policy.json",
+      "size": 1057,
+      "sha256": "7cb413f3536a2749bb469b8e5a08fa7502344d76afe80ce32ef396f3320fb4e2"
+    },
+    {
+      "path": "model_evaluation/data/catalog/epoch_ai_exact_version_2026_11_23.json",
+      "size": 5803,
+      "sha256": "5fb58353e1005f6f0d62b89dbe66306475fb2c79409c05b748a254d7e446d825"
+    },
+    {
+      "path": "model_evaluation/data/catalog/historical50_web_evidence.json",
+      "size": 234313,
+      "sha256": "20f253c121bbe3c551993773ff4b08baa5f0d6602cc04392b23588ecc037f69b"
+    },
+    {
+      "path": "model_evaluation/data/catalog/livebench_v1_2026_06_25.json",
+      "size": 4670,
+      "sha256": "00b6d53157ff2a20ef7db626a435fb06994abc7e4bb1cbdab78b6debbd682bde"
+    },
+    {
+      "path": "model_evaluation/data/catalog/lmspeed.snapshot.json",
+      "size": 5684,
+      "sha256": "ef9e4f56da71d0e0c97d426187bfbb477543e2663d34056343fb8feb9855981f"
+    },
+    {
+      "path": "model_evaluation/data/catalog/official_eight_dimension_evidence.json",
+      "size": 33448,
+      "sha256": "11422a0a4cefae4193a5ea2b595361bfb3ff681b9b696f7c2a85d02fd3fcae13"
+    },
+    {
+      "path": "model_evaluation/refresh_catalog_sources.py",
+      "size": 1583,
+      "sha256": "4e9cd4d2af1e11072b97a86cb6a7d1f1ffbcc44246bea48add5dbf6c2324ae78"
+    },
+    {
+      "path": "model_evaluation/src/model_catalog/catalog.py",
+      "size": 3399,
+      "sha256": "67f9f9cac873b247755a8b447cf19f1b2c0edd5eb3405ca1e4bfb4cb6a8a23ec"
+    },
+    {
+      "path": "model_evaluation/src/model_catalog/coverage_audit.py",
+      "size": 8457,
+      "sha256": "b6173b3d294cbfd97cbcddfe042329722ad875d4f13376dd10ea69c6f1ea0611"
+    },
+    {
+      "path": "model_evaluation/src/model_catalog/epoch_ai_scorecard.py",
+      "size": 3591,
+      "sha256": "2447a74eea57120670a793b393908de6cb1c2c736d1bc8c853a33a057cb7f3d9"
+    },
+    {
+      "path": "model_evaluation/src/model_catalog/independent_evidence.py",
+      "size": 3414,
+      "sha256": "99163d1cba2fffbbcf5f8c2b68ade6e5e429c589373642f6f84f1990e64ff1cf"
+    },
+    {
+      "path": "model_evaluation/src/model_catalog/lmspeed.py",
+      "size": 3472,
+      "sha256": "4e73e206b8e6c12979ed9ad35f0d0e2ce82f6fc9adc21918ebee2ddec6919bdc"
+    },
+    {
+      "path": "model_evaluation/src/model_catalog/official_evidence.py",
+      "size": 5111,
+      "sha256": "2eadd5897e94c003abd024cc8d37ca15ed5c2f9fe116fb79c6b6e4f298a55492"
+    },
+    {
+      "path": "model_evaluation/src/model_catalog/planning_catalog.py",
+      "size": 12388,
+      "sha256": "53ae731a3b626ed80598fa105b0b4c2ca9e56340b4c47e93a8d706cc62d4678a"
+    },
+    {
+      "path": "model_evaluation/src/model_catalog/real_catalog.py",
+      "size": 9777,
+      "sha256": "65aa654d6c99163fc8eef9acbe15928393e3cbbe633c8b4f3b003959ee123234"
+    },
+    {
+      "path": "model_evaluation/src/optimizer/constraints.py",
+      "size": 1342,
+      "sha256": "22243f94fdaf80eb3809677f42bbed24c46cf4ac95ac8126164e621a46b922d7"
+    },
+    {
+      "path": "model_evaluation/src/plan_validation.py",
+      "size": 1219,
+      "sha256": "a9f43752057b95cebddb9e9a1ec70cc92fdce7675243ce960e1a6d22a1a7da54"
+    },
+    {
+      "path": "model_evaluation/src/task_decomposer/evaluate_baselines.py",
+      "size": 5525,
+      "sha256": "f711d2fa9e0b113bace85152d5db02faf7630b6039ad0bee03c59de15e249d29"
+    },
+    {
+      "path": "model_evaluation/src/task_decomposer/ml_baselines.py",
+      "size": 9811,
+      "sha256": "a7764a6b579983ae5c813e06775b2c6f4f2d9bc5ec408128174a68a08de3aa4b"
+    },
+    {
+      "path": "optimization/__init__.py",
+      "size": 64,
+      "sha256": "c10855aa4c2900e27a564ae8a6d7ae461546efa04ed7a5333472592ba007fdb0"
+    },
+    {
+      "path": "optimization/app/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "optimization/app/api.py",
+      "size": 5413,
+      "sha256": "14f8a40b34802a6299f6740445d05093111dc355cc66c6a7da015ad7d41db816"
+    },
+    {
+      "path": "optimization/app/mock_api.py",
+      "size": 460,
+      "sha256": "dd5a9039a76b23905dc656936d75e41c949a30e1167b92c209e2554411cf224c"
+    },
+    {
+      "path": "optimization/app/runtime_api.py",
+      "size": 1152,
+      "sha256": "8f9293eb204ac718c53517befe39442c4562b0d0baee027f2ac251c2461867c7"
+    },
+    {
+      "path": "optimization/build_historical_registry.py",
+      "size": 1380,
+      "sha256": "d0b9c9084a2622a1bfe412dbfe1595590efcfbabbe03e0668eb77c3b2ab0d8d2"
+    },
+    {
+      "path": "optimization/build_offline.py",
+      "size": 11516,
+      "sha256": "1aa5d2558a266f2cfc07b1d920e06c84606c2f2e23991c6f939d7ab4be979ac1"
+    },
+    {
+      "path": "optimization/course_factory.py",
+      "size": 6973,
+      "sha256": "5bee0ff9c66089f81a3f9e2a14afd36cede3a23250de6da9d7f8ccfbdde88330"
+    },
+    {
+      "path": "optimization/data/offline/bundle.json",
+      "size": 100055,
+      "sha256": "d37e5117a11b9f429f5804be3858655d0deddac3b0d053f6833ec955831e039b"
+    },
+    {
+      "path": "optimization/demo.py",
+      "size": 964,
+      "sha256": "0ff13f898f8418bb2863b2c1211f00f7da350ff7dd42671c56c647d3ef0665ca"
+    },
+    {
+      "path": "optimization/export_frontend.py",
+      "size": 4677,
+      "sha256": "191c5b32771eae88906bd4d4bef3cbf7dc91970f0e530d763ff61a8b42051a92"
+    },
+    {
+      "path": "optimization/fixtures/01_run_request.json",
+      "size": 397,
+      "sha256": "551cfee36bbd60bb933c5f88b931501b250e2f234fa433085d9e66db29305af7"
+    },
+    {
+      "path": "optimization/fixtures/02_task_plan_LY.json",
+      "size": 1393,
+      "sha256": "eb135e4b38a616f6f8506c99caef23914ef47b0a72ef68372853a1fb7c229eb7"
+    },
+    {
+      "path": "optimization/fixtures/03_models_YJR.json",
+      "size": 884,
+      "sha256": "3f0de90a622533d635d9ca006f6e9a5599a33c2ef8ba700f25821c9dfb7b3956"
+    },
+    {
+      "path": "optimization/fixtures/04_candidate_matrix_YJR.json",
+      "size": 289,
+      "sha256": "fba6a85763d2de824400f05db0bd43c0a3b6c4b46928a68433759c5183b312a4"
+    },
+    {
+      "path": "optimization/fixtures/05_prediction_matrix_LLC.json",
+      "size": 835,
+      "sha256": "51cb0d056d48caa1aa5a7f9ef336e8022f49f7feb559f5123c0bf43e4bca44b0"
+    },
+    {
+      "path": "optimization/fixtures/06_call_llm_input_SYH.json",
+      "size": 310,
+      "sha256": "68474308f92a4143fd75572923db57c1757a628ef153cfde9b10f3f6c87a06b6"
+    },
+    {
+      "path": "optimization/fixtures/07_llm_call_result_success_LLC.json",
+      "size": 313,
+      "sha256": "ef8f5f7fc454a84567166fdbddf46db6beb327581848047dc709e5a06466b732"
+    },
+    {
+      "path": "optimization/fixtures/08_llm_call_result_failed_LLC.json",
+      "size": 353,
+      "sha256": "96708ba8896c05e7f63aecebda5e59c007f160ccb4015494b6065f642c11aeef"
+    },
+    {
+      "path": "optimization/fixtures/validate_handoff.py",
+      "size": 2954,
+      "sha256": "fd340ed4db2279c86837aae98b868bb2b8e39c9adc0c3de684ddfbda2163bb56"
+    },
+    {
+      "path": "optimization/runs.py",
+      "size": 1714,
+      "sha256": "071520fd3f4011d005426205db453b0ae2e3bdff6570d71f2cd29b9e8e72846a"
+    },
+    {
+      "path": "optimization/server.py",
+      "size": 5852,
+      "sha256": "e5f98a4af515eb2051a2000beac06b94015ea6e570e3d2b4353d2920211d0e8f"
+    },
+    {
+      "path": "optimization/src/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "optimization/src/contracts.py",
+      "size": 9876,
+      "sha256": "aa9fcf36c074bdca7ac33ec40a984f1db662bf925434470b88bcb28da0e7ddd9"
+    },
+    {
+      "path": "optimization/src/course_execution.py",
+      "size": 4457,
+      "sha256": "7f2e9ae5b23016393a5e4cbd39962bd6ab93b293313f1c888afc5a91e6ad7e12"
+    },
+    {
+      "path": "optimization/src/demo_service.py",
+      "size": 11992,
+      "sha256": "d59396bef8427bb5fc62ee09abad37cd718edb7da7b794c58cfb9ee39c977eb3"
+    },
+    {
+      "path": "optimization/src/execution_view.py",
+      "size": 22177,
+      "sha256": "027161351ff0e7921925fad5ecc86a0bc8ebebecdd80acdd4dc679fc458541b0"
+    },
+    {
+      "path": "optimization/src/handoff.py",
+      "size": 5655,
+      "sha256": "5d2e3f4566d294bda45582f9aa3846264ad5bc0999eda486bbc1d6420a360862"
+    },
+    {
+      "path": "optimization/src/historical_registry.py",
+      "size": 21808,
+      "sha256": "9fbef74ea9ec6eb549f8f0159d1f871cca9a68ad3735402901c6fc295aeb25c1"
+    },
+    {
+      "path": "optimization/src/llc_handoff.py",
+      "size": 4224,
+      "sha256": "5df6b73ce32971be02b6f71785e593cc64995082a51bfa2e9118f294b822156f"
+    },
+    {
+      "path": "optimization/src/mocks.py",
+      "size": 2319,
+      "sha256": "0ed37ad8b57c574bdbdcdd48f7521615639f9cd587f7d89411f29fadba71401c"
+    },
+    {
+      "path": "optimization/src/model_dependent_planning.py",
+      "size": 27064,
+      "sha256": "cdd9152b300716768180bc1767df8696e971f9a29f8877dcc2be0e779452a5d5"
+    },
+    {
+      "path": "optimization/src/offline.py",
+      "size": 7663,
+      "sha256": "f8f774abfa28016b1201eb89a38b4a15ae67d732a60410175904ae426df7a278"
+    },
+    {
+      "path": "optimization/src/optimizer/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "optimization/src/optimizer/costs.py",
+      "size": 4354,
+      "sha256": "dcc48d9e1559799bb07a05dd9009e75f1fab7dc323a89290174f0a546b5f2c61"
+    },
+    {
+      "path": "optimization/src/optimizer/dimension_policy.py",
+      "size": 567,
+      "sha256": "e2169fb8c8d3ba4171070aa5800472376b0cb1e62737b36131170993e19be913"
+    },
+    {
+      "path": "optimization/src/optimizer/objectives.py",
+      "size": 1688,
+      "sha256": "53115b6a027d654a1e6e47ab063dcbdd16c08cfbf99851992dd67c95732e6299"
+    },
+    {
+      "path": "optimization/src/optimizer/plan_selector.py",
+      "size": 3183,
+      "sha256": "8549bad2cdad5a89aa50ccf28df62bf6afeacc9739f1e9b6127f10e4e343e3eb"
+    },
+    {
+      "path": "optimization/src/optimizer/routes.py",
+      "size": 10930,
+      "sha256": "c13804b2ef7f38b72da678bb385c2704e739217dfd8fcca32fee855e4f3aeaed"
+    },
+    {
+      "path": "optimization/src/optimizer/selection_policy.py",
+      "size": 977,
+      "sha256": "8e28f0b948797ee15bf9c38ffdfb7be5b0f655fc03d1a8f5beaf7b82ed32c34a"
+    },
+    {
+      "path": "optimization/src/optimizer/solver.py",
+      "size": 14074,
+      "sha256": "d2e9f310055d2e7b4b09b41302ebb418ce3684486ca475d90dbe9232657a7015"
+    },
+    {
+      "path": "optimization/src/planning_allocator.py",
+      "size": 50938,
+      "sha256": "1ddfa2fe937a919b5db8e8f92b5e94ca5815624080edce5c09fa79852aa9836b"
+    },
+    {
+      "path": "optimization/src/planning_policy.py",
+      "size": 4033,
+      "sha256": "4060191c89f2f7a55332ef88c080c0ebb3abb8e7c66bb2e30c4b069fc06de4ee"
+    },
+    {
+      "path": "optimization/src/planning_scores.py",
+      "size": 7651,
+      "sha256": "63329a5053e97b11303860c1003ac632ae919934eaa0ad95473cca4a680af5f7"
+    },
+    {
+      "path": "optimization/src/reconcile.py",
+      "size": 4756,
+      "sha256": "873e8e7c9fab16055df689d1c25664aea0bb5ad804a0a0a15b71701a5a5bfe16"
+    },
+    {
+      "path": "optimization/src/reference_model_pool.py",
+      "size": 10373,
+      "sha256": "39d0fd2ba15c9c55dd898e37c332778ea7b8e14160f6222e714baf149cfeaf4f"
+    },
+    {
+      "path": "optimization/src/reference_quotes.py",
+      "size": 11124,
+      "sha256": "a21d3da2b2cea1cb1d9158f82ad2128786331aa82fb57df53f57522d2a73da63"
+    },
+    {
+      "path": "optimization/src/run_store.py",
+      "size": 4340,
+      "sha256": "3b17bf877e8ef58b70b1b43acd94649d7ac23cac6d9b6185ad852aebeda106f7"
+    },
+    {
+      "path": "optimization/src/semantic_planner.py",
+      "size": 24043,
+      "sha256": "2273eff7ed102a521ad1e371f66ded38c6c2eba590f9feb31a8958486ebe8595"
+    },
+    {
+      "path": "optimization/src/semantic_requirements.py",
+      "size": 7772,
+      "sha256": "ceedfb5afaa958e6df4ded5cc614b6f99709537469a3074f909aebd021923eb6"
+    },
+    {
+      "path": "optimization/src/service.py",
+      "size": 15731,
+      "sha256": "41374d2a17e3d8d5ad111a8002cea99cd086768ed9eee74cbad547a2bc0c638c"
+    },
+    {
+      "path": "optimization/src/subtask_classification.py",
+      "size": 1800,
+      "sha256": "15ab67a9a40b755e2b15863b59c738f17d51e65bd0cffecbcec5487abecb6f95"
+    },
+    {
+      "path": "optimization/src/task_analysis_client.py",
+      "size": 5529,
+      "sha256": "6ff039cc4406f1c146fbc1bc0d24d0e069203605fb330fea33729258d9b148e8"
+    },
+    {
+      "path": "optimization/src/workflow_runner/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "optimization/src/workflow_runner/runner.py",
+      "size": 16372,
+      "sha256": "cd5b05ab4f7cac85ce38cad7c693f95c6b684d1ca2845a6a795511ac2d095c69"
+    },
+    {
+      "path": "optimization/submission_factory.py",
+      "size": 4195,
+      "sha256": "0b4201afcb1356cd9a2543773347d883a5ab867c73f59fc83adbfc07ebacb452"
+    },
+    {
+      "path": "optimization/team_integration.py",
+      "size": 13405,
+      "sha256": "f8514fc60a3af44840bb262e04e97ad71a12752322b4dc1a8bbdc827e1d87ccc"
+    },
+    {
+      "path": "optimization/web/demo-workbench.js",
+      "size": 7724,
+      "sha256": "ab01471e8c2309aacc468fc4742e19add66f785b9ae06358fdb22b968fc05421"
+    },
+    {
+      "path": "optimization/web/demo.css",
+      "size": 3522,
+      "sha256": "c7d571ca91c99e0a6e978aa7f4434ceb9049ee310c0b5a4aa2de49def0ee0809"
+    },
+    {
+      "path": "package.json",
+      "size": 195,
+      "sha256": "68e066c5facfb6adb2bd6bad187c000eff5b448164c440ca8fdf238e8f6fe556"
+    },
+    {
+      "path": "README.md",
+      "size": 13720,
+      "sha256": "2982fe699a9beb5b51ade6d46efeab84d410dc4a0678a363fb32d2883ddbbb63"
+    },
+    {
+      "path": "requirements-lock.txt",
+      "size": 1161,
+      "sha256": "e124e4849c0001ac9e8d784659c8780fb0977d30c30d1a27c8a989b7ea08d42e"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 128,
+      "sha256": "844181d4864e85a7953c6d68e7f879f967878a94d31302149a3810c98ff83a8d"
+    },
+    {
+      "path": "scripts/check_environment.py",
+      "size": 7180,
+      "sha256": "f5a3893336b50815c314487896d8baeddab3443079a8c2dd33ddcfa975b9720f"
+    },
+    {
+      "path": "scripts/manage.py",
+      "size": 12812,
+      "sha256": "18a68d4ffc748d0e16a4c6e6860e94f4530cfd6303eee6938333510a5734dd10"
+    },
+    {
+      "path": "scripts/seal_manifest.py",
+      "size": 1825,
+      "sha256": "cd33f372890f93f0d3fb689378d19cabf7f75299dac03e818ad3b1c15d36ef8f"
+    },
+    {
+      "path": "server/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "server/index.js",
+      "size": 22232,
+      "sha256": "decb333197801ffd9ee465c7227b8fcd86f0d4fddc644506db6f8b2620844c1c"
+    },
+    {
+      "path": "server/local-executor.js",
+      "size": 3277,
+      "sha256": "0dfdfd7c2acfbd9412cece0adc9562af2aaab1db37c9504ce1508148114cc910"
+    },
+    {
+      "path": "server/material-bridge.js",
+      "size": 1369,
+      "sha256": "8a4facde7afa898dd16a13e36ede388117336e8f30b89d1bbfb77408132e3b4f"
+    },
+    {
+      "path": "server/planning-report-receipt.js",
+      "size": 2086,
+      "sha256": "de361d69fb0063401f0006f4837c7fc3f560f18599090cba7c78057d13e88f2c"
+    },
+    {
+      "path": "server/prompts.js",
+      "size": 1206,
+      "sha256": "2de0e3f41d361487b1a5fc458fc3e1ce750244b1db2559074497f88b2a739b43"
+    },
+    {
+      "path": "server/report-language.js",
+      "size": 6185,
+      "sha256": "dd93b0495c0fc10b0dbd0dbed2d0e495f69c635a0d4c80a49200c64a421e7569"
+    },
+    {
+      "path": "server/task-record-journal.js",
+      "size": 4938,
+      "sha256": "157db62def4e66900b96e96d6c72ac77bc9a8e872d3c0b31b273ff7f60396c8e"
+    },
+    {
+      "path": "submission_compat.py",
+      "size": 2109,
+      "sha256": "5ab76079cb4257db957037959623b345eea4548006d63c502babc020ac0a8ecd"
+    }
+  ]
+}

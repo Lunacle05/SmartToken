@@ -1,9 +1,0 @@
-﻿dimension,positive,negative,positive_rate_percent,recorded_pred_precision_percent,recorded_pred_recall_percent,recorded_pred_f1_percent,recorded_probability_auc,bfcl_positive,personalized_positive
-coding,340,3660,8.5,82.33,64.41,72.28,0.9611,0,340
-math,541,3459,13.52,43.47,71.35,54.02,0.8562,177,364
-reasoning,1153,2847,28.82,29.78,98.18,45.7,0.6348,33,1120
-knowledge,2434,1566,60.85,61.36,92.52,73.79,0.5832,295,2139
-multimodal,32,3968,0.8,45.0,28.12,34.62,0.9006,12,20
-multilingual,365,3635,9.12,39.28,77.26,52.08,0.8986,0,365
-agents,275,3725,6.88,12.5,2.18,3.72,0.3143,196,79
-instruction_following,1140,2860,28.5,49.27,53.07,51.1,0.7535,61,1079

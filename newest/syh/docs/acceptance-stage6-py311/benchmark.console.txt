@@ -1,6 +1,0 @@
-{
-  "passed": true,
-  "cases": 7,
-  "synthetic_only": true,
-  "output": "C:\\Users\\26357\\Desktop\\Machine Learning\\group project\\SmartToken-integration-review\\syh\\docs\\acceptance-stage6-py311\\benchmark.json"
-}

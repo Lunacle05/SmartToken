@@ -1,0 +1,13 @@
+{
+  "name": "smarttoken-web-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SmartToken modular front-end and optional API bridge",
+  "scripts": {
+    "start": "node ../server/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

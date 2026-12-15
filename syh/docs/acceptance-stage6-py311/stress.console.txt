@@ -1,7 +1,0 @@
-{
-  "synthetic_only": true,
-  "real_llm_calls": 0,
-  "scenario_count": 135,
-  "passed": true,
-  "note": "Actual factor scales output and later-step input; large values intentionally simulate provider cap violations. No real tokenizer or prediction-accuracy claim."
-}
